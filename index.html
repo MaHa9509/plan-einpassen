@@ -61,7 +61,8 @@
     #sheetHead button{width:auto;background:none;border:none;color:#555;font-size:22px;padding:0 4px}
     h1,.kbdhint{display:none}
     .mobhint{display:inline!important}
-    .mobonly{display:block}
+    .mobonly{display:block!important}
+    .deskonly{display:none!important}
     #status{top:8px;bottom:auto;left:56px;right:56px;font-size:13px}
     #testModal > div{min-width:0!important;width:92vw}
     input,select,textarea{font-size:16px!important}   /* verhindert Auto-Zoom von iOS beim Tippen */
@@ -83,8 +84,8 @@
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 b</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 b</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 c</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 c</span></h1>
 
     <div class="step">
       <div class="title"><span class="num">1</span>Ort finden</div>
@@ -107,8 +108,8 @@
     <div class="step">
       <div class="title"><span class="num">3</span>Grob einpassen</div>
       <div class="hint" style="margin-top:0">
-        <span class="mobhint"><b>Am Handy:</b> Roten Mittelpunkt ziehen = verschieben, mit zwei Fingern Karte zoomen.<br></span>
-        <b>Plan anfassen</b> und ziehen = verschieben. <b>Ecke</b> = größer/kleiner um die Mitte (mit <kbd>Alt</kbd>: Gegenecke bleibt fest). <b>Grüner Griff ↻</b> = drehen (mit <kbd>Umschalt</kbd> in 5°-Schritten). Karte verschieben: neben dem Plan ziehen oder Plan mit <kbd>Leertaste</kbd> ausblenden.<br>
+        <span class="mobhint">Roten Punkt ziehen = verschieben. Rote Ecke = größer/kleiner. Grüner Griff ↻ = drehen. Karte mit zwei Fingern zoomen.<br></span>
+        <span class="deskonly"><b>Plan anfassen</b> und ziehen = verschieben. <b>Ecke</b> = größer/kleiner um die Mitte (mit <kbd>Alt</kbd>: Gegenecke bleibt fest). <b>Grüner Griff ↻</b> = drehen (mit <kbd>Umschalt</kbd> in 5°-Schritten). Karte verschieben: neben dem Plan ziehen oder Plan mit <kbd>Leertaste</kbd> ausblenden.<br></span>
         <span class="kbdhint"><kbd>←↑→↓</kbd> verschieben (mit <kbd>Umschalt</kbd> größere Schritte) · <kbd>Leertaste</kbd> Plan ein/aus · <kbd>Strg</kbd>+<kbd>Z</kbd> rückgängig</span>
       </div>
       <div class="mobonly">
