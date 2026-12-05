@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Plan einpassen</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
+  html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%}
   html,body{margin:0;height:100%;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:#222}
   #app{display:flex;height:100%}
   #side{width:330px;padding:14px 16px 80px;box-sizing:border-box;background:#f6f6f3;border-right:1px solid #ddd;overflow:auto;flex:none}
@@ -61,6 +62,7 @@
     .mobhint{display:inline!important}
     #status{top:8px;bottom:auto;left:56px;right:56px;font-size:13px}
     #testModal > div{min-width:0!important;width:92vw}
+    input,select,textarea{font-size:16px!important}   /* verhindert Auto-Zoom von iOS beim Tippen */
     #mobbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;padding-bottom:env(safe-area-inset-bottom);background:#fff;
       border-top:1px solid #ddd;z-index:3500;box-shadow:0 -2px 10px rgba(0,0,0,.08)}
     #mobbar button{flex:1;background:none;border:none;border-radius:0;color:#333;padding:4px 0 0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px}
@@ -248,6 +250,13 @@ if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloud
 
 const $=id=>document.getElementById(id);
 const TOUCH=matchMedia("(pointer:coarse)").matches;
+/* Seitenzoom sperren: Zoomen nur in der Karte */
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{ if(e.touches.length>1&&!e.target.closest("#map")) e.preventDefault(); },{passive:false});
+let lastTouchEnd=0;
+document.addEventListener("touchend",e=>{ const n=Date.now(); if(n-lastTouchEnd<350&&!e.target.closest("#map")) e.preventDefault(); lastTouchEnd=n; },{passive:false});
+document.addEventListener("wheel",e=>{ if(e.ctrlKey&&!e.target.closest("#map")) e.preventDefault(); },{passive:false});
+document.addEventListener("keydown",e=>{ if((e.ctrlKey||e.metaKey)&&["+","-","=","0"].includes(e.key)) e.preventDefault(); });
 const MAXPX=TOUCH?4000:6000;   // Handys begrenzen die Bildgröße im Browser
 let statusTimer=null;
 function status(msg,kind,ms){ const s=$("status"); s.textContent=msg||""; s.className=msg?kind:"";
