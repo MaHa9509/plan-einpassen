@@ -42,6 +42,8 @@
   #status.info{display:block;background:#e8eef8;color:#23406e}
   .planImg{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;max-width:none!important;max-height:none!important;z-index:200}
   .handle{background:#fff;border:3px solid #e0322b;border-radius:50%;box-sizing:border-box;cursor:grab}
+  .pinmark{background:rgba(26,95,180,.15);border:3px solid #1a5fb4;border-radius:50%;box-sizing:border-box;cursor:grab}
+  .pinmark:after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;background:#1a5fb4;border-radius:50%}
   .rothandle{background:#fff;border:3px solid #1f7a4d;border-radius:50%;box-sizing:border-box;cursor:grab;color:#1f7a4d;font-size:17px;font-weight:700;line-height:21px;text-align:center}
   .mover{background:#e0322b;border:3px solid #fff;border-radius:50%;box-sizing:border-box;cursor:move;box-shadow:0 0 0 1px #e0322b}
   .gcpmode .leaflet-container,.gcpmode #map{cursor:crosshair!important}
@@ -68,7 +70,7 @@
     input,select,textarea{font-size:16px!important}   /* verhindert Auto-Zoom von iOS beim Tippen */
     #mobbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;padding-bottom:env(safe-area-inset-bottom);background:#fff;
       border-top:1px solid #ddd;z-index:3500;box-shadow:0 -2px 10px rgba(0,0,0,.08)}
-    #mobbar button{flex:1;background:none;border:none;border-radius:0;color:#333;padding:4px 0 0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px}
+    #mobbar button{flex:1;min-width:0;letter-spacing:-.2px;background:none;border:none;border-radius:0;color:#333;padding:4px 0 0;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:1px}
     #mobbar button span{font-size:22px;line-height:28px}
     #mobbar button.act{color:#c0392b;background:#fbe6e3}
     #mobbar button.sel{color:#1f7a4d;background:#e3f3ea}
@@ -84,8 +86,8 @@
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 d</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 d</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 e</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 e</span></h1>
 
     <div class="step">
       <div class="title"><span class="num">1</span>Ort finden</div>
@@ -108,7 +110,7 @@
     <div class="step">
       <div class="title"><span class="num">3</span>Grob einpassen</div>
       <div class="hint" style="margin-top:0">
-        <span class="mobhint">Roten Punkt ziehen = verschieben. Rote Ecke = größer/kleiner. Grüner Griff ↻ = drehen. Karte mit zwei Fingern zoomen.<br></span>
+        <span class="mobhint">Roten Punkt ziehen = verschieben. Rote Ecke = größer/kleiner. Grüner Griff ↻ = drehen. 📌 Fixpunkt = diese Stelle bleibt dabei liegen. Karte mit zwei Fingern zoomen.<br></span>
         <span class="deskonly"><b>Plan anfassen</b> und ziehen = verschieben. <b>Ecke</b> = größer/kleiner um die Mitte (mit <kbd>Alt</kbd>: Gegenecke bleibt fest). <b>Grüner Griff ↻</b> = drehen (mit <kbd>Umschalt</kbd> in 5°-Schritten). Karte verschieben: neben dem Plan ziehen oder Plan mit <kbd>Leertaste</kbd> ausblenden.<br></span>
         <span class="kbdhint"><kbd>←↑→↓</kbd> verschieben (mit <kbd>Umschalt</kbd> größere Schritte) · <kbd>Leertaste</kbd> Plan ein/aus · <kbd>Strg</kbd>+<kbd>Z</kbd> rückgängig</span>
       </div>
@@ -140,6 +142,8 @@
       </div>
       <button id="scaleBtn" class="sec" style="margin-top:6px">Größe nach Maßstab setzen</button>
       <div class="hint">Maßstab steht meist auf dem Plan. DPI bei PDFs wird automatisch eingetragen, bei Bildern oft im Dateinamen (z. B. „126dpi“).</div>
+      <button id="pinBtn" class="sec" style="margin-top:8px">📌 Fixpunkt setzen</button>
+      <div class="hint">Fixpunkt auf eine Stelle setzen, die schon passt. Drehen und Größe ändern gehen dann von dort aus, die Stelle bleibt liegen.</div>
       <button id="undoBtn" class="sec" style="margin-top:8px">↶ Rückgängig</button>
     </div>
 
@@ -179,7 +183,8 @@
   <button data-a="ort"><span>🔍</span>Ort</button>
   <button data-a="plan"><span>📄</span>Plan</button>
   <button data-a="punkte" id="mbPunkte"><span>📍</span>Punkte</button>
-  <button data-a="eye" id="mbEye"><span>👁</span>Ausblenden</button>
+  <button data-a="eye" id="mbEye"><span>👁</span>Plan aus</button>
+  <button data-a="pin" id="mbPin"><span>📌</span>Fix</button>
   <button data-a="undo"><span>↶</span>Zurück</button>
   <button data-a="mehr"><span>⚙</span>Mehr</button>
   <button data-a="speichern"><span>💾</span>Sichern</button>
@@ -408,9 +413,10 @@ function closeSheet(){ const side=$("side"); side.classList.remove("open"); side
   document.querySelectorAll("#mobbar button").forEach(b=>b.classList.remove("sel")); }
 $("sheetClose").onclick=closeSheet;
 function updateMobBar(){
+  $("mbPin").classList.toggle("act",pinMode); $("mbPin").classList.toggle("sel",!!pin&&!pinMode);
   $("mbPunkte").classList.toggle("act",gcpMode);
   $("mbEye").classList.toggle("act",!planVisible);
-  $("mbEye").lastChild.textContent=planVisible?"Ausblenden":"Einblenden";
+  $("mbEye").lastChild.textContent=planVisible?"Plan aus":"Plan an";
 }
 document.querySelectorAll("#mobbar button").forEach(b=>b.onclick=()=>{
   const a=b.dataset.a;
@@ -419,6 +425,7 @@ document.querySelectorAll("#mobbar button").forEach(b=>b.onclick=()=>{
   if(a==="plan") $("fileMob").click();
   else if(a==="punkte") $("gcpBtn").click();
   else if(a==="eye"){ if(!src) return status("Bitte zuerst einen Plan laden.","err",3000); planVisible=!planVisible; redraw(); }
+  else if(a==="pin") $("pinBtn").click();
   else if(a==="undo") undo();
   updateMobBar();
 });
@@ -523,7 +530,7 @@ function worldToImgFn(){
 const img=document.createElement("img"); img.className="planImg"; img.style.display="none";
 map.getPane("overlayPane").appendChild(img);
 let planDrag=null;
-function planGrabbable(){ img.style.pointerEvents=(!gcpMode&&planVisible)?"auto":"none"; img.style.cursor="move"; }
+function planGrabbable(){ img.style.pointerEvents=(!gcpMode&&!pinMode&&planVisible)?"auto":"none"; img.style.cursor="move"; }
 img.addEventListener("mousedown",e=>e.stopPropagation());
 img.addEventListener("pointerdown",e=>{
   if(gcpMode||e.button!==0||e.pointerType!=="mouse") return; e.preventDefault(); e.stopPropagation();
@@ -562,7 +569,7 @@ function redraw(){
   if(!ok) status("Die Ecken überkreuzen sich. Bitte eine Ecke zurückziehen oder Strg+Z drücken.","err");
   else if($("status").className==="err"&&$("status").textContent.startsWith("Die Ecken")) status("");
   if(document.activeElement!==$("rot")) $("rot").value=(Math.round(rotationDeg()*10)/10).toFixed(1);
-  drawGcps(ok);
+  drawGcps(ok); drawPin();
   saveLayer.clearLayers(); $("saveCropBtn").disabled=!ok;
   if(ok&&saveRect){ const f=imgToWorldFn(); L.polygon(saveRectPts().map(p=>unW(f(p))),{color:"#1a5fb4",weight:2,dashArray:"8 6",fill:false,interactive:false}).addTo(saveLayer); }
 }
@@ -570,11 +577,11 @@ map.on("zoom zoomend viewreset moveend",redraw);   // auch während Zwei-Finger-
 
 /* ======================= Rückgängig ======================= */
 let hist=[];
-function snap(){ return JSON.stringify({c:corners.map(c=>[c.lat,c.lng]),g:gcps}); }
+function snap(){ return JSON.stringify({c:corners.map(c=>[c.lat,c.lng]),g:gcps,p:pin}); }
 function pushHist(){ if(!src) return; const s=snap(); if(hist[hist.length-1]!==s){ hist.push(s); if(hist.length>200) hist.shift(); } }
 function undo(){
   if(!hist.length){ status("Nichts mehr zum Rückgängigmachen.","info",3000); return; }
-  const s=JSON.parse(hist.pop()); corners=s.c.map(a=>L.latLng(a[0],a[1])); gcps=s.g; pending=null;
+  const s=JSON.parse(hist.pop()); corners=s.c.map(a=>L.latLng(a[0],a[1])); gcps=s.g; pin=s.p||null; pending=null; updatePinUi();
   redraw(); renderGcpList();
 }
 $("undoBtn").onclick=undo;
@@ -593,16 +600,16 @@ function buildHandles(){
   cornerMarkers.forEach(m=>map.removeLayer(m)); if(mover) map.removeLayer(mover); if(rotHandle) map.removeLayer(rotHandle);
   const z=TOUCH?1.4:1, hIcon=L.divIcon({className:"handle",iconSize:[22*z,22*z]}), mIcon=L.divIcon({className:"mover",iconSize:[24*z,24*z]}),
         rIcon=L.divIcon({className:"rothandle",iconSize:[28*z,28*z],html:"↻"});
-  let startPx=null;
+  let startPx=null, startPivot=null;
   // Ecken: mit "Form beibehalten" nur vergrößern/verkleinern (Gegenecke bleibt fest), sonst frei
   cornerMarkers=corners.map((ll,i)=>{
     const m=L.marker(ll,{draggable:true,icon:hIcon,zIndexOffset:1000,title:"Ziehen = größer/kleiner"});
-    m.on("dragstart",()=>{ pushHist(); dragIdx=i; startPx=cpts(); });
+    m.on("dragstart",()=>{ pushHist(); dragIdx=i; startPx=cpts(); startPivot=pivotPx(startPx); });
     m.on("drag",e=>{
       const cp=map.latLngToContainerPoint(e.target.getLatLng());
       if($("keepShape").checked){
         const oe=e.originalEvent, altFix=oe&&oe.altKey;   // Alt: Gegenecke fest, sonst um die Mitte
-        const O=altFix?startPx[(i+2)%4]:startPx.reduce((s,p)=>s.add(p),L.point(0,0)).divideBy(4);
+        const O=altFix?startPx[(i+2)%4]:startPivot;
         const a=startPx[i].subtract(O), b=cp.subtract(O), d=a.x*a.x+a.y*a.y;
         if(d<1) return;
         const k=Math.max(0.05,(b.x*a.x+b.y*a.y)/d);
@@ -625,7 +632,7 @@ function buildHandles(){
   let C=null,a0=0;
   rotHandle=L.marker(rotHandlePos(),{draggable:true,icon:rIcon,zIndexOffset:1002,title:"Ziehen = drehen (Umschalt: 5°-Schritte)"});
   rotHandle.on("dragstart",e=>{ pushHist(); rotating=true; startPx=cpts();
-    C=startPx.reduce((s,p)=>s.add(p),L.point(0,0)).divideBy(4);
+    C=pivotPx(startPx);
     const p=map.latLngToContainerPoint(e.target.getLatLng()); a0=Math.atan2(p.y-C.y,p.x-C.x); });
   rotHandle.on("drag",e=>{
     const p=map.latLngToContainerPoint(e.target.getLatLng());
@@ -643,6 +650,7 @@ function showLoupe(){} function hideLoupe(){}
 
 /* ======================= Passpunkte ======================= */
 function setGcpMode(on){
+  if(on&&pinMode) setPinMode(false);
   gcpMode=on; pending=null;
   $("gcpBtn").textContent=on?"Passpunkte setzen beenden":"Passpunkte setzen";
   $("gcpBtn").className=on?"on":"sec";
@@ -730,11 +738,49 @@ function drawGcps(ok){
 let rlTimer=null; function renderGcpListLight(){ clearTimeout(rlTimer); rlTimer=setTimeout(renderGcpList,150); }
 
 /* ======================= Drehen & Maßstab ======================= */
+/* ======================= Fixpunkt ======================= */
+let pin=null, pinMode=false, pinMarker=null;   // pin = Stelle im Plan (Bildpixel), wandert mit dem Plan
+function pinLatLng(){ return pin&&src&&corners.length?unW(imgToWorldFn()(pin)):null; }
+function pivotPx(startPx){ const ll=pinLatLng(); return ll?map.latLngToContainerPoint(ll):startPx.reduce((s,p)=>s.add(p),L.point(0,0)).divideBy(4); }
+function updatePinUi(){
+  $("pinBtn").textContent=pinMode?"Abbrechen":pin?"📌 Fixpunkt entfernen":"📌 Fixpunkt setzen";
+  $("pinBtn").className=pinMode?"on":"sec"; updateMobBar();
+}
+function drawPin(){
+  const ll=pinLatLng();
+  if(!ll){ if(pinMarker){ map.removeLayer(pinMarker); pinMarker=null; } return; }
+  if(!pinMarker){
+    const z=TOUCH?1.4:1;
+    pinMarker=L.marker(ll,{draggable:true,zIndexOffset:900,title:"Fixpunkt (verschiebbar)",icon:L.divIcon({className:"pinmark",iconSize:[26*z,26*z]})}).addTo(map);
+    pinMarker.on("dragend",e=>{ pushHist(); const ip=worldToImgFn()(W(e.target.getLatLng())); pin=ip; redraw(); });
+  } else if(!pinMarker.dragging||!pinMarker.dragging._draggable||!pinMarker.dragging._draggable._moving) pinMarker.setLatLng(ll);
+}
+function setPinMode(on){
+  pinMode=on; if(on&&gcpMode) setGcpMode(false);
+  document.body.classList.toggle("gcpmode",on||gcpMode);
+  if(on) status("Tippe auf die Stelle im Plan, die schon gut liegt.","info"); else if($("status").className==="info") status("");
+  updatePinUi(); planGrabbable();
+}
+$("pinBtn").onclick=()=>{
+  if(!src){ status("Bitte zuerst einen Plan laden.","err",3000); return; }
+  if(pinMode) return setPinMode(false);
+  if(pin){ pushHist(); pin=null; redraw(); updatePinUi(); status("Fixpunkt entfernt. Drehen und Größe gehen wieder von der Mitte aus.","info",4000); return; }
+  setPinMode(true);
+};
+map.on("click",e=>{
+  if(!pinMode||!src) return;
+  const ip=worldToImgFn()(W(e.latlng));
+  if(!(ip[0]>=0&&ip[1]>=0&&ip[0]<=src.w&&ip[1]<=src.h)){ status("Bitte auf den Plan tippen.","err",3000); return; }
+  pushHist(); pin=ip; setPinMode(false); redraw();
+  status("Fixpunkt gesetzt. Drehen und Größe ändern gehen jetzt von hier aus.","ok",5000);
+});
+
 function rotateTo(target){
   if(!src||isNaN(target)) return;
   const delta=(target-rotationDeg())*Math.PI/180; if(Math.abs(delta)<1e-9) return;
   pushHist();
-  const U=corners.map(utm); const cx=U.reduce((s,p)=>s+p[0],0)/4, cy=U.reduce((s,p)=>s+p[1],0)/4;
+  const U=corners.map(utm); let cx=U.reduce((s,p)=>s+p[0],0)/4, cy=U.reduce((s,p)=>s+p[1],0)/4;
+  const pl=pinLatLng(); if(pl){ [cx,cy]=utm(pl); }
   const c=Math.cos(delta), s=Math.sin(delta);
   corners=U.map(([e,n])=>{ const dx=e-cx, dy=n-cy; return unUtm([cx+dx*c+dy*s, cy-dx*s+dy*c]); });
   redraw();
@@ -746,11 +792,13 @@ $("scaleBtn").onclick=()=>{
   const sc=+$("scale").value, dpi=+$("dpi").value;
   if(!(sc>0&&dpi>0)){ status("Bitte Maßstab (z. B. 1000) und DPI eintragen.","err",5000); return; }
   pushHist();
-  const ps=0.0254/dpi*sc, U=corners.map(utm);
+  const pBefore=pinLatLng(), ps=0.0254/dpi*sc, U=corners.map(utm);
   const cx=U.reduce((s,p)=>s+p[0],0)/4, cy=U.reduce((s,p)=>s+p[1],0)/4;
   const a=Math.atan2(U[1][1]-U[0][1],U[1][0]-U[0][0]), c=Math.cos(a), s=Math.sin(a);
   const hw=src.w*ps/2, hh=src.h*ps/2;
   corners=[[-hw,hh],[hw,hh],[hw,-hh],[-hw,-hh]].map(([x,y])=>unUtm([cx+x*c-y*s, cy+x*s+y*c]));
+  if(pBefore){ const a2=utm(pBefore), b2=utm(pinLatLng()), dE=a2[0]-b2[0], dN=a2[1]-b2[1];
+    corners=corners.map(ll=>{ const u=utm(ll); return unUtm([u[0]+dE,u[1]+dN]); }); }
   redraw(); status(`Größe gesetzt: ${(src.w*ps).toFixed(0)} × ${(src.h*ps).toFixed(0)} m. Jetzt nur noch verschieben.`,"ok",6000);
 };
 
@@ -844,7 +892,7 @@ async function setPlanCanvas(canvas){
   const url=await new Promise(r=>canvas.toBlob(b=>r(URL.createObjectURL(b)),"image/png"));
   [img].forEach(el=>{ el.src=url; el.width=canvas.width; el.height=canvas.height; });
 }
-function resetState(){ saveRect=null; updateSaveInfo(); hist=[]; gcps=[]; pending=null; planVisible=true; if(gcpMode) setGcpMode(false); renderGcpList(); }
+function resetState(){ pin=null; if(pinMode) setPinMode(false); updatePinUi(); saveRect=null; updateSaveInfo(); hist=[]; gcps=[]; pending=null; planVisible=true; if(gcpMode) setGcpMode(false); renderGcpList(); }
 
 async function loadFile(f){
   if(/\.json$/i.test(f.name)) return loadProject(f);
@@ -910,7 +958,7 @@ async function loadProject(f){
     if(j.ort){ $("ort").value=j.ort; ortAuto=false; }
     if(j.scale) $("scale").value=j.scale;
     $("dpi").value=j.dpi||"";
-    corners=j.corners.map(a=>L.latLng(a[0],a[1])); gcps=j.gcps||[]; saveRect=j.saveRect||null; updateSaveInfo();
+    corners=j.corners.map(a=>L.latLng(a[0],a[1])); gcps=j.gcps||[]; saveRect=j.saveRect||null; pin=j.pin||null; updatePinUi(); updateSaveInfo();
     buildHandles(); map.fitBounds(L.latLngBounds(corners),{padding:[40,40]}); redraw(); renderGcpList(); updateFn();
     status("Projekt geöffnet.","ok",4000);
   }catch(e){ console.error(e); status("Projektdatei konnte nicht geöffnet werden.","err",6000); }
@@ -919,7 +967,7 @@ function download(blob,name){ const a=document.createElement("a"); a.href=URL.cr
 $("projBtn").onclick=()=>{
   if(!src) return; const base=fileBase(); if(!base) return;
   const j={app:"plan-einpassen",v:1,name:src.name,ort:$("ort").value.trim(),land,epsg:+$("epsg").value,scale:$("scale").value,dpi:src.dpi,
-    corners:corners.map(c=>[c.lat,c.lng]),gcps,saveRect,white:$("whiteOn").checked?+$("whiteThr").value:0,image:src.base.toDataURL("image/png")};
+    corners:corners.map(c=>[c.lat,c.lng]),gcps,saveRect,pin,white:$("whiteOn").checked?+$("whiteThr").value:0,image:src.base.toDataURL("image/png")};
   download(new Blob([JSON.stringify(j)],{type:"application/json"}),base+"_projekt.json");
   status("Projekt gespeichert. Später einfach wieder in das Tool ziehen.","ok",6000);
 };
