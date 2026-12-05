@@ -60,6 +60,7 @@
     #sheetHead button{width:auto;background:none;border:none;color:#555;font-size:22px;padding:0 4px}
     h1,.kbdhint{display:none}
     .mobhint{display:inline!important}
+    .mobonly{display:block}
     #status{top:8px;bottom:auto;left:56px;right:56px;font-size:13px}
     #testModal > div{min-width:0!important;width:92vw}
     input,select,textarea{font-size:16px!important}   /* verhindert Auto-Zoom von iOS beim Tippen */
@@ -71,6 +72,7 @@
     #mobbar button.sel{color:#1f7a4d;background:#e3f3ea}
   }
   .mobhint{display:none}
+  .mobonly{display:none}
   #cropModal .box{background:#fff;border-radius:10px;padding:16px;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.3)}
   #cropModal .ctitle{font-weight:600;font-size:17px}
   #cropCv{display:block;margin:10px 0;cursor:crosshair;touch-action:none;border:1px solid #ccc}
@@ -107,6 +109,12 @@
         <span class="mobhint"><b>Am Handy:</b> Roten Mittelpunkt ziehen = verschieben, mit zwei Fingern Karte zoomen.<br></span>
         <b>Plan anfassen</b> und ziehen = verschieben. <b>Ecke</b> = größer/kleiner um die Mitte (mit <kbd>Alt</kbd>: Gegenecke bleibt fest). <b>Grüner Griff ↻</b> = drehen (mit <kbd>Umschalt</kbd> in 5°-Schritten). Karte verschieben: neben dem Plan ziehen oder Plan mit <kbd>Leertaste</kbd> ausblenden.<br>
         <span class="kbdhint"><kbd>←↑→↓</kbd> verschieben (mit <kbd>Umschalt</kbd> größere Schritte) · <kbd>Leertaste</kbd> Plan ein/aus · <kbd>Strg</kbd>+<kbd>Z</kbd> rückgängig</span>
+      </div>
+      <div class="mobonly">
+        <div class="lbl" style="margin-top:0">Hintergrundkarte</div>
+        <select id="baseSel"></select>
+        <label class="chk" id="alkisRow"><input type="checkbox" id="alkisChk"><span>Flurstücke einblenden</span></label>
+        <div class="hint" id="alkisNone" style="display:none">Flurstücke gibt es für dieses Bundesland nicht. Bundesland unter 🔍 Ort prüfen.</div>
       </div>
       <div class="lbl">Durchsichtigkeit</div>
       <input type="range" id="opacity" min="0.1" max="1" step="0.05" value="0.6">
@@ -307,7 +315,7 @@ function makeAmtlich(watch){
     l.on("tileload",()=>ok++);
     l.on("tileerror",()=>{ err++;
       if(err===6&&ok===0&&map.hasLayer(l)){
-        map.removeLayer(l); fixedLayers.esri.addTo(map);
+        map.removeLayer(l); fixedLayers.esri.addTo(map); detectBase(); fillLayerUi();
         status(`Das amtliche Luftbild ${c.name} lädt gerade nicht. Ich habe auf das Esri-Luftbild umgeschaltet.`,"err",9000);
       }});
   }
@@ -328,13 +336,26 @@ function rebuildLayers(){
   if(amtlich){ for(const k in fixedLayers) map.removeLayer(fixedLayers[k]); amtlich.addTo(map); }
   else if(!Object.values(fixedLayers).some(l=>map.hasLayer(l))) fixedLayers.esri.addTo(map);
   if(alkisWasOn&&alkisLayer) alkisLayer.addTo(map);
-  detectBase();
+  detectBase(); fillLayerUi();
 }
 function detectBase(){
   if(amtlich&&map.hasLayer(amtlich)) currentBase="amtlich";
   else for(const k in fixedLayers) if(map.hasLayer(fixedLayers[k])) currentBase=k;
 }
-map.on("baselayerchange",detectBase);
+map.on("baselayerchange",()=>{ detectBase(); fillLayerUi(); });
+map.on("overlayadd overlayremove",()=>fillLayerUi());
+function baseEntries(){ const e=[]; if(amtlich) e.push(["amtlich","Amtliches Luftbild "+LAENDER[land].name,amtlich]);
+  for(const k in FIXED) e.push([k,FIXED[k].name,fixedLayers[k]]); return e; }
+function fillLayerUi(){
+  const s=$("baseSel"); if(!s) return;
+  s.innerHTML=baseEntries().map(([k,n])=>`<option value="${k}">${n}</option>`).join(""); s.value=currentBase;
+  $("alkisRow").style.display=alkisLayer?"":"none"; $("alkisNone").style.display=alkisLayer?"none":"";
+  $("alkisChk").checked=!!(alkisLayer&&map.hasLayer(alkisLayer));
+}
+$("baseSel").onchange=e=>{ const sel=baseEntries().find(x=>x[0]===e.target.value); if(!sel) return;
+  baseEntries().forEach(([,,l])=>{ if(map.hasLayer(l)) map.removeLayer(l); }); sel[2].addTo(map); detectBase(); };
+$("alkisChk").onchange=e=>{ if(!alkisLayer) return; if(e.target.checked) alkisLayer.addTo(map); else map.removeLayer(alkisLayer); };
+fillLayerUi();
 
 const landSel=$("land");
 landSel.innerHTML='<option value="">– bitte wählen –</option>'+Object.entries(LAENDER).sort((a,b)=>a[1].name.localeCompare(b[1].name,"de")).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join("");
