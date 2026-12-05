@@ -84,8 +84,8 @@
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 c</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 c</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 d</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 d</span></h1>
 
     <div class="step">
       <div class="title"><span class="num">1</span>Ort finden</div>
@@ -566,7 +566,7 @@ function redraw(){
   saveLayer.clearLayers(); $("saveCropBtn").disabled=!ok;
   if(ok&&saveRect){ const f=imgToWorldFn(); L.polygon(saveRectPts().map(p=>unW(f(p))),{color:"#1a5fb4",weight:2,dashArray:"8 6",fill:false,interactive:false}).addTo(saveLayer); }
 }
-map.on("zoomend viewreset",redraw);
+map.on("zoom zoomend viewreset moveend",redraw);   // auch während Zwei-Finger-Zoom mitzeichnen
 
 /* ======================= Rückgängig ======================= */
 let hist=[];
