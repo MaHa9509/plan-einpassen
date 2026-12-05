@@ -45,6 +45,18 @@
   .gcpmode .leaflet-container,.gcpmode #map{cursor:crosshair!important}
   #dropHint{position:fixed;inset:0;background:rgba(31,122,77,.25);border:4px dashed #1f7a4d;z-index:6000;display:none;align-items:center;justify-content:center;font-size:26px;color:#124d30;font-weight:600}
   #cropModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5000;display:none;align-items:center;justify-content:center}
+  @media (max-width:820px){
+    #app{flex-direction:column}
+    #mapwrap{flex:none;height:58vh;height:58dvh}
+    #side{width:100%;flex:1;border-right:none;border-top:2px solid #1f7a4d;padding:12px 14px 40px}
+    h1{display:none}
+    .kbdhint{display:none}
+    .mobhint{display:inline!important}
+    #status{bottom:8px;left:8px;right:8px;font-size:13px}
+    .handle,.mover,.rothandle{transform:scale(1.25)}
+    #testModal > div{min-width:0!important;width:92vw}
+  }
+  .mobhint{display:none}
   #cropModal .box{background:#fff;border-radius:10px;padding:16px;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.3)}
   #cropModal .ctitle{font-weight:600;font-size:17px}
   #cropCv{display:block;margin:10px 0;cursor:crosshair;touch-action:none;border:1px solid #ccc}
@@ -77,8 +89,9 @@
     <div class="step">
       <div class="title"><span class="num">3</span>Grob einpassen</div>
       <div class="hint" style="margin-top:0">
+        <span class="mobhint"><b>Am Handy:</b> Roten Mittelpunkt ziehen = verschieben, mit zwei Fingern Karte zoomen.<br></span>
         <b>Plan anfassen</b> und ziehen = verschieben. <b>Ecke</b> = größer/kleiner um die Mitte (mit <kbd>Alt</kbd>: Gegenecke bleibt fest). <b>Grüner Griff ↻</b> = drehen (mit <kbd>Umschalt</kbd> in 5°-Schritten). Karte verschieben: neben dem Plan ziehen oder Plan mit <kbd>Leertaste</kbd> ausblenden.<br>
-        <kbd>←↑→↓</kbd> verschieben (mit <kbd>Umschalt</kbd> größere Schritte) · <kbd>Leertaste</kbd> Plan ein/aus · <kbd>Strg</kbd>+<kbd>Z</kbd> rückgängig
+        <span class="kbdhint"><kbd>←↑→↓</kbd> verschieben (mit <kbd>Umschalt</kbd> größere Schritte) · <kbd>Leertaste</kbd> Plan ein/aus · <kbd>Strg</kbd>+<kbd>Z</kbd> rückgängig</span>
       </div>
       <div class="lbl">Durchsichtigkeit</div>
       <input type="range" id="opacity" min="0.1" max="1" step="0.05" value="0.6">
@@ -211,6 +224,8 @@ proj4.defs("EPSG:25833","+proj=utm +zone=33 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 const $=id=>document.getElementById(id);
+const TOUCH=matchMedia("(pointer:coarse)").matches;
+const MAXPX=TOUCH?4000:6000;   // Handys begrenzen die Bildgröße im Browser
 let statusTimer=null;
 function status(msg,kind,ms){ const s=$("status"); s.textContent=msg||""; s.className=msg?kind:"";
   clearTimeout(statusTimer); if(msg&&ms) statusTimer=setTimeout(()=>status(""),ms); }
@@ -279,7 +294,7 @@ function rebuildLayers(){
   const bases={}; if(amtlich) bases["Amtliches Luftbild "+c.name]=amtlich;
   for(const k in FIXED) bases[FIXED[k].name]=fixedLayers[k];
   const ov={}; if(alkisLayer) ov["Flurstücke (ALKIS)"]=alkisLayer;
-  ctl=L.control.layers(bases,ov,{collapsed:false}).addTo(map);
+  ctl=L.control.layers(bases,ov,{collapsed:TOUCH||innerWidth<820}).addTo(map);
   if(amtlich){ for(const k in fixedLayers) map.removeLayer(fixedLayers[k]); amtlich.addTo(map); }
   else if(!Object.values(fixedLayers).some(l=>map.hasLayer(l))) fixedLayers.esri.addTo(map);
   if(alkisWasOn&&alkisLayer) alkisLayer.addTo(map);
@@ -428,7 +443,7 @@ let planDrag=null;
 function planGrabbable(){ img.style.pointerEvents=(!gcpMode&&planVisible)?"auto":"none"; img.style.cursor="move"; }
 img.addEventListener("mousedown",e=>e.stopPropagation());
 img.addEventListener("pointerdown",e=>{
-  if(gcpMode||e.button!==0) return; e.preventDefault(); e.stopPropagation();
+  if(gcpMode||e.button!==0||e.pointerType!=="mouse") return; e.preventDefault(); e.stopPropagation();
   pushHist(); planDrag={x:e.clientX,y:e.clientY,start:cpts()};
   img.setPointerCapture(e.pointerId); map.dragging.disable();
 });
@@ -758,7 +773,7 @@ async function loadFile(f){
       let scaleUsed=1;
       renderPage=async n=>{
         const page=await pdf.getPage(n), v1=page.getViewport({scale:1});
-        scaleUsed=Math.min(6,4500/Math.max(v1.width,v1.height));
+        scaleUsed=Math.min(6,(TOUCH?3500:4500)/Math.max(v1.width,v1.height));
         const vp=page.getViewport({scale:scaleUsed}), c=document.createElement("canvas");
         c.width=Math.round(vp.width); c.height=Math.round(vp.height);
         const ctx=c.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,c.width,c.height);
@@ -766,7 +781,7 @@ async function loadFile(f){
       };
       canvas=await renderPage(1); dpi=()=>Math.round(72*scaleUsed*10)/10;
     } else {
-      const bmp=await createImageBitmap(f), sc=Math.min(1,6000/Math.max(bmp.width,bmp.height));
+      const bmp=await createImageBitmap(f), sc=Math.min(1,MAXPX/Math.max(bmp.width,bmp.height));
       canvas=document.createElement("canvas"); canvas.width=Math.round(bmp.width*sc); canvas.height=Math.round(bmp.height*sc);
       canvas.getContext("2d").drawImage(bmp,0,0,canvas.width,canvas.height);
       const m=f.name.match(/(\d{2,4})\s*dpi/i); if(m) dpi=+m[1]*sc;
@@ -874,7 +889,7 @@ function renderRaster(){
   const minE=Math.min(...es), maxE=Math.max(...es), minN=Math.min(...ns), maxN=Math.max(...ns);
   let area=0; for(let i=0;i<4;i++){ const a=Sc[i],b=Sc[(i+1)%4]; area+=a[0]*b[1]-b[0]*a[1]; } area=Math.abs(area)/2;
   let res=Math.sqrt(area/(SR.w*SR.h));
-  const MAX=6000, big=Math.max((maxE-minE)/res,(maxN-minN)/res); if(big>MAX) res*=big/MAX;
+  const MAX=MAXPX, big=Math.max((maxE-minE)/res,(maxN-minN)/res); if(big>MAX) res*=big/MAX;
   const Wd=Math.ceil((maxE-minE)/res), Ht=Math.ceil((maxN-minN)/res);
   const sd=src.canvas.getContext("2d").getImageData(0,0,src.w,src.h).data, sw=src.w, sh=src.h;
   const out=new Uint8Array(Wd*Ht*4);
