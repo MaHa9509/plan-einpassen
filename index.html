@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Plan einpassen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  html,body{margin:0;height:100%;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:#222}
+  #app{display:flex;height:100%}
+  #side{width:330px;padding:14px 16px 80px;box-sizing:border-box;background:#f6f6f3;border-right:1px solid #ddd;overflow:auto;flex:none}
+  #mapwrap{flex:1;position:relative}
+  #map{position:absolute;inset:0}
+  h1{font-size:19px;margin:0 0 12px}
+  .step{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #e2e2dc}
+  .title{font-weight:600;margin-bottom:8px;display:flex;align-items:center}
+  .num{display:inline-block;width:24px;height:24px;border-radius:50%;background:#1f7a4d;color:#fff;text-align:center;line-height:24px;font-size:13px;margin-right:8px;flex:none}
+  button,input,select{font:inherit;font-size:14px}
+  button{padding:8px 10px;border:1px solid #1f7a4d;background:#1f7a4d;color:#fff;border-radius:6px;cursor:pointer;width:100%}
+  button.sec{background:#fff;color:#1f7a4d}
+  button.on{background:#c0392b;border-color:#c0392b;color:#fff}
+  button:disabled{opacity:.4;cursor:default}
+  input[type=text],input[type=number],select{width:100%;padding:7px;box-sizing:border-box;border:1px solid #bbb;border-radius:6px;background:#fff}
+  input[type=file]{width:100%}
+  input[type=range]{width:100%}
+  .row{display:flex;gap:6px;align-items:center;margin-top:6px}
+  .row > *{flex:1}
+  .row .fix{flex:none;width:auto}
+  .lbl{font-size:13px;color:#444;margin-top:8px}
+  .hint{font-size:12.5px;color:#555;margin-top:6px;line-height:1.4}
+  label.chk{display:flex;gap:6px;align-items:flex-start;font-size:14px;margin-top:8px}
+  kbd{background:#fff;border:1px solid #bbb;border-radius:3px;padding:0 4px;font-size:12px}
+  #gcpList{margin-top:6px;font-size:13px}
+  #gcpList div{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px dotted #ccc}
+  #gcpList button{width:auto;padding:1px 7px;background:#fff;color:#c0392b;border-color:#c0392b}
+  .bad{color:#c0392b;font-weight:600}
+  #status{position:absolute;left:12px;bottom:28px;right:12px;max-width:640px;z-index:1000;font-size:14px;padding:9px 12px;border-radius:8px;display:none;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  #status.ok{display:block;background:#e3f3ea;color:#155c38}
+  #status.err{display:block;background:#fbe6e3;color:#8a2316}
+  #status.info{display:block;background:#e8eef8;color:#23406e}
+  .planImg{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;max-width:none!important;max-height:none!important;z-index:200}
+  .handle{background:#fff;border:3px solid #e0322b;border-radius:50%;box-sizing:border-box;cursor:grab}
+  .rothandle{background:#fff;border:3px solid #1f7a4d;border-radius:50%;box-sizing:border-box;cursor:grab;color:#1f7a4d;font-size:17px;font-weight:700;line-height:21px;text-align:center}
+  .mover{background:#e0322b;border:3px solid #fff;border-radius:50%;box-sizing:border-box;cursor:move;box-shadow:0 0 0 1px #e0322b}
+  .gcpmode .leaflet-container,.gcpmode #map{cursor:crosshair!important}
+  #dropHint{position:fixed;inset:0;background:rgba(31,122,77,.25);border:4px dashed #1f7a4d;z-index:6000;display:none;align-items:center;justify-content:center;font-size:26px;color:#124d30;font-weight:600}
+  #cropModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5000;display:none;align-items:center;justify-content:center}
+  #cropModal .box{background:#fff;border-radius:10px;padding:16px;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+  #cropModal .ctitle{font-weight:600;font-size:17px}
+  #cropCv{display:block;margin:10px 0;cursor:crosshair;touch-action:none;border:1px solid #ccc}
+  #pageRow{display:none;margin-top:8px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="side">
+    <h1>Plan einpassen</h1>
+
+    <div class="step">
+      <div class="title"><span class="num">1</span>Ort finden</div>
+      <div class="row" style="margin-top:0">
+        <input type="text" id="q" placeholder="Adresse, Ort oder Koordinaten">
+        <button id="searchBtn" class="fix">Suchen</button>
+      </div>
+      <div class="lbl">Bundesland (für das amtliche Luftbild)</div>
+      <select id="land"></select>
+      <div class="hint">Wird bei der Suche automatisch gesetzt. Kartenwechsel oben rechts in der Karte.</div>
+      <button id="testBtn" class="sec" style="margin-top:8px">Kartendienste aller Länder testen</button>
+    </div>
+
+    <div class="step">
+      <div class="title"><span class="num">2</span>Plan laden</div>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,application/pdf,.pdf,.json">
+      <div class="hint">JPG, PNG oder PDF. Oder Datei einfach ins Fenster ziehen. Eine gespeicherte Projektdatei (.json) lässt sich hier auch wieder öffnen.</div>
+    </div>
+
+    <div class="step">
+      <div class="title"><span class="num">3</span>Grob einpassen</div>
+      <div class="hint" style="margin-top:0">
+        <b>Plan anfassen</b> und ziehen = verschieben. <b>Ecke</b> = größer/kleiner um die Mitte (mit <kbd>Alt</kbd>: Gegenecke bleibt fest). <b>Grüner Griff ↻</b> = drehen (mit <kbd>Umschalt</kbd> in 5°-Schritten). Karte verschieben: neben dem Plan ziehen oder Plan mit <kbd>Leertaste</kbd> ausblenden.<br>
+        <kbd>←↑→↓</kbd> verschieben (mit <kbd>Umschalt</kbd> größere Schritte) · <kbd>Leertaste</kbd> Plan ein/aus · <kbd>Strg</kbd>+<kbd>Z</kbd> rückgängig
+      </div>
+      <div class="lbl">Durchsichtigkeit</div>
+      <input type="range" id="opacity" min="0.1" max="1" step="0.05" value="0.6">
+      <label class="chk"><input type="checkbox" id="whiteOn"><span>Weiß durchsichtig machen<br><span class="hint">Für Strichpläne: nur Linien und Schrift bleiben sichtbar. Nicht für Pläne mit Luftbild.</span></span></label>
+      <div id="whiteRow" style="display:none"><div class="lbl">Stärke (mehr = auch hellgraue Flächen weg)</div>
+        <input type="range" id="whiteThr" min="0" max="60" step="1" value="20"></div>
+      <label class="chk"><input type="checkbox" id="keepShape" checked>
+        <span>Form beibehalten (empfohlen)<br><span class="hint">Nur bei schräg fotografierten oder verzogenen Plänen ausschalten.</span></span></label>
+      
+      <div class="lbl">Drehung in Grad (0 = Norden)</div>
+      <div class="row" style="margin-top:2px">
+        <input type="number" id="rot" step="0.1" value="0">
+        <button id="northBtn" class="sec fix">Nach Norden</button>
+      </div>
+
+      <div class="lbl">Maßstab vom Plan übernehmen</div>
+      <div class="row" style="margin-top:2px">
+        <span class="fix" style="font-size:14px">1 :</span>
+        <input type="number" id="scale" min="1" placeholder="z. B. 1000">
+        <input type="number" id="dpi" min="1" placeholder="DPI">
+      </div>
+      <button id="scaleBtn" class="sec" style="margin-top:6px">Größe nach Maßstab setzen</button>
+      <div class="hint">Maßstab steht meist auf dem Plan. DPI bei PDFs wird automatisch eingetragen, bei Bildern oft im Dateinamen (z. B. „126dpi“).</div>
+      <button id="undoBtn" class="sec" style="margin-top:8px">↶ Rückgängig</button>
+    </div>
+
+    <div class="step">
+      <div class="title"><span class="num">4</span>Feinjustieren (optional)</div>
+      <button id="gcpBtn" class="sec">Passpunkte setzen</button>
+      <div class="hint" id="gcpHint">Je Punkt zweimal klicken: zuerst auf eine markante Stelle <b>im Plan</b>, dann auf dieselbe Stelle <b>im Luftbild</b>. Ab 2 Punkten rechnet das Tool den Plan genau ein. 3–6 gut verteilte Punkte sind ideal.</div>
+      <div id="gcpList"></div>
+      <button id="gcpClear" class="sec" style="margin-top:6px;display:none">Alle Passpunkte löschen</button>
+    </div>
+
+    <div class="step" style="border-bottom:none">
+      <div class="title"><span class="num">5</span>Speichern</div>
+      <div class="lbl" style="margin-top:0">Ort (für den Dateinamen)</div>
+      <input type="text" id="ort" placeholder="z. B. Ludwigsfelde">
+      <div class="lbl">Koordinatensystem</div>
+      <select id="epsg">
+        <option value="25832">ETRS89 / UTM 32N (EPSG:25832)</option>
+        <option value="25833">ETRS89 / UTM 33N (EPSG:25833)</option>
+      </select>
+      <div class="lbl">Gespeicherter Bereich: <b id="saveInfo">ganzer Plan</b></div>
+      <div class="row" style="margin-top:2px">
+        <button id="saveCropBtn" class="sec" disabled>Bereich wählen</button>
+        <button id="saveCropReset" class="sec fix" style="display:none">Ganzer Plan</button>
+      </div>
+      <button id="exportBtn" style="margin-top:10px" disabled>GeoTIFF für QGIS speichern</button>
+      <button id="kmzBtn" class="sec" style="margin-top:6px" disabled>KMZ für Google Earth speichern</button>
+      <button id="projBtn" class="sec" style="margin-top:6px" disabled>Projekt speichern (zum Weiterarbeiten)</button>
+      <div class="hint">Dateiname: <span id="fnPreview">jjmmtt_ort</span>. Das GeoTIFF in QGIS einfach ins Kartenfenster ziehen.</div>
+    </div>
+  </div>
+  <div id="mapwrap"><div id="map"></div><div id="status"></div></div>
+</div>
+
+<div id="dropHint">Datei hier loslassen</div>
+<div id="testModal" style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5000;display:none;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:10px;padding:16px 18px;max-height:88vh;overflow:auto;min-width:460px">
+    <div style="font-weight:600;font-size:17px">Test der Kartendienste</div>
+    <div class="hint">Je Land wird ein kleines Kartenbild in der Landeshauptstadt abgerufen.</div>
+    <table id="testTable" style="border-collapse:collapse;margin:10px 0;font-size:14px;width:100%"></table>
+    <div class="row"><button id="testCopy" class="sec">Ergebnis kopieren</button><button id="testClose">Schließen</button></div>
+  </div></div>
+<div id="cropModal"><div class="box">
+  <div class="ctitle" id="cropTitle">Kartenausschnitt wählen</div>
+  <div class="hint" id="cropHint">Mit der Maus ein Rechteck um den eigentlichen Kartenrahmen ziehen, ohne weißen Rand, Kopfzeile und Legende. Nur dieser Teil wird eingepasst.</div>
+  <div id="pageRow">PDF-Seite: <select id="pageSel" style="width:auto"></select></div>
+  <canvas id="cropCv"></canvas>
+  <div class="row" style="justify-content:flex-end">
+    <button id="cropAll" class="sec fix">Ganzes Blatt verwenden</button>
+    <button id="cropOk" class="fix" disabled>Ausschnitt übernehmen</button>
+  </div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.0/proj4.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   Kartendienste der Länder. Bei Bedarf hier anpassen (url, layers).
+   dop = amtliches Luftbild, alkis = Flurstücksgrenzen (null = keins)
+   ===================================================================== */
+const LAENDER = {
+  BW:{name:"Baden-Württemberg",epsg:25832,q:"© LGL-BW, dl-de/by-2-0",
+      dop:{url:"https://owsproxy.lgl-bw.de/owsproxy/ows/WMS_LGL-BW_ATKIS_DOP_20_C",layers:"IMAGES_DOP_20_RGB"},alkis:null},
+  BY:{name:"Bayern",epsg:25832,q:"© Bayerische Vermessungsverwaltung, CC BY 4.0",
+      dop:{url:"https://geoservices.bayern.de/od/wms/dop/v1/dop20",layers:"by_dop20c"},
+      alkis:{url:"https://geoservices.bayern.de/od/wms/alkis/v1/parzellarkarte",layers:"by_alkis_parzellarkarte_umr_gelb"}},
+  BE:{name:"Berlin",epsg:25833,q:"© GeoBasis-DE/LGB, dl-de/by-2-0",
+      dop:{url:"https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",layers:"bebb_dop20c",version:"1.3.0"},alkis:null},
+  BB:{name:"Brandenburg",epsg:25833,q:"© GeoBasis-DE/LGB, dl-de/by-2-0",
+      dop:{url:"https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms",layers:"bebb_dop20c",version:"1.3.0"},
+      alkis:{url:"https://isk.geobasis-bb.de/ows/alkis_wms",layers:"adv_alkis_flurstuecke",version:"1.3.0"}},
+  HB:{name:"Bremen",epsg:25832,q:"© Landesamt GeoInformation Bremen, CC BY 4.0",
+      dop:{url:"https://geodienste.bremen.de/wms_dop_lb",layers:"dop10_2025_HB,dop10_2025_BHV"},alkis:null},
+  HH:{name:"Hamburg",epsg:25832,q:"© FHH, LGV, dl-de/by-2-0",
+      dop:{url:"https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",layers:"dop_zeitreihe_belaubt"},alkis:null},
+  HE:{name:"Hessen",epsg:25832,q:"© HVBG, dl-de/zero-2-0",
+      dop:{url:"https://www.gds-srv.hessen.de/cgi-bin/lika-services/ogc-free-images.ows",layers:"he_dop20_rgb"},alkis:null},
+  MV:{name:"Mecklenburg-Vorpommern",epsg:25833,q:"© GeoBasis-DE/M-V, CC BY 4.0",
+      dop:{url:"https://www.geodaten-mv.de/dienste/adv_dop",layers:"mv_dop"},
+      alkis:{url:"https://www.geodaten-mv.de/dienste/alkis_wms",layers:"adv_alkis_flurstuecke"}},
+  NI:{name:"Niedersachsen",epsg:25832,q:"© LGLN, CC BY 4.0",
+      dop:{url:"https://opendata.lgln.niedersachsen.de/doorman/noauth/dop_wms",layers:"ni_dop20"},
+      alkis:{url:"https://opendata.lgln.niedersachsen.de/doorman/noauth/alkis_wms",layers:"ALKIS"}},
+  NW:{name:"Nordrhein-Westfalen",epsg:25832,q:"© Geobasis NRW, dl-de/zero-2-0",
+      dop:{url:"https://www.wms.nrw.de/geobasis/wms_nw_dop",layers:"nw_dop_rgb"},
+      alkis:{url:"https://www.wms.nrw.de/geobasis/wms_nw_alkis",layers:"adv_alkis_flurstuecke"}},
+  RP:{name:"Rheinland-Pfalz",epsg:25832,q:"© GeoBasis-DE/LVermGeoRP, dl-de/by-2-0",
+      dop:{url:"https://geo4.service24.rlp.de/wms/rp_dop20.fcgi",layers:"rp_dop20"},alkis:null},
+  SL:{name:"Saarland",epsg:25832,q:"© GeoBasis DE/LVGL-SL, dl-de/by-2-0",
+      dop:{url:"https://geoportal.saarland.de/freewms/dop",layers:"sl_dop"},alkis:null},
+  SN:{name:"Sachsen",epsg:25833,q:"© GeoSN, dl-de/by-2-0",
+      dop:{url:"https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest",layers:"sn_dop_020"},
+      alkis:{url:"https://geodienste.sachsen.de/wms_geosn_alkis-adv/guest",layers:"adv_alkis_flurstuecke"}},
+  ST:{name:"Sachsen-Anhalt",epsg:25832,q:"© GeoBasis-DE/LVermGeo ST, dl-de/by-2-0",
+      dop:{url:"https://www.geodatenportal.sachsen-anhalt.de/wss/service/INSPIRE_LVermGeo_ATKIS_OI/guest",layers:"OI.OrthoimageCoverage",version:"1.3.0"},alkis:null},
+  SH:{name:"Schleswig-Holstein",epsg:25832,q:"© GeoBasis-DE/LVermGeo SH, CC BY 4.0",
+      dop:{url:"https://service.gdi-sh.de/WMS_SH_DOP20col_OpenGBD",layers:"sh_dop20_rgb"},alkis:null},
+  TH:{name:"Thüringen",epsg:25832,q:"© GDI-Th, dl-de/by-2-0",
+      dop:{url:"https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP",layers:"th_dop"},alkis:null}
+};
+
+proj4.defs("EPSG:25832","+proj=utm +zone=32 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs");
+proj4.defs("EPSG:25833","+proj=utm +zone=33 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs");
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+const $=id=>document.getElementById(id);
+let statusTimer=null;
+function status(msg,kind,ms){ const s=$("status"); s.textContent=msg||""; s.className=msg?kind:"";
+  clearTimeout(statusTimer); if(msg&&ms) statusTimer=setTimeout(()=>status(""),ms); }
+
+/* ======================= Karte & Ebenen ======================= */
+const map=L.map("map",{zoomAnimation:false,scrollWheelZoom:false,zoomSnap:1,maxZoom:22}).setView([51.16,10.45],6);
+L.control.scale({imperial:false,position:"bottomright"}).addTo(map);
+/* Mausrad: Bewegung sammeln, je volle Raststufe genau eine Zoomstufe,
+   höchstens alle 200 ms. Funktioniert mit Rastrad, Freilaufrad und Touchpad. */
+/* Mausrad, gestenbasiert:
+   - Beginn einer Scroll-Geste (nach 250 ms Ruhe) = sofort genau 1 Zoomstufe.
+   - Der Nachlauf von "sanftem Scrollen" (z. B. Logitech MX Master) zählt nicht.
+   - Wer kräftig weiterdreht, bekommt höchstens alle 350 ms eine weitere Stufe. */
+let wheelAcc=0, lastWheelEvt=0, lastZoomStep=0, wheelDir=0;
+document.addEventListener("wheel",e=>{
+  if(!map.getContainer().contains(e.target)) return;
+  if(e.target.closest&&e.target.closest(".leaflet-control")) return;
+  e.preventDefault(); e.stopPropagation();
+  if(e.deltaY===0) return;
+  const now=performance.now();
+  const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?800:1);
+  const dir=d<0?1:-1;
+  const newGesture=now-lastWheelEvt>250||dir!==wheelDir;
+  lastWheelEvt=now;
+  if(newGesture){ wheelDir=dir; wheelAcc=0; }
+  else { wheelAcc+=Math.min(Math.abs(d),120); if(wheelAcc<240||now-lastZoomStep<350) return; }
+  wheelAcc=0; lastZoomStep=now;
+  const z=Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),Math.round(map.getZoom())+dir));
+  if(z!==map.getZoom()) map.setZoomAround(map.mouseEventToContainerPoint(e),z);
+},{passive:false,capture:true});
+
+const FIXED={
+  esri:{name:"Luftbild (Esri, bundesweit)",make:()=>L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:22,maxNativeZoom:19,attribution:"Luftbild © Esri, Maxar, Earthstar Geographics"})},
+  topplus:{name:"Karte (BKG TopPlus)",make:()=>L.tileLayer("https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web/default/WEBMERCATOR/{z}/{y}/{x}.png",{maxZoom:22,maxNativeZoom:18,attribution:"© BKG, dl-de/by-2-0"})},
+  basemap:{name:"Karte (basemap.de)",make:()=>L.tileLayer("https://sgx.geodatenzentrum.de/wmts_basemapde/tile/1.0.0/de_basemapde_web_raster_farbe/default/GLOBAL_WEBMERCATOR/{z}/{y}/{x}.png",{maxZoom:22,maxNativeZoom:18,attribution:"© basemap.de / BKG, CC BY 4.0"})}
+};
+const fixedLayers={}; for(const k in FIXED) fixedLayers[k]=FIXED[k].make();
+let land="", amtlich=null, alkisLayer=null, ctl=null, currentBase="esri";
+fixedLayers.esri.addTo(map);
+
+function wms(cfg,attr,transparent){
+  return L.tileLayer.wms(cfg.url,{layers:cfg.layers,format:"image/png",transparent:!!transparent,version:cfg.version||"1.1.1",
+    styles:"",maxZoom:22,maxNativeZoom:20,attribution:attr});
+}
+function makeAmtlich(watch){
+  const c=LAENDER[land]; if(!c) return null;
+  const l=wms(c.dop,c.q,false);
+  if(watch){ let ok=0,err=0;
+    l.on("tileload",()=>ok++);
+    l.on("tileerror",()=>{ err++;
+      if(err===6&&ok===0&&map.hasLayer(l)){
+        map.removeLayer(l); fixedLayers.esri.addTo(map);
+        status(`Das amtliche Luftbild ${c.name} lädt gerade nicht. Ich habe auf das Esri-Luftbild umgeschaltet.`,"err",9000);
+      }});
+  }
+  return l;
+}
+function rebuildLayers(){
+  const alkisWasOn=alkisLayer&&map.hasLayer(alkisLayer);
+  if(amtlich&&map.hasLayer(amtlich)) map.removeLayer(amtlich);
+  if(alkisLayer) map.removeLayer(alkisLayer);
+  amtlich=makeAmtlich(true);
+  const c=LAENDER[land];
+  alkisLayer=c&&c.alkis?wms(c.alkis,c.q,true):null;
+  if(ctl) ctl.remove();
+  const bases={}; if(amtlich) bases["Amtliches Luftbild "+c.name]=amtlich;
+  for(const k in FIXED) bases[FIXED[k].name]=fixedLayers[k];
+  const ov={}; if(alkisLayer) ov["Flurstücke (ALKIS)"]=alkisLayer;
+  ctl=L.control.layers(bases,ov,{collapsed:false}).addTo(map);
+  if(amtlich){ for(const k in fixedLayers) map.removeLayer(fixedLayers[k]); amtlich.addTo(map); }
+  else if(!Object.values(fixedLayers).some(l=>map.hasLayer(l))) fixedLayers.esri.addTo(map);
+  if(alkisWasOn&&alkisLayer) alkisLayer.addTo(map);
+  detectBase();
+}
+function detectBase(){
+  if(amtlich&&map.hasLayer(amtlich)) currentBase="amtlich";
+  else for(const k in fixedLayers) if(map.hasLayer(fixedLayers[k])) currentBase=k;
+}
+map.on("baselayerchange",detectBase);
+
+const landSel=$("land");
+landSel.innerHTML='<option value="">– bitte wählen –</option>'+Object.entries(LAENDER).sort((a,b)=>a[1].name.localeCompare(b[1].name,"de")).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join("");
+function setLand(k){ if(!LAENDER[k]||k===land) return; land=k; landSel.value=k; $("epsg").value=String(LAENDER[k].epsg); rebuildLayers(); updateFn(); }
+landSel.onchange=()=>{ const k=landSel.value; if(!k) return; land=""; setLand(k); };
+
+/* ======================= Dienste testen ======================= */
+const HAUPTSTADT={BW:[48.7758,9.1829],BY:[48.1372,11.5756],BE:[52.52,13.405],BB:[52.3906,13.0645],HB:[53.0793,8.8017],HH:[53.5511,9.9937],
+  HE:[50.0782,8.2398],MV:[53.6355,11.4012],NI:[52.3759,9.732],NW:[51.2277,6.7735],RP:[49.9929,8.2473],SL:[49.2402,6.9969],
+  SN:[51.0504,13.7373],ST:[52.1205,11.6276],SH:[54.3233,10.1228],TH:[50.9848,11.0299]};
+function testWms(cfg,ll){ return new Promise(res=>{
+  const p=L.CRS.EPSG3857.project(L.latLng(ll[0],ll[1])), r=200, v=cfg.version||"1.1.1";
+  const url=cfg.url+(cfg.url.includes("?")?"&":"?")+"SERVICE=WMS&REQUEST=GetMap&VERSION="+v+"&LAYERS="+encodeURIComponent(cfg.layers)+
+    "&STYLES=&FORMAT=image/png&WIDTH=256&HEIGHT=256&"+(v>="1.3"?"CRS":"SRS")+"=EPSG:3857&BBOX="+[p.x-r,p.y-r,p.x+r,p.y+r].join(",");
+  const im=new Image(), t0=performance.now(); let done=false;
+  const fin=ok=>{ if(done) return; done=true; res({ok,ms:Math.round(performance.now()-t0)}); };
+  im.onload=()=>fin(im.naturalWidth>0); im.onerror=()=>fin(false); setTimeout(()=>fin(false),15000); im.src=url;
+});}
+let testText="";
+$("testBtn").onclick=async()=>{
+  const tb=$("testTable"); $("testModal").style.display="flex";
+  const keys=Object.keys(LAENDER).sort((a,b)=>LAENDER[a].name.localeCompare(LAENDER[b].name,"de"));
+  tb.innerHTML='<tr><th align="left">Land</th><th align="left">Luftbild</th><th align="left">Flurstücke</th></tr>'+
+    keys.map(k=>`<tr style="border-top:1px solid #eee"><td>${LAENDER[k].name}</td><td id="t_${k}_d">…</td><td id="t_${k}_a">${LAENDER[k].alkis?"…":"–"}</td></tr>`).join("");
+  const cell=(ok)=>ok?'<span style="color:#1f7a4d">✓ geht</span>':'<span style="color:#c0392b">✗ geht nicht</span>';
+  const out={};
+  await Promise.all(keys.map(async k=>{ const c=LAENDER[k];
+    const d=await testWms(c.dop,HAUPTSTADT[k]); $(`t_${k}_d`).innerHTML=cell(d.ok); out[k]={d:d.ok};
+    if(c.alkis){ const a=await testWms(c.alkis,HAUPTSTADT[k]); $(`t_${k}_a`).innerHTML=cell(a.ok); out[k].a=a.ok; }
+  }));
+  testText="Test Kartendienste "+new Date().toLocaleString("de-DE")+"\n"+keys.map(k=>`${LAENDER[k].name}: Luftbild ${out[k].d?"OK":"FEHLER"}`+(LAENDER[k].alkis?`, Flurstücke ${out[k].a?"OK":"FEHLER"}`:"")).join("\n");
+};
+$("testClose").onclick=()=>$("testModal").style.display="none";
+$("testCopy").onclick=async()=>{ try{ await navigator.clipboard.writeText(testText||"Test läuft noch"); status("Ergebnis kopiert.","ok",3000); }catch(e){ status("Kopieren nicht möglich.","err",3000); } };
+
+/* ======================= Suche / Ort ======================= */
+let ortAuto=true;
+$("ort").addEventListener("input",()=>{ ortAuto=false; updateFn(); });
+function placeName(a){ return a.city||a.town||a.village||a.municipality||a.suburb||a.county||""; }
+function applyAddress(a){
+  if(!a) return;
+  const iso=(a["ISO3166-2-lvl4"]||"").replace("DE-","");
+  if(LAENDER[iso]) setLand(iso);
+  const p=placeName(a); if(p&&(ortAuto||!$("ort").value.trim())){ $("ort").value=p; ortAuto=true; updateFn(); }
+}
+async function reverseGeocode(ll){
+  try{ const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=14&addressdetails=1&lat=${ll.lat}&lon=${ll.lng}`);
+    const j=await r.json(); applyAddress(j.address); }catch(e){}
+}
+async function search(){
+  const q=$("q").value.trim(); if(!q) return;
+  const nums=q.replace(/,/g," ").split(/\s+/).map(Number);
+  if(nums.length===2&&nums.every(n=>!isNaN(n))){
+    let lat,lng;
+    if(Math.abs(nums[0])>1000) [lng,lat]=proj4("EPSG:"+$("epsg").value,"EPSG:4326",[nums[0],nums[1]]);
+    else { lat=nums[0]; lng=nums[1]; }
+    map.setView([lat,lng],17); reverseGeocode(L.latLng(lat,lng)); return;
+  }
+  try{
+    status("Suche …","info");
+    const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&countrycodes=de&q="+encodeURIComponent(q));
+    const j=await r.json();
+    if(!j.length){ status("Nichts gefunden. Anders schreiben oder in der Karte zoomen.","err",6000); return; }
+    map.setView([+j[0].lat,+j[0].lon],17); applyAddress(j[0].address); status("");
+  }catch(e){ status("Suche nicht erreichbar. Bitte in der Karte zoomen.","err",6000); }
+}
+$("searchBtn").onclick=search;
+$("q").addEventListener("keydown",e=>{ if(e.key==="Enter") search(); });
+
+/* ======================= Mathe ======================= */
+function solve(A,b){
+  const n=b.length, M=A.map((r,i)=>[...r,b[i]]);
+  for(let c=0;c<n;c++){
+    let p=c; for(let r=c+1;r<n;r++) if(Math.abs(M[r][c])>Math.abs(M[p][c])) p=r;
+    [M[c],M[p]]=[M[p],M[c]];
+    if(Math.abs(M[c][c])<1e-12) throw new Error("singular");
+    for(let r=0;r<n;r++){ if(r===c) continue; const f=M[r][c]/M[c][c]; for(let k=c;k<=n;k++) M[r][k]-=f*M[c][k]; }
+  }
+  return M.map((r,i)=>r[n]/r[i]);
+}
+function lsq(A,b){ // kleinste Quadrate über Normalgleichungen
+  const k=A[0].length, N=Array.from({length:k},()=>new Array(k).fill(0)), v=new Array(k).fill(0);
+  A.forEach((r,i)=>{ for(let p=0;p<k;p++){ v[p]+=r[p]*b[i]; for(let q=0;q<k;q++) N[p][q]+=r[p]*r[q]; } });
+  return solve(N,v);
+}
+function homography(s,d){
+  const A=[],b=[];
+  for(let i=0;i<s.length;i++){ const [x,y]=s[i],[u,v]=d[i];
+    A.push([x,y,1,0,0,0,-x*u,-y*u]); b.push(u);
+    A.push([0,0,0,x,y,1,-x*v,-y*v]); b.push(v); }
+  return [...(s.length===4?solve(A,b):lsq(A,b)),1];
+}
+function applyH(H,x,y){ const w=H[6]*x+H[7]*y+H[8]; return [(H[0]*x+H[1]*y+H[2])/w,(H[3]*x+H[4]*y+H[5])/w]; }
+function isConvex(p){
+  let sign=0;
+  for(let i=0;i<4;i++){ const a=p[i],b=p[(i+1)%4],c=p[(i+2)%4];
+    const cr=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);
+    if(Math.abs(cr)<1e-9) return false;
+    const s=Math.sign(cr); if(sign===0) sign=s; else if(s!==sign) return false; }
+  return true;
+}
+function normalizer(pts){
+  const n=pts.length, m=[0,0]; pts.forEach(p=>{m[0]+=p[0]/n;m[1]+=p[1]/n;});
+  let s=0; pts.forEach(p=>{s+=((p[0]-m[0])**2+(p[1]-m[1])**2)/n;}); s=Math.sqrt(s/2)||1;
+  return {f:p=>[(p[0]-m[0])/s,(p[1]-m[1])/s], inv:p=>[p[0]*s+m[0],p[1]*s+m[1]]};
+}
+const WZ=20; // "Welt-Pixel" auf Zoomstufe 20 als ebene Rechenkoordinaten
+function W(ll){ const p=map.project(ll,WZ); return [p.x,p.y]; }
+function unW(p){ return map.unproject(L.point(p[0],p[1]),WZ); }
+function utm(ll){ return proj4("EPSG:4326","EPSG:"+$("epsg").value,[ll.lng,ll.lat]); }
+function unUtm(p){ const r=proj4("EPSG:"+$("epsg").value,"EPSG:4326",p); return L.latLng(r[1],r[0]); }
+
+/* ======================= Plan-Zustand ======================= */
+let src=null;            // {canvas,w,h,name,dpi}
+let corners=[];          // LatLng: oben-links, oben-rechts, unten-rechts, unten-links
+let gcps=[];             // [{img:[x,y], ll:[lat,lng]}]
+let pending=null;        // Bildpunkt wartet auf Kartenpunkt
+let gcpMode=false, planVisible=true;
+let cornerMarkers=[], mover=null, moverDragging=false;
+const gcpLayer=L.layerGroup().addTo(map);
+
+function srcPts(){ return [[0,0],[src.w,0],[src.w,src.h],[0,src.h]]; }
+function centroid(){ let a=0,b=0; corners.forEach(c=>{a+=c.lat;b+=c.lng;}); return L.latLng(a/4,b/4); }
+function imgToWorldFn(){ // aktuelle Lage: Bildpixel -> Weltpixel
+  const Wc=corners.map(W), o=Wc[0], H=homography(srcPts(),Wc.map(p=>[p[0]-o[0],p[1]-o[1]]));
+  return q=>{ const r=applyH(H,q[0],q[1]); return [r[0]+o[0],r[1]+o[1]]; };
+}
+function worldToImgFn(){
+  const Wc=corners.map(W), o=Wc[0], H=homography(Wc.map(p=>[p[0]-o[0],p[1]-o[1]]),srcPts());
+  return p=>applyH(H,p[0]-o[0],p[1]-o[1]);
+}
+
+const img=document.createElement("img"); img.className="planImg"; img.style.display="none";
+map.getPane("overlayPane").appendChild(img);
+let planDrag=null;
+function planGrabbable(){ img.style.pointerEvents=(!gcpMode&&planVisible)?"auto":"none"; img.style.cursor="move"; }
+img.addEventListener("mousedown",e=>e.stopPropagation());
+img.addEventListener("pointerdown",e=>{
+  if(gcpMode||e.button!==0) return; e.preventDefault(); e.stopPropagation();
+  pushHist(); planDrag={x:e.clientX,y:e.clientY,start:cpts()};
+  img.setPointerCapture(e.pointerId); map.dragging.disable();
+});
+img.addEventListener("pointermove",e=>{ if(!planDrag) return;
+  const d=L.point(e.clientX-planDrag.x,e.clientY-planDrag.y);
+  corners=planDrag.start.map(p=>map.containerPointToLatLng(p.add(d))); scheduleRedraw(); });
+const endPlanDrag=()=>{ if(!planDrag) return; planDrag=null; map.dragging.enable(); redraw(); };
+img.addEventListener("pointerup",endPlanDrag); img.addEventListener("pointercancel",endPlanDrag);
+$("opacity").oninput=e=>{ img.style.opacity=e.target.value; };
+img.style.opacity=$("opacity").value;
+
+function placePlan(m,el){
+  if(!src||!corners.length){ el.style.display="none"; return false; }
+  const pts=corners.map(ll=>{const p=m.latLngToLayerPoint(ll); return [p.x,p.y];});
+  if(!isConvex(pts)){ el.style.display="none"; return false; }
+  const H=homography(srcPts(),pts);
+  el.style.transform=`matrix3d(${H[0]},${H[3]},0,${H[6]},${H[1]},${H[4]},0,${H[7]},0,0,1,0,${H[2]},${H[5]},0,${H[8]})`;
+  el.style.display=""; return true;
+}
+
+function rotationDeg(){ const a=utm(corners[0]), b=utm(corners[1]); return -Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI; }
+
+function redraw(){
+  if(!src) return;
+  const ok=placePlan(map,img);
+  img.style.visibility=planVisible?"visible":"hidden";
+  planGrabbable();
+  cornerMarkers.forEach((m,i)=>{ if(i!==dragIdx) m.setLatLng(corners[i]); });
+  if(mover&&!moverDragging) mover.setLatLng(centroid());
+  if(rotHandle&&!rotating) rotHandle.setLatLng(rotHandlePos());
+  ["exportBtn","kmzBtn"].forEach(id=>$(id).disabled=!ok);
+  $("projBtn").disabled=false;
+  if(!ok) status("Die Ecken überkreuzen sich. Bitte eine Ecke zurückziehen oder Strg+Z drücken.","err");
+  else if($("status").className==="err"&&$("status").textContent.startsWith("Die Ecken")) status("");
+  if(document.activeElement!==$("rot")) $("rot").value=(Math.round(rotationDeg()*10)/10).toFixed(1);
+  drawGcps(ok);
+  saveLayer.clearLayers(); $("saveCropBtn").disabled=!ok;
+  if(ok&&saveRect){ const f=imgToWorldFn(); L.polygon(saveRectPts().map(p=>unW(f(p))),{color:"#1a5fb4",weight:2,dashArray:"8 6",fill:false,interactive:false}).addTo(saveLayer); }
+}
+map.on("zoomend viewreset",redraw);
+
+/* ======================= Rückgängig ======================= */
+let hist=[];
+function snap(){ return JSON.stringify({c:corners.map(c=>[c.lat,c.lng]),g:gcps}); }
+function pushHist(){ if(!src) return; const s=snap(); if(hist[hist.length-1]!==s){ hist.push(s); if(hist.length>200) hist.shift(); } }
+function undo(){
+  if(!hist.length){ status("Nichts mehr zum Rückgängigmachen.","info",3000); return; }
+  const s=JSON.parse(hist.pop()); corners=s.c.map(a=>L.latLng(a[0],a[1])); gcps=s.g; pending=null;
+  redraw(); renderGcpList();
+}
+$("undoBtn").onclick=undo;
+
+/* ======================= Anfasser ======================= */
+function containerToClient(cp){ const r=map.getContainer().getBoundingClientRect(); return {x:cp.x+r.left,y:cp.y+r.top}; }
+let dragIdx=-1, rotating=false, rotHandle=null, rafId=0;
+function scheduleRedraw(){ if(!rafId) rafId=requestAnimationFrame(()=>{ rafId=0; redraw(); }); }
+function cpts(){ return corners.map(c=>map.latLngToContainerPoint(c)); }
+function rotHandlePos(){
+  const P=cpts(), C=P.reduce((s,p)=>s.add(p),L.point(0,0)).divideBy(4);
+  const T=P[0].add(P[1]).divideBy(2), v=T.subtract(C), len=Math.hypot(v.x,v.y)||1;
+  return map.containerPointToLatLng(T.add(v.multiplyBy(38/len)));
+}
+function buildHandles(){
+  cornerMarkers.forEach(m=>map.removeLayer(m)); if(mover) map.removeLayer(mover); if(rotHandle) map.removeLayer(rotHandle);
+  const hIcon=L.divIcon({className:"handle",iconSize:[22,22]}), mIcon=L.divIcon({className:"mover",iconSize:[24,24]}),
+        rIcon=L.divIcon({className:"rothandle",iconSize:[28,28],html:"↻"});
+  let startPx=null;
+  // Ecken: mit "Form beibehalten" nur vergrößern/verkleinern (Gegenecke bleibt fest), sonst frei
+  cornerMarkers=corners.map((ll,i)=>{
+    const m=L.marker(ll,{draggable:true,icon:hIcon,zIndexOffset:1000,title:"Ziehen = größer/kleiner"});
+    m.on("dragstart",()=>{ pushHist(); dragIdx=i; startPx=cpts(); });
+    m.on("drag",e=>{
+      const cp=map.latLngToContainerPoint(e.target.getLatLng());
+      if($("keepShape").checked){
+        const oe=e.originalEvent, altFix=oe&&oe.altKey;   // Alt: Gegenecke fest, sonst um die Mitte
+        const O=altFix?startPx[(i+2)%4]:startPx.reduce((s,p)=>s.add(p),L.point(0,0)).divideBy(4);
+        const a=startPx[i].subtract(O), b=cp.subtract(O), d=a.x*a.x+a.y*a.y;
+        if(d<1) return;
+        const k=Math.max(0.05,(b.x*a.x+b.y*a.y)/d);
+        corners=startPx.map(p=>map.containerPointToLatLng(O.add(p.subtract(O).multiplyBy(k))));
+      } else corners[i]=e.target.getLatLng();
+      scheduleRedraw();
+    });
+    m.on("dragend",()=>{ dragIdx=-1; redraw(); });
+    return m.addTo(map);
+  });
+  // Mittelpunkt: verschieben
+  let start=null,startC=null;
+  mover=L.marker(centroid(),{draggable:true,icon:mIcon,zIndexOffset:1001,title:"Ziehen = verschieben"});
+  mover.on("dragstart",e=>{ pushHist(); moverDragging=true; start=map.latLngToContainerPoint(e.target.getLatLng()); startC=cpts(); });
+  mover.on("drag",e=>{ const d=map.latLngToContainerPoint(e.target.getLatLng()).subtract(start);
+    corners=startC.map(p=>map.containerPointToLatLng(p.add(d))); scheduleRedraw(); });
+  mover.on("dragend",()=>{ moverDragging=false; redraw(); });
+  mover.addTo(map);
+  // Drehgriff über der Oberkante: nur drehen. Mit Umschalt in 5°-Schritten.
+  let C=null,a0=0;
+  rotHandle=L.marker(rotHandlePos(),{draggable:true,icon:rIcon,zIndexOffset:1002,title:"Ziehen = drehen (Umschalt: 5°-Schritte)"});
+  rotHandle.on("dragstart",e=>{ pushHist(); rotating=true; startPx=cpts();
+    C=startPx.reduce((s,p)=>s.add(p),L.point(0,0)).divideBy(4);
+    const p=map.latLngToContainerPoint(e.target.getLatLng()); a0=Math.atan2(p.y-C.y,p.x-C.x); });
+  rotHandle.on("drag",e=>{
+    const p=map.latLngToContainerPoint(e.target.getLatLng());
+    let a=Math.atan2(p.y-C.y,p.x-C.x)-a0;
+    const oe=e.originalEvent; if(oe&&oe.shiftKey){ const st=5*Math.PI/180; a=Math.round(a/st)*st; }
+    const c=Math.cos(a), s=Math.sin(a);
+    corners=startPx.map(q=>{ const dx=q.x-C.x, dy=q.y-C.y; return map.containerPointToLatLng(L.point(C.x+dx*c-dy*s,C.y+dx*s+dy*c)); });
+    scheduleRedraw();
+  });
+  rotHandle.on("dragend",()=>{ rotating=false; redraw(); });
+  rotHandle.addTo(map);
+}
+
+function showLoupe(){} function hideLoupe(){}
+
+/* ======================= Passpunkte ======================= */
+function setGcpMode(on){
+  gcpMode=on; pending=null;
+  $("gcpBtn").textContent=on?"Passpunkte setzen beenden":"Passpunkte setzen";
+  $("gcpBtn").className=on?"on":"sec";
+  document.body.classList.toggle("gcpmode",on);
+  if(on) status("Klicke auf eine markante Stelle im Plan (z. B. Gebäudeecke).","info");
+  else { status(""); hideLoupe(); }
+  redraw();
+}
+$("gcpBtn").onclick=()=>{ if(!src){ status("Bitte zuerst einen Plan laden.","err",4000); return; } setGcpMode(!gcpMode); };
+$("gcpClear").onclick=()=>{ pushHist(); gcps=[]; pending=null; renderGcpList(); redraw(); };
+
+map.on("mousemove",e=>{ if(gcpMode) showLoupe(e.latlng,{x:e.originalEvent.clientX,y:e.originalEvent.clientY}); });
+map.on("mouseout",()=>{ if(gcpMode) hideLoupe(); });
+map.on("click",e=>{
+  if(!gcpMode||!src) return;
+  if(!pending){
+    const ip=worldToImgFn()(W(e.latlng));
+    if(!(ip[0]>=0&&ip[1]>=0&&ip[0]<=src.w&&ip[1]<=src.h)){ status("Dieser Punkt liegt nicht auf dem Plan. Bitte zuerst auf den Plan klicken.","err",5000); return; }
+    pending={img:ip,ll:e.latlng};
+    status("Jetzt auf dieselbe Stelle im Luftbild klicken. Tipp: Leertaste blendet den Plan aus.","info");
+    redraw();
+  } else {
+    pushHist();
+    gcps.push({img:pending.img,ll:[e.latlng.lat,e.latlng.lng]}); pending=null;
+    if(!fitGcps()){ gcps.pop(); hist.pop(); status("Dieser Punkt passt nicht zu den anderen und wurde verworfen. Bitte genauer setzen.","err",7000); redraw(); return; }
+    renderGcpList(); redraw();
+    status(gcps.length<2?"Gut. Noch mindestens einen weiteren Punkt setzen, am besten weit entfernt.":"Plan neu eingerechnet. Weitere Punkte verbessern das Ergebnis.","ok",6000);
+  }
+});
+
+function fitGcps(){
+  const n=gcps.length; if(!n) return true;
+  const I=gcps.map(g=>g.img), T=gcps.map(g=>W(L.latLng(g.ll[0],g.ll[1])));
+  let f;
+  if(n===1){
+    const cur=imgToWorldFn(), p=cur(I[0]), d=[T[0][0]-p[0],T[0][1]-p[1]];
+    f=q=>{ const r=cur(q); return [r[0]+d[0],r[1]+d[1]]; };
+  } else {
+    const ni=normalizer(I), nt=normalizer(T), In=I.map(ni.f), Tn=T.map(nt.f);
+    if($("keepShape").checked||n===2){
+      const A=[],b=[]; In.forEach(([x,y],i)=>{ A.push([x,-y,1,0]); b.push(Tn[i][0]); A.push([y,x,0,1]); b.push(Tn[i][1]); });
+      const p=lsq(A,b); f=q=>{ const [x,y]=ni.f(q); return nt.inv([p[0]*x-p[1]*y+p[2],p[1]*x+p[0]*y+p[3]]); };
+    } else if(n===3){
+      const A=[],b=[]; In.forEach(([x,y],i)=>{ A.push([x,y,1,0,0,0]); b.push(Tn[i][0]); A.push([0,0,0,x,y,1]); b.push(Tn[i][1]); });
+      const p=lsq(A,b); f=q=>{ const [x,y]=ni.f(q); return nt.inv([p[0]*x+p[1]*y+p[2],p[3]*x+p[4]*y+p[5]]); };
+    } else {
+      const H=homography(In,Tn); f=q=>{ const [x,y]=ni.f(q); return nt.inv(applyH(H,x,y)); };
+    }
+  }
+  const nc=srcPts().map(f).map(unW);
+  const cp=nc.map(ll=>{const p=map.latLngToContainerPoint(ll); return [p.x,p.y];});
+  if(!isConvex(cp)) return false;
+  corners=nc; return true;
+}
+
+function residuals(){
+  if(!gcps.length||!src) return [];
+  const cur=imgToWorldFn();
+  return gcps.map(g=>map.distance(unW(cur(g.img)),L.latLng(g.ll[0],g.ll[1])));
+}
+function renderGcpList(){
+  const r=residuals(), el=$("gcpList");
+  if(!gcps.length){ el.innerHTML=""; $("gcpClear").style.display="none"; return; }
+  $("gcpClear").style.display="";
+  const rms=Math.sqrt(r.reduce((s,v)=>s+v*v,0)/r.length);
+  const fmt=v=>v.toLocaleString("de-DE",{maximumFractionDigits:1,minimumFractionDigits:1});
+  el.innerHTML=gcps.map((g,i)=>`<div><span>Punkt ${i+1}: <span class="${r[i]>Math.max(2,rms*2.5)&&gcps.length>2?"bad":""}">${gcps.length>1?fmt(r[i])+" m Abweichung":"verschoben"}</span></span><button data-i="${i}" title="Punkt löschen">✕</button></div>`).join("")
+    +(gcps.length>1?`<div style="border:none"><b>Mittlere Abweichung: ${fmt(rms)} m</b></div>`:"");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{ pushHist(); gcps.splice(+b.dataset.i,1); if(gcps.length) fitGcps(); renderGcpList(); redraw(); });
+}
+function drawGcps(ok){
+  gcpLayer.clearLayers();
+  if(!src||!ok) return;
+  const cur=imgToWorldFn();
+  gcps.forEach((g,i)=>{
+    const a=unW(cur(g.img)), b=L.latLng(g.ll[0],g.ll[1]);
+    L.polyline([a,b],{color:"#e0322b",weight:2,interactive:false}).addTo(gcpLayer);
+    L.circleMarker(a,{radius:5,color:"#1a5fb4",fillColor:"#1a5fb4",fillOpacity:1,weight:2,interactive:false}).addTo(gcpLayer);
+    L.circleMarker(b,{radius:6,color:"#e0322b",fill:false,weight:2,interactive:false}).addTo(gcpLayer)
+      .bindTooltip(String(i+1),{permanent:true,direction:"right",offset:[6,0]});
+  });
+  if(pending) L.circleMarker(unW(cur(pending.img)),{radius:7,color:"#1a5fb4",weight:3,fill:false,interactive:false}).addTo(gcpLayer);
+  if(gcps.length) renderGcpListLight();
+}
+let rlTimer=null; function renderGcpListLight(){ clearTimeout(rlTimer); rlTimer=setTimeout(renderGcpList,150); }
+
+/* ======================= Drehen & Maßstab ======================= */
+function rotateTo(target){
+  if(!src||isNaN(target)) return;
+  const delta=(target-rotationDeg())*Math.PI/180; if(Math.abs(delta)<1e-9) return;
+  pushHist();
+  const U=corners.map(utm); const cx=U.reduce((s,p)=>s+p[0],0)/4, cy=U.reduce((s,p)=>s+p[1],0)/4;
+  const c=Math.cos(delta), s=Math.sin(delta);
+  corners=U.map(([e,n])=>{ const dx=e-cx, dy=n-cy; return unUtm([cx+dx*c+dy*s, cy-dx*s+dy*c]); });
+  redraw();
+}
+$("rot").addEventListener("change",()=>rotateTo(parseFloat(String($("rot").value).replace(",","."))));
+$("northBtn").onclick=()=>{ rotateTo(0); status("Plan nach Gitternord ausgerichtet.","ok",3000); };
+$("scaleBtn").onclick=()=>{
+  if(!src){ status("Bitte zuerst einen Plan laden.","err",4000); return; }
+  const sc=+$("scale").value, dpi=+$("dpi").value;
+  if(!(sc>0&&dpi>0)){ status("Bitte Maßstab (z. B. 1000) und DPI eintragen.","err",5000); return; }
+  pushHist();
+  const ps=0.0254/dpi*sc, U=corners.map(utm);
+  const cx=U.reduce((s,p)=>s+p[0],0)/4, cy=U.reduce((s,p)=>s+p[1],0)/4;
+  const a=Math.atan2(U[1][1]-U[0][1],U[1][0]-U[0][0]), c=Math.cos(a), s=Math.sin(a);
+  const hw=src.w*ps/2, hh=src.h*ps/2;
+  corners=[[-hw,hh],[hw,hh],[hw,-hh],[-hw,-hh]].map(([x,y])=>unUtm([cx+x*c-y*s, cy+x*s+y*c]));
+  redraw(); status(`Größe gesetzt: ${(src.w*ps).toFixed(0)} × ${(src.h*ps).toFixed(0)} m. Jetzt nur noch verschieben.`,"ok",6000);
+};
+
+/* ======================= Tastatur ======================= */
+let lastKeyHist=0;
+document.addEventListener("keydown",e=>{
+  const t=e.target.tagName; if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA") return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){ e.preventDefault(); undo(); return; }
+  if(!src) return;
+  if(e.key===" "){ e.preventDefault(); planVisible=!planVisible; redraw(); return; }
+  if(e.key==="Escape"&&gcpMode){ if(pending){ pending=null; redraw(); status("Punkt abgebrochen.","info",2500); } else setGcpMode(false); return; }
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(d){ e.preventDefault();
+    const now=Date.now(); if(now-lastKeyHist>800) pushHist(); lastKeyHist=now;
+    const step=e.shiftKey?10:1;
+    corners=corners.map(c=>{ const p=map.latLngToContainerPoint(c); return map.containerPointToLatLng(L.point(p.x+d[0]*step,p.y+d[1]*step)); });
+    redraw();
+  }
+});
+
+/* ======================= Laden ======================= */
+const CROP_LOAD={title:"Kartenausschnitt wählen",hint:"Mit der Maus ein Rechteck um den Teil ziehen, der eingepasst werden soll. Tipp: Rand, Legende oder Maßstabsleiste ruhig behalten, wenn sie beim Einpassen helfen. Beim Speichern lässt sich später noch zuschneiden.",all:"Ganzes Blatt verwenden",ok:"Ausschnitt übernehmen"};
+function cropDialog(first,pdf,renderPage,opt=CROP_LOAD){ return new Promise(resolve=>{
+  $("cropTitle").textContent=opt.title; $("cropHint").textContent=opt.hint; $("cropAll").textContent=opt.all; $("cropOk").textContent=opt.ok;
+  const m=$("cropModal"), cv=$("cropCv"), ok=$("cropOk"), ctx=cv.getContext("2d");
+  let full=first, s=1, rect=null, start=null, page=1;
+  function setup(){ s=Math.min(innerWidth*0.85/full.width,innerHeight*0.68/full.height,1);
+    cv.width=Math.round(full.width*s); cv.height=Math.round(full.height*s);
+    rect=opt.init?{x:opt.init.x*s,y:opt.init.y*s,w:opt.init.w*s,h:opt.init.h*s}:null; ok.disabled=!rect; draw(); }
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(full,0,0,cv.width,cv.height);
+    if(rect){ ctx.fillStyle="rgba(0,0,0,.45)"; ctx.beginPath(); ctx.rect(0,0,cv.width,cv.height); ctx.rect(rect.x,rect.y,rect.w,rect.h); ctx.fill("evenodd");
+      ctx.strokeStyle="#e0322b"; ctx.lineWidth=2; ctx.strokeRect(rect.x,rect.y,rect.w,rect.h); }
+  }
+  if(pdf&&pdf.numPages>1){
+    $("pageRow").style.display="block";
+    $("pageSel").innerHTML=Array.from({length:pdf.numPages},(_,i)=>`<option value="${i+1}">${i+1} von ${pdf.numPages}</option>`).join("");
+    $("pageSel").onchange=async()=>{ page=+$("pageSel").value; full=await renderPage(page); setup(); };
+  } else $("pageRow").style.display="none";
+  const pos=e=>{ const b=cv.getBoundingClientRect(); return [Math.max(0,Math.min(cv.width,e.clientX-b.left)),Math.max(0,Math.min(cv.height,e.clientY-b.top))]; };
+  cv.onpointerdown=e=>{ start=pos(e); rect=null; cv.setPointerCapture(e.pointerId); draw(); };
+  cv.onpointermove=e=>{ if(!start) return; const p=pos(e);
+    rect={x:Math.min(start[0],p[0]),y:Math.min(start[1],p[1]),w:Math.abs(p[0]-start[0]),h:Math.abs(p[1]-start[1])}; draw(); };
+  cv.onpointerup=()=>{ start=null; ok.disabled=!(rect&&rect.w>10&&rect.h>10); };
+  const finish=c=>{ m.style.display="none"; cv.onpointerdown=cv.onpointermove=cv.onpointerup=null; resolve({canvas:c,page,rect:c===full?null:fullRect}); };
+  let fullRect=null;
+  $("cropAll").onclick=()=>finish(full);
+  ok.onclick=()=>{ const x=Math.round(rect.x/s), y=Math.round(rect.y/s);
+    const w=Math.min(full.width-x,Math.round(rect.w/s)), h=Math.min(full.height-y,Math.round(rect.h/s));
+    fullRect={x,y,w,h};
+    const out=document.createElement("canvas"); out.width=w; out.height=h; out.getContext("2d").drawImage(full,x,y,w,h,0,0,w,h); finish(out); };
+  setup(); m.style.display="flex";
+});}
+
+let saveRect=null; // Bereich im Plan (Pixel), der gespeichert wird; null = ganzer Plan
+const saveLayer=L.layerGroup().addTo(map);
+function updateSaveInfo(){ $("saveInfo").textContent=saveRect?"Ausschnitt (gestrichelt)":"ganzer Plan"; $("saveCropReset").style.display=saveRect?"":"none"; if(src&&corners.length) redraw(); }
+function saveR(){ return saveRect||{x:0,y:0,w:src.w,h:src.h}; }
+function saveRectPts(){ const r=saveR(); return [[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h]]; }
+$("saveCropBtn").onclick=async()=>{
+  if(!src) return;
+  const res=await cropDialog(src.canvas,null,null,{title:"Bereich zum Speichern wählen",
+    hint:"Rechteck um den Teil ziehen, der gespeichert werden soll (z. B. ohne Legende und Rand). Die Einpassung bleibt unverändert.",
+    all:"Ganzen Plan speichern",ok:"Diesen Bereich speichern",init:saveRect});
+  saveRect=res.rect; updateSaveInfo();
+  status(saveRect?"Gespeichert wird nur der gestrichelte Bereich.":"Gespeichert wird der ganze Plan.","ok",4000);
+};
+$("saveCropReset").onclick=()=>{ saveRect=null; updateSaveInfo(); };
+function whiteCanvas(base){
+  const thr=255-(+$("whiteThr").value)*2, soft=20;          // ab thr = ganz durchsichtig, darunter weicher Übergang
+  const c=document.createElement("canvas"); c.width=base.width; c.height=base.height;
+  const ctx=c.getContext("2d"); ctx.drawImage(base,0,0);
+  const id=ctx.getImageData(0,0,c.width,c.height), d=id.data;
+  for(let i=0;i<d.length;i+=4){
+    const m=Math.min(d[i],d[i+1],d[i+2]);
+    if(m>=thr) d[i+3]=0;
+    else if(m>thr-soft) d[i+3]=Math.round(d[i+3]*(thr-m)/soft);
+  }
+  ctx.putImageData(id,0,0); return c;
+}
+let whiteTimer=null;
+async function applyWhite(){
+  if(!src) return;
+  $("whiteRow").style.display=$("whiteOn").checked?"":"none";
+  src.canvas=$("whiteOn").checked?whiteCanvas(src.base):src.base;
+  await setPlanCanvas(src.canvas);
+}
+$("whiteOn").onchange=e=>{ applyWhite(); e.target.blur(); };
+$("whiteThr").oninput=()=>{ clearTimeout(whiteTimer); whiteTimer=setTimeout(applyWhite,150); };
+async function setPlanCanvas(canvas){
+  const url=await new Promise(r=>canvas.toBlob(b=>r(URL.createObjectURL(b)),"image/png"));
+  [img].forEach(el=>{ el.src=url; el.width=canvas.width; el.height=canvas.height; });
+}
+function resetState(){ saveRect=null; updateSaveInfo(); hist=[]; gcps=[]; pending=null; planVisible=true; if(gcpMode) setGcpMode(false); renderGcpList(); }
+
+async function loadFile(f){
+  if(/\.json$/i.test(f.name)) return loadProject(f);
+  status("Lade Plan …","info");
+  try{
+    let canvas, dpi=null, pdf=null, renderPage=null;
+    if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){
+      pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+      let scaleUsed=1;
+      renderPage=async n=>{
+        const page=await pdf.getPage(n), v1=page.getViewport({scale:1});
+        scaleUsed=Math.min(6,4500/Math.max(v1.width,v1.height));
+        const vp=page.getViewport({scale:scaleUsed}), c=document.createElement("canvas");
+        c.width=Math.round(vp.width); c.height=Math.round(vp.height);
+        const ctx=c.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,c.width,c.height);
+        await page.render({canvasContext:ctx,viewport:vp}).promise; return c;
+      };
+      canvas=await renderPage(1); dpi=()=>Math.round(72*scaleUsed*10)/10;
+    } else {
+      const bmp=await createImageBitmap(f), sc=Math.min(1,6000/Math.max(bmp.width,bmp.height));
+      canvas=document.createElement("canvas"); canvas.width=Math.round(bmp.width*sc); canvas.height=Math.round(bmp.height*sc);
+      canvas.getContext("2d").drawImage(bmp,0,0,canvas.width,canvas.height);
+      const m=f.name.match(/(\d{2,4})\s*dpi/i); if(m) dpi=+m[1]*sc;
+    }
+    status("Bitte Kartenausschnitt wählen …","info");
+    const res=await cropDialog(canvas,pdf,renderPage);
+    const finalDpi=typeof dpi==="function"?dpi():dpi;
+    src={canvas:res.canvas,base:res.canvas,w:res.canvas.width,h:res.canvas.height,name:f.name.replace(/\.[^.]+$/,""),dpi:finalDpi};
+    $("dpi").value=finalDpi?String(+finalDpi.toFixed(1)):"";
+    await applyWhite();
+    resetState();
+    const size=map.getSize(); let wpx=size.x*0.6, hpx=wpx*src.h/src.w;
+    if(hpx>size.y*0.7){ hpx=size.y*0.7; wpx=hpx*src.w/src.h; }
+    const cx=size.x/2, cy=size.y/2;
+    corners=[[cx-wpx/2,cy-hpx/2],[cx+wpx/2,cy-hpx/2],[cx+wpx/2,cy+hpx/2],[cx-wpx/2,cy+hpx/2]].map(p=>map.containerPointToLatLng(L.point(p[0],p[1])));
+    buildHandles(); redraw();
+    if(map.getZoom()>=12) reverseGeocode(map.getCenter());
+    status(map.getZoom()<14?"Plan geladen. Tipp: Erst nah an den Ort zoomen, dann den Plan neu laden.":"Plan geladen. Jetzt einpassen.","ok",7000);
+  }catch(e){ console.error(e); status("Datei konnte nicht gelesen werden. Bitte als JPG, PNG oder PDF speichern.","err",8000); }
+}
+$("file").onchange=e=>{ const f=e.target.files[0]; if(f) loadFile(f); e.target.value=""; };
+
+let dragDepth=0;
+window.addEventListener("dragenter",e=>{ e.preventDefault(); dragDepth++; $("dropHint").style.display="flex"; });
+window.addEventListener("dragleave",e=>{ dragDepth--; if(dragDepth<=0){ dragDepth=0; $("dropHint").style.display="none"; } });
+window.addEventListener("dragover",e=>e.preventDefault());
+window.addEventListener("drop",e=>{ e.preventDefault(); dragDepth=0; $("dropHint").style.display="none";
+  const f=e.dataTransfer.files[0]; if(f) loadFile(f); });
+
+/* ======================= Projekt ======================= */
+async function loadProject(f){
+  try{
+    const j=JSON.parse(await f.text());
+    if(j.app!=="plan-einpassen") throw new Error("kein Projekt");
+    const im=new Image(); im.src=j.image; await im.decode();
+    const c=document.createElement("canvas"); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext("2d").drawImage(im,0,0);
+    src={canvas:c,base:c,w:c.width,h:c.height,name:j.name||"plan",dpi:j.dpi||null};
+    if(j.white){ $("whiteOn").checked=true; $("whiteThr").value=j.white; }
+    await applyWhite(); resetState();
+    if(j.land) setLand(j.land);
+    if(j.epsg) $("epsg").value=String(j.epsg);
+    if(j.ort){ $("ort").value=j.ort; ortAuto=false; }
+    if(j.scale) $("scale").value=j.scale;
+    $("dpi").value=j.dpi||"";
+    corners=j.corners.map(a=>L.latLng(a[0],a[1])); gcps=j.gcps||[]; saveRect=j.saveRect||null; updateSaveInfo();
+    buildHandles(); map.fitBounds(L.latLngBounds(corners),{padding:[40,40]}); redraw(); renderGcpList(); updateFn();
+    status("Projekt geöffnet.","ok",4000);
+  }catch(e){ console.error(e); status("Projektdatei konnte nicht geöffnet werden.","err",6000); }
+}
+function download(blob,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),20000); }
+$("projBtn").onclick=()=>{
+  if(!src) return; const base=fileBase(); if(!base) return;
+  const j={app:"plan-einpassen",v:1,name:src.name,ort:$("ort").value.trim(),land,epsg:+$("epsg").value,scale:$("scale").value,dpi:src.dpi,
+    corners:corners.map(c=>[c.lat,c.lng]),gcps,saveRect,white:$("whiteOn").checked?+$("whiteThr").value:0,image:src.base.toDataURL("image/png")};
+  download(new Blob([JSON.stringify(j)],{type:"application/json"}),base+"_projekt.json");
+  status("Projekt gespeichert. Später einfach wieder in das Tool ziehen.","ok",6000);
+};
+
+/* ======================= Dateiname ======================= */
+function datePart(){ const d=new Date(); return String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0"); }
+function cleanOrt(s){ return s.trim().replace(/\s+/g,"-").replace(/[^\p{L}\p{N}_-]/gu,"").replace(/-+/g,"-"); }
+function updateFn(){ const o=cleanOrt($("ort").value); $("fnPreview").textContent=datePart()+"_"+(o||"ort"); }
+function fileBase(){ const o=cleanOrt($("ort").value);
+  if(!o){ status("Bitte unter „Speichern“ den Ort eintragen.","err",6000); $("ort").focus(); return null; }
+  return datePart()+"_"+o; }
+updateFn();
+
+/* ======================= GeoTIFF ======================= */
+async function deflate(u8){
+  const cs=new CompressionStream("deflate"), w=cs.writable.getWriter(); w.write(u8); w.close();
+  return new Uint8Array(await new Response(cs.readable).arrayBuffer());
+}
+function writeGeoTiff(W,H,strips,rps,compressed,E,N,res,epsg){
+  const entries=[
+    [256,4,[W]],[257,4,[H]],[258,3,[8,8,8,8]],[259,3,[compressed?8:1]],[262,3,[2]],
+    [273,4,strips.map(()=>0)],[277,3,[4]],[278,4,[rps]],[279,4,strips.map(s=>s.length)],[284,3,[1]],
+    ...(compressed?[[317,3,[2]]]:[]),[338,3,[2]],
+    [33550,12,[res,res,0]],[33922,12,[0,0,0,E,N,0]],
+    [34735,3,[1,1,0,4, 1024,0,1,1, 1025,0,1,1, 3072,0,1,epsg, 3076,0,1,9001]]
+  ];
+  const tsize={3:2,4:4,12:8}, ifdOff=8, ifdLen=2+entries.length*12+4;
+  let extra=ifdOff+ifdLen; const extraOffs=[];
+  for(const [,t,v] of entries){ const n=tsize[t]*v.length;
+    if(n>4){ if(extra%8) extra+=8-extra%8; extraOffs.push(extra); extra+=n; } else extraOffs.push(-1); }
+  if(extra%8) extra+=8-extra%8;
+  const offs=[]; let p=extra; strips.forEach(s=>{ offs.push(p); p+=s.length; });
+  entries.find(e=>e[0]===273)[2]=offs;
+  const buf=new ArrayBuffer(p), dv=new DataView(buf), u8=new Uint8Array(buf);
+  dv.setUint16(0,0x4949); dv.setUint16(2,42,true); dv.setUint32(4,ifdOff,true); dv.setUint16(ifdOff,entries.length,true);
+  entries.forEach(([tag,t,v],i)=>{
+    const q0=ifdOff+2+i*12; dv.setUint16(q0,tag,true); dv.setUint16(q0+2,t,true); dv.setUint32(q0+4,v.length,true);
+    let q=extraOffs[i]<0?q0+8:extraOffs[i]; if(extraOffs[i]>=0) dv.setUint32(q0+8,q,true);
+    for(const x of v){ if(t===3){dv.setUint16(q,x,true);q+=2;} else if(t===4){dv.setUint32(q,x,true);q+=4;} else {dv.setFloat64(q,x,true);q+=8;} }
+  });
+  dv.setUint32(ifdOff+2+entries.length*12,0,true);
+  strips.forEach((s,i)=>u8.set(s,offs[i]));
+  return buf;
+}
+function renderRaster(){
+  const epsg=+$("epsg").value, U=corners.map(utm);
+  const E0=U[0][0], N0=U[0][1], Lc=U.map(([e,n])=>[e-E0,n-N0]);
+  const Hinv=homography(Lc,srcPts()), Hf=homography(srcPts(),Lc);
+  const SR=saveR(), Sc=saveRectPts().map(p=>applyH(Hf,p[0],p[1]));
+  const es=Sc.map(p=>p[0]), ns=Sc.map(p=>p[1]);
+  const minE=Math.min(...es), maxE=Math.max(...es), minN=Math.min(...ns), maxN=Math.max(...ns);
+  let area=0; for(let i=0;i<4;i++){ const a=Sc[i],b=Sc[(i+1)%4]; area+=a[0]*b[1]-b[0]*a[1]; } area=Math.abs(area)/2;
+  let res=Math.sqrt(area/(SR.w*SR.h));
+  const MAX=6000, big=Math.max((maxE-minE)/res,(maxN-minN)/res); if(big>MAX) res*=big/MAX;
+  const Wd=Math.ceil((maxE-minE)/res), Ht=Math.ceil((maxN-minN)/res);
+  const sd=src.canvas.getContext("2d").getImageData(0,0,src.w,src.h).data, sw=src.w, sh=src.h;
+  const out=new Uint8Array(Wd*Ht*4);
+  for(let r=0;r<Ht;r++){ const n=maxN-(r+0.5)*res;
+    for(let c=0;c<Wd;c++){ const e=minE+(c+0.5)*res;
+      let [x,y]=applyH(Hinv,e,n); x-=0.5; y-=0.5;
+      if(x<SR.x-0.5||y<SR.y-0.5||x>SR.x+SR.w-0.5||y>SR.y+SR.h-0.5) continue;
+      const x0=Math.max(0,Math.min(sw-1,Math.floor(x))), y0=Math.max(0,Math.min(sh-1,Math.floor(y)));
+      const x1=Math.min(sw-1,x0+1), y1=Math.min(sh-1,y0+1);
+      const fx=Math.min(1,Math.max(0,x-x0)), fy=Math.min(1,Math.max(0,y-y0));
+      const o=(r*Wd+c)*4, i00=(y0*sw+x0)*4, i10=(y0*sw+x1)*4, i01=(y1*sw+x0)*4, i11=(y1*sw+x1)*4;
+      for(let k=0;k<4;k++) out[o+k]=(sd[i00+k]*(1-fx)+sd[i10+k]*fx)*(1-fy)+(sd[i01+k]*(1-fx)+sd[i11+k]*fx)*fy+0.5;
+    }
+  }
+  return {Wd,Ht,out,E:E0+minE,N:N0+maxN,res,epsg};
+}
+async function exportTiff(){
+  const base=fileBase(); if(!base) return;
+  status("GeoTIFF wird erstellt …","info");
+  await new Promise(r=>setTimeout(r,30));
+  try{
+    const R=renderRaster(), rps=32, row=R.Wd*4, strips=[];
+    const canZip=typeof CompressionStream!=="undefined";
+    for(let r0=0;r0<R.Ht;r0+=rps){
+      const rows=Math.min(rps,R.Ht-r0), s=R.out.slice(r0*row,(r0+rows)*row);
+      if(canZip){ // Prädiktor 2 (horizontale Differenz)
+        for(let r=0;r<rows;r++){ const b=r*row; for(let i=row-1;i>=4;i--) s[b+i]=(s[b+i]-s[b+i-4])&255; }
+        strips.push(await deflate(s));
+      } else strips.push(s);
+    }
+    const buf=writeGeoTiff(R.Wd,R.Ht,strips,rps,canZip,R.E,R.N,R.res,R.epsg);
+    download(new Blob([buf],{type:"image/tiff"}),base+".tif");
+    status(`Gespeichert: ${base}.tif (${R.Wd} × ${R.Ht} Pixel, ${R.res.toFixed(2)} m pro Pixel, ${(buf.byteLength/1048576).toFixed(1)} MB).`,"ok",10000);
+  }catch(e){ console.error(e); status("Speichern fehlgeschlagen. Ecken prüfen und erneut versuchen.","err",8000); }
+}
+$("exportBtn").onclick=exportTiff;
+
+/* ======================= KMZ ======================= */
+const CRC=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(u8){ let c=0xFFFFFFFF; for(let i=0;i<u8.length;i++) c=CRC[(c^u8[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zipStore(files){
+  const enc=new TextEncoder(), parts=[], central=[]; let off=0;
+  files.forEach(f=>{
+    const name=enc.encode(f.name), crc=crc32(f.data), h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+    h.setUint16(10,0,true); h.setUint16(12,0x21,true); h.setUint32(14,crc,true); h.setUint32(18,f.data.length,true);
+    h.setUint32(22,f.data.length,true); h.setUint16(26,name.length,true); h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),name,f.data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true);
+    c.setUint16(12,0,true); c.setUint16(14,0x21,true); c.setUint32(16,crc,true); c.setUint32(20,f.data.length,true); c.setUint32(24,f.data.length,true);
+    c.setUint16(28,name.length,true); c.setUint32(42,off,true);
+    central.push(new Uint8Array(c.buffer),name);
+    off+=30+name.length+f.data.length;
+  });
+  const cdSize=central.reduce((s,p)=>s+p.length,0), e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cdSize,true); e.setUint32(16,off,true);
+  return new Blob([...parts,...central,new Uint8Array(e.buffer)],{type:"application/vnd.google-earth.kmz"});
+}
+$("kmzBtn").onclick=async()=>{
+  const base=fileBase(); if(!base||!src) return;
+  const SR=saveR(), cc=document.createElement("canvas"); cc.width=SR.w; cc.height=SR.h;
+  cc.getContext("2d").drawImage(src.canvas,SR.x,SR.y,SR.w,SR.h,0,0,SR.w,SR.h);
+  const png=new Uint8Array(await (await new Promise(r=>cc.toBlob(r,"image/png"))).arrayBuffer());
+  const f=imgToWorldFn(), K=saveRectPts().map(p=>unW(f(p)));
+  const q=[3,2,1,0].map(i=>`${K[i].lng.toFixed(8)},${K[i].lat.toFixed(8)}`).join(" ");
+  const esc=s=>s.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+  const kml=`<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2">
+<GroundOverlay><name>${esc(base)}</name><color>ffffffff</color><Icon><href>files/plan.png</href></Icon>
+<gx:LatLonQuad><coordinates>${q}</coordinates></gx:LatLonQuad></GroundOverlay></kml>`;
+  download(zipStore([{name:"doc.kml",data:new TextEncoder().encode(kml)},{name:"files/plan.png",data:png}]),base+".kmz");
+  status(`Gespeichert: ${base}.kmz`,"ok",6000);
+};
+</script>
+</body>
+</html>
