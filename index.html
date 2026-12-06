@@ -86,8 +86,8 @@
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 e</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 e</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 f</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-06 f</span></h1>
 
     <div class="step">
       <div class="title"><span class="num">1</span>Ort finden</div>
@@ -301,6 +301,52 @@ document.addEventListener("wheel",e=>{
   const z=Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),Math.round(map.getZoom())+dir));
   if(z!==map.getZoom()) map.setZoomAround(map.mouseEventToContainerPoint(e),z);
 },{passive:false,capture:true});
+
+/* Ein-Finger-Zoom wie bei Google Maps:
+   Doppeltipp und Finger liegen lassen, dann nach unten wischen = hinein, nach oben = heraus.
+   Doppeltipp ohne Wischen = eine Stufe hinein. */
+(function(){
+  const el=map.getContainer();
+  let lastTap={t:0,x:0,y:0}, g=null, tapStart=null;
+  if(TOUCH) map.doubleClickZoom.disable();
+  const busy=t=>gcpMode||pinMode||(t&&t.closest&&t.closest(".leaflet-marker-icon,.leaflet-control"));
+  el.addEventListener("touchstart",e=>{
+    if(e.touches.length!==1){ tapStart=null; return; }
+    const t=e.touches[0], now=performance.now();
+    tapStart={t:now,x:t.clientX,y:t.clientY};
+    if(busy(e.target)) return;
+    if(now-lastTap.t<300&&Math.hypot(t.clientX-lastTap.x,t.clientY-lastTap.y)<40){
+      e.preventDefault(); e.stopPropagation();
+      const r=el.getBoundingClientRect();
+      g={y:t.clientY,z:map.getZoom(),pt:L.point(t.clientX-r.left,t.clientY-r.top),moved:false};
+      map.dragging.disable(); map.options.zoomSnap=0;
+    }
+  },{passive:false,capture:true});
+  el.addEventListener("touchmove",e=>{
+    if(!g) return;
+    e.preventDefault(); e.stopPropagation();
+    const dy=e.touches[0].clientY-g.y;
+    if(Math.abs(dy)>6) g.moved=true;
+    if(!g.moved) return;
+    const z=Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),g.z+dy/90));
+    map.setZoomAround(g.pt,z,{animate:false});
+  },{passive:false,capture:true});
+  el.addEventListener("touchend",e=>{
+    if(g){
+      e.preventDefault(); e.stopPropagation();
+      map.options.zoomSnap=1;
+      const z=g.moved?Math.round(map.getZoom()):Math.min(map.getMaxZoom(),Math.round(g.z)+1);
+      map.setZoomAround(g.pt,z,{animate:false});
+      map.dragging.enable(); g=null; lastTap.t=0; return;
+    }
+    // kurzer, ruhiger Tipp merken
+    const t=e.changedTouches[0];
+    if(tapStart&&performance.now()-tapStart.t<250&&Math.hypot(t.clientX-tapStart.x,t.clientY-tapStart.y)<12)
+      lastTap={t:performance.now(),x:t.clientX,y:t.clientY};
+    else lastTap.t=0;
+  },{passive:false,capture:true});
+  el.addEventListener("touchcancel",()=>{ if(g){ map.options.zoomSnap=1; map.setZoom(Math.round(map.getZoom())); map.dragging.enable(); g=null; } },{capture:true});
+})();
 
 const FIXED={
   esri:{name:"Luftbild (Esri, bundesweit)",make:()=>L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:22,maxNativeZoom:19,attribution:"Luftbild © Esri, Maxar, Earthstar Geographics"})},
