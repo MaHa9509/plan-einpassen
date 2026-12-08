@@ -41,4 +41,5 @@ Wenn ein amtliches Luftbild nicht lädt, schaltet das Tool automatisch auf das E
 ## Quellen
 
 Luftbilder und Karten: Vermessungsverwaltungen der Länder, BKG (basemap.de, TopPlusOpen), Esri.
-Bahnstrecken (optional): OpenRailwayMap, Daten © OpenStreetMap-Mitwirkende. Die Quellenangaben erscheinen in der Karte.
+Bahnstrecken (optional): OpenRailwayMap, Daten © OpenStreetMap-Mitwirkende.
+Bahnkilometer (optional): Kilometersteine (`railway=milestone`) aus OpenStreetMap, abgefragt über die Overpass-API (overpass-api.de), Daten © OpenStreetMap-Mitwirkende (ODbL). Sichtbar ab Zoomstufe 13, volle Kilometer gelb, ab Zoomstufe 16 auch Hektometer. Die Quellenangaben erscheinen in der Karte.

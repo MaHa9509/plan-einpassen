@@ -50,6 +50,10 @@
   #dropHint{position:fixed;inset:0;background:rgba(31,122,77,.25);border:4px dashed #1f7a4d;z-index:6000;display:none;align-items:center;justify-content:center;font-size:26px;color:#124d30;font-weight:600}
   #cropModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5000;display:none;align-items:center;justify-content:center}
   #mobbar,#sheetHead{display:none}
+  .kmlab{background:#fff;border:1.5px solid #222;border-radius:3px;font:600 11px/14px system-ui,Arial,sans-serif;color:#111;padding:0 3px;white-space:nowrap;
+    box-shadow:0 1px 3px rgba(0,0,0,.35);width:auto!important;height:auto!important;transform-origin:0 50%}
+  .kmlab:before{content:"";position:absolute;left:-5px;top:50%;width:6px;height:6px;margin-top:-3px;background:#c0392b;border:1px solid #fff;border-radius:50%}
+  .kmlab.full{background:#ffe9a8;border-color:#7a5a00}
   /* Übersicht am PC: Schritte klappbar, immer nur einer offen */
   .title .sum{margin-left:auto;font-weight:400;font-size:12px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;padding-left:8px}
   .title .chev{color:#999;font-size:11px;margin-left:6px;transition:transform .15s}
@@ -112,8 +116,8 @@
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 j</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 j</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 k</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 k</span></h1>
 
     <div id="toolbar" class="deskonly">
       <button id="undoBtn" class="sec" title="Rückgängig (Strg+Z)">↶ Zurück</button>
@@ -163,6 +167,7 @@
           <option value="maxspeed">Höchstgeschwindigkeit</option>
           <option value="electrification">Elektrifizierung</option>
         </select>
+      <label class="chk"><input type="checkbox" id="kmChk"><span>Bahnkilometer anzeigen (Kilometersteine aus OpenStreetMap)<br><span class="hint" id="kmInfo">Ab Zoomstufe 13 sichtbar. Volle Kilometer gelb, ab Zoomstufe 16 auch die Hektometer.</span></span></label>
       <div class="lbl">Durchsichtigkeit</div>
       <input type="range" id="opacity" min="0.1" max="1" step="0.05" value="0.6">
       <div class="lbl">Drehung in Grad (0 = Norden)</div>
@@ -476,6 +481,50 @@ $("railBtn").onclick=e=>{ e.currentTarget.blur(); $("railChk").checked=!$("railC
   if($("railChk").checked) status(map.getZoom()<8?"Bahnstrecken eingeblendet. Zum Ort hineinzoomen, dann werden sie sichtbar.":"Bahnstrecken eingeblendet (OpenRailwayMap).","info",4000); };
 $("railStyle").onchange=e=>{ setRail(); e.target.blur(); };
 try{ const r=localStorage.getItem("pe_rail"); if(r){ $("railChk").checked=true; $("railStyle").value=r; setRail(); } }catch(e){}
+/* Bahnkilometer: Kilometersteine (railway=milestone) aus OpenStreetMap über die Overpass-API */
+map.createPane("railkm").style.zIndex=640; map.getPane("railkm").style.pointerEvents="none";
+const KM={layer:L.layerGroup().addTo(map),seen:new Map(),ctl:null,timer:null,done:[],
+  attr:'Bahnkilometer: Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL)'};
+function kmParse(t){ const raw=t["railway:position:exact"]||t["railway:position"]; if(!raw) return null;
+  const m=String(raw).replace(/^[a-z]+:/i,"").replace(",",".").match(/-?\d+(\.\d+)?/); return m?parseFloat(m[0]):null; }
+function kmText(v){ return "km "+v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:3}); }
+function kmDraw(){
+  KM.layer.clearLayers(); if(!$("kmChk").checked||map.getZoom()<13) return;
+  const b=map.getBounds().pad(.1), all=map.getZoom()>=16;
+  KM.seen.forEach(k=>{ if(!b.contains(k.ll)) return; const full=Math.abs(k.v-Math.round(k.v))<.001; if(!all&&!full) return;
+    KM.layer.addLayer(L.marker(k.ll,{pane:"railkm",interactive:false,keyboard:false,
+      icon:L.divIcon({className:"kmlab"+(full?" full":""),html:kmText(k.v)+(k.line?" <span style='font-weight:400;color:#555'>"+k.line+"</span>":""),iconSize:null,iconAnchor:[-6,8]})})); });
+}
+async function kmLoad(){
+  if(!$("kmChk").checked) return;
+  if(map.getZoom()<13){ kmDraw(); $("kmInfo").textContent="Zum Anzeigen weiter hineinzoomen (ab Zoomstufe 13)."; return; }
+  const b=map.getBounds().pad(.2);
+  if(KM.done.some(d=>d.contains(map.getBounds()))) return kmDraw();
+  if(KM.ctl) KM.ctl.abort(); KM.ctl=new AbortController();
+  const q=`[out:json][timeout:25];node["railway"="milestone"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});out body;`;
+  $("kmInfo").textContent="Lade Kilometersteine …";
+  try{
+    const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q),
+      headers:{"Content-Type":"application/x-www-form-urlencoded"},signal:KM.ctl.signal});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const j=await r.json(); let n=0;
+    (j.elements||[]).forEach(e=>{ const v=kmParse(e.tags||{}); if(v==null) return; n++;
+      KM.seen.set(e.id,{ll:L.latLng(e.lat,e.lon),v,line:(e.tags["railway:track_ref"]||e.tags.ref||"").slice(0,12)}); });
+    KM.done.push(b); if(KM.done.length>30) KM.done.shift();
+    $("kmInfo").textContent=n?`${n} Kilometersteine geladen. Volle Kilometer gelb, ab Zoomstufe 16 auch die Hektometer.`:"Hier sind in OpenStreetMap keine Kilometersteine erfasst.";
+    kmDraw();
+  }catch(e){ if(e.name==="AbortError") return; console.warn(e);
+    $("kmInfo").textContent="Kilometersteine konnten nicht geladen werden (Overpass-Server ausgelastet). Karte kurz verschieben, dann neuer Versuch."; }
+}
+function setKm(){
+  const on=$("kmChk").checked;
+  if(on) map.attributionControl.addAttribution(KM.attr); else { map.attributionControl.removeAttribution(KM.attr); KM.layer.clearLayers(); }
+  try{ localStorage.setItem("pe_railkm",on?"1":""); }catch(e){}
+  if(on) kmLoad();
+}
+$("kmChk").onchange=e=>{ setKm(); e.target.blur(); };
+map.on("moveend zoomend",()=>{ if(!$("kmChk").checked) return; kmDraw(); clearTimeout(KM.timer); KM.timer=setTimeout(kmLoad,600); });
+try{ if(localStorage.getItem("pe_railkm")){ $("kmChk").checked=true; setKm(); } }catch(e){}
 $("alkisChk").onchange=e=>{ if(!alkisLayer) return; if(e.target.checked) alkisLayer.addTo(map); else map.removeLayer(alkisLayer); };
 fillLayerUi();
 
