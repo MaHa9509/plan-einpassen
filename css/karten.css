@@ -22,3 +22,12 @@ body.modus-karten #kaSeite{display:block}
 #schutzAbschnitt summary{cursor:pointer;font-weight:600;padding:6px 0;color:#1f7a4d}
 .schutzZahl{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#1f7a4d;color:#fff;font-size:11px;text-align:center;font-weight:600}
 span.schutzLeg{display:inline-block;box-sizing:border-box;background:repeating-linear-gradient(45deg,#cfe3f3 0 4px,#fff 4px 8px)}
+#kaSeite section[data-k=sichern]{margin-top:10px}
+#kaTitel{width:100%;box-sizing:border-box;margin-bottom:6px}
+/* Drucken: nur das fertige Bild des Ausschnitts (modi/karten/ausschnitt.js) */
+#kaDruckBild{display:none}
+@media print{
+  @page{margin:8mm}
+  body.modus-karten > *{display:none!important}
+  body.modus-karten #kaDruckBild{display:block!important;width:100%}
+}

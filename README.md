@@ -4,7 +4,7 @@ Ein einfaches Kartenprogramm im Browser für die Umweltfachliche Bauüberwachung
 
 - **📐 Georeferenzierung** (bisher „Plan einpassen“): Pläne, Kartenauszüge und Orthofotos einpassen. Ergebnis ist ein GeoTIFF, das man in QGIS einfach ins Kartenfenster zieht.
 - **🔊 Lärmmessung:** Lageplan für das Baulärm-Protokoll als A4-Blatt mit Entfernungskorrektur nach AVV Baulärm.
-- **🗺 Karten:** alle Grundkarten und Ebenen zum Anschauen (Luftbilder, basemap.de, OpenStreetMap, TopPlus, Straßen, Bahn, Flurstücke), dazu Schutzgebiete und Restriktionen (Natur, Wasser, Boden, Denkmal).
+- **🗺 Karten:** alle Grundkarten und Ebenen zum Anschauen (Luftbilder, basemap.de, OpenStreetMap, TopPlus, Straßen, Bahn, Flurstücke), dazu Schutzgebiete und Restriktionen (Natur, Wasser, Boden, Denkmal). Der Ausschnitt lässt sich als Bild speichern oder drucken.
 
 Am PC stehen die Modi als Reiter unter dem Titel, am Handy im Knopf oben in der Karte. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`, `#karten`). Ohne Zusatz öffnet sich der zuletzt benutzte. Beim Wechsel bleiben Ort, Ausschnitt und die Daten aller Modi erhalten.
 
@@ -48,6 +48,10 @@ Dateiname: `jjmmtt_ort`, z. B. `261206_Ludwigsfelde.tif`
 
 Am PC ist die Karte immer das A4-Blatt (quer) mit Legende, Nordpfeil und Maßstab: Was man sieht, kommt aufs Blatt. Am Handy arbeitet man in der ganzen Karte, „📄 Blatt“ zeigt den Ausschnitt auf dem Blatt.
 Der Stand wird automatisch im Browser gespeichert. Eine Lärm-Projektdatei lässt sich auch in der Georeferenzierung öffnen oder ins Fenster ziehen, UBÜ Maps wechselt dann in die Lärmmessung.
+
+## Ausschnitt speichern (Modus Karten)
+
+Im Seitenfeld unter „Ausschnitt speichern“ (am Handy „💾 Sichern“): Titel eintragen, dann **Bild speichern (PNG)** oder **Drucken / PDF**. Das Bild zeigt den Ausschnitt wie am Bildschirm mit Titel, Datum, Maßstab, Nordpfeil, der Legende der eingeschalteten Schutzgebiete mit Rechtsgrundlage und den Quellen. Ebenen von Diensten, die keine Kopie erlauben (CORS), fehlen im Bild; sie werden in der Quellenzeile genannt.
 
 ## Schutzgebiete und Restriktionen (Modus Karten)
 

@@ -1,5 +1,5 @@
 "use strict";
-/* Karten: Seitenfeld (Ortssuche, Schutzgebiete aus modi/karten/schutz.js), Handy-Leiste, Anmeldung. Grundkarte und Ebenen liegen im gemeinsamen Feld „🗂 Karte“. */
+/* Karten: Seitenfeld (Ortssuche, Schutzgebiete aus modi/karten/schutz.js, Speichern aus modi/karten/ausschnitt.js), Handy-Leiste, Anmeldung. Grundkarte und Ebenen liegen im gemeinsamen Feld „🗂 Karte“. */
 const kaSeite=document.createElement("div");
 kaSeite.id="kaSeite";
 kaSeite.innerHTML=`<section class="lsek" data-k="ort"><h2>Ort finden</h2><div id="kaSuche"></div>
@@ -10,8 +10,8 @@ $("side").appendChild(kaSeite);
 
 const kaLeiste=document.createElement("nav");
 kaLeiste.id="kaLeiste"; kaLeiste.className="mobbar";
-kaLeiste.innerHTML='<button data-a="ort"><span>🔍</span>Ort</button><button data-a="gebiete"><span>🌿</span>Gebiete</button><button data-a="karte"><span>🗂</span>Karte</button>';
-const KA_SHEETS={ort:"Ort finden",gebiete:"Gebiete und Restriktionen"};
+kaLeiste.innerHTML='<button data-a="ort"><span>🔍</span>Ort</button><button data-a="gebiete"><span>🌿</span>Gebiete</button><button data-a="karte"><span>🗂</span>Karte</button><button data-a="sichern"><span>💾</span>Sichern</button>';
+const KA_SHEETS={ort:"Ort finden",gebiete:"Gebiete und Restriktionen",sichern:"Ausschnitt speichern"};
 document.body.appendChild(kaLeiste);
 kaLeiste.onclick=e=>{
   const b=e.target.closest("button"); if(!b) return;
