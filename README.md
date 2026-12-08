@@ -34,6 +34,10 @@ Dateiname: `jjmmtt_ort`, z. B. `261206_Ludwigsfelde.tif`
 
 ## Kartendienste
 
+**Karte und Ebenen:** Knopf „🗂 Karte“ oben rechts in der Karte.
+- Grundkarte (eine aktiv, mit Vorschaubild): amtliches Luftbild des Bundeslands, Esri-Luftbild, basemap.de farbig und grau, OpenStreetMap, TopPlus farbig und grau. Die Wahl bleibt im Browser gespeichert. Ohne eigene Wahl wird nach der Ortssuche automatisch das amtliche Luftbild gezeigt.
+- Über jeder Grundkarte einzeln schaltbar: Straßen und Ortsnamen (Esri), Bahnstrecken (OpenRailwayMap, Darstellung wählbar), Bahnkilometer, Flurstücke (ALKIS, wo verfügbar).
+
 Für jedes Bundesland ist das amtliche Luftbild (DOP) hinterlegt, für einige Länder zusätzlich die Flurstücksgrenzen (ALKIS). Die Dienste stehen am Anfang des Skripts in der Tabelle `LAENDER` und lassen sich dort anpassen. Mit dem Knopf „Kartendienste aller Länder testen“ prüft man, welche Dienste erreichbar sind.
 
 Wenn ein amtliches Luftbild nicht lädt, schaltet das Tool automatisch auf das Esri-Luftbild um.
@@ -44,10 +48,12 @@ Luftbilder und Karten: Vermessungsverwaltungen der Länder, BKG (basemap.de, Top
 Bahnstrecken (optional): OpenRailwayMap, Daten © OpenStreetMap-Mitwirkende.
 Bahnkilometer (optional): Kilometersteine (`railway=milestone`) aus OpenStreetMap, Daten © OpenStreetMap-Mitwirkende (ODbL). Sichtbar ab Zoomstufe 13, volle Kilometer gelb, ab Zoomstufe 16 auch Hektometer. Keine amtlichen DB-Angaben.
 
+Gleis-Info (bei eingeschalteten Bahnstrecken oder Bahnkilometern): Klick auf ein Gleis öffnet ein Kästchen mit Strecke, Bahn-km (aus den nächsten Kilometersteinen interpoliert), Bahnseite in Kilometrierungsrichtung mit Abstand zur Gleisachse, Art und Nutzung, Gleisnummer, Elektrifizierung, Höchstgeschwindigkeit, Zugsicherung, Spurweite, Bauwerk, Betreiber und UTM-Koordinaten des Klickpunkts. „Angaben kopieren“ übernimmt die wichtigsten Werte in die Zwischenablage. Für die Bahnseite neben das Gleis auf die gewünschte Seite klicken. Daten aus OpenStreetMap, keine amtlichen DB-Angaben.
+
 ## Bahnkilometer aktualisieren (GitHub Action)
 
-Die Kilometersteine liegen als kleine Kacheldateien im Ordner `bahnkm/` und werden mit der Seite ausgeliefert. Erzeugt werden sie von der GitHub Action **„Bahnkilometer aktualisieren“** (`.github/workflows/bahnkm.yml`): Sie lädt den Deutschland-Auszug von Geofabrik, filtert die Kilometersteine mit `osmium` und schreibt die Kacheln mit `scripts/bahnkm_kacheln.py`.
+Kilometersteine (`bahnkm/`) und Gleise mit ihren Merkmalen (`bahngleise/`) liegen als kleine Kacheldateien im Repo und werden mit der Seite ausgeliefert. Erzeugt werden sie von der GitHub Action **„Bahnkilometer aktualisieren“** (`.github/workflows/bahnkm.yml`): Sie lädt den Deutschland-Auszug von Geofabrik, filtert Kilometersteine und Gleise mit `osmium` und schreibt die Kacheln mit `scripts/bahnkm_kacheln.py` und `scripts/bahngleise_kacheln.py`.
 
 - Läuft automatisch am 3. jedes Monats.
 - Von Hand: auf GitHub **Actions** → **Bahnkilometer aktualisieren** → **Run workflow**.
-- Ist `bahnkm/` noch leer (oder wird `index.html` lokal als Datei geöffnet), fragt das Tool ersatzweise die Overpass-API ab und versucht es bei Überlastung automatisch erneut.
+- Sind die Ordner noch leer (oder wird `index.html` lokal als Datei geöffnet), fragt das Tool ersatzweise die Overpass-API ab und versucht es bei Überlastung automatisch erneut.
