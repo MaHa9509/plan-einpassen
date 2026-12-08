@@ -8,16 +8,18 @@ Alles läuft im Browser. Die Pläne werden nirgendwo hochgeladen.
 
 `index.html` im Browser öffnen (Chrome, Edge oder Firefox), oder über GitHub Pages aufrufen.
 
-1. **Ort finden:** Adresse suchen. Bundesland und Koordinatensystem werden automatisch gesetzt.
+1. **Ort finden:** Adresse suchen. Ort (für den Dateinamen), Bundesland und Koordinatensystem werden automatisch gesetzt.
 2. **Plan laden:** JPG, PNG oder PDF auswählen oder ins Fenster ziehen. Optional einen Ausschnitt wählen.
 3. **Grob einpassen:**
    - Plan anfassen und ziehen = verschieben
    - Ecke ziehen = größer/kleiner (mit `Alt`: Gegenecke bleibt fest)
    - Grüner Griff ↻ = drehen (mit `Umschalt` in 5°-Schritten)
    - Oder Maßstab und DPI eintragen und „Größe nach Maßstab setzen“
-4. **Feinjustieren (optional):** Passpunkte setzen, erst im Plan, dann im Luftbild. Das Tool zeigt die Abweichung in Metern.
++ **Feinjustieren (optional, kann übersprungen werden):** Passpunkte setzen, erst im Plan, dann im Luftbild. Das Tool zeigt die Abweichung in Metern.
    Verfahren wählbar: Helmert, affin, projektiv sowie zum Entzerren Polynom 2. Ordnung (ab 6 Punkten), Thin-Plate-Spline und Gummituch/Dreiecksnetz (je ab 3 Punkten). Bei den Entzerrungsverfahren wird das Bild neu gerechnet; GeoTIFF und KMZ (nordausgerichtet, LatLonBox) enthalten das entzerrte Bild.
-5. **Speichern:** Ort eintragen, optional einen Bereich wählen, dann GeoTIFF, KMZ (Google Earth) oder Projektdatei speichern.
+4. **Speichern:** Optional einen Bereich wählen, dann GeoTIFF, KMZ (Google Earth) oder Projektdatei speichern.
+
+Am PC stehen Rückgängig, Plan ein/aus und Fixpunkt immer oben in einer festen Leiste. Erledigte Schritte bekommen ein grünes ✓. Die Schritte sind klappbar: Ein Klick auf die Überschrift öffnet den Schritt, die anderen klappen zu und zeigen rechts eine Kurzinfo (Ort, Plan, Drehung, Passpunkte, Dateiname). Nach Suche, Laden und beim Setzen von Passpunkten öffnet sich der passende Schritt von selbst. Selten gebrauchte Einstellungen (Maßstab, Weiß ausblenden, Form) liegen unter „Weitere Werkzeuge“.
 
 Dateiname: `jjmmtt_ort`, z. B. `261206_Ludwigsfelde.tif`
 
