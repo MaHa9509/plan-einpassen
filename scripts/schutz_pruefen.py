@@ -1,0 +1,87 @@
+"""Schutzgebiete für die Action „Kartendienste prüfen“ (aufgerufen aus dienste_pruefen.py).
+
+pruefe_schutz: bundesweite Dienste aus dienste/schutzgebiete.js (BfN, BfG, BGR).
+pruefe_schutz_laender: Dienste der Länder aus dienste/schutz_laender.js. Fehlt die Ebene, wird sie über die Suchwörter
+gefunden. Für Länder ohne Dienst sucht katalog_kandidaten im GDI-DE-Geodatenkatalog (CSW) nach passenden WMS;
+die Treffer stehen nur im Bericht und werden nicht selbst eingetragen.
+"""
+import re, urllib.parse
+import xml.etree.ElementTree as ET
+from dienste_pruefen import INFO_FORMATE, capabilities, pruefe, hole
+
+CSW = "https://gdk.gdi-de.org/gdi-de/srv/ger/csw"
+
+
+def zeichen(r):
+    return "✅" if r["ok"] and not r["meldung"] else ("🔁" if r["ok"] else "❌")
+
+
+def pruefe_schutz(sd):
+    """Je Dienst das Format der Klick-Abfrage, jede Kategorie am Testpunkt ihres Dienstes."""
+    erg, zeilen, probleme = {"dienste": {}, "kategorien": {}}, [], 0
+    for d, c in sd["dienste"].items():
+        erg["dienste"][d] = {"info": c.get("info")}
+        try:
+            _, _, info = capabilities(c)
+            erg["dienste"][d]["info"] = next((f for f in INFO_FORMATE if f in info), c.get("info"))
+        except Exception as e:
+            print(f"Schutzgebiete {d}: Capabilities nicht lesbar ({e})", flush=True)
+    for k in sd["kategorien"]:
+        c = sd["dienste"][k["dienst"]]
+        cfg = {"url": c["url"], "version": c.get("version", "1.3.0"), "layers": k["layers"], "suche": k.get("suche")}
+        r = pruefe(cfg, c.get("test") or [51.16, 10.45])
+        erg["kategorien"][k["id"]] = r
+        z = zeichen(r)
+        if z != "✅":
+            probleme += 1
+        zeilen.append(f"| Schutzgebiete ({k['dienst'].upper()}) | {k['name']} | {z} | {r['meldung'] or 'in Ordnung'} |")
+        print(f"schutz {k['id']}: {z} {r['meldung']}", flush=True)
+    return erg, zeilen, probleme
+
+
+def katalog_kandidaten(wort, land, n=5):
+    """WMS-Adressen aus dem GDI-DE-Katalog, deren Metadaten Suchwort und Land nennen."""
+    q = f"AnyText LIKE '%{wort}%' AND AnyText LIKE '%{land}%'"
+    p = {"service": "CSW", "version": "2.0.2", "request": "GetRecords", "typeNames": "gmd:MD_Metadata", "resultType": "results",
+         "elementSetName": "full", "outputSchema": "http://www.isotc211.org/2005/gmd", "constraintLanguage": "CQL_TEXT",
+         "constraint_language_version": "1.1.0", "constraint": q, "maxRecords": 25}
+    _, _, body = hole(CSW + "?" + urllib.parse.urlencode(p), versuche=2)
+    out = []
+    for rec in ET.fromstring(body).iter():
+        if rec.tag.split("}")[-1] != "MD_Metadata":
+            continue
+        titel = next((" ".join((e.text or "").split()) for e in rec.iter() if e.tag.split("}")[-1] == "CharacterString" and e.text), "")
+        for e in rec.iter():
+            u = (e.text or "").strip()
+            if e.tag.split("}")[-1] == "URL" and re.search(r"service=wms|wmsserver|/wms", u, re.I):
+                basis = re.sub(r"[?&](request|service|version)=[^&]*", "", u, flags=re.I).rstrip("?&")
+                if basis not in [b for b, _ in out]:
+                    out.append((basis, titel[:80]))
+    return out[:n]
+
+
+def pruefe_schutz_laender(sl, laender):
+    """Je Land und Art: Dienst prüfen (Ebene notfalls über Suchwörter) oder Kandidaten aus dem Katalog suchen."""
+    erg, zeilen, probleme, offen = {}, [], 0, []
+    for k, arten in sl["laender"].items():
+        land = laender.get(k, {})
+        for art, cfg in arten.items():
+            a = sl["arten"][art]
+            if not cfg:
+                try:
+                    kand = katalog_kandidaten(a["katalog"], land.get("name", k))
+                    offen.append(f"- **{land.get('name', k)}**, {a['name']}: " +
+                                 ("; ".join(f"`{u}` ({t})" for u, t in kand) if kand else "kein Treffer"))
+                except Exception as e:
+                    offen.append(f"- **{land.get('name', k)}**, {a['name']}: Katalog nicht erreichbar ({e})")
+                continue
+            c = dict(cfg, suche=a["suche"], mit_info=True)
+            r = pruefe(c, land.get("test") or [51.16, 10.45])
+            erg.setdefault(k, {})[art] = r
+            z = zeichen(r)
+            if z != "✅":
+                probleme += 1
+            zeilen.append(f"| {land.get('name', k)} | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']} |")
+            print(f"{k} {art}: {z} {r['layers']} {r['meldung']}", flush=True)
+    print("\n".join(offen), flush=True)
+    return erg, zeilen, probleme, offen

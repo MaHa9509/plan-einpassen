@@ -65,13 +65,18 @@ Im Seitenfeld (am Handy „🌿 Gebiete“) stehen aufklappbare Gruppen Natur, W
 | Naturparke | § 27 BNatSchG |
 | Hochwasser HQ häufig, HQ100, HQ extrem (Gefahrenkarten, Überflutungsflächen) | § 74 Abs. 2 WHG |
 | Bodenübersichtskarte BÜK 200 | Bodenfunktionen § 2 Abs. 2 BBodSchG |
+| Wasserschutzgebiete (Länder) | §§ 51–53 WHG, Verordnungen der Länder |
+| Überschwemmungsgebiete festgesetzt (Länder) | §§ 76, 78 WHG |
+| Geschützte Biotope (Länder) | § 30 BNatSchG i. V. m. Landesrecht |
+
+Die Länder-Kategorien zeigen die Dienste der Länder im Kartenausschnitt ab Zoomstufe 8, an der Landesgrenze abgeschnitten. Unter dem Schalter steht, für wie viele Länder ein Dienst da ist. Klickt man in einem Land ohne Dienst, sagt das Tool das.
 
 Feste Hinweise ohne Karte:
-- **Wasser:** Die Gefahrenkarten sind keine festgesetzten Überschwemmungsgebiete (§ 76 WHG). Wasserschutzgebiete (§§ 51–53 WHG) und Überschwemmungsgebiete folgen über die Länder. Gewässerrandstreifen nach § 38 WHG, Breite nach Landesrecht.
+- **Wasser:** Die Gefahrenkarten sind keine festgesetzten Überschwemmungsgebiete (§ 76 WHG). Gewässerrandstreifen nach § 38 WHG, Breite nach Landesrecht.
 - **Boden:** Altlasten (§ 11 BBodSchG) und Kampfmittel sind nicht öffentlich, Auskunft bei der Behörde.
 - **Denkmal:** Bau- und Bodendenkmale führen die Länder; Fundmeldepflicht nach Landesrecht (z. B. Art. 8 BayDSchG, § 20 DSchG BW, § 14 NDSchG).
 
-Quellen: Bundesamt für Naturschutz (BfN), WMS „Schutzgebiete in Deutschland“; Bundesanstalt für Gewässerkunde (BfG), Hochwassergefahrenkarten nach HWRM-RL (Daten der Länder); Bundesanstalt für Geowissenschaften und Rohstoffe (BGR), BÜK 200; Nutzung nach GeoNutzV. Die Dienste stehen in `dienste/schutzgebiete.js` und wird mit den Länderdiensten monatlich geprüft. Nur zur Orientierung: Maßgeblich sind die Schutzgebietsverordnungen und die Daten der Länder, deren Stand teils neuer ist als der des BfN. Landesdienste (z. B. § 30-Biotope, Wasserschutz- und Überschwemmungsgebiete, Denkmale) folgen.
+Quellen: Bundesamt für Naturschutz (BfN), WMS „Schutzgebiete in Deutschland“; Bundesanstalt für Gewässerkunde (BfG), Hochwassergefahrenkarten nach HWRM-RL (Daten der Länder); Bundesanstalt für Geowissenschaften und Rohstoffe (BGR), BÜK 200; Nutzung nach GeoNutzV. Die Dienste stehen in `dienste/schutzgebiete.js` und wird mit den Länderdiensten monatlich geprüft. Nur zur Orientierung: Maßgeblich sind die Schutzgebietsverordnungen und die Daten der Länder, deren Stand teils neuer ist als der des BfN. Die Länderdienste stehen in `dienste/schutz_laender.js`; Denkmale folgen.
 
 ## Kartendienste
 
@@ -110,6 +115,8 @@ Die GitHub Action **„Kartendienste prüfen“** (`.github/workflows/kartendien
 - Liefert der Dienst an der Landeshauptstadt ein Bild? Wenn nicht, probiert die Action ohne Stil, als JPEG und mit der anderen WMS-Version. Die Variante, die funktioniert, übernimmt das Tool automatisch.
 
 - Schutzgebiete und Restriktionen (`dienste/schutzgebiete.js`, BfN, BfG, BGR): jede Kategorie am Testpunkt ihres Dienstes. Fehlt eine Ebene, sucht die Action sie über die Suchwörter in Name oder Titel. Dazu wählt sie je Dienst das Format für die Klick-Abfrage.
+
+- Schutzgebiete der Länder (`dienste/schutz_laender.js`): je Land und Art den Dienst an der Landeshauptstadt. Die Ebene findet die Action über Suchwörter (die Datei braucht nur die Adresse). Für Länder ohne Dienst sucht sie im GDI-DE-Geodatenkatalog nach passenden WMS und listet die Kandidaten im Bericht; eingetragen wird von Hand.
 
 Das Ergebnis steht in `dienste/status.json`. Das Tool verwendet ersetzte Ebenen automatisch und überspringt gestörte Dienste (dort erscheint das Esri-Luftbild; gestörte Schutzgebiets-Kategorien lassen sich nicht einschalten). Bei Auffälligkeiten legt die Action ein GitHub-Issue mit dem Label `kartendienste` an. Sind alle Dienste wieder in Ordnung, schließt sie es. Von Hand: **Actions** → **Kartendienste prüfen** → **Run workflow**.
 
