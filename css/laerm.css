@@ -1,21 +1,21 @@
 /* Lärmmessung: Seitenfeld und A4-Blatt (wird mit dem Modus geladen) */
 #lmSeite{display:none}
 body.modus-laerm #lmSeite{display:block}
-#lmSeite h2{font-size:var(--schrift-schrift);margin:16px 0 6px;color:var(--aktion)}
+#lmSeite h2{font-size:var(--schrift);margin:16px 0 8px;color:var(--aktion)}
 #lmSeite section:first-child h2{margin-top:4px}
-#lmSeite textarea{width:100%;box-sizing:border-box;font:inherit;font-size:var(--schrift-schrift);padding:6px 7px;border:1px solid var(--rand-feld);border-radius:6px}
-#lmSeite .lmTypen button{padding:7px 2px;font-size:var(--schrift-hinweis)}
+#lmSeite textarea{width:100%;box-sizing:border-box;font:inherit;font-size:var(--schrift);padding:8px 8px;border:1px solid var(--rand-feld);border-radius:var(--ecke)}
+#lmSeite .lmTypen button{padding:8px 2px;font-size:var(--schrift-hinweis)}
 #lmSeite .lmTypen button.on{background:var(--aktion);border-color:var(--aktion);color:var(--weiss)}
 #lmSuche .row{margin-top:2px}
-.lmTab{width:100%;border-collapse:collapse;font-size:var(--schrift-klein);margin-top:6px}
+.lmTab{width:100%;border-collapse:collapse;font-size:var(--schrift-klein);margin-top:8px}
 .lmTab th,.lmTab td{border-bottom:1px solid var(--linie);padding:4px 3px;text-align:left;vertical-align:middle}
 .lmTab .n{text-align:right;white-space:nowrap}
 .lmTab input,.lmTab select{padding:3px 4px;font-size:var(--schrift-klein)}
-.lmTab td.lmIo{padding-top:10px}
+.lmTab td.lmIo{padding-top:12px}
 .lmTab td.lmEin{padding-left:12px}
 .lmTab .row{margin-top:2px}
 .lmTab .row .fix{width:84px}
-button.lmDel{width:auto;background:none;border:none;color:var(--fehler);padding:2px 6px}
+button.lmDel{width:auto;background:none;border:none;color:var(--fehler);padding:2px 8px}
 .lmOk{color:var(--aktion)}
 /* Blatt: feste Größe, per transform aufs Fenster verkleinert (modi/laerm/blatt.js) */
 #lmBlatt{display:none}
@@ -23,15 +23,15 @@ body.modus-laerm #mapwrap{background:var(--linie)}
 body.modus-laerm #lmBlatt{display:grid;grid-template-columns:1fr 230px;position:absolute;left:50%;top:50%;width:1100px;height:778px;
   background:var(--weiss);border:1px solid var(--text-hinweis);box-sizing:border-box;box-shadow:0 2px 10px rgba(0,0,0,.2);transform-origin:50% 50%}
 #lmBlatt #map{position:relative;inset:auto;border-right:1px solid var(--text-hinweis)}
-#lmLegende{padding:14px;display:flex;flex-direction:column;font:13px Arial,sans-serif;color:var(--text)}
-#lmLegende .t{font-size:15px;line-height:1.3;margin-bottom:14px;white-space:pre-line}
-#lmLegende h3{font-size:14px;font-weight:600;margin:6px 0 8px}
-#lmLegende h4{font-size:13px;font-weight:400;margin:8px 0 6px}
-#lmLegende .li{display:flex;align-items:center;gap:10px;margin:4px 0 4px 4px}
+#lmLegende{padding:16px;display:flex;flex-direction:column;font:13px Arial,sans-serif;color:var(--text)}
+#lmLegende .t{font-size:15px;line-height:1.3;margin-bottom:16px;white-space:pre-line}
+#lmLegende h3{font-size:14px;font-weight:600;margin:8px 0 8px}
+#lmLegende h4{font-size:13px;font-weight:400;margin:8px 0 8px}
+#lmLegende .li{display:flex;align-items:center;gap:12px;margin:4px 0 4px 4px}
 #lmLegende .dot{width:10px;height:10px;border-radius:50%;background:var(--text);flex:none}
 #lmLegende .ln{width:26px;border-top:1.5px solid var(--text-hinweis);flex:none}
-#lmLegende .stamp{font-size:11px;color:var(--text-hinweis);margin-top:10px}
-#lmLegende .foot{margin-top:auto;font-size:11px;display:flex;gap:10px;align-items:flex-end}
+#lmLegende .stamp{font-size:11px;color:var(--text-hinweis);margin-top:12px}
+#lmLegende .foot{margin-top:auto;font-size:11px;display:flex;gap:12px;align-items:flex-end}
 /* Punkte und Entfernungen in der Karte */
 .lmPt i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--text);border:1.5px solid var(--weiss)}
 .lmPt b{position:absolute;left:7px;top:-20px;font:600 12px Arial,sans-serif;background:rgba(255,255,255,.95);border:1px solid var(--text-hinweis);padding:0 3px;white-space:nowrap}
