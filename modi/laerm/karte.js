@@ -26,7 +26,7 @@ function lmLinks(){
 function lmZeichnen(){
   lmLayer.clearLayers();
   lmLinks().forEach(([a,p])=>{
-    L.polyline([[a.lat,a.lng],[p.lat,p.lng]],{pane:"laermLinien",color:"#8a5a4a",weight:1.5,interactive:false}).addTo(lmLayer);
+    L.polyline([[a.lat,a.lng],[p.lat,p.lng]],{pane:"laermLinien",color:farbe("text-hinweis"),weight:1.5,interactive:false}).addTo(lmLayer);
     const A=map.latLngToLayerPoint([a.lat,a.lng]), P=map.latLngToLayerPoint([p.lat,p.lng]);
     let w=Math.atan2(P.y-A.y,P.x-A.x)*180/Math.PI; if(w>90) w-=180; if(w<-90) w+=180;
     const mitte=map.layerPointToLatLng(L.point((A.x+P.x)/2,(A.y+P.y)/2));

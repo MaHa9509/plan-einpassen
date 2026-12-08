@@ -153,6 +153,18 @@ def pruefe_dienste():
             fehler.append(f"Dienste: dienste/{d} ist kein gültiges JSON ({e}).")
 
 
+def pruefe_farben():
+    """Farbwerte nur in css/farben.css; sonst var(--…) bzw. farbe("…") (docs/entscheidungen/design.md)."""
+    hexwert = re.compile(r"(?<![\w$&])#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b(?![\w-])")
+    for r in eigene_dateien():
+        if r == "css/farben.css" or not (r == "index.html" or (r.startswith(APP_ORDNER) and r.endswith((".js", ".css")))):
+            continue
+        for i, z in enumerate(open(pfad(r), encoding="utf-8").read().split("\n"), 1):
+            for m in hexwert.finditer(z):
+                if not re.search(r"[$(]\(?[\"'`]$|querySelector\w*\([\"'`][^\"'`]*$|href=\"$", z[:m.start()]):
+                    fehler.append(f"Farben: {r}:{i} {m.group(0)} – Farben nur in css/farben.css, sonst var(--…) bzw. farbe(\"…\").")
+
+
 def pruefe_ungenutzt(deckel):
     html = open(pfad("index.html"), encoding="utf-8").read()
     skripte = [r for r in eigene_dateien() if r.endswith((".js", ".mjs")) and r.startswith(APP_ORDNER)]
@@ -226,6 +238,7 @@ def main():
     pruefe_start(deckel)
     pruefe_syntax()
     pruefe_dienste()
+    pruefe_farben()
     pruefe_ungenutzt(deckel)
     pruefe_version(basis)
     pruefe_tests()

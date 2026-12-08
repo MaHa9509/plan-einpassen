@@ -69,13 +69,13 @@ function redraw(){
   if(rotHandle&&!rotating) rotHandle.setLatLng(rotHandlePos());
   ["exportBtn","kmzBtn"].forEach(id=>$(id).disabled=!ok);
   $("projBtn").disabled=false;
-  if(!ok) status("Die Ecken überkreuzen sich. Bitte eine Ecke zurückziehen oder Strg+Z drücken.","err");
+  if(!ok) status("Die Ecken überkreuzen sich. Bitte eine Ecke zurückziehen oder Strg+Z drücken.","warn");
   else if($("status").className==="err"&&$("status").textContent.startsWith("Die Ecken")) status("");
   if(document.activeElement!==$("rot")) $("rot").value=(Math.round(rotationDeg()*10)/10).toFixed(1);
   if(ok&&warpOn()){ img.style.display="none"; scheduleWarpPreview(); } else hideWarpPreview();
   drawGcps(ok); drawPin(); scheduleAutosave(); updateSums();
   saveLayer.clearLayers(); $("saveCropBtn").disabled=!ok;
-  if(ok&&saveRect){ const f=planFwd(); L.polygon(outline(saveR(),12).map(p=>unW(f(p))),{color:"#1a5fb4",weight:2,dashArray:"8 6",fill:false,interactive:false}).addTo(saveLayer); }
+  if(ok&&saveRect){ const f=planFwd(); L.polygon(outline(saveR(),12).map(p=>unW(f(p))),{color:farbe("marke-karte"),weight:2,dashArray:"8 6",fill:false,interactive:false}).addTo(saveLayer); }
 }
 map.on("zoom zoomend viewreset moveend",redraw);   // auch während Zwei-Finger-Zoom mitzeichnen
 

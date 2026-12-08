@@ -12,7 +12,7 @@ function setGcpMode(on){
   else { status(""); hideLoupe(); }
   redraw();
 }
-$("gcpBtn").onclick=()=>{ if(!src){ status("Bitte zuerst einen Plan laden.","err",4000); return; } setGcpMode(!gcpMode); };
+$("gcpBtn").onclick=()=>{ if(!src){ status("Bitte zuerst einen Plan laden.","warn",4000); return; } setGcpMode(!gcpMode); };
 $("gcpClear").onclick=()=>{ pushHist(); gcps=[]; pending=null; renderGcpList(); redraw(); };
 
 map.on("mousemove",e=>{ if(gcpMode) showLoupe(e.latlng,{x:e.originalEvent.clientX,y:e.originalEvent.clientY}); });
@@ -21,14 +21,14 @@ map.on("click",e=>{
   if(!gcpMode||!src) return;
   if(!pending){
     const ip=planInv()(W(e.latlng));
-    if(!(ip[0]>=0&&ip[1]>=0&&ip[0]<=src.w&&ip[1]<=src.h)){ status("Dieser Punkt liegt nicht auf dem Plan. Bitte zuerst auf den Plan klicken.","err",5000); return; }
+    if(!(ip[0]>=0&&ip[1]>=0&&ip[0]<=src.w&&ip[1]<=src.h)){ status("Dieser Punkt liegt nicht auf dem Plan. Bitte zuerst auf den Plan klicken.","warn",5000); return; }
     pending={img:ip,ll:e.latlng};
     status("Jetzt auf dieselbe Stelle im Luftbild klicken. Tipp: Leertaste blendet den Plan aus.","info");
     redraw();
   } else {
     pushHist();
     gcps.push({img:pending.img,ll:[e.latlng.lat,e.latlng.lng]}); pending=null;
-    if(!fitGcps()){ gcps.pop(); hist.pop(); status("Dieser Punkt passt nicht zu den anderen und wurde verworfen. Bitte genauer setzen.","err",7000); redraw(); return; }
+    if(!fitGcps()){ gcps.pop(); hist.pop(); status("Dieser Punkt passt nicht zu den anderen und wurde verworfen. Bitte genauer setzen.","warn",7000); redraw(); return; }
     renderGcpList(); redraw();
     status(gcps.length<2?"Gut. Noch mindestens einen weiteren Punkt setzen, am besten weit entfernt.":"Plan neu eingerechnet. Weitere Punkte verbessern das Ergebnis.","ok",6000);
   }
@@ -81,12 +81,12 @@ function drawGcps(ok){
   const cur=planFwd();
   gcps.forEach((g,i)=>{
     const a=unW(cur(g.img)), b=L.latLng(g.ll[0],g.ll[1]);
-    L.polyline([a,b],{color:"#e0322b",weight:2,interactive:false}).addTo(gcpLayer);
-    L.circleMarker(a,{radius:5,color:"#1a5fb4",fillColor:"#1a5fb4",fillOpacity:1,weight:2,interactive:false}).addTo(gcpLayer);
-    L.circleMarker(b,{radius:6,color:"#e0322b",fill:false,weight:2,interactive:false}).addTo(gcpLayer)
+    L.polyline([a,b],{color:farbe("marke-plan"),weight:2,interactive:false}).addTo(gcpLayer);
+    L.circleMarker(a,{radius:5,color:farbe("marke-karte"),fillColor:farbe("marke-karte"),fillOpacity:1,weight:2,interactive:false}).addTo(gcpLayer);
+    L.circleMarker(b,{radius:6,color:farbe("marke-plan"),fill:false,weight:2,interactive:false}).addTo(gcpLayer)
       .bindTooltip(String(i+1),{permanent:true,direction:"right",offset:[6,0]});
   });
-  if(pending) L.circleMarker(unW(cur(pending.img)),{radius:7,color:"#1a5fb4",weight:3,fill:false,interactive:false}).addTo(gcpLayer);
+  if(pending) L.circleMarker(unW(cur(pending.img)),{radius:7,color:farbe("marke-karte"),weight:3,fill:false,interactive:false}).addTo(gcpLayer);
   if(gcps.length) renderGcpListLight();
 }
 let rlTimer=null; function renderGcpListLight(){ clearTimeout(rlTimer); rlTimer=setTimeout(renderGcpList,150); }

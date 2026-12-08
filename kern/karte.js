@@ -103,6 +103,8 @@ function wms(cfg,attr,transparent){
   return L.tileLayer.wms(cfg.url,{layers:cfg.layers,format:cfg.format||"image/png",transparent:!!transparent,version:cfg.version||"1.1.1",
     styles:cfg.styles||"",maxZoom:22,maxNativeZoom:20,attribution:attr});
 }
+/* Farbe aus css/farben.css für Leaflet-Linien und Bilder (Canvas), z. B. farbe("marke-plan") */
+const farbe=n=>getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim();
 let alleLaender=true;
 try{ alleLaender=localStorage.getItem("pe_alle")!=="0"; }catch(e){}
 const boxOf=k=>{ const b=(GRENZEN&&GRENZEN[k]&&GRENZEN[k].bbox)||LAENDER_BOX[k]; return L.latLngBounds([b[0]-.01,b[1]-.01],[b[2]+.01,b[3]+.01]); };

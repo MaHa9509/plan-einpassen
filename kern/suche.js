@@ -27,7 +27,7 @@ async function search(){
     status("Suche …","info");
     const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&countrycodes=de&q="+encodeURIComponent(q));
     const j=await r.json();
-    if(!j.length){ status("Nichts gefunden. Anders schreiben oder in der Karte zoomen.","err",6000); return; }
+    if(!j.length){ status("Nichts gefunden. Anders schreiben oder in der Karte zoomen.","warn",6000); return; }
     map.setView([+j[0].lat,+j[0].lon],17); applyAddress(j[0].address); status(""); if(isMob()) closeSheet(); else openStep(src?2:1);
   }catch(e){ status("Suche nicht erreichbar. Bitte in der Karte zoomen.","err",6000); }
 }

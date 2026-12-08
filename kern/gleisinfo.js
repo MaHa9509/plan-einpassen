@@ -100,15 +100,15 @@ async function giClick(ll){
   status("");
   const t=n.w.tags, P=n.proj, ms=await giMilestones(P).catch(()=>[]), k=giKm(ms,P,ll,t.ref);
   if(GI.sel) map.removeLayer(GI.sel);
-  GI.sel=L.polyline(n.w.pts,{pane:"gleisSel",color:"#ff7a00",weight:7,opacity:.8,interactive:false}).addTo(map);
+  GI.sel=L.polyline(n.w.pts,{pane:"gleisSel",color:farbe("marke-gleis"),weight:7,opacity:.8,interactive:false}).addTo(map);
   const rows=[], add=(a,b)=>{ if(b) rows.push(`<tr><td>${a}</td><td>${b}</td></tr>`); };
   const str=[t.ref?"Strecke "+esc(t.ref):"",t.name?esc(t.name):""].filter(Boolean).join(" – ");
   let kmTxt="", kmPlain="";
   if(k){ kmPlain="km "+fmtNum(k.km,3); kmTxt=`<span class="gikm">≈ ${kmPlain}</span>`+(k.unsicher?" <span class='bad'>(unsicher, evtl. Kilometersprung)</span>":"")
-      +`<br><span style="color:#777;font-size:11px">${k.extra?"hochgerechnet":"interpoliert"} aus km ${fmtNum(k.A.v,1)} und ${fmtNum(k.B.v,1)}</span>`; }
-  add("Bahn-km",kmTxt||"<span style='color:#777'>keine Kilometersteine in der Nähe</span>");
+      +`<br><span style="color:var(--text-hinweis);font-size:11px">${k.extra?"hochgerechnet":"interpoliert"} aus km ${fmtNum(k.A.v,1)} und ${fmtNum(k.B.v,1)}</span>`; }
+  add("Bahn-km",kmTxt||"<span style='color:var(--text-hinweis)'>keine Kilometersteine in der Nähe</span>");
   const seite=k?(k.seite?`${k.seite} der Bahn (in Kilometrierungsrichtung), ${fmtNum(k.dist,0)} m von der Gleisachse`:"auf der Gleisachse"):"";
-  add("Bahnseite",seite||"<span style='color:#777'>unbekannt (Kilometrierungsrichtung fehlt)</span>");
+  add("Bahnseite",seite||"<span style='color:var(--text-hinweis)'>unbekannt (Kilometrierungsrichtung fehlt)</span>");
   add("Art",[GI_TXT.railway[t.railway]||t.railway,GI_TXT.usage[t.usage]||t.usage,GI_TXT.service[t.service]||t.service].filter(Boolean).map(esc).join(", "));
   add("Gleis",[t["railway:track_ref"]?"Gleis "+esc(t["railway:track_ref"]):"",t.tracks?esc(t.tracks)+"-gleisig":""].filter(Boolean).join(", "));
   add("Elektrifizierung",esc(giElek(t)));
