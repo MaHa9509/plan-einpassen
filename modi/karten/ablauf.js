@@ -11,7 +11,7 @@ $("side").appendChild(kaSeite);
 const kaLeiste=document.createElement("nav");
 kaLeiste.id="kaLeiste"; kaLeiste.className="mobbar";
 kaLeiste.innerHTML='<button data-a="ort"><span>🔍</span>Ort</button><button data-a="gebiete"><span>🌿</span>Gebiete</button><button data-a="karte"><span>🗂</span>Karte</button>';
-const KA_SHEETS={ort:"Ort finden",gebiete:"Schutzgebiete"};
+const KA_SHEETS={ort:"Ort finden",gebiete:"Gebiete und Restriktionen"};
 document.body.appendChild(kaLeiste);
 kaLeiste.onclick=e=>{
   const b=e.target.closest("button"); if(!b) return;

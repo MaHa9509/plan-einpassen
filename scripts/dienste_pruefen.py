@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kartendienste der Länder und die BfN-Schutzgebiete prüfen (für die GitHub Action „Kartendienste prüfen“).
+"""Kartendienste der Länder und die bundesweiten Schutzgebiete (BfN, BfG, BGR) prüfen (für die GitHub Action „Kartendienste prüfen“).
 
 Liest dienste/laender.js (und dienste/schutzgebiete.js), prüft für jedes Land den Luftbild- (dop) und den Flurstücksdienst (alkis):
   1. GetCapabilities abrufbar? Sind die eingetragenen Ebenen noch vorhanden?
@@ -8,8 +8,8 @@ Liest dienste/laender.js (und dienste/schutzgebiete.js), prüft für jedes Land 
      Kaputte Capabilities: andere WMS-Version versuchen, notfalls nur GetMap prüfen.
   3. GetMap an der Landeshauptstadt liefert ein Bild? Sonst Varianten (ohne Stil, JPEG, andere
      WMS-Version) versuchen und die funktionierende in status.json eintragen.
-  4. Schutzgebiete: je Kategorie wie oben; fehlt eine Ebene, wird sie über das Suchwort („suche“)
-     in Name oder Titel gesucht. Dazu das beste Format für die Klick-Abfrage (GetFeatureInfo).
+  4. Schutzgebiete und Restriktionen (BfN, BfG, BGR): je Kategorie wie oben; fehlt eine Ebene, wird sie über die
+     Suchwörter („suche“) in Name oder Titel gesucht. Dazu je Dienst das Format für die Klick-Abfrage (GetFeatureInfo).
 Ergebnis: dienste/status.json (vom Tool gelesen) und ein Bericht in Markdown (für das GitHub-Issue).
 status.json wird nur neu geschrieben, wenn sich am Ergebnis etwas geändert hat.
 
@@ -66,11 +66,13 @@ def ebenen_namen(xml_bytes):
     return namen, info
 
 
-def per_suchwort(wort, vorhanden):
-    """Ebene, deren Name oder Titel das Suchwort enthält; bei mehreren die mit dem kürzesten Namen."""
-    w = (wort or "").lower()
-    kand = [n for n, t in vorhanden.items() if w and (w in n.lower() or w in t.lower())]
-    return min(kand, key=lambda n: (len(n), n)) if kand else None
+def per_suchwort(woerter, vorhanden):
+    """Ebene, deren Name oder Titel ein Suchwort enthält; das erste Wort mit Treffer zählt, bei mehreren der kürzeste Name."""
+    for w in [x.lower() for x in (woerter or []) if x]:
+        kand = [n for n, t in vorhanden.items() if w in n.lower() or w in t.lower()]
+        if kand:
+            return min(kand, key=lambda n: (len(n), n))
+    return None
 
 
 def ersatz(name, vorhanden):
@@ -162,7 +164,7 @@ def pruefe(cfg, ll):
         if vorhanden is None or name in vorhanden:
             neu.append(name)
             continue
-        e = ersatz(name, vorhanden) or aehnlich(name, vorhanden) or per_suchwort(cfg.get("suche"), vorhanden)
+        e = ersatz(name, vorhanden) or per_suchwort(cfg.get("suche"), vorhanden) or aehnlich(name, vorhanden)   # Suchwörter vor Ähnlichkeit: sonst würde eine Sammelebene gewählt
         if e:
             neu.append(e); ersetzt.append(f"{name} → {e}")
         else:
@@ -205,21 +207,24 @@ def pruefe(cfg, ll):
 
 
 def pruefe_schutz(sd):
-    """BfN-Schutzgebiete: jede Kategorie am Testpunkt, dazu das Format der Klick-Abfrage."""
-    erg, zeilen, probleme = {"info": sd.get("info"), "kategorien": {}}, [], 0
-    try:
-        _, _, info = capabilities(sd)
-        erg["info"] = next((f for f in INFO_FORMATE if f in info), sd.get("info"))
-    except Exception as e:
-        print(f"Schutzgebiete: Capabilities nicht lesbar ({e})", flush=True)
+    """Schutzgebiete und Restriktionen: je Dienst das Format der Klick-Abfrage, jede Kategorie am Testpunkt ihres Dienstes."""
+    erg, zeilen, probleme = {"dienste": {}, "kategorien": {}}, [], 0
+    for d, c in sd["dienste"].items():
+        erg["dienste"][d] = {"info": c.get("info")}
+        try:
+            _, _, info = capabilities(c)
+            erg["dienste"][d]["info"] = next((f for f in INFO_FORMATE if f in info), c.get("info"))
+        except Exception as e:
+            print(f"Schutzgebiete {d}: Capabilities nicht lesbar ({e})", flush=True)
     for k in sd["kategorien"]:
-        cfg = {"url": sd["url"], "version": sd.get("version", "1.3.0"), "layers": k["layers"], "suche": k.get("suche")}
-        r = pruefe(cfg, sd.get("test") or [51.16, 10.45])
+        c = sd["dienste"][k["dienst"]]
+        cfg = {"url": c["url"], "version": c.get("version", "1.3.0"), "layers": k["layers"], "suche": k.get("suche")}
+        r = pruefe(cfg, c.get("test") or [51.16, 10.45])
         erg["kategorien"][k["id"]] = r
         zeichen = "✅" if r["ok"] and not r["meldung"] else ("🔁" if r["ok"] else "❌")
         if zeichen != "✅":
             probleme += 1
-        zeilen.append(f"| Schutzgebiete (BfN) | {k['name']} | {zeichen} | {r['meldung'] or 'in Ordnung'} |")
+        zeilen.append(f"| Schutzgebiete ({k['dienst'].upper()}) | {k['name']} | {zeichen} | {r['meldung'] or 'in Ordnung'} |")
         print(f"schutz {k['id']}: {zeichen} {r['meldung']}", flush=True)
     return erg, zeilen, probleme
 

@@ -29,7 +29,7 @@ Es gibt keine Aufräum-Runden. Eine Datei über dem Deckel wird aufgeteilt, wenn
 4. **Aufbau der Dateien:**
    - `index.html`: nur das Gerüst. Es lädt die Skripte der Reihe nach als einfache Skripte (keine Module), die sich globale Namen teilen. Was beim Laden sofort läuft, darf nur Namen aus früher geladenen Dateien nutzen.
    - `kern/`: Karte, Karten je Modus (`kartenwahl.js`), Ebenen, Länderdienste, Ortssuche, Modus-Verwaltung (`modi.js`), Start (`start.js`, immer zuletzt)
-   - Schutzgebiete: Dienst in `dienste/schutzgebiete.js` (gültiges JSON, von der Action geprüft), Klick-Abfrage und Auslesen in `lib/schutz.js`, Anzeige in `modi/karten/schutz.js`; alles wird erst mit dem Modus Karten geladen.
+   - Schutzgebiete und Restriktionen: Gruppen, Dienste (BfN, BfG, BGR) und Kategorien in `dienste/schutzgebiete.js` (gültiges JSON, von der Action geprüft; je Dienst eine WMS-Ebene), Klick-Abfrage und Auslesen in `lib/schutz.js`, Anzeige in `modi/karten/schutz.js`; alles wird erst mit dem Modus Karten geladen.
    - `modi/<name>/`: ein Ordner je Modus, angemeldet mit `modusAnmelden()`. Weitere Modi werden erst beim ersten Öffnen geladen (`dateien`, auch Stildateien wie `css/laerm.css`); Lärmmessung und Karten melden sich dafür in `modi/<name>/modus.js` vorab an. Die Georeferenzierung wird vorerst immer geladen, weil der Kern noch an einigen Stellen auf sie zugreift.
    - `lib/`: Rechenlogik ohne Oberfläche, auch in Node ladbar (`module.exports`)
    - `css/`: `basis.css`, `handy.css` (Reihenfolge beibehalten), je Modus eine eigene Datei, die mit dem Modus geladen wird
