@@ -38,4 +38,5 @@ Wenn ein amtliches Luftbild nicht lädt, schaltet das Tool automatisch auf das E
 
 ## Quellen
 
-Luftbilder und Karten: Vermessungsverwaltungen der Länder, BKG (basemap.de, TopPlusOpen), Esri. Die Quellenangaben erscheinen in der Karte.
+Luftbilder und Karten: Vermessungsverwaltungen der Länder, BKG (basemap.de, TopPlusOpen), Esri.
+Bahnstrecken (optional): OpenRailwayMap, Daten © OpenStreetMap-Mitwirkende. Die Quellenangaben erscheinen in der Karte.

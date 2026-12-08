@@ -118,6 +118,13 @@
         <div class="lbl" style="margin-top:0">Hintergrundkarte</div>
         <select id="baseSel"></select>
         <label class="chk" id="alkisRow"><input type="checkbox" id="alkisChk"><span>Flurstücke einblenden</span></label>
+        <label class="chk"><input type="checkbox" id="railChk"><span>Bahnstrecken einblenden (OpenRailwayMap)</span></label>
+        <select id="railStyle" style="display:none;margin-top:4px">
+          <option value="standard">Strecken, Streckennummern, Kilometrierung</option>
+          <option value="signals">Signale und Zugbeeinflussung</option>
+          <option value="maxspeed">Höchstgeschwindigkeit</option>
+          <option value="electrification">Elektrifizierung</option>
+        </select>
         <div class="hint" id="alkisNone" style="display:none">Flurstücke gibt es für dieses Bundesland nicht. Bundesland unter 🔍 Ort prüfen.</div>
       </div>
       <div class="lbl">Durchsichtigkeit</div>
@@ -419,6 +426,20 @@ function fillLayerUi(){
 }
 $("baseSel").onchange=e=>{ const sel=baseEntries().find(x=>x[0]===e.target.value); if(!sel) return;
   baseEntries().forEach(([,,l])=>{ if(map.hasLayer(l)) map.removeLayer(l); }); sel[2].addTo(map); detectBase(); };
+/* OpenRailwayMap: eigene Ebene über dem Plan, damit Gleise beim Einpassen sichtbar bleiben */
+map.createPane("rail").style.zIndex=450; map.getPane("rail").style.pointerEvents="none";
+let railLayer=null;
+function setRail(){
+  const on=$("railChk").checked, st=$("railStyle").value;
+  $("railStyle").style.display=on?"":"none";
+  if(railLayer){ map.removeLayer(railLayer); railLayer=null; }
+  if(on) railLayer=L.tileLayer("https://tiles.openrailwaymap.org/"+st+"/{z}/{x}/{y}.png",{pane:"rail",maxZoom:22,maxNativeZoom:19,
+    attribution:'Bahn: <a href="https://www.openrailwaymap.org/">OpenRailwayMap</a> (CC-BY-SA 2.0), Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  try{ localStorage.setItem("pe_rail",on?st:""); }catch(e){}
+}
+$("railChk").onchange=e=>{ setRail(); e.target.blur(); };
+$("railStyle").onchange=e=>{ setRail(); e.target.blur(); };
+try{ const r=localStorage.getItem("pe_rail"); if(r){ $("railChk").checked=true; $("railStyle").value=r; setRail(); } }catch(e){}
 $("alkisChk").onchange=e=>{ if(!alkisLayer) return; if(e.target.checked) alkisLayer.addTo(map); else map.removeLayer(alkisLayer); };
 fillLayerUi();
 
