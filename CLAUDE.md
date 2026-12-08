@@ -21,10 +21,10 @@
   - `kern/`: Karte, Ebenen, Länderdienste und Grenzen, Bahn, Gleis-Info, Suche, Modus-Verwaltung (`kern/modi.js`), Start (`kern/start.js`)
   - `modi/georef/`: Georeferenzierung (Schritte, Plan, Passpunkte, Entzerrung, Laden, Projekt, Export); meldet sich in `modus.js` an
   - `modi/laerm/`: Lärmmessung (Daten, Karte, Seitenfeld, A4-Blatt, Export, Ablauf), Rechnung in `lib/laerm.js`; nur `modus.js` lädt beim Start, der Rest beim ersten Öffnen
-  - `modi/karten/`: Karten (alle Grundkarten und Ebenen, später Schutzgebiete); welche Karten ein Modus anbietet, regelt `kern/kartenwahl.js`
+  - `modi/karten/`: Karten (alle Grundkarten und Ebenen, Schutzgebiete in `schutz.js` mit `dienste/schutzgebiete.js` und `lib/schutz.js`); welche Karten ein Modus anbietet, regelt `kern/kartenwahl.js`
   - `lib/`: Rechenteil ohne Karte, mit Tests in `tests/`
   - `css/`, `vendor/` (Leaflet, proj4, pdf.js lokal; pdf.js wird erst beim Öffnen eines PDF geladen)
-  - Landesdienste in `dienste/laender.js` (Inhalt muss gültiges JSON bleiben)
+  - Landesdienste in `dienste/laender.js`, BfN-Schutzgebiete in `dienste/schutzgebiete.js` (Inhalt muss gültiges JSON bleiben)
 - Die Handy-Ansicht (`css/handy.css`, untere Leiste `#mobbar`) und die PC-Ansicht (klappbare Schritte, Werkzeugleiste `#toolbar`) bei Änderungen beide prüfen.
 - `bahnkm/`, `bahngleise/` und `grenzen/` werden von der GitHub Action „Bahnkilometer aktualisieren“, `dienste/status.json` von „Kartendienste prüfen“ erzeugt und direkt nach `main` committet: nicht von Hand ändern. Vor eigenen Änderungen deshalb immer erst `main` nachziehen.
 - Ziel ist **UBÜ Maps** mit umschaltbaren Modi (Georeferenzierung, Lärmmessung, Schutzgebiete): Konzept in `KONZEPT.md`.

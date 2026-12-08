@@ -130,9 +130,10 @@ async function giClick(ll){
     Keine amtliche DB-Angabe; Bahn-km aus Kilometersteinen berechnet.</div>`;
   GI.popup=L.popup({maxWidth:isMob()?270:340,className:"gipop",autoPanPaddingTopLeft:L.point(isMob()?56:20,isMob()?70:20),autoPanPaddingBottomRight:L.point(20,20)}).setLatLng(ll).setContent(html).openOn(map);
   const cb=document.getElementById("giCopy"); if(cb) cb.onclick=async()=>{ try{ await navigator.clipboard.writeText(GI.text); status("Angaben kopiert.","ok",3000); }catch(e){ status("Kopieren nicht möglich.","err",3000); } };
+  return true;
 }
 map.on("popupclose",e=>{ if(e.popup===GI.popup&&GI.sel){ map.removeLayer(GI.sel); GI.sel=null; } });
-map.on("click",e=>{ if(giActive()) giClick(e.latlng); });
+map.on("click",e=>{ GI.klick=giActive()?giClick(e.latlng):Promise.resolve(false); });   // GI.klick: true, wenn ein Gleis gezeigt wird
 $("railChk").addEventListener("change",giUpdateHint); $("kmChk").addEventListener("change",giUpdateHint);
 $("railBtn").addEventListener("click",giUpdateHint); giUpdateHint();
 $("alkisChk").onchange=e=>{ alkisAn=e.target.checked; if(!alkisLayer) return; if(e.target.checked) alkisLayer.addTo(map); else map.removeLayer(alkisLayer); };

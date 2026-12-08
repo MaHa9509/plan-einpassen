@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Kartendienste der Länder prüfen (für die GitHub Action „Kartendienste prüfen“).
+"""Kartendienste der Länder und die BfN-Schutzgebiete prüfen (für die GitHub Action „Kartendienste prüfen“).
 
-Liest dienste/laender.js, prüft für jedes Land den Luftbild- (dop) und den Flurstücksdienst (alkis):
+Liest dienste/laender.js (und dienste/schutzgebiete.js), prüft für jedes Land den Luftbild- (dop) und den Flurstücksdienst (alkis):
   1. GetCapabilities abrufbar? Sind die eingetragenen Ebenen noch vorhanden?
   2. Fehlt eine Ebene, wird Ersatz gesucht: mit Jahreszahl die neueste gleich aufgebaute Ebene
      (dop10_2025_HB → dop10_2026_HB), sonst eine umbenannte (sn_dop_020 → sn_dop_020_rgb).
      Kaputte Capabilities: andere WMS-Version versuchen, notfalls nur GetMap prüfen.
   3. GetMap an der Landeshauptstadt liefert ein Bild? Sonst Varianten (ohne Stil, JPEG, andere
      WMS-Version) versuchen und die funktionierende in status.json eintragen.
+  4. Schutzgebiete: je Kategorie wie oben; fehlt eine Ebene, wird sie über das Suchwort („suche“)
+     in Name oder Titel gesucht. Dazu das beste Format für die Klick-Abfrage (GetFeatureInfo).
 Ergebnis: dienste/status.json (vom Tool gelesen) und ein Bericht in Markdown (für das GitHub-Issue).
 status.json wird nur neu geschrieben, wenn sich am Ergebnis etwas geändert hat.
 
 Nur Python-Standardbibliothek.
-Aufruf: python3 dienste_pruefen.py dienste/laender.js dienste/status.json bericht.md
+Aufruf: python3 dienste_pruefen.py dienste/laender.js dienste/status.json bericht.md [dienste/schutzgebiete.js]
 Ausgabe auf stdout am Ende: PROBLEME=<Anzahl>
 """
 import json, math, re, sys, time, datetime, urllib.request, urllib.parse
@@ -22,9 +24,12 @@ UA = "plan-einpassen-dienstpruefung/1.0 (GitHub Action)"
 TIMEOUT = 40
 
 
-def lade_konfig(pfad):
+INFO_FORMATE = ["application/json", "application/geo+json", "application/vnd.ogc.gml", "text/xml", "text/plain"]
+
+
+def lade_konfig(pfad, name="LAENDER_DIENSTE"):
     t = open(pfad, encoding="utf-8").read()
-    a = t.index("{", t.index("LAENDER_DIENSTE"))
+    a = t.index("{", t.index(name))
     e = t.rindex("}")
     return json.loads(t[a:e + 1])
 
@@ -47,14 +52,25 @@ def mit_parametern(url, params):
 
 
 def ebenen_namen(xml_bytes):
+    """Ebenen als {Name: Titel} und die Formate der Klick-Abfrage (GetFeatureInfo)."""
     root = ET.fromstring(xml_bytes)
-    namen = set()
+    namen, info = {}, []
     for el in root.iter():
-        if el.tag.split("}")[-1] == "Layer":
-            for kind in el:
-                if kind.tag.split("}")[-1] == "Name" and kind.text:
-                    namen.add(kind.text.strip())
-    return namen
+        tag = el.tag.split("}")[-1]
+        if tag == "Layer":
+            kinder = {k.tag.split("}")[-1]: (k.text or "").strip() for k in el}
+            if kinder.get("Name"):
+                namen[kinder["Name"]] = kinder.get("Title", "")
+        elif tag == "GetFeatureInfo":
+            info += [(k.text or "").strip() for k in el if k.tag.split("}")[-1] == "Format"]
+    return namen, info
+
+
+def per_suchwort(wort, vorhanden):
+    """Ebene, deren Name oder Titel das Suchwort enthält; bei mehreren die mit dem kürzesten Namen."""
+    w = (wort or "").lower()
+    kand = [n for n, t in vorhanden.items() if w and (w in n.lower() or w in t.lower())]
+    return min(kand, key=lambda n: (len(n), n)) if kand else None
 
 
 def ersatz(name, vorhanden):
@@ -113,9 +129,9 @@ def capabilities(cfg):
         for _ in range(2):
             try:
                 st, ct, body = hole(mit_parametern(cfg["url"], {"SERVICE": "WMS", "REQUEST": "GetCapabilities", "VERSION": version}))
-                namen = ebenen_namen(body)
+                namen, info = ebenen_namen(body)
                 txt = body.decode("utf-8", "replace")
-                return namen, ("EPSG:3857" in txt or "EPSG:900913" in txt)
+                return namen, ("EPSG:3857" in txt or "EPSG:900913" in txt), info
             except Exception as e:
                 letzter = e
                 time.sleep(5)
@@ -137,7 +153,7 @@ def pruefe(cfg, ll):
     erg = {"ok": False, "layers": cfg["layers"], "meldung": ""}
     hinweise = []
     try:
-        vorhanden, hat3857 = capabilities(cfg)
+        vorhanden, hat3857, _ = capabilities(cfg)
     except Exception as e:
         vorhanden, hat3857 = None, True
         hinweise.append(f"GetCapabilities fehlerhaft ({e})")
@@ -146,7 +162,7 @@ def pruefe(cfg, ll):
         if vorhanden is None or name in vorhanden:
             neu.append(name)
             continue
-        e = ersatz(name, vorhanden) or aehnlich(name, vorhanden)
+        e = ersatz(name, vorhanden) or aehnlich(name, vorhanden) or per_suchwort(cfg.get("suche"), vorhanden)
         if e:
             neu.append(e); ersetzt.append(f"{name} → {e}")
         else:
@@ -188,6 +204,26 @@ def pruefe(cfg, ll):
     return erg
 
 
+def pruefe_schutz(sd):
+    """BfN-Schutzgebiete: jede Kategorie am Testpunkt, dazu das Format der Klick-Abfrage."""
+    erg, zeilen, probleme = {"info": sd.get("info"), "kategorien": {}}, [], 0
+    try:
+        _, _, info = capabilities(sd)
+        erg["info"] = next((f for f in INFO_FORMATE if f in info), sd.get("info"))
+    except Exception as e:
+        print(f"Schutzgebiete: Capabilities nicht lesbar ({e})", flush=True)
+    for k in sd["kategorien"]:
+        cfg = {"url": sd["url"], "version": sd.get("version", "1.3.0"), "layers": k["layers"], "suche": k.get("suche")}
+        r = pruefe(cfg, sd.get("test") or [51.16, 10.45])
+        erg["kategorien"][k["id"]] = r
+        zeichen = "✅" if r["ok"] and not r["meldung"] else ("🔁" if r["ok"] else "❌")
+        if zeichen != "✅":
+            probleme += 1
+        zeilen.append(f"| Schutzgebiete (BfN) | {k['name']} | {zeichen} | {r['meldung'] or 'in Ordnung'} |")
+        print(f"schutz {k['id']}: {zeichen} {r['meldung']}", flush=True)
+    return erg, zeilen, probleme
+
+
 def main():
     if len(sys.argv) < 4:
         sys.exit(__doc__)
@@ -208,15 +244,23 @@ def main():
             zeilen.append(f"| {c['name']} | {titel} | {zeichen} | {r['meldung'] or 'in Ordnung'} |")
             print(f"{k} {art}: {zeichen} {r['meldung']}", flush=True)
 
+    schutz = None
+    if len(sys.argv) > 4:
+        schutz, z, p = pruefe_schutz(lade_konfig(sys.argv[4], "SCHUTZ_DIENST"))
+        zeilen += z; probleme += p
+
     jetzt = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     alt = None
     try:
         alt = json.load(open(statuspfad, encoding="utf-8"))
     except Exception:
         pass
-    if not alt or alt.get("laender") != ergebnis:
+    if not alt or alt.get("laender") != ergebnis or alt.get("schutz") != schutz:
+        neu = {"geprueft": jetzt, "laender": ergebnis}
+        if schutz:
+            neu["schutz"] = schutz
         with open(statuspfad, "w", encoding="utf-8") as f:
-            json.dump({"geprueft": jetzt, "laender": ergebnis}, f, ensure_ascii=False, indent=1)
+            json.dump(neu, f, ensure_ascii=False, indent=1)
         print("status.json aktualisiert.")
     else:
         print("Ergebnis unverändert, status.json bleibt.")
@@ -226,7 +270,7 @@ def main():
                 "✅ in Ordnung · 🔁 läuft mit automatischer Anpassung (Ebene, Version, Stil oder Format; bitte in `dienste/laender.js` nachtragen) · ❌ gestört\n\n"
                 "| Land | Dienst | Status | Meldung |\n|---|---|---|---|\n" + "\n".join(zeilen) + "\n\n"
                 "Gestörte Dienste überspringt das Tool und zeigt dort das Esri-Luftbild. "
-                "Dauerhafte Änderungen bitte in `dienste/laender.js` eintragen.\n")
+                "Gestörte Schutzgebiets-Kategorien lassen sich im Modus Karten nicht einschalten. Dauerhafte Änderungen bitte in `dienste/laender.js` bzw. `dienste/schutzgebiete.js` eintragen.\n")
     print(f"PROBLEME={probleme}")
 
 

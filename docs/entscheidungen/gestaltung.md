@@ -20,7 +20,9 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 ## Modi
 - Nummerierte Schritte gibt es nur in der **Georeferenzierung**.
 - Das A4-Blatt (Legende, Nordpfeil, Maßstab, Bildexport) gibt es nur in der **Lärmmessung**.
-- Der Modus **Karten** hat kein eigenes Werkzeug: nur Ortssuche und das Feld „🗂 Karte“ mit allen Grundkarten und Ebenen (am PC gleich offen). Später zeigt er die Schutzgebiete.
+- Der Modus **Karten** hat kein eigenes Werkzeug: Ortssuche, Schutzgebiete und das Feld „🗂 Karte“ mit allen Grundkarten und Ebenen (am PC gleich offen).
+  - Schutzgebiete stehen im Seitenfeld unter der Suche (Handy: „🌿 Gebiete“ in der unteren Leiste, Reihenfolge Ort, Gebiete, Karte), nicht im Feld „🗂 Karte“: das bleibt für alle Modi gleich.
+  - Je Kategorie ein Schalter mit Legendenbild und Rechtsgrundlage; Start mit FFH, Vogelschutz und NSG. Klick zeigt die Gebiete an der Stelle, die Gleis-Info hat Vorrang.
 - Andere Modi zeigen nur ihre Werkzeuge.
 - Umschalten: am PC Reiter unter dem Titel, am Handy ein Knopf oben mittig in der Karte. Am PC steht das Symbol über dem Namen, damit mehrere Reiter in die Seitenleiste passen. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`, `#karten`).
 - Jeder Modus bietet nur die Karten an, die seine Aufgabe braucht (`karten` in `modusAnmelden`, `kern/kartenwahl.js`):

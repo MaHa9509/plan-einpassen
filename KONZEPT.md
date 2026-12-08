@@ -11,7 +11,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 | Repository | `plan-einpassen` wird ausgebaut (Actions, Bahndaten, Landesdienste, Grenzen bleiben) und später in `ubue-maps` umbenannt |
 | Bibliotheken | Leaflet, proj4 und pdf.js lokal unter `vendor/` statt von cdnjs |
 | Umschalter | Reiter unter dem Titel; am Handy als Knopf oben in der Karte |
-| Modi | Georeferenzierung (bisher „Plan einpassen“), Lärmmessung, Karten (alle Grundkarten und Ebenen, später mit Schutzgebieten) |
+| Modi | Georeferenzierung (bisher „Plan einpassen“), Lärmmessung, Karten (alle Grundkarten und Ebenen, Schutzgebiete) |
 | Karten je Modus | Georeferenzierung nur Luftbild (amtlich, Esri), Flurstücke, Bahn; Lärmmessung nur basemap.de farbig/grau; alles andere im Modus Karten |
 | Screenshots für Abgaben | kommt später als eigenes Tool |
 | Alte Tools | Das Lärm-Tool wurde nie genutzt: abschalten ohne Datenübernahme (Pages aus, Repo archivieren) |
@@ -46,7 +46,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
    - Das Lärm-Tool: GitHub Pages ausschalten, Repo archivieren (nicht löschen). Eine Weiterleitung ist nicht nötig, es wurde nie genutzt.
    - Das Repo wird in `ubue-maps` umbenannt. Dann ändert sich die Pages-Adresse, also Lesezeichen erneuern.
 6. **Modus Karten** (erledigt mit Version 2026-12-09 d): alle Grundkarten und Ebenen; die anderen Modi zeigen nur, was sie brauchen.
-7. **Schutzgebiete im Modus Karten:** zuerst BfN bundesweit, danach die Länderdienste.
+7. **Schutzgebiete im Modus Karten:** zuerst BfN bundesweit (erledigt mit Version 2026-12-09 e: acht Kategorien, Start mit Natura 2000 und NSG), danach die Länderdienste.
 
 ## Schutzgebiete im Modus Karten (Planung, nur Anzeige)
 
@@ -80,4 +80,5 @@ Beschlossen am 2026-12-08, nach Vorbild der Kochhelfer-App. Sie stehen in:
 
 ## Offene Punkte
 
-- Keine. Nächster Schritt sind die Schutzgebiete des BfN im Modus Karten (Vorgehen, Schritt 7).
+- BfN-Dienst: Ebenennamen und ob er die Klick-Abfrage an den Browser herausgibt (CORS), zeigt der erste Lauf von „Kartendienste prüfen“.
+- Nächster Schritt: Schutzgebiete der Länder (Vorgehen, Schritt 7).
