@@ -8,6 +8,7 @@ die Treffer stehen nur im Bericht und werden nicht selbst eingetragen.
 import math, re, urllib.parse
 R = 6378137.0
 import xml.etree.ElementTree as ET
+from klick_pruefen import klick
 from dienste_pruefen import INFO_FORMATE, BAUM, capabilities, pruefe, hole, mit_parametern, fehlertext
 
 CSW = "https://gdk.gdi-de.org/gdi-de/srv/ger/csw"
@@ -60,6 +61,9 @@ def pruefe_schutz(sd):
         if len(ks) > 1:
             zeilen.append(f"| Schutzgebiete ({d.upper()}) | wie die App: {len(ks)} Ebenen in einer Kachel | 🔎 | "
                           + wie_app(dict(c, url=urls[d]), ks, c.get("test") or [51.16, 10.45]) + " |")
+        if ks:   # Klick wie die App: Freigabe für den Browser und Feldnamen am Testpunkt
+            zeilen.append(f"| Schutzgebiete ({d.upper()}) | Klick wie die App | 🔎 | "
+                          + klick(urls[d], ",".join(ks), erg["dienste"][d]["info"], c.get("version"), c.get("test") or [51.16, 10.45]) + " |")
     for d, c in sd["dienste"].items():   # weitere Dienste nur auflisten (z. B. getrennte Ebenen je Szenario gesucht)
         for u in c.get("kandidaten", []):
             try:
@@ -164,7 +168,8 @@ def pruefe_schutz_laender(sl, laender):
         z = zeichen(r)
         angeboten = liste(r.pop("angeboten", []), z != "✅")
         probleme += z != "✅"
-        zeilen.append(f"| Bund (BfG) | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}<br>Angeboten: {angeboten or '–'} |")
+        k_text = "<br>" + klick(r.get("url") or cfg["url"], r["layers"], r.get("info"), cfg.get("version"), [51.16, 10.45]) if r["ok"] else ""
+        zeilen.append(f"| Bund (BfG) | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}{k_text}<br>Angeboten: {angeboten or '–'} |")
         print(f"bund {art}: {z} {r['layers']} {r['meldung']}", flush=True)
     for k, arten in sl["laender"].items():
         land = laender.get(k, {})
@@ -186,7 +191,8 @@ def pruefe_schutz_laender(sl, laender):
             angeboten = liste(r.pop("angeboten", []), z != "✅" or cfg.get("nur_bericht"))
             if z != "✅":
                 probleme += 1
-            zeilen.append(f"| {land.get('name', k)} | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}"
+            k_text = "<br>" + klick(r.get("url") or cfg["url"], r["layers"], r.get("info"), cfg.get("version"), land.get("test") or [51.16, 10.45]) if r["ok"] else ""
+            zeilen.append(f"| {land.get('name', k)} | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}{k_text}"
                           + (f"<br>Angeboten: {angeboten}" if angeboten else "") + " |")
             print(f"{k} {art}: {z} {r['layers']} {r['meldung']}", flush=True)
     print("\n".join(offen), flush=True)
