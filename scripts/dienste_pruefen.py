@@ -215,6 +215,7 @@ def main():
         sys.exit(__doc__)
     konf, statuspfad, berichtpfad = sys.argv[1:4]
     laender = lade_konfig(konf)
+    from ersatz_pruefen import pruefe_land
     ergebnis, zeilen, probleme = {}, [], 0
     for k, c in laender.items():
         ergebnis[k] = {}
@@ -222,13 +223,12 @@ def main():
             cfg = c.get(art)
             if not cfg:
                 continue
-            r = pruefe(cfg, c.get("test") or [51.16, 10.45])
-            r.pop("angeboten", None)   # nur für den Bericht der Schutzgebiete, nicht in status.json
+            r, zusatz = pruefe_land(cfg, art, c["name"], c.get("test") or [51.16, 10.45])   # gestört: Ersatzadressen, Kandidaten
             ergebnis[k][art] = r
             zeichen = "✅" if r["ok"] and not r["meldung"] else ("🔁" if r["ok"] else "❌")
             if zeichen != "✅":
                 probleme += 1
-            zeilen.append(f"| {c['name']} | {titel} | {zeichen} | {r['meldung'] or 'in Ordnung'} |")
+            zeilen.append(f"| {c['name']} | {titel} | {zeichen} | {r['meldung'] or 'in Ordnung'}" + (f"<br>{zusatz}" if zusatz else "") + " |")
             print(f"{k} {art}: {zeichen} {r['meldung']}", flush=True)
 
     schutz, offen = None, []

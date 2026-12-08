@@ -51,7 +51,7 @@ async function ladeDienststatus(){
     for(const k in j.laender||{}) for(const art of ["dop","alkis"]){ const st=j.laender[k][art], cfg=LAENDER[k]&&LAENDER[k][art]; if(!st||!cfg) continue;
       if(st.ok&&st.layers&&st.layers!==cfg.layers){ cfg.layers=st.layers; neu=true; }        // neuere Ebene automatisch verwenden
       if(st.ok&&st.format==="image/jpeg") cfg.nurJpeg=true;                                  // PNG geht bei diesem Dienst nicht
-      if(st.ok) for(const f of ["version","styles","format"]) if(f in st&&st[f]!==cfg[f]){ cfg[f]=st[f]; neu=true; }   // funktionierende Variante aus der Prüfung
+      if(st.ok) for(const f of ["url","version","styles","format"]) if(f in st&&st[f]!==cfg[f]){ cfg[f]=st[f]; neu=true; }   // funktionierende Variante oder Ersatzadresse aus der Prüfung
       if(!st.ok&&!cfg.gestoert){ cfg.gestoert=st.meldung||"gestört"; neu=true; } }
     DIENSTSTATUS=j; if(neu) rebuildLayers(true);
   }catch(e){}
