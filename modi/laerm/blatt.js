@@ -17,7 +17,7 @@ lmBlatt.innerHTML=`<div id="lmLegende">
   <div class="li"><span class="ln"></span>Entfernung (in m)</div>
   <div class="stamp" id="lmStand"></div>
   <div class="foot">
-    <svg width="22" height="40" viewBox="0 0 22 40"><path d="M11 2 L20 34 L11 27 L2 34 Z" fill="#fff" stroke="#000" stroke-width="1.4"/><path d="M11 2 L11 27 L2 34 Z" fill="#000"/></svg>
+    <svg width="22" height="40" viewBox="0 0 22 40"><path d="M11 2 L20 34 L11 27 L2 34 Z" fill="${farbe("weiss")}" stroke="${farbe("text")}" stroke-width="1.4"/><path d="M11 2 L11 27 L2 34 Z" fill="${farbe("text")}"/></svg>
     <div>Kartengrundlage:<br><span id="lmQuelle"></span></div>
   </div>
 </div>`;

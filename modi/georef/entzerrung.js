@@ -76,7 +76,7 @@ function buildWarp(){
     if(m==="tps"){ fF=tpsFit(Pi,dF); fI=tpsFit(Pt,dI); }
     else if(m==="poly2"){ fF=poly2Fit(Pi,dF); fI=poly2Fit(Pt,dI); }
     else { fF=meshFit(Pi,dF,grow(srcPts(),1.05).map(ni.f)); fI=meshFit(Pt,dI,grow(srcPts().map(cur),1.05).map(nt.f)); }
-  }catch(e){ console.warn("Entzerrung nicht lösbar",e); status("Passpunkte liegen ungünstig (z. B. doppelt oder auf einer Linie).","err",6000); }
+  }catch(e){ console.warn("Entzerrung nicht lösbar",e); status("Passpunkte liegen ungünstig (z. B. doppelt oder auf einer Linie).","warn",6000); }
   const fwd=q=>{ const c=cur(q), d=fF(ni.f(q)); return [c[0]+d[0],c[1]+d[1]]; };
   const bwd=p=>{ const c=inv(p), d=fI(nt.f(p)); let q=[c[0]+d[0],c[1]+d[1]];
     for(let k=0;k<2;k++){ const f=fwd(q), a=inv(f); q=[q[0]+c[0]-a[0],q[1]+c[1]-a[1]]; }   // Nachiteration: passt exakt zu fwd

@@ -9,7 +9,7 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 5. **Einer rein, einer raus.** Kommt etwas sichtbar dazu, wird im selben Schritt geprüft, was dafür ins ⋯ wandert.
 6. **Guter Standard statt Schalter.** Ein neuer Schalter nur, wenn es keine Voreinstellung gibt, die für fast alle passt.
 7. **Nur zeigen, wenn es passt.** Ein Beispiel: ALKIS-Knopf erst ab der Zoomstufe, in der Flurstücke sichtbar sind.
-8. **Feste Bedeutung der Farben.** Eine Farbe für Aktion, eine für Achtung, eine für Fehler oder Überschreitung. Keine neuen Knopfarten.
+8. **Feste Bedeutung der Farben.** Eine Farbe für Aktion, eine für Achtung, eine für Fehler oder Überschreitung, ein dunkleres Grün für das aktive Werkzeug. Keine neuen Knopfarten. Werte und Regeln: `design.md`.
 9. **Handy mitdenken:**
     - Tippflächen mindestens 44 px
     - Bedienung mit einer Hand

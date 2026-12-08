@@ -53,4 +53,4 @@
 - Fremde Bibliotheken nur lokal unter `vendor/`, neue nur nach Rückfrage. Keine Schlüssel im Repo.
 - Rechenlogik als reine Funktionen in `lib/` mit Tests in `tests/*.test.js` (`node --test tests/*.test.js`). Kein ungenutzter Code.
 - Vor dem Commit `python3 scripts/pruefen.py --basis origin/main`. Die Action „Prüfen“ macht dasselbe bei jedem PR.
-- Aussehen: `docs/entscheidungen/design.md`. Oberfläche: Karte vor Werkzeugen, eine Hauptaktion je Ansicht, Neues zuerst ins ⋯, „einer rein, einer raus“, Platz-Check in jedem Vorschlag.
+- Aussehen: `docs/entscheidungen/design.md`. Farben nur in `css/farben.css` (CSS `var(--…)`, JS `farbe("…")`), die Prüfung achtet darauf. Oberfläche: Karte vor Werkzeugen, eine Hauptaktion je Ansicht, Neues zuerst ins ⋯, „einer rein, einer raus“, Platz-Check in jedem Vorschlag.

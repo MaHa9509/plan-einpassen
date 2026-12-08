@@ -16,7 +16,7 @@ function kmDraw(){
   const b=map.getBounds().pad(.1), all=map.getZoom()>=16;
   KM.seen.forEach(k=>{ if(!b.contains(k.ll)) return; const full=Math.abs(k.v-Math.round(k.v))<.001; if(!all&&!full) return;
     KM.layer.addLayer(L.marker(k.ll,{pane:"railkm",interactive:false,keyboard:false,
-      icon:L.divIcon({className:"kmlab"+(full?" full":""),html:kmText(k.v)+(k.line?" <span style='font-weight:400;color:#555'>"+k.line+"</span>":""),iconSize:null,iconAnchor:[-6,8]})})); });
+      icon:L.divIcon({className:"kmlab"+(full?" full":""),html:kmText(k.v)+(k.line?" <span style='font-weight:400;color:var(--text-hinweis)'>"+k.line+"</span>":""),iconSize:null,iconAnchor:[-6,8]})})); });
 }
 async function kmIndex(){   // index.json der vorbereiteten Kacheln, einmal je Sitzung
   if(KM.idx!==undefined) return KM.idx;

@@ -70,7 +70,7 @@ function datePart(){ const d=new Date(); return String(d.getFullYear()).slice(2)
 function cleanOrt(s){ return s.trim().replace(/\s+/g,"-").replace(/[^\p{L}\p{N}_-]/gu,"").replace(/-+/g,"-"); }
 function updateFn(){ const o=cleanOrt($("ort").value); $("fnPreview").textContent=datePart()+"_"+(o||"ort"); updateSums(); }
 function fileBase(){ const o=cleanOrt($("ort").value);
-  if(!o){ status("Bitte unter „Ort finden“ den Ort eintragen.","err",6000);
+  if(!o){ status("Bitte unter „Ort finden“ den Ort eintragen.","warn",6000);
     if(isMob()) openSheet("ort"); else openStep(0); setTimeout(()=>$("ort").focus(),60); return null; }
   return datePart()+"_"+o; }
 updateFn();

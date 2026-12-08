@@ -1,0 +1,20 @@
+/* Farben von UBÜ Maps: jede Farbe hat genau eine Bedeutung (docs/entscheidungen/design.md).
+   Nur hier stehen Farbwerte; CSS nutzt var(--…), JS farbe("…") aus kern/karte.js. scripts/pruefen.py achtet darauf. */
+:root{
+  /* Oberfläche */
+  --aktion:#1f7a4d;          /* Hauptaktion, Knöpfe, gewählter Modus, Schrittnummer */
+  --aktion-dunkel:#155c38;   /* aktives Werkzeug, Text auf hellem Grün */
+  --aktion-hell:#e3f3ea;     /* gewählt, Meldung ok */
+  --fehler:#c0392b;          /* Fehler, Löschen, Überschreitung */
+  /* Meldungen: helle Fläche, dunkle Schrift */
+  --achtung-hell:#fff3cd; --achtung:#7a5a00;
+  --fehler-hell:#fbe6e3;  --fehler-dunkel:#8a2316;
+  --info-hell:#e8eef8;    --info:#23406e;
+  /* Marken auf der Karte: kräftig, auf dem Luftbild sichtbar, nicht als Fehler gemeint */
+  --marke-plan:#e0322b;      /* Passpunkt und Rahmen im Plan */
+  --marke-karte:#1a5fb4;     /* Passpunkt in der Karte, Speicherbereich */
+  --marke-km:#ffd400;        /* volle Bahnkilometer */
+  --marke-gleis:#ff7a00;     /* gewähltes Gleis, Bahn-km-Punkt */
+  /* Grau und Flächen */
+  --text:#222; --text-hinweis:#5b6670; --rand-feld:#bbb; --linie:#ddd; --flaeche:#f6f6f3; --weiss:#fff;
+}

@@ -44,33 +44,33 @@ async function kaBild(){
   const hinweis=leg.length?textZeilen(mc,"Schutzgebiete nur zur Orientierung, maßgeblich sind die Verordnungen und die Daten der Länder.",W-2*KA_RAND):[];
   const F=KA_RAND+(leg.length?18+legZ*34:0)+(qz.length+hinweis.length)*15+KA_RAND;
   const cv=document.createElement("canvas"); cv.width=W*2; cv.height=(KA_KOPF+H+F)*2;
-  const c=cv.getContext("2d"); c.scale(2,2); c.fillStyle="#fff"; c.fillRect(0,0,W,KA_KOPF+H+F); c.textBaseline="middle";
+  const c=cv.getContext("2d"); c.scale(2,2); c.fillStyle=farbe("weiss"); c.fillRect(0,0,W,KA_KOPF+H+F); c.textBaseline="middle";
   // Kopf
-  c.fillStyle="#000"; c.font="600 16px Arial"; c.fillText($("kaTitel").value.trim()||"Kartenausschnitt",KA_RAND,KA_KOPF/2);
-  const datum="UBÜ Maps · "+new Date().toLocaleDateString("de-DE"); c.font="12px Arial"; c.fillStyle="#5b6670";
+  c.fillStyle=farbe("text"); c.font="600 16px Arial"; c.fillText($("kaTitel").value.trim()||"Kartenausschnitt",KA_RAND,KA_KOPF/2);
+  const datum="UBÜ Maps · "+new Date().toLocaleDateString("de-DE"); c.font="12px Arial"; c.fillStyle=farbe("text-hinweis");
   c.fillText(datum,W-KA_RAND-c.measureText(datum).width,KA_KOPF/2);
   // Karte
-  c.save(); c.beginPath(); c.rect(0,KA_KOPF,W,H); c.clip(); c.fillStyle="#ddd"; c.fillRect(0,KA_KOPF,W,H);
+  c.save(); c.beginPath(); c.rect(0,KA_KOPF,W,H); c.clip(); c.fillStyle=farbe("linie"); c.fillRect(0,KA_KOPF,W,H);
   kacheln.forEach((k,i)=>{ if(bilder[i]){ c.globalAlpha=k.o; c.drawImage(bilder[i],k.r.x,k.r.y,k.r.w,k.r.h); } }); c.globalAlpha=1;
   for(const v of $("map").querySelectorAll(".leaflet-overlay-pane canvas")){ const b=await kachelKopie(v), r=R(v); if(b) c.drawImage(b,r.x,r.y,r.w,r.h); }
   $("map").querySelectorAll(".kmlab").forEach(el=>{ const r=R(el); if(r.x>W||r.y>KA_KOPF+H||r.x+r.w<0||r.y+r.h<KA_KOPF) return;
-    c.fillStyle=el.classList.contains("full")?"#ffd400":"rgba(255,255,255,.9)"; c.fillRect(r.x,r.y,r.w,r.h);
-    c.fillStyle="#000"; c.font="600 11px Arial"; c.fillText(el.textContent,r.x+3,r.y+r.h/2); });
+    c.fillStyle=el.classList.contains("full")?farbe("marke-km"):"rgba(255,255,255,.9)"; c.fillRect(r.x,r.y,r.w,r.h);
+    c.fillStyle=farbe("text"); c.font="600 11px Arial"; c.fillText(el.textContent,r.x+3,r.y+r.h/2); });
   massstabZeichnen(c,R);
   c.fillStyle="rgba(255,255,255,.85)"; c.fillRect(W-40,KA_KOPF+10,30,50); nordpfeil(c,W-36,KA_KOPF+15,22,40);
   c.restore();
-  c.strokeStyle="#888"; c.lineWidth=1; c.strokeRect(0.5,KA_KOPF+0.5,W-1,H-1);
+  c.strokeStyle=farbe("text-hinweis"); c.lineWidth=1; c.strokeRect(0.5,KA_KOPF+0.5,W-1,H-1);
   // Legende und Quellen
   let y=KA_KOPF+H+KA_RAND;
-  if(leg.length){ c.fillStyle="#000"; c.font="600 13px Arial"; c.fillText("Schutzgebiete und Restriktionen",KA_RAND,y+7); y+=18;
+  if(leg.length){ c.fillStyle=farbe("text"); c.font="600 13px Arial"; c.fillText("Schutzgebiete und Restriktionen",KA_RAND,y+7); y+=18;
     leg.forEach(({k,bild},i)=>{ const x=KA_RAND+(i%sp)*bs, yy=y+Math.floor(i/sp)*34;
       if(bild) c.drawImage(bild,0,0,Math.min(bild.width,24),Math.min(bild.height,16),x,yy+2,24,16);
-      else { c.fillStyle="#cfe3f3"; c.fillRect(x,yy+2,24,16); }
-      c.strokeStyle="#bbb"; c.strokeRect(x+.5,yy+2.5,23,15);
-      c.fillStyle="#000"; c.font="12px Arial"; c.fillText(textZeilen(c,k.name,bs-40)[0],x+32,yy+8);
-      c.fillStyle="#5b6670"; c.font="11px Arial"; c.fillText(textZeilen(c,k.recht,bs-40)[0],x+32,yy+23); });
+      else { c.fillStyle=farbe("info-hell"); c.fillRect(x,yy+2,24,16); }
+      c.strokeStyle=farbe("rand-feld"); c.strokeRect(x+.5,yy+2.5,23,15);
+      c.fillStyle=farbe("text"); c.font="12px Arial"; c.fillText(textZeilen(c,k.name,bs-40)[0],x+32,yy+8);
+      c.fillStyle=farbe("text-hinweis"); c.font="11px Arial"; c.fillText(textZeilen(c,k.recht,bs-40)[0],x+32,yy+23); });
     y+=legZ*34; }
-  c.font="12px Arial"; c.fillStyle="#333";
+  c.font="12px Arial"; c.fillStyle=farbe("text");
   qz.concat(hinweis).forEach((z,i)=>c.fillText(z,KA_RAND,y+7+i*15));
   return {cv,fehlen};
 }
@@ -78,7 +78,7 @@ async function kaBild(){
 async function kaPngBlob(){
   if(isMob()) closeSheet();
   const {cv,fehlen}=await kaBild();
-  if(fehlen) status("Nicht im Bild, weil der Dienst keine Kopie erlaubt: "+fehlen+".","info",7000);
+  if(fehlen) status("Nicht im Bild, weil der Dienst keine Kopie erlaubt: "+fehlen+".","warn",7000);
   return new Promise((ok,fehler)=>cv.toBlob(b=>b?ok(b):fehler(new Error("leer")),"image/png"));
 }
 const kaName=()=>"Kartenausschnitt_"+($("kaTitel").value.trim().replace(/[äöüÄÖÜß]/g,u=>({ä:"ae",ö:"oe",ü:"ue",Ä:"Ae",Ö:"Oe",Ü:"Ue",ß:"ss"}[u]))

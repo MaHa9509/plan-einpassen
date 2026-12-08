@@ -12,7 +12,7 @@ function cropDialog(first,pdf,renderPage,opt=CROP_LOAD){ return new Promise(reso
   function draw(){
     ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(full,0,0,cv.width,cv.height);
     if(rect){ ctx.fillStyle="rgba(0,0,0,.45)"; ctx.beginPath(); ctx.rect(0,0,cv.width,cv.height); ctx.rect(rect.x,rect.y,rect.w,rect.h); ctx.fill("evenodd");
-      ctx.strokeStyle="#e0322b"; ctx.lineWidth=2; ctx.strokeRect(rect.x,rect.y,rect.w,rect.h); }
+      ctx.strokeStyle=farbe("marke-plan"); ctx.lineWidth=2; ctx.strokeRect(rect.x,rect.y,rect.w,rect.h); }
   }
   if(pdf&&pdf.numPages>1){
     $("pageRow").style.display="block";
@@ -89,7 +89,7 @@ async function loadFile(f){ AS.off=false;
         scaleUsed=Math.min(6,(TOUCH?3500:4500)/Math.max(v1.width,v1.height));
         const vp=page.getViewport({scale:scaleUsed}), c=document.createElement("canvas");
         c.width=Math.round(vp.width); c.height=Math.round(vp.height);
-        const ctx=c.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,c.width,c.height);
+        const ctx=c.getContext("2d"); ctx.fillStyle=farbe("weiss"); ctx.fillRect(0,0,c.width,c.height);
         await page.render({canvasContext:ctx,viewport:vp}).promise; return c;
       };
       canvas=await renderPage(1); dpi=()=>Math.round(72*scaleUsed*10)/10;

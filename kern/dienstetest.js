@@ -15,8 +15,8 @@ $("testBtn").onclick=async e=>{ if(e) e.preventDefault();
   const tb=$("testTable"); $("testModal").style.display="flex";
   const keys=Object.keys(LAENDER).sort((a,b)=>LAENDER[a].name.localeCompare(LAENDER[b].name,"de"));
   tb.innerHTML='<tr><th align="left">Land</th><th align="left">Luftbild</th><th align="left">Flurstücke</th></tr>'+
-    keys.map(k=>`<tr style="border-top:1px solid #eee"><td>${LAENDER[k].name}</td><td id="t_${k}_d">…</td><td id="t_${k}_a">${LAENDER[k].alkis?"…":"–"}</td></tr>`).join("");
-  const cell=(ok)=>ok?'<span style="color:#1f7a4d">✓ geht</span>':'<span style="color:#c0392b">✗ geht nicht</span>';
+    keys.map(k=>`<tr style="border-top:1px solid var(--linie)"><td>${LAENDER[k].name}</td><td id="t_${k}_d">…</td><td id="t_${k}_a">${LAENDER[k].alkis?"…":"–"}</td></tr>`).join("");
+  const cell=(ok)=>ok?'<span style="color:var(--aktion)">✓ geht</span>':'<span style="color:var(--fehler)">✗ geht nicht</span>';
   const out={};
   await Promise.all(keys.map(async k=>{ const c=LAENDER[k];
     const d=await testWms(c.dop,HAUPTSTADT[k]); $(`t_${k}_d`).innerHTML=cell(d.ok); out[k]={d:d.ok};

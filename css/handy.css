@@ -8,8 +8,8 @@
   #side .step{display:none;border-bottom:none;margin-bottom:4px}
   #side .step.show{display:block}
   #side .title{display:none}
-  #sheetHead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-6px;background:#f6f6f3;padding:8px 0;z-index:2;font-weight:600;font-size:17px}
-  #sheetHead button{width:auto;background:none;border:none;color:#555;font-size:22px;padding:0 4px}
+  #sheetHead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-6px;background:var(--flaeche);padding:8px 0;z-index:2;font-weight:600;font-size:17px}
+  #sheetHead button{width:auto;background:none;border:none;color:var(--text-hinweis);font-size:22px;padding:0 4px}
   h1,.kbdhint{display:none}
   .mobhint{display:inline!important}
   .mobonly{display:block!important}
@@ -19,29 +19,29 @@
   #layerBtn span{display:none}
   #testModal > div{min-width:0!important;width:92vw}
   input,select,textarea{font-size:16px!important}   /* verhindert Auto-Zoom von iOS beim Tippen */
-  .mobbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;padding-bottom:env(safe-area-inset-bottom);background:#fff;
-    border-top:1px solid #ddd;z-index:3500;box-shadow:0 -2px 10px rgba(0,0,0,.08)}
-  .mobbar button{flex:1;min-width:0;letter-spacing:-.2px;background:none;border:none;border-radius:0;color:#333;padding:4px 0 0;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:1px}
+  .mobbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;padding-bottom:env(safe-area-inset-bottom);background:var(--weiss);
+    border-top:1px solid var(--linie);z-index:3500;box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+  .mobbar button{flex:1;min-width:0;letter-spacing:-.2px;background:none;border:none;border-radius:0;color:var(--text);padding:4px 0 0;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:1px}
   .mobbar button span{font-size:22px;line-height:28px}
-  .mobbar button.act{color:#c0392b;background:#fbe6e3}
-  .mobbar button.sel{color:#1f7a4d;background:#e3f3ea}
+  .mobbar button.act{color:var(--weiss);background:var(--aktion-dunkel)}
+  .mobbar button.sel{color:var(--aktion);background:var(--aktion-hell)}
 }
 .mobhint{display:none}
 .mobonly{display:none}
-#cropModal .box{background:#fff;border-radius:10px;padding:16px;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#cropModal .box{background:var(--weiss);border-radius:10px;padding:16px;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 #cropModal .ctitle{font-weight:600;font-size:17px}
-#cropCv{display:block;margin:10px 0;cursor:crosshair;touch-action:none;border:1px solid #ccc}
+#cropCv{display:block;margin:10px 0;cursor:crosshair;touch-action:none;border:1px solid var(--rand-feld)}
 #pageRow{display:none;margin-top:8px;font-size:14px}
 @media (max-width:820px){
   #modi{display:none}   /* am Handy wählt der Knopf oben in der Karte den Modus */
   #modusKnopf{display:block;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:1200;font:600 15px system-ui}
   #modusKnopf button{all:unset;cursor:pointer;white-space:nowrap;display:block;min-height:44px;line-height:44px;padding:0 16px}
-  #modusKnopf .zu{background:#fff;border-radius:22px;box-shadow:0 1px 5px rgba(0,0,0,.3);color:#1f6f43}
-  #modusKnopf .liste{display:none;margin-top:6px;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.3);overflow:hidden;min-width:240px}
+  #modusKnopf .zu{background:var(--weiss);border-radius:22px;box-shadow:0 1px 5px rgba(0,0,0,.3);color:var(--aktion)}
+  #modusKnopf .liste{display:none;margin-top:6px;background:var(--weiss);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.3);overflow:hidden;min-width:240px}
   #modusKnopf.offen .liste{display:block}
-  #modusKnopf .liste button{font-weight:400;border-bottom:1px solid #eee}
-  #modusKnopf .liste button.an{color:#1f6f43;font-weight:600}
+  #modusKnopf .liste button{font-weight:400;border-bottom:1px solid var(--linie)}
+  #modusKnopf .liste button.an{color:var(--aktion);font-weight:600}
   .leaflet-control-attribution.zu{font-size:0;min-width:44px;height:44px;padding:0;background:none!important;cursor:pointer;text-align:center}
-  .leaflet-control-attribution.zu::before{content:"©";display:inline-block;margin-top:8px;width:28px;height:28px;line-height:28px;border-radius:50%;background:rgba(255,255,255,.85);color:#333;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .leaflet-control-attribution.zu::before{content:"©";display:inline-block;margin-top:8px;width:28px;height:28px;line-height:28px;border-radius:50%;background:rgba(255,255,255,.85);color:var(--text);font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
   .leaflet-control-attribution:not(.zu){font-size:11px}
 }

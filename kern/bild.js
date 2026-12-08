@@ -31,16 +31,16 @@ function textZeilen(c,text,breite){
 /* Nordpfeil in ein Rechteck x, y, w, h */
 function nordpfeil(c,x,y,w,h){
   c.save(); c.translate(x,y); c.scale(w/22,h/40);
-  c.beginPath(); c.moveTo(11,2); c.lineTo(20,34); c.lineTo(11,27); c.lineTo(2,34); c.closePath(); c.fillStyle="#fff"; c.fill(); c.strokeStyle="#000"; c.lineWidth=1.4; c.stroke();
-  c.beginPath(); c.moveTo(11,2); c.lineTo(11,27); c.lineTo(2,34); c.closePath(); c.fillStyle="#000"; c.fill(); c.restore();
+  c.beginPath(); c.moveTo(11,2); c.lineTo(20,34); c.lineTo(11,27); c.lineTo(2,34); c.closePath(); c.fillStyle=farbe("weiss"); c.fill(); c.strokeStyle=farbe("text"); c.lineWidth=1.4; c.stroke();
+  c.beginPath(); c.moveTo(11,2); c.lineTo(11,27); c.lineTo(2,34); c.closePath(); c.fillStyle=farbe("text"); c.fill(); c.restore();
 }
 /* Maßstabsleiste der Karte nachzeichnen; R = Rechteck eines Elements in Bild-Koordinaten */
 function massstabZeichnen(c,R){
   const sl=$("map").querySelector(".leaflet-control-scale-line"); if(!sl) return;
   const r=R(sl);
-  c.fillStyle="rgba(255,255,255,.85)"; c.fillRect(r.x,r.y,r.w,r.h); c.strokeStyle="#555"; c.lineWidth=2;
+  c.fillStyle="rgba(255,255,255,.85)"; c.fillRect(r.x,r.y,r.w,r.h); c.strokeStyle=farbe("text-hinweis"); c.lineWidth=2;
   c.beginPath(); c.moveTo(r.x+1,r.y); c.lineTo(r.x+1,r.y+r.h-1); c.lineTo(r.x+r.w-1,r.y+r.h-1); c.lineTo(r.x+r.w-1,r.y); c.stroke();
-  c.font="11px Arial"; c.fillStyle="#333"; c.textBaseline="middle"; c.fillText(sl.textContent,r.x+5,r.y+r.h/2);
+  c.font="11px Arial"; c.fillStyle=farbe("text"); c.textBaseline="middle"; c.fillText(sl.textContent,r.x+5,r.y+r.h/2);
 }
 /* Bild drucken: ein <img> mit der ID, das css (@media print) beim Drucken allein zeigt */
 async function bildDrucken(blob,id){
