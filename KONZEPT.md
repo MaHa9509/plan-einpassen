@@ -81,7 +81,10 @@ Die Gebiete werden nur angezeigt, jede Kategorie lässt sich ein- und ausschalte
 Beschlossen am 2026-12-08, nach Vorbild der Kochhelfer-App. Sie stehen in:
 - `docs/entscheidungen/technik.md`: Dateigröße, Startgröße, Abhängigkeiten, Prüfung, Tests
 - `docs/entscheidungen/gestaltung.md`: Oberfläche
+- `docs/entscheidungen/design.md`: Aussehen (Farben, Schrift, Symbole, Texte), wird gemeinsam erarbeitet
 - `CLAUDE.md`: Kurzfassung und Arbeitsweise
+
+Ideen ohne Entscheidung stehen in `IDEEN.md`.
 
 ## Offene Punkte
 

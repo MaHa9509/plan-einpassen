@@ -15,6 +15,22 @@
 - **Der PR-Link steht immer ganz am Ende der Antwort** (letzte Zeile), auch wenn nur auf einen offenen PR verwiesen wird.
 - Neue Entscheidungen in `docs/entscheidungen/` einarbeiten (aktuellen Stand ändern, nicht nur anhängen).
 
+## Zusammenarbeit (so hat es sich bewährt)
+
+- Ablauf je Paket:
+  1. PR-Stand prüfen (siehe oben).
+  2. Vorschlag: Was, wie, warum, mit Empfehlung und Platz-Check.
+  3. Der Nutzer entscheidet im Auswahlfenster.
+  4. Umsetzen und testen: Playwright am PC und am Handy mit Bildschirmfotos, Rechenteil mit `node --test`, Georeferenzierung gegen den alten Stand auf ungewollte Änderungen vergleichen.
+  5. Doku nachziehen (README, `KONZEPT.md`, `docs/entscheidungen/`), `pruefen.py`, Commit, PR. Im PR stehen „Was ändert sich“ und „Geprüft“.
+- Antworten: Ergebnis zuerst, dann kurze Begründung; Fachbegriffe nicht erklären, Rechtsgrundlagen mit Paragraf.
+- Bei längerer Arbeit kurze Zwischenstände („mache gerade …“).
+- Externe Dienste sind in der Sandbox gesperrt, Netzwerk und Umgebung bleiben unverändert. Dienste prüft nur die Action „Kartendienste prüfen“. Nach einem Merge, der Dienste betrifft, startet Claude sie selbst
+  (`gh api -X POST repos/MaHa9509/plan-einpassen/actions/workflows/kartendienste.yml/dispatches -f ref=main`), wertet den Lauf aus und schlägt Korrekturen vor.
+- Ist ein PR noch offen, kommt eine kleine Ergänzung nach Rückfrage mit hinein; sonst ein neuer PR.
+- Ideen des Nutzers, auch nebenbei genannte, kommen in `IDEEN.md`; beschlossene wandern in den Fahrplan in `KONZEPT.md`.
+- Aussehen nach `docs/entscheidungen/design.md` (wird gemeinsam erarbeitet), Aufbau der Bedienung nach `gestaltung.md`.
+
 ## Projekt
 
 - Kein Build-Schritt. `index.html` ist nur das Gerüst und lädt die Skripte der Reihe nach (einfache Skripte mit gemeinsamen globalen Namen, keine Module):
@@ -37,4 +53,4 @@
 - Fremde Bibliotheken nur lokal unter `vendor/`, neue nur nach Rückfrage. Keine Schlüssel im Repo.
 - Rechenlogik als reine Funktionen in `lib/` mit Tests in `tests/*.test.js` (`node --test tests/*.test.js`). Kein ungenutzter Code.
 - Vor dem Commit `python3 scripts/pruefen.py --basis origin/main`. Die Action „Prüfen“ macht dasselbe bei jedem PR.
-- Oberfläche: Karte vor Werkzeugen, eine Hauptaktion je Ansicht, Neues zuerst ins ⋯, „einer rein, einer raus“, Platz-Check in jedem Vorschlag.
+- Aussehen: `docs/entscheidungen/design.md`. Oberfläche: Karte vor Werkzeugen, eine Hauptaktion je Ansicht, Neues zuerst ins ⋯, „einer rein, einer raus“, Platz-Check in jedem Vorschlag.
