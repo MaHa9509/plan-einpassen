@@ -51,16 +51,30 @@ def mit_parametern(url, params):
     return url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
 
 
+BAUM = {}   # zuletzt gelesene Capabilities: Ebene → (benannte Elternebene, Titel aller Elternebenen); für schutz_pruefen.zonen_ebenen
+
+
 def ebenen_namen(xml_bytes):
-    """Ebenen als {Name: Titel} und die Formate der Klick-Abfrage (GetFeatureInfo)."""
+    """Ebenen als {Name: Titel} und die Formate der Klick-Abfrage (GetFeatureInfo); füllt BAUM."""
     root = ET.fromstring(xml_bytes)
     namen, info = {}, []
+    BAUM.clear()
+
+    def gehe(el, eltern, pfad):
+        kinder = {k.tag.split("}")[-1]: (k.text or "").strip() for k in el}
+        name, titel = kinder.get("Name"), kinder.get("Title", "")
+        if name:
+            namen[name] = titel
+            BAUM[name] = (eltern, pfad)
+        for k in el:
+            if k.tag.split("}")[-1] == "Layer":
+                gehe(k, name or eltern, pfad + " / " + titel)
     for el in root.iter():
         tag = el.tag.split("}")[-1]
-        if tag == "Layer":
-            kinder = {k.tag.split("}")[-1]: (k.text or "").strip() for k in el}
-            if kinder.get("Name"):
-                namen[kinder["Name"]] = kinder.get("Title", "")
+        if tag == "Capability":
+            for k in el:
+                if k.tag.split("}")[-1] == "Layer":
+                    gehe(k, None, "")
         elif tag == "GetFeatureInfo":
             info += [(k.text or "").strip() for k in el if k.tag.split("}")[-1] == "Format"]
     return namen, info
@@ -156,6 +170,7 @@ def pruefe(cfg, ll):
     hinweise = []
     try:
         vorhanden, hat3857, info = capabilities(cfg)
+        erg["angeboten"] = ", ".join(f"{n} ({t})" for n, t in list(vorhanden.items())[:30])   # nur für den Bericht
         if cfg.get("mit_info"):
             erg["info"] = next((f for f in INFO_FORMATE if f in info), None)
     except Exception as e:
@@ -164,12 +179,12 @@ def pruefe(cfg, ll):
     neu, fehlt, ersetzt = [], [], []
     namen = [n.strip() for n in cfg["layers"].split(",") if n.strip()]
     if not namen:   # Ebene nicht eingetragen: über die Suchwörter finden
-        e = per_suchwort(cfg.get("suche"), vorhanden) if vorhanden else None
+        e = ((cfg.get("waehle") and cfg["waehle"](vorhanden)) or per_suchwort(cfg.get("suche"), vorhanden)) if vorhanden else None
         if not e:
             erg["meldung"] = ("Keine Ebene zu „" + "“, „".join(cfg.get("suche") or []) + "“. Angeboten werden: " +
                               (", ".join(f"{n} ({t})" for n, t in sorted(vorhanden.items())[:40]) if vorhanden else "–"))
             return erg
-        neu.append(e)
+        neu.extend(e.split(","))
     for name in namen:
         if vorhanden is None or name in vorhanden:
             neu.append(name)

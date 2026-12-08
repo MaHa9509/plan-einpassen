@@ -57,6 +57,8 @@ Im Seitenfeld unter „Ausschnitt speichern“ (am Handy „💾 Sichern“): Ti
 
 Im Seitenfeld (am Handy „🌿 Gebiete“) stehen aufklappbare Gruppen Natur, Wasser, Boden und Denkmal. Jede Kategorie lässt sich mit Legende ein- und ausschalten, die Zahl an der Gruppe zeigt, wie viele an sind. Beim ersten Öffnen sind FFH-, Vogelschutz- und Naturschutzgebiete an, die Wahl bleibt im Browser gespeichert. Ein Klick in die Karte zeigt Name, Kennung, Kategorie und Rechtsgrundlage der Gebiete an dieser Stelle. Gibt der Dienst die Namen nicht an den Browser heraus, bleiben Farben und Legende.
 
+Bei den Länderkategorien zeigt die Zeile die Legende des Landes in der Kartenmitte; ist die Kategorie an, steht darunter die ganze Legende (sie wechselt mit dem Land). Bei Wasserschutzgebieten nennt der Klick auch die Schutzzone (Zone I, II, IIIA, IIIB), die Gruppe Wasser erklärt die Zonen. Länder ohne eigenen oder mit gestörtem Dienst bekommen bei Wasserschutz- und Überschwemmungsgebieten den bundesweiten Dienst der BfG (Meldungen der Länder, Stand oft älter), an der Landesgrenze zugeschnitten; die Zeile zeigt, wie viele Länder das betrifft, Klick und Legende nennen dann die BfG als Quelle.
+
 | Kategorie | Rechtsgrundlage |
 |---|---|
 | FFH-Gebiete (Natura 2000) | §§ 31–36 BNatSchG, FFH-RL 92/43/EWG |
@@ -120,7 +122,7 @@ Die GitHub Action **„Kartendienste prüfen“** (`.github/workflows/kartendien
 
 - Schutzgebiete und Restriktionen (`dienste/schutzgebiete.js`, BfN, BfG, BGR): jede Kategorie am Testpunkt ihres Dienstes. Fehlt eine Ebene, sucht die Action sie über die Suchwörter in Name oder Titel. Dazu wählt sie je Dienst das Format für die Klick-Abfrage.
 
-- Schutzgebiete der Länder (`dienste/schutz_laender.js`): je Land und Art den Dienst an der Landeshauptstadt. Die Ebene findet die Action über Suchwörter (die Datei braucht nur die Adresse). Für Länder ohne Dienst sucht sie im GDI-DE-Geodatenkatalog nach passenden WMS und listet die Kandidaten im Bericht; eingetragen wird von Hand.
+- Schutzgebiete der Länder (`dienste/schutz_laender.js`): je Land und Art den Dienst an der Landeshauptstadt. Die Ebene findet die Action über Suchwörter (die Datei braucht nur die Adresse). Für Länder ohne Dienst sucht sie im GDI-DE-Geodatenkatalog nach passenden WMS und listet die Kandidaten im Bericht; eingetragen wird von Hand. Bei Wasserschutzgebieten wählt sie die Ebenen der Schutzzonen. Den bundesweiten Ersatz der BfG (`bund`) prüft sie mit; bei gestörten oder unklaren Diensten listet der Bericht die angebotenen Ebenen.
 
 Das Ergebnis steht in `dienste/status.json`. Das Tool verwendet ersetzte Ebenen automatisch und überspringt gestörte Dienste (dort erscheint das Esri-Luftbild; gestörte Schutzgebiets-Kategorien lassen sich nicht einschalten). Bei Auffälligkeiten legt die Action ein GitHub-Issue mit dem Label `kartendienste` an. Sind alle Dienste wieder in Ordnung, schließt sie es. Von Hand: **Actions** → **Kartendienste prüfen** → **Run workflow**.
 

@@ -7,7 +7,7 @@ die Treffer stehen nur im Bericht und werden nicht selbst eingetragen.
 """
 import re, urllib.parse
 import xml.etree.ElementTree as ET
-from dienste_pruefen import INFO_FORMATE, capabilities, pruefe, hole
+from dienste_pruefen import INFO_FORMATE, BAUM, capabilities, pruefe, hole
 
 CSW = "https://gdk.gdi-de.org/gdi-de/srv/ger/csw"
 
@@ -37,13 +37,15 @@ def pruefe_schutz(sd):
         c = dict(sd["dienste"][k["dienst"]], url=urls[k["dienst"]])
         cfg = {"url": c["url"], "version": c.get("version", "1.3.0"), "layers": k["layers"], "suche": k.get("suche")}
         r = pruefe(cfg, c.get("test") or [51.16, 10.45])
+        angeboten = r.pop("angeboten", "")
         erg["kategorien"][k["id"]] = r
         z = zeichen(r)
         if z != "✅":
             probleme += 1
         if c["url"] != sd["dienste"][k["dienst"]]["url"] and r["ok"]:
             r["meldung"] = ("Ausweich-Adresse " + c["url"] + "; " + r["meldung"]).rstrip("; ")
-        zeilen.append(f"| Schutzgebiete ({k['dienst'].upper()}) | {k['name']} | {z} | {r['meldung'] or 'in Ordnung'} |")
+        zeilen.append(f"| Schutzgebiete ({k['dienst'].upper()}) | {k['name']} | {z} | {r['meldung'] or 'in Ordnung'}"
+                      + (f"<br>Angeboten: {angeboten}" if z != "✅" and angeboten else "") + " |")
         print(f"schutz {k['id']}: {z} {r['meldung']}", flush=True)
     return erg, zeilen, probleme
 
@@ -69,9 +71,34 @@ def katalog_kandidaten(wort, land, n=5):
     return out[:n]
 
 
+def zonen_ebenen(vorhanden):
+    """Wasserschutzzonen: die Sammelebene, unter der alle Zonen-Ebenen hängen, sonst alle Zonen-Ebenen zusammen.
+    Zonen-Ebene = „Zone“ im Namen oder Titel und „Wasserschutz“, „Trinkwasser“, „Heilquell“ oder „WSG“ darin oder darüber."""
+    wsg = re.compile(r"wasserschutz|trinkwasser|heilquell|wsg", re.I)
+    zonen = [n for n, t in vorhanden.items() if re.search(r"zone", n + " " + t, re.I)
+             and wsg.search(n + " " + t + " " + BAUM.get(n, (None, ""))[1])]
+    eltern = {BAUM.get(n, (None, ""))[0] for n in vorhanden}
+    blaetter = [n for n in zonen if n not in eltern]
+    if not blaetter:
+        return None
+    oben = {BAUM.get(n, (None, ""))[0] for n in blaetter}
+    if len(oben) == 1 and None not in oben:
+        return oben.pop()
+    return ",".join(sorted(blaetter)[:8])
+
+
 def pruefe_schutz_laender(sl, laender):
     """Je Land und Art: Dienst prüfen (Ebene notfalls über Suchwörter) oder Kandidaten aus dem Katalog suchen."""
-    erg, zeilen, probleme, offen = {}, [], 0, []
+    erg, zeilen, probleme, offen = {"_bund": {}}, [], 0, []
+    for art, cfg in sl.get("bund", {}).items():   # bundesweiter Ersatz für Länder ohne eigenen Dienst
+        a = sl["arten"][art]
+        r = pruefe(dict(cfg, suche=cfg.get("suche") or a["suche"], waehle=zonen_ebenen if a.get("zonen") else None, mit_info=True), [51.16, 10.45])
+        angeboten = r.pop("angeboten", "")
+        erg["_bund"][art] = r
+        z = zeichen(r)
+        probleme += z != "✅"
+        zeilen.append(f"| Bund (BfG) | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}<br>Angeboten: {angeboten or '–'} |")
+        print(f"bund {art}: {z} {r['layers']} {r['meldung']}", flush=True)
     for k, arten in sl["laender"].items():
         land = laender.get(k, {})
         for art, cfg in arten.items():
@@ -84,13 +111,15 @@ def pruefe_schutz_laender(sl, laender):
                 except Exception as e:
                     offen.append(f"- **{land.get('name', k)}**, {a['name']}: Katalog nicht erreichbar ({e})")
                 continue
-            c = dict(cfg, suche=a["suche"], mit_info=True)
+            c = dict(cfg, suche=a["suche"], waehle=zonen_ebenen if a.get("zonen") else None, mit_info=True)
             r = pruefe(c, land.get("test") or [51.16, 10.45])
+            angeboten = r.pop("angeboten", "")
             erg.setdefault(k, {})[art] = r
             z = zeichen(r)
             if z != "✅":
                 probleme += 1
-            zeilen.append(f"| {land.get('name', k)} | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']} |")
+            zeilen.append(f"| {land.get('name', k)} | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}"
+                          + (f"<br>Angeboten: {angeboten}" if angeboten and not r["meldung"].startswith("Keine Ebene") else "") + " |")
             print(f"{k} {art}: {z} {r['layers']} {r['meldung']}", flush=True)
     print("\n".join(offen), flush=True)
     return erg, zeilen, probleme, offen

@@ -48,7 +48,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 6. **Modus Karten** (erledigt mit Version 2026-12-09 d): alle Grundkarten und Ebenen; die anderen Modi zeigen nur, was sie brauchen.
 7. **Schutzgebiete im Modus Karten:** zuerst bundesweit, danach die Länderdienste.
    - BfN (erledigt mit Version 2026-12-09 e): acht Kategorien, Start mit Natura 2000 und NSG.
-   - Länder (begonnen mit Version 2026-12-09 g): Wasserschutzgebiete, festgesetzte Überschwemmungsgebiete, § 30-Biotope; Dienste in `dienste/schutz_laender.js`, Lücken füllt die Katalogsuche der Action.
+   - Länder (begonnen mit Version 2026-12-09 g): Wasserschutzgebiete, festgesetzte Überschwemmungsgebiete, § 30-Biotope; Dienste in `dienste/schutz_laender.js`, Lücken füllt die Katalogsuche der Action. Wasserschutzzonen, Legende je Land und BfG-Ersatz für fehlende Länder mit Version 2026-12-09 i.
    - Wasser, Boden, Denkmal (erledigt mit Version 2026-12-09 f): aufklappbare Gruppen; Hochwasser-Gefahrenkarten der BfG, BÜK 200 der BGR, feste Hinweise zu Überschwemmungsgebieten, Gewässerrandstreifen, Altlasten, Kampfmitteln und Denkmalen.
 
 ## Schutzgebiete im Modus Karten (Planung, nur Anzeige)
@@ -86,5 +86,5 @@ Beschlossen am 2026-12-08, nach Vorbild der Kochhelfer-App. Sie stehen in:
 ## Offene Punkte
 
 - BfN-, BfG- und BGR-Dienst: Ebenennamen und ob sie die Klick-Abfrage an den Browser herausgeben (CORS), zeigt der erste Lauf von „Kartendienste prüfen“.
-- Länderdienste: Für viele Länder fehlt noch die Adresse (`null` in `dienste/schutz_laender.js`). Die Kandidaten aus dem Katalog stehen im Bericht der Action.
+- Länderdienste: Für viele Länder fehlt noch die Adresse (`null` in `dienste/schutz_laender.js`). Die Kandidaten aus dem Katalog stehen im Bericht der Action. Bis dahin zeigt der BfG-Ersatz Wasserschutz- und Überschwemmungsgebiete; für § 30-Biotope gibt es keinen.
 - Danach: Denkmale der Länder, wo öffentlich.
