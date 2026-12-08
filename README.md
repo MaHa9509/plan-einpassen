@@ -55,7 +55,7 @@ Im Seitenfeld unter „Ausschnitt speichern“ (am Handy „Sichern“): Titel e
 
 ## Schutzgebiete und Restriktionen (Modus Karten)
 
-Im Seitenfeld (am Handy „Gebiete“) stehen aufklappbare Gruppen Natur, Wasser, Boden und Denkmal. Jede Kategorie lässt sich mit Legende ein- und ausschalten, die Zahl an der Gruppe zeigt, wie viele an sind. Beim ersten Öffnen sind FFH-, Vogelschutz- und Naturschutzgebiete an, die Wahl bleibt im Browser gespeichert. Ein Klick in die Karte zeigt Name, Kennung, Kategorie und Rechtsgrundlage der Gebiete an dieser Stelle. Gibt der Dienst die Namen nicht an den Browser heraus, bleiben Farben und Legende.
+Im Seitenfeld (am Handy „Gebiete“) stehen aufklappbare Gruppen Natur, Wasser, Boden und Denkmal. Jede Kategorie lässt sich mit Legende ein- und ausschalten, die Zahl an der Gruppe zeigt, wie viele an sind. Beim ersten Öffnen sind FFH-, Vogelschutz- und Naturschutzgebiete an, die Wahl bleibt im Browser gespeichert. Ein Klick in die Karte zeigt Name, Kennung, Kategorie und Rechtsgrundlage der Gebiete an dieser Stelle. Gibt der Dienst die Namen nicht an den Browser heraus, bleiben Farben und Legende. Lädt ein Dienst in diesem Browser keine einzige Kachel, erscheint eine Meldung statt einer leeren Karte.
 
 Bei den Länderkategorien zeigt die Zeile die Legende des Landes in der Kartenmitte; ist die Kategorie an, steht darunter die ganze Legende (sie wechselt mit dem Land). Bei Wasserschutzgebieten nennt der Klick auch die Schutzzone (Zone I, II, IIIA, IIIB), die Gruppe Wasser erklärt die Zonen. Länder ohne eigenen oder mit gestörtem Dienst bekommen bei Wasserschutz- und Überschwemmungsgebieten den bundesweiten Dienst der BfG (Meldungen der Länder, Stand oft älter), an der Landesgrenze zugeschnitten; die Zeile zeigt, wie viele Länder das betrifft, Klick und Legende nennen dann die BfG als Quelle.
 
@@ -95,8 +95,8 @@ Quellen: Bundesamt für Naturschutz (BfN), WMS „Schutzgebiete in Deutschland�
 | Karten | alle | alle |
 
 Die eigene Wahl bleibt erhalten: Was ein Modus nicht anbietet, wird dort nur ausgeblendet und ist im Modus Karten wieder da.
-- Grundkarte (eine aktiv, mit Vorschaubild): amtliches Luftbild des Bundeslands, Esri-Luftbild, basemap.de farbig und grau, OpenStreetMap, TopPlus farbig und grau. Die Wahl bleibt im Browser gespeichert. Ohne eigene Wahl wird nach der Ortssuche automatisch das amtliche Luftbild gezeigt.
-- Schalter **„aller Bundesländer automatisch“** (Standard: an): Luftbilder und Flurstücke aller Länder ohne Bundesland-Auswahl. Geladen werden nur die Landesdienste, deren Gebiet im Kartenausschnitt liegt (Luftbild ab Zoomstufe 10, Flurstücke ab 14), darunter das Esri-Luftbild als Lückenfüller. Die Quellenangabe zeigt die Länder im Ausschnitt, sobald ihre Ebene sichtbar ist. Am Handy ist sie zu einem ©-Knopf unten rechts zugeklappt, ein Tipp öffnet sie. Das Bundesland bestimmt dann nur noch das Koordinatensystem.
+- Grundkarte (eine aktiv, mit Vorschaubild): amtliches Luftbild der Länder, Esri-Luftbild, basemap.de farbig und grau, OpenStreetMap, TopPlus farbig und grau. Die Wahl bleibt im Browser gespeichert. Ohne eigene Wahl wird nach der Ortssuche automatisch das amtliche Luftbild gezeigt.
+- **Luftbilder und Flurstücke aller Länder** automatisch, ohne Bundesland-Auswahl. Geladen werden nur die Landesdienste, deren Gebiet im Kartenausschnitt liegt (Luftbild ab Zoomstufe 10, Flurstücke ab 14), an der Landesgrenze zugeschnitten, darunter das Esri-Luftbild als Lückenfüller. Die Quellenangabe zeigt die Länder im Ausschnitt, sobald ihre Ebene sichtbar ist. Am Handy ist sie zu einem ©-Knopf unten rechts zugeklappt, ein Tipp öffnet sie. Das Bundesland bestimmt nur das Koordinatensystem.
 - Über jeder Grundkarte einzeln schaltbar: Straßen und Ortsnamen (Esri), Bahnstrecken (OpenRailwayMap, Darstellung wählbar), Bahnkilometer, Flurstücke (ALKIS, wo verfügbar).
 
 Für jedes Bundesland ist das amtliche Luftbild (DOP) hinterlegt, für einige Länder zusätzlich die Flurstücksgrenzen (ALKIS). Die Dienste stehen am Anfang des Skripts in der Tabelle `LAENDER` und lassen sich dort anpassen. Mit dem Knopf „Kartendienste aller Länder testen“ prüft man, welche Dienste erreichbar sind.
@@ -130,7 +130,7 @@ Das Ergebnis steht in `dienste/status.json`. Liefert ein Luftbild- oder Flurstü
 
 Die Action „Bahnkilometer aktualisieren“ schreibt zusätzlich die Grenzen der Bundesländer aus OSM nach `grenzen/laender.json` (auf 15 m vereinfacht). Damit:
 - setzt das Tool das Bundesland und damit das Koordinatensystem automatisch nach Plan- bzw. Kartenmitte, solange unter „Ort finden“ „automatisch“ eingestellt ist,
-- schneidet es im Modus „aller Bundesländer“ die Luftbilder und Flurstücke genau an der Landesgrenze ab.
+- schneidet es die Luftbilder und Flurstücke genau an der Landesgrenze ab.
 
 Ohne diese Datei (vor dem ersten Lauf oder bei lokal geöffneter Datei) nimmt das Tool rechteckige Rahmen.
 

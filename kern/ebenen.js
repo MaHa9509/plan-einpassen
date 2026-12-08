@@ -4,8 +4,7 @@
 function thumbUrl(k){
   const z=Math.max(11,Math.min(16,Math.round(map.getZoom()))), c=map.getCenter(), n=2**z;
   const x=Math.floor((c.lng+180)/360*n), lr=c.lat*Math.PI/180, y=Math.floor((1-Math.log(Math.tan(lr)+1/Math.cos(lr))/Math.PI)/2*n);
-  if(k==="amtlich"){ let lk=land;
-    if(alleLaender){ lk=landAt(c)||Object.keys(LAENDER_BOX).find(x=>boxOf(x).contains(c))||land; }
+  if(k==="amtlich"){ const lk=landAt(c)||Object.keys(LAENDER_BOX).find(x=>boxOf(x).contains(c))||land;
     const d=LAENDER[lk]&&LAENDER[lk].dop; if(!d) return "";
     const R=20037508.342789244, sz=2*R/n, x0=-R+x*sz, y1=R-y*sz, v=d.version||"1.1.1";
     return d.url+(d.url.includes("?")?"&":"?")+`SERVICE=WMS&REQUEST=GetMap&VERSION=${v}&LAYERS=${encodeURIComponent(d.layers)}&STYLES=${encodeURIComponent(d.styles||"")}&FORMAT=${encodeURIComponent(d.format||"image/png")}&TRANSPARENT=false&WIDTH=256&HEIGHT=256&${v==="1.3.0"?"CRS":"SRS"}=EPSG:3857&BBOX=${x0},${y1-sz},${x0+sz},${y1}`; }
@@ -21,18 +20,11 @@ function fillLayerUi(){
     grid.querySelectorAll(".baseOpt").forEach(b=>b.onclick=()=>setBase(b.dataset.k));
   }
   grid.querySelectorAll(".baseOpt").forEach(b=>b.classList.toggle("sel",b.dataset.k===currentBase));
-  $("amtlichHint").style.display=amtlich?"none":"";
-  $("alkisRow").style.display=alkisLayer?"":"none"; $("alkisNone").style.display=alkisLayer?"none":"";
-  $("alleChk").checked=alleLaender;
-  $("alkisRow").querySelector("span").textContent=alleLaender?"Flurstücke (ALKIS, wo das Land sie frei anbietet)":"Flurstücke (ALKIS)";
   $("alkisChk").checked=!!(alkisLayer&&map.hasLayer(alkisLayer));
 }
 function setLayerPanel(on){ $("layerPanel").classList.toggle("open",on); $("layerBtn").classList.toggle("open",on); if(on){ if(isMob()) closeSheet(); fillLayerUi(); } }
 $("layerBtn").onclick=e=>{ e.stopPropagation(); setLayerPanel(!$("layerPanel").classList.contains("open")); e.currentTarget.blur(); };
 $("layerClose").onclick=()=>setLayerPanel(false);
-$("alleChk").onchange=e=>{ alleLaender=e.target.checked; try{ localStorage.setItem("pe_alle",alleLaender?"1":"0"); }catch(x){}
-  const wasAmt=currentBase==="amtlich"; rebuildLayers(true); if(wasAmt&&amtlich) setBase("amtlich",false); else if(wasAmt) setBase("esri",false);
-  thumbKey=""; fillLayerUi(); updateAmtAttr(); e.target.blur(); };
 L.DomEvent.disableClickPropagation($("layerPanel")); L.DomEvent.disableScrollPropagation($("layerPanel"));
 L.DomEvent.disableClickPropagation($("layerBtn"));
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("layerPanel").classList.contains("open")) setLayerPanel(false); });

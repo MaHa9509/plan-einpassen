@@ -95,7 +95,26 @@ def wie_app(c, layers, ll):
             out.append(f"{name}: {ct}, {len(body)} Byte" + ("" if ct.startswith("image/") else " – " + fehlertext(body)[:200]))
         except Exception as e:
             out.append(f"{name}: {e}")
+    out.append(koepfe(mit_parametern(c["url"], p), seite))
     return "<br>".join(out)
+
+
+def koepfe(url, kopf):
+    """Antwort-Köpfe und Zertifikat, die Browser strenger auslegen als die Action (z. B. Safari): CORP, CORS, Laufzeit."""
+    import http.client, ssl
+    u = urllib.parse.urlsplit(url)
+    try:
+        con = http.client.HTTPSConnection(u.netloc, timeout=40, context=ssl.create_default_context())
+        con.request("GET", u.path + "?" + u.query, headers={"User-Agent": "Mozilla/5.0", **kopf})
+        r = con.getresponse(); r.read()
+        cert = con.sock.getpeercert() if con.sock else {}
+        k = "; ".join(f"{h}: {r.getheader(h)}" for h in ("Cross-Origin-Resource-Policy", "Access-Control-Allow-Origin", "Cross-Origin-Embedder-Policy",
+                                                       "Content-Security-Policy", "X-Content-Type-Options", "Content-Type") if r.getheader(h))
+        von, bis = (ssl.cert_time_to_seconds(cert[x]) for x in ("notBefore", "notAfter")) if cert else (0, 0)
+        aussteller = dict(x[0] for x in cert.get("issuer", ())).get("organizationName", "?") if cert else "?"
+        return f"Köpfe: {k or '–'}<br>Zertifikat: {aussteller}, Laufzeit {round((bis - von) / 86400)} Tage (Safari: höchstens 398)"
+    except Exception as e:
+        return f"Köpfe und Zertifikat nicht lesbar ({e})"
 
 
 def katalog_kandidaten(wort, land, n=5):

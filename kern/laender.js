@@ -17,7 +17,7 @@ async function ladeGrenzen(){
     for(const k in j.laender){ if(!LAENDER[k]) continue; const e=j.laender[k];
       G[k]={bbox:e.bbox,p:e.p.map(poly=>poly.map(decodeRing))}; }
     if(Object.keys(G).length<10) return;    // unvollständig: lieber die festen Rahmen nehmen
-    GRENZEN=G; landAuto(); if(alleLaender) rebuildLayers(true);
+    GRENZEN=G; landAuto(); rebuildLayers(true);
   }catch(e){}
 }
 /* Bundesland automatisch nach Planmitte (oder Kartenmitte), solange es nicht von Hand gewählt wurde */
@@ -73,7 +73,6 @@ function makeAllLaender(kind){
 let amtAttr=[];
 function updateAmtAttr(){
   const ac=map.attributionControl; amtAttr.forEach(a=>ac.removeAttribution(a)); amtAttr=[];
-  if(!alleLaender) return;
   const z=map.getZoom(), dop=amtlich&&map.hasLayer(amtlich)&&z>=10, alk=alkisLayer&&map.hasLayer(alkisLayer)&&z>=14;   // erst ab der Zoomstufe, ab der die Länder-Ebene sichtbar ist
   if(!dop&&!alk) return; const v=map.getBounds();
   const qs=new Set(); for(const k in LAENDER_BOX){ const c=LAENDER[k]; if(!c||!v.intersects(boxOf(k))) continue;
@@ -82,20 +81,7 @@ function updateAmtAttr(){
 }
 map.on("moveend",updateAmtAttr);
 map.on("layeradd layerremove",e=>{ if(e.layer===amtlich||e.layer===alkisLayer) updateAmtAttr(); });
-function makeAmtlich(watch){
-  const c=LAENDER[land]; if(!c) return null;
-  const l=wms(c.dop,c.q,false);
-  if(watch){ let ok=0,err=0;
-    l.on("tileload",()=>ok++);
-    l.on("tileerror",()=>{ err++;
-      if(err===6&&ok===0&&map.hasLayer(l)){
-        setBase("esri",false);
-        status(`Das amtliche Luftbild ${c.name} lädt gerade nicht. Auf das Esri-Luftbild umgeschaltet.`,"warn",9000);
-      }});
-  }
-  return l;
-}
-function baseEntries(){ const e=[["amtlich",alleLaender?"Luftbild amtlich":land?"Luftbild "+land:"Luftbild amtlich",amtlich]];
+function baseEntries(){ const e=[["amtlich","Luftbild amtlich",amtlich]];
   for(const k in FIXED) e.push([k,FIXED[k].name,fixedLayers[k]]); return e; }
 function setBase(k,save){
   const sel=baseEntries().find(x=>x[0]===k); if(!sel||!sel[2]) return;
@@ -106,13 +92,11 @@ function setBase(k,save){
   fillLayerUi();
 }
 function rebuildLayers(force){
-  if(alleLaender&&amtlich&&amtlich._alle&&!force){ fillLayerUi(); return; }   // Ländermodus: Bundesland egal
+  if(amtlich&&!force){ fillLayerUi(); return; }   // Luftbild und Flurstücke aller Länder: das Bundesland spielt keine Rolle
   const alkisWasOn=alkisLayer&&map.hasLayer(alkisLayer);
   if(amtlich&&map.hasLayer(amtlich)) map.removeLayer(amtlich);
   if(alkisLayer) map.removeLayer(alkisLayer);
-  const c=LAENDER[land];
-  if(alleLaender){ amtlich=makeAllLaender("dop"); alkisLayer=makeAllLaender("alkis"); }
-  else { amtlich=makeAmtlich(true); alkisLayer=c&&c.alkis&&!c.alkis.gestoert?wms(c.alkis,c.q,true):null; }
+  amtlich=makeAllLaender("dop"); alkisLayer=makeAllLaender("alkis");
   // Amtliches Luftbild bevorzugen, außer der Nutzer hat bewusst eine andere Grundkarte gewählt
   if(!grundErlaubt("amtlich")){ fillLayerUi(); return; }   // der Modus bietet kein amtliches Luftbild an
   if(amtlich&&(!basePref||basePref==="amtlich"||currentBase==="amtlich")) setBase("amtlich",false);

@@ -108,5 +108,5 @@ body:not(.modus-georef) #side .step,body:not(.modus-georef) #toolbar,body:not(.m
 body:not(.modus-georef) .leaflet-overlay-pane,body:not(.modus-georef) .leaflet-marker-pane{visibility:hidden}
 body.karte-fest #layerBtn,body.karte-fest #layerPanel{display:none!important}
 body.ohne-strassen #roadRow,body.ohne-bahn #railRow,body.ohne-bahn #railStyle,body.ohne-km #kmRow,
-body.ohne-flurstuecke #alkisRow,body.ohne-flurstuecke #alkisNone{display:none!important}
+body.ohne-flurstuecke #alkisRow{display:none!important}
 body.setzen .leaflet-container{cursor:crosshair}
