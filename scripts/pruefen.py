@@ -165,6 +165,23 @@ def pruefe_farben():
                     fehler.append(f"Farben: {r}:{i} {m.group(0)} – Farben nur in css/farben.css, sonst var(--…) bzw. farbe(\"…\").")
 
 
+def pruefe_schrift():
+    """Schriftgrößen nur in css/schrift.css; sonst var(--schrift…). Ausnahme: Druckblatt der Lärmmessung (feste Größe)."""
+    groesse = re.compile(r"font(?:-size)?:\s*(?:\d00\s+)?\d+(?:\.\d+)?(?:px|rem|em|pt)")
+    for r in eigene_dateien():
+        if r == "css/schrift.css" or not (r == "index.html" or (r.startswith(APP_ORDNER) and r.endswith((".js", ".css")))):
+            continue
+        t = open(pfad(r), encoding="utf-8").read()
+        for m in groesse.finditer(t):
+            zeile = t[:m.start()].count("\n") + 1
+            vor = t[max(t.rfind("}", 0, m.start()), t.rfind("\n", 0, m.start()) - 200, 0):m.start()]
+            if r.endswith(".js") and re.search(r"\.font\s*=\s*[\"'`][^\"'`]*$", t[max(0, m.start() - 40):m.start()]):
+                continue   # Canvas (Bild, Druck): feste Größe in px
+            if re.search(r"#lmLegende|\.lmPt|\.lmDl|#lmBlatt", vor.split("{")[0] if "{" in vor else ""):
+                continue
+            fehler.append(f"Schrift: {r}:{zeile} {m.group(0)} – Schriftgrößen nur in css/schrift.css, sonst var(--schrift…).")
+
+
 def pruefe_ungenutzt(deckel):
     html = open(pfad("index.html"), encoding="utf-8").read()
     skripte = [r for r in eigene_dateien() if r.endswith((".js", ".mjs")) and r.startswith(APP_ORDNER)]
@@ -239,6 +256,7 @@ def main():
     pruefe_syntax()
     pruefe_dienste()
     pruefe_farben()
+    pruefe_schrift()
     pruefe_ungenutzt(deckel)
     pruefe_version(basis)
     pruefe_tests()

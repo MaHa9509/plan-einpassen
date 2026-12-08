@@ -1,7 +1,7 @@
 /* Karten: Seitenfeld und Handy-Leiste (wird mit dem Modus geladen) */
 #kaSeite{display:none}
 body.modus-karten #kaSeite{display:block}
-#kaSeite h2{font-size:14px;margin:4px 0 6px;color:var(--aktion)}
+#kaSeite h2{font-size:var(--schrift-schrift);margin:4px 0 6px;color:var(--aktion)}
 #kaLeiste{display:none}
 @media (max-width:820px){
   body.modus-karten #kaLeiste{display:flex}
@@ -20,7 +20,7 @@ body.modus-karten #kaSeite{display:block}
 }
 #schutzAbschnitt details{border-top:1px solid var(--linie);padding:4px 0}
 #schutzAbschnitt summary{cursor:pointer;font-weight:600;padding:6px 0;color:var(--aktion)}
-.schutzZahl{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--aktion);color:var(--weiss);font-size:11px;text-align:center;font-weight:600}
+.schutzZahl{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--aktion);color:var(--weiss);font-size:var(--schrift-klein);text-align:center;font-weight:600}
 span.schutzLeg{display:inline-block;box-sizing:border-box;background:repeating-linear-gradient(45deg,var(--info-hell) 0 4px,var(--weiss) 4px 8px)}
 #kaSeite section[data-k=sichern]{margin-top:10px}
 #kaTitel{width:100%;box-sizing:border-box;margin-bottom:6px}

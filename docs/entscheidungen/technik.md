@@ -50,6 +50,7 @@ Es gibt keine Aufräum-Runden. Eine Datei über dem Deckel wird aufgeteilt, wenn
    - Dateigröße und Startgröße einhalten
    - Tests laufen lassen
    - die Versionsangabe wurde hochgezählt, wenn sich ein Teil der App geändert hat, und alle `?v=` passen dazu
+   - Schriftgrößen stehen nur in `css/schrift.css` (außer Druckblatt und Canvas)
    - Farbwerte stehen nur in `css/farben.css` (sonst `var(--…)` bzw. `farbe("…")`, siehe `design.md`)
 10. **Rechenlogik immer mit Tests**, z. B. Entfernungskorrektur, energetische Summe, Koordinatenumrechnung, Bahn-km.
     - Die Logik liegt in `lib/` als reine Funktionen.

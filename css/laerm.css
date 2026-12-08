@@ -1,16 +1,16 @@
 /* Lärmmessung: Seitenfeld und A4-Blatt (wird mit dem Modus geladen) */
 #lmSeite{display:none}
 body.modus-laerm #lmSeite{display:block}
-#lmSeite h2{font-size:14px;margin:16px 0 6px;color:var(--aktion)}
+#lmSeite h2{font-size:var(--schrift-schrift);margin:16px 0 6px;color:var(--aktion)}
 #lmSeite section:first-child h2{margin-top:4px}
-#lmSeite textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:6px 7px;border:1px solid var(--rand-feld);border-radius:6px}
-#lmSeite .lmTypen button{padding:7px 2px;font-size:12.5px}
+#lmSeite textarea{width:100%;box-sizing:border-box;font:inherit;font-size:var(--schrift-schrift);padding:6px 7px;border:1px solid var(--rand-feld);border-radius:6px}
+#lmSeite .lmTypen button{padding:7px 2px;font-size:var(--schrift-hinweis)}
 #lmSeite .lmTypen button.on{background:var(--aktion);border-color:var(--aktion);color:var(--weiss)}
 #lmSuche .row{margin-top:2px}
-.lmTab{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.lmTab{width:100%;border-collapse:collapse;font-size:var(--schrift-klein);margin-top:6px}
 .lmTab th,.lmTab td{border-bottom:1px solid var(--linie);padding:4px 3px;text-align:left;vertical-align:middle}
 .lmTab .n{text-align:right;white-space:nowrap}
-.lmTab input,.lmTab select{padding:3px 4px;font-size:12px}
+.lmTab input,.lmTab select{padding:3px 4px;font-size:var(--schrift-klein)}
 .lmTab td.lmIo{padding-top:10px}
 .lmTab td.lmEin{padding-left:12px}
 .lmTab .row{margin-top:2px}
@@ -48,7 +48,7 @@ body.modus-laerm #lmBlatt{display:grid;grid-template-columns:1fr 230px;position:
   body.modus-laerm:not(.lm-blatt) #lmBlatt{display:block;left:0;top:0;width:100%;height:100%;border:0;box-shadow:none}
   body.modus-laerm:not(.lm-blatt) #lmLegende{display:none}
   body.modus-laerm:not(.lm-blatt) #lmBlatt #map{position:absolute;inset:0;border:0}
-  .lmTab input,.lmTab select{font-size:16px!important}
+  .lmTab input,.lmTab select{font-size:var(--schrift-titel)!important}
 }
 /* Drucken: nur das fertige Bild des Blatts (modi/laerm/export.js) */
 @media print{

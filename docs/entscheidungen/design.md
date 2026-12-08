@@ -3,7 +3,7 @@
 Ergänzt `gestaltung.md` (Aufbau der Bedienung) um das Aussehen. Wird gemeinsam Thema für Thema erarbeitet:
 Ist-Stand mit Screenshot, Vorschlag mit Empfehlung, Entscheidung im Auswahlfenster. Danach wird die CSS angeglichen (eigener PR).
 
-Stand: Farben beschlossen (2026-12-08); Schrift, Abstände, Symbole und Texte offen.
+Stand: Farben und Schrift beschlossen (2026-12-08); Abstände, Symbole und Texte offen.
 
 ## 1. Farben (beschlossen 2026-12-08, Version 2026-12-09 k)
 Jede Farbe hat genau eine Bedeutung. Alle Werte stehen nur in `css/farben.css` als CSS-Variablen; CSS nutzt `var(--…)`,
@@ -37,10 +37,27 @@ Regeln:
 - Neue Farbe nur, wenn keine vorhandene Bedeutung passt; dann erst hier eintragen, dann in `css/farben.css`.
 - Halbdurchsichtiges Weiß (`rgba(255,255,255,…)`) für Beschriftungen auf der Karte ist erlaubt.
 
-## 2. Schrift und Größen
-Ist-Stand: Systemschrift (`system-ui`, Segoe UI, Arial). Zehn Schriftgrößen von 11 bis 26 px, darunter 12.5 px.
+## 2. Schrift und Größen (beschlossen 2026-12-08, Version 2026-12-09 m)
+Fünf Stufen in `rem` in `css/schrift.css`, damit die Schrift mit der im Browser eingestellten Größe mitwächst.
+Vorher gab es 19 Größen von 10 bis 26 px. CSS nutzt `var(--schrift…)`; `scripts/pruefen.py` meldet Schriftgrößen an anderer Stelle.
 
-Offene Fragen: feste Stufen (z. B. klein, normal, Überschrift)? Mindestgröße für Hinweise?
+| Variable | Größe | Wofür |
+|---|---|---|
+| `--schrift-klein` | 12 px (.75rem) | Quellen, Reiter, Handy-Leiste, Zahl an der Gruppe, Tabellen |
+| `--schrift-hinweis` | 13 px (.8125rem) | Hinweise, Feldbeschriftungen, Popup, Listen |
+| `--schrift` | 14 px (.875rem) | Grundschrift: Knöpfe, Eingaben, Schalter, Meldungen, Überschriften im Seitenfeld |
+| `--schrift-titel` | 16 px (1rem), halbfett | Fensterköpfe; Eingaben am Handy (unter 16 px zoomt iOS beim Antippen) |
+| `--schrift-gross` | 20 px (1.25rem) | App-Titel, Symbole |
+| `--schrift-karte` | 11 px (.6875rem), halbfett | nur Beschriftungen auf der Karte (Bahn-km, Quellenzeile) |
+
+Regeln:
+- **Nur zwei Gewichte:** normal (400) und halbfett (600).
+- **Schriftart:** Systemschrift am Bildschirm, Arial im Druck.
+- **Druck mit fester Größe:** A4-Blatt der Lärmmessung und gespeicherte Bilder (Canvas) in Arial 11/12/13/15/16 px. Das Blatt hat eine feste Größe und wird als Ganzes verkleinert.
+- **Große Schrift darf nichts zerschießen:** Getestet wird mit 150 % Browserschrift.
+  - Leisten mit fester Breite (Handy-Leiste) wachsen nur bis zur Bildschirmbreite (`min(…, vw)`).
+  - Lange Namen kürzen mit „…“ (Modus-Reiter, Modus-Knopf).
+  - Die Werkzeugleiste am PC bricht um.
 
 ## 3. Abstände und Ecken
 Ist-Stand: Ecken 3, 6, 8, 9, 10, 12, 22 px gemischt.

@@ -105,7 +105,7 @@ async function giClick(ll){
   const str=[t.ref?"Strecke "+esc(t.ref):"",t.name?esc(t.name):""].filter(Boolean).join(" – ");
   let kmTxt="", kmPlain="";
   if(k){ kmPlain="km "+fmtNum(k.km,3); kmTxt=`<span class="gikm">≈ ${kmPlain}</span>`+(k.unsicher?" <span class='bad'>(unsicher, evtl. Kilometersprung)</span>":"")
-      +`<br><span style="color:var(--text-hinweis);font-size:11px">${k.extra?"hochgerechnet":"interpoliert"} aus km ${fmtNum(k.A.v,1)} und ${fmtNum(k.B.v,1)}</span>`; }
+      +`<br><span style="color:var(--text-hinweis);font-size:var(--schrift-klein)">${k.extra?"hochgerechnet":"interpoliert"} aus km ${fmtNum(k.A.v,1)} und ${fmtNum(k.B.v,1)}</span>`; }
   add("Bahn-km",kmTxt||"<span style='color:var(--text-hinweis)'>keine Kilometersteine in der Nähe</span>");
   const seite=k?(k.seite?`${k.seite} der Bahn (in Kilometrierungsrichtung), ${fmtNum(k.dist,0)} m von der Gleisachse`:"auf der Gleisachse"):"";
   add("Bahnseite",seite||"<span style='color:var(--text-hinweis)'>unbekannt (Kilometrierungsrichtung fehlt)</span>");

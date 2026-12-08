@@ -1,0 +1,10 @@
+/* Schrift von UBÜ Maps (docs/entscheidungen/design.md): 5 Stufen in rem, damit sie mit der Schriftgröße des Browsers mitwachsen.
+   Nur hier stehen Schriftgrößen; Ausnahme ist das Druckblatt der Lärmmessung (feste Größe in px). scripts/pruefen.py achtet darauf. */
+:root{
+  --schrift-klein:.75rem;      /* 12 px: Quellen, Reiter, Handy-Leiste, Zahlen, Tabellen */
+  --schrift-hinweis:.8125rem;  /* 13 px: Hinweise, Feldbeschriftungen, Popup, Listen */
+  --schrift:.875rem;           /* 14 px: Grundschrift, Knöpfe, Eingaben, Schalter, Meldungen */
+  --schrift-titel:1rem;        /* 16 px, halbfett: Überschriften, Fensterköpfe; Eingaben am Handy (sonst zoomt iOS) */
+  --schrift-gross:1.25rem;     /* 20 px: App-Titel, Symbole */
+  --schrift-karte:.6875rem;    /* 11 px, halbfett: nur Beschriftungen auf der Karte */
+}
