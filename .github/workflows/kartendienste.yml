@@ -1,0 +1,65 @@
+# Kartendienste der Länder prüfen.
+# Ruft monatlich alle Luftbild- und Flurstücksdienste aus dienste/laender.js ab, ersetzt veraltete Ebenen mit
+# Jahreszahl automatisch durch die neueste und schreibt das Ergebnis nach dienste/status.json (vom Tool gelesen).
+# Bei Problemen wird ein GitHub-Issue mit dem Label „kartendienste“ angelegt oder ergänzt; sind alle Dienste
+# wieder in Ordnung, wird es geschlossen.
+# Läuft am 5. jedes Monats und lässt sich unter „Actions“ → „Kartendienste prüfen“ → „Run workflow“ von Hand starten.
+name: Kartendienste prüfen
+
+on:
+  schedule:
+    - cron: "43 4 5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: kartendienste
+  cancel-in-progress: false
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dienste prüfen
+        id: pruefung
+        run: |
+          python3 scripts/dienste_pruefen.py dienste/laender.js dienste/status.json "$RUNNER_TEMP/bericht.md" | tee "$RUNNER_TEMP/log.txt"
+          echo "probleme=$(grep -oP '^PROBLEME=\K\d+' "$RUNNER_TEMP/log.txt")" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/bericht.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dienste/status.json
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen am Status."
+          else
+            git commit -m "Kartendienste geprüft ($(date -u +%F))"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi
+
+      - name: Issue anlegen, ergänzen oder schließen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBLEME: ${{ steps.pruefung.outputs.probleme }}
+        run: |
+          gh label create kartendienste --color d93f0b --description "Automatische Prüfung der Kartendienste" --force
+          OFFEN=$(gh issue list --label kartendienste --state open --json number --jq '.[0].number')
+          if [ "${PROBLEME:-0}" -gt 0 ]; then
+            if [ -n "$OFFEN" ]; then
+              gh issue comment "$OFFEN" --body-file "$RUNNER_TEMP/bericht.md"
+            else
+              gh issue create --title "Kartendienste: $PROBLEME Auffälligkeit(en) ($(date -u +%F))" \
+                --label kartendienste --body-file "$RUNNER_TEMP/bericht.md"
+            fi
+          elif [ -n "$OFFEN" ]; then
+            gh issue close "$OFFEN" --comment "Alle Kartendienste sind wieder in Ordnung ($(date -u +%F))."
+          fi
