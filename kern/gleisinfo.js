@@ -137,7 +137,7 @@ map.on("click",e=>{ GI.klick=giActive()?giClick(e.latlng):Promise.resolve(false)
 $("railChk").addEventListener("change",giUpdateHint); $("kmChk").addEventListener("change",giUpdateHint);
 $("railBtn").addEventListener("click",giUpdateHint); giUpdateHint();
 $("alkisChk").onchange=e=>{ alkisAn=e.target.checked; if(!alkisLayer) return; if(e.target.checked) alkisLayer.addTo(map); else map.removeLayer(alkisLayer); };
-if(alleLaender) rebuildLayers(true);
+rebuildLayers(true);
 fillLayerUi();
 ladeDienststatus(); ladeGrenzen();
 
