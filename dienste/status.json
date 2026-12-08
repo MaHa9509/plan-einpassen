@@ -1,5 +1,5 @@
 {
- "geprueft": "2026-12-08T19:27Z",
+ "geprueft": "2026-12-08T19:37Z",
  "laender": {
   "BW": {
    "dop": {
@@ -50,7 +50,7 @@
     "ok": true,
     "layers": "dop10_2025_HB,dop10_2025_BHV",
     "meldung": "",
-    "angeboten": "DOP Luftbilder Land Bremen (DOP Luftbilder Land Bremen), dop10_2025_HB (DOP10 2025 HB), dop10_cir_2025_HB (DOP10 CIR 2025 HB), dop10_2023_HB (DOP10 2023 HB), dop10_cir_2023_HB (DOP10 CIR 2023 HB), dop10_2021_HB (DOP10 2021 HB), dop10_cir_2021_HB (DOP10 CIR 2021 HB), dop10_2019_HB (DOP10 2019 HB), dop10_2017_HB (DOP10 2017 HB), dop20_2015_HB (DOP20 2015 HB), dop10_2012_HB (DOP10 2012 HB), dop10_2009_HB (DOP10 2009 HB), dop10_2008_HB (DOP10 2008 HB), dop10_2005_HB (DOP10 2005 HB), dop10_2002_HB (DOP10 2002 HB), luftbild_1997_HB (Luftbild 1997 HB), luftbild_1991_HB (Luftbild 1991 HB), luftbild_1987_HB (Luftbild 1987 HB), luftbild_1982_HB (Luftbild 1982 HB), luftbild_1978_HB (Luftbild 1978 HB), luftbild_1974_HB (Luftbild 1974 HB), luftbild_1972_HB (Luftbild 1972 HB), luftbild_1968_HB (Luftbild 1968 HB), luftbild_1962_HB (Luftbild 1962 HB), luftbild_1956_HB (Luftbild 1956 HB), luftbild_1951_HB (Luftbild 1951 HB), dop10_2025_BHV (DOP10 2025 BHV), dop10_cir_2025_BHV (DOP10 CIR 2025 BHV), dop10_2023_BHV (DOP10 2023 BHV), dop10_cir_2023_BHV (DOP10 CIR 2023 BHV)"
+    "angeboten": "DOP Luftbilder Land Bremen (DOP Luftbilder Land Bremen), dop10_2025_HB (DOP10 2025 HB), dop10_cir_2025_HB (DOP10 CIR 2025 HB), dop10_2023_HB (DOP10 2023 HB), dop10_cir_2023_HB (DOP10 CIR 2023 HB), dop10_2021_HB (DOP10 2021 HB), dop10_cir_2021_HB (DOP10 CIR 2021 HB), dop10_2019_HB (DOP10 2019 HB), dop10_2017_HB (DOP10 2017 HB), dop20_2015_HB (DOP20 2015 HB), dop10_2012_HB (DOP10 2012 HB), dop10_2009_HB (DOP10 2009 HB), dop10_2008_HB (DOP10 2008 HB), dop10_2005_HB (DOP10 2005 HB), dop10_2002_HB (DOP10 2002 HB), luftbild_1997_HB (Luftbild 1997 HB), luftbild_1991_HB (Luftbild 1991 HB), luftbild_1987_HB (Luftbild 1987 HB), luftbild_1982_HB (Luftbild 1982 HB), luftbild_1978_HB (Luftbild 1978 HB), luftbild_1974_HB (Luftbild 1974 HB), luftbild_1972_HB (Luftbild 1972 HB), luftbild_1968_HB (Luftbild 1968 HB), luftbild_1962_HB (Luftbild 1962 HB), luftbild_1956_HB (Luftbild 1956 HB), luftbild_1951_HB (Luftbild 1951 HB), dop10_2025_BHV (DOP10 2025 BHV), dop10_cir_2025_BHV (DOP10 CIR 2025 BHV), dop10_2023_BHV (DOP10 2023 BHV), dop10_cir_2023_BHV (DOP10 CIR 2023 BHV), dop10_2021_BHV (DOP10 2021 BHV), dop10_cir_2021_BHV (DOP10 CIR 2021 BHV), dop20_2018_BHV (DOP20 2018 BHV), dop20_2015_BHV (DOP20 2015 BHV), dop10_2012_BHV (DOP10 2012 BHV), dop10_2010_BHV (DOP10 2010 BHV), dop25_2008_BHV (DOP25 2008 BHV), dop10_2007_BHV (DOP10 2007 BHV), dop12_5_2004_BHV (DOP12_5 2004 BHV), luftbild_2000_BHV (Luftbild 2000 BHV)"
    }
   },
   "HH": {
@@ -341,32 +341,27 @@
      "layers": "uesg",
      "meldung": "",
      "info": "application/json"
-    },
-    "biotope": {
-     "ok": false,
-     "layers": "",
-     "meldung": "Keine Ebene zu „gesetzlich geschützte biotope“, „geschützte biotope“, „geschuetzte biotope“, „biotop“. Angeboten werden: –"
     }
    },
    "NI": {
     "wsg": {
-     "ok": true,
+     "ok": false,
      "layers": "Trinkwasserschutzgebiete_(WSG)_nach_Schutzzone39147,Heilquellenschutzgebiete_(HQSG)_nach_Schutzzone19380",
-     "meldung": "",
+     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names. || 1.1.1/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names. || 1.1.1/image/jpeg/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names.",
      "info": "application/geo+json"
     },
     "uesg": {
      "ok": true,
-     "layers": "Überschwemmungsgebiete_Verordnungsflächen_Bremen48848",
-     "meldung": "",
-     "info": "application/geo+json"
+     "layers": "Überschwemmungsgebiete_Verordnungsfläechen_Niedersachsen11182",
+     "meldung": "Funktioniert mit version=1.1.1",
+     "info": "application/geo+json",
+     "version": "1.1.1"
     },
     "biotope": {
      "ok": true,
      "layers": "Gesetzlich_geschützte_Biotope_mit_Moor-_und_Torfanteil_(klimaschutzrelevant)48448",
-     "meldung": "Funktioniert mit version=1.1.1",
-     "info": "application/geo+json",
-     "version": "1.1.1"
+     "meldung": "",
+     "info": "application/geo+json"
     }
    },
    "NW": {
