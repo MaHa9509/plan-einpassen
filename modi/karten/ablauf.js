@@ -1,16 +1,17 @@
 "use strict";
-/* Karten: Seitenfeld (Ortssuche, Schutzgebiete aus modi/karten/schutz.js, Speichern aus modi/karten/ausschnitt.js), Handy-Leiste, Anmeldung. Grundkarte und Ebenen liegen im gemeinsamen Feld „🗂 Karte“. */
+/* Karten: Seitenfeld (Ortssuche, Schutzgebiete aus modi/karten/schutz.js, Speichern aus modi/karten/ausschnitt.js), Handy-Leiste, Anmeldung. Grundkarte und Ebenen liegen im gemeinsamen Feld „Karte“. */
 const kaSeite=document.createElement("div");
 kaSeite.id="kaSeite";
 kaSeite.innerHTML=`<section class="lsek" data-k="ort"><h2>Ort finden</h2><div id="kaSuche"></div>
-  <div class="hint">Grundkarte und Ebenen über „🗂 Karte“. Mit Bahnstrecken zeigt ein Klick auf ein Gleis Strecke und Bahn-km.</div></section>`;
+  <div class="hint">Grundkarte und Ebenen über „${sym("layers")} Karte“. Mit Bahnstrecken zeigt ein Klick auf ein Gleis Strecke und Bahn-km.</div></section>`;
 const kaGebiete=document.createElement("section"); kaGebiete.className="lsek"; kaGebiete.dataset.k="gebiete"; kaGebiete.appendChild(schutzAbschnitt);
 kaSeite.appendChild(kaGebiete); schutzListe();
 $("side").appendChild(kaSeite);
 
 const kaLeiste=document.createElement("nav");
 kaLeiste.id="kaLeiste"; kaLeiste.className="mobbar";
-kaLeiste.innerHTML='<button data-a="ort"><span>🔍</span>Ort</button><button data-a="gebiete"><span>🌿</span>Gebiete</button><button data-a="karte"><span>🗂</span>Karte</button><button data-a="sichern"><span>💾</span>Sichern</button>';
+kaLeiste.innerHTML=[["ort",sym("search"),"Ort"],["gebiete",sym("leaf"),"Gebiete"],["karte",sym("layers"),"Karte"],["sichern",sym("download"),"Sichern"]]
+  .map(([a,s,t])=>`<button data-a="${a}"><span>${s}</span>${t}</button>`).join("");
 const KA_SHEETS={ort:"Ort finden",gebiete:"Gebiete und Restriktionen",sichern:"Ausschnitt speichern"};
 document.body.appendChild(kaLeiste);
 kaLeiste.onclick=e=>{

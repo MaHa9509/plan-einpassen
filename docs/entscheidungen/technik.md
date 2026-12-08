@@ -33,7 +33,7 @@ Es gibt keine Aufräum-Runden. Eine Datei über dem Deckel wird aufgeteilt, wenn
    - `modi/<name>/`: ein Ordner je Modus, angemeldet mit `modusAnmelden()`. Weitere Modi werden erst beim ersten Öffnen geladen (`dateien`, auch Stildateien wie `css/laerm.css`); Lärmmessung und Karten melden sich dafür in `modi/<name>/modus.js` vorab an. Die Georeferenzierung wird vorerst immer geladen, weil der Kern noch an einigen Stellen auf sie zugreift.
    - `lib/`: Rechenlogik ohne Oberfläche, auch in Node ladbar (`module.exports`)
    - `css/`: `basis.css`, `handy.css` (Reihenfolge beibehalten), je Modus eine eigene Datei, die mit dem Modus geladen wird
-   - `vendor/`: fremde Bibliotheken
+   - `vendor/`: fremde Bibliotheken (Leaflet, proj4, pdf.js, Auszug der Lucide-Symbole)
    - **Version:** `?v=` an allen eigenen Adressen in `index.html` entspricht der Version im Kopf. So lädt der Browser nach einem Update keine veralteten Dateien aus dem Zwischenspeicher. Nachgeladene Dateien bekommen die Version über `VERSION` (`kern/grund.js`).
    - Wiederkehrende Oberflächenteile werden einmal als Baustein gebaut.
 5. **Datendateien der Actions:** eine Kachel höchstens 1 MB (heute höchstens 0,55 MB). Ein Ordner wird größer als 100 MB → Rückfrage, z. B. stärker vereinfachen.

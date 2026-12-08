@@ -20,10 +20,10 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 ## Modi
 - Nummerierte Schritte gibt es nur in der **Georeferenzierung**.
 - Das A4-Blatt (Legende, Nordpfeil, Maßstab, Bildexport) gibt es nur in der **Lärmmessung**.
-- Der Modus **Karten** hat kein eigenes Werkzeug: Ortssuche, Schutzgebiete und das Feld „🗂 Karte“ mit allen Grundkarten und Ebenen (am PC gleich offen).
-  - Schutzgebiete und Restriktionen stehen im Seitenfeld unter der Suche (Handy: „🌿 Gebiete“ in der unteren Leiste, Reihenfolge Ort, Gebiete, Karte, Sichern), nicht im Feld „🗂 Karte“: das bleibt für alle Modi gleich.
+- Der Modus **Karten** hat kein eigenes Werkzeug: Ortssuche, Schutzgebiete und das Feld „Karte“ mit allen Grundkarten und Ebenen (am PC gleich offen).
+  - Schutzgebiete und Restriktionen stehen im Seitenfeld unter der Suche (Handy: „Gebiete“ in der unteren Leiste, Reihenfolge Ort, Gebiete, Karte, Sichern), nicht im Feld „🗂 Karte“: das bleibt für alle Modi gleich.
   - Länder-Kategorien (WSG, ÜSG, § 30-Biotope) stehen in derselben Gruppe wie die Bundesdaten, mit „x von 16 Ländern“; ohne Dienst nicht schaltbar.
-  - „Ausschnitt speichern“ am Ende des Seitenfelds (Handy: „💾 Sichern“): Bild wie am Bildschirm, kein eigenes Blatt mit festem Maßstab.
+  - „Ausschnitt speichern“ am Ende des Seitenfelds (Handy: „Sichern“): Bild wie am Bildschirm, kein eigenes Blatt mit festem Maßstab.
   - Aufklappbare Gruppen Natur, Wasser, Boden, Denkmal (Natur offen, Zahl der eingeschalteten an der Gruppe). Was es nicht als Karte gibt (Altlasten, Kampfmittel, Denkmale, Gewässerrandstreifen), steht als fester Hinweis in der Gruppe.
   - Je Kategorie ein Schalter mit Legendenbild und Rechtsgrundlage; Start mit FFH, Vogelschutz und NSG. Klick zeigt die Gebiete an der Stelle (bei Wasserschutzgebieten mit Zone), die Gleis-Info hat Vorrang.
   - Länderkategorien: kleine Legende des Landes in der Kartenmitte, eingeschaltet die ganze Legende darunter. Fehlt ein Landesdienst, springt der BfG-Dienst ein (zugeschnitten, als Quelle genannt).
@@ -31,7 +31,7 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 - Umschalten: am PC Reiter unter dem Titel, am Handy ein Knopf oben mittig in der Karte. Am PC steht das Symbol über dem Namen, damit mehrere Reiter in die Seitenleiste passen. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`, `#karten`).
 - Jeder Modus bietet nur die Karten an, die seine Aufgabe braucht (`karten` in `modusAnmelden`, `kern/kartenwahl.js`):
   - **Georeferenzierung:** amtliches Luftbild und Esri-Luftbild, basemap.de farbig und grau, Bahnstrecken, Bahnkilometer, Flurstücke. basemap.de kommt aus ALKIS/ATKIS und ist lagegleich mit den Flurstücken, als Passpunkte dienen Gebäude und Straßenkanten (grau, wenn der Plan halbdurchsichtig darüberliegt). OSM und TopPlus sind zu ungenau bzw. zu grob.
-  - **Lärmmessung:** nur basemap.de farbig oder grau (Wahl im Seitenfeld), kein Knopf „🗂 Karte“, keine Ebenen.
+  - **Lärmmessung:** nur basemap.de farbig oder grau (Wahl im Seitenfeld), kein Knopf „Karte“, keine Ebenen.
   - **Karten:** alles.
   - Die Wahl des Nutzers geht dabei nicht verloren: Was ein Modus nicht anbietet, wird nur ausgeblendet und kommt im nächsten passenden Modus wieder.
 - Das A4-Blatt hat eine feste Größe und wird aufs Fenster verkleinert, damit Bild und Ausdruck auf jedem Gerät gleich aussehen. Am Handy arbeitet man in der ganzen Karte und schaltet das Blatt mit „📄 Blatt“ ein.

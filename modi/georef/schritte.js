@@ -40,8 +40,8 @@ function updateMobBar(){
   $("mbPin").classList.toggle("act",pinMode); $("mbPin").classList.toggle("sel",!!pin&&!pinMode);
   $("mbPunkte").classList.toggle("act",gcpMode);
   $("mbEye").classList.toggle("act",!planVisible);
-  $("mbEye").lastChild.textContent=planVisible?"Plan aus":"Plan an";
-  $("eyeBtn").textContent=planVisible?"👁 Plan aus":"👁 Plan an"; $("eyeBtn").className=planVisible?"sec":"on";
+  $("mbEye").lastChild.textContent=planVisible?"Plan aus":"Plan an"; $("mbEye").firstChild.innerHTML=sym(planVisible?"eye-off":"eye");
+  $("eyeBtn").innerHTML=planVisible?sym("eye-off")+" Plan aus":sym("eye")+" Plan an"; $("eyeBtn").className=planVisible?"sec":"on";
 }
 $("eyeBtn").onclick=e=>{ e.currentTarget.blur(); if(!src) return status("Bitte zuerst einen Plan laden.","warn",3000); planVisible=!planVisible; redraw(); };
 document.querySelectorAll("#mobbar button").forEach(b=>b.onclick=()=>{

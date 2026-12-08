@@ -42,3 +42,11 @@ def aehnlich(name, vorhanden):
         return None
     kand.sort(key=lambda v: (0 if "rgb" in v.lower() else 1, len(v), v))
     return kand[0]
+
+
+def per_titel(titel, vorhanden):
+    """Ebenen über ihren gleichbleibenden Titel finden (Niedersachsen hängt wechselnde Zahlen an die Namen).
+    Gibt die aktuellen Namen und die nicht gefundenen Titel zurück; Groß- und Kleinschreibung zählt nicht."""
+    nach_titel = {t.strip().lower(): n for n, t in vorhanden.items()}
+    namen = [nach_titel.get(t.strip().lower()) for t in titel]
+    return [n for n in namen if n], [t for t, n in zip(titel, namen) if not n]

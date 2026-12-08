@@ -1,5 +1,5 @@
 "use strict";
-/* Ebenen-Feld „🗂 Karte“: Vorschaubilder der Grundkarten, OpenRailwayMap */
+/* Ebenen-Feld „Karte“: Vorschaubilder der Grundkarten, OpenRailwayMap */
 /* Vorschaubild je Grundkarte: Kachel an der Kartenmitte */
 function thumbUrl(k){
   const z=Math.max(11,Math.min(16,Math.round(map.getZoom()))), c=map.getCenter(), n=2**z;

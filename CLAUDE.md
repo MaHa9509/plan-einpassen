@@ -39,7 +39,7 @@
   - `modi/laerm/`: Lärmmessung (Daten, Karte, Seitenfeld, A4-Blatt, Export, Ablauf), Rechnung in `lib/laerm.js`; nur `modus.js` lädt beim Start, der Rest beim ersten Öffnen
   - `modi/karten/`: Karten (alle Grundkarten und Ebenen, Schutzgebiete und Restriktionen in `schutz.js` mit `dienste/schutzgebiete.js` und `lib/schutz.js`); welche Karten ein Modus anbietet, regelt `kern/kartenwahl.js`
   - `lib/`: Rechenteil ohne Karte, mit Tests in `tests/`
-  - `css/`, `vendor/` (Leaflet, proj4, pdf.js lokal; pdf.js wird erst beim Öffnen eines PDF geladen)
+  - `css/`, `vendor/` (Leaflet, proj4, pdf.js, Lucide-Symbole lokal; pdf.js wird erst beim Öffnen eines PDF geladen)
   - Landesdienste in `dienste/laender.js`, Schutzgebiete und Restriktionen (BfN, BfG, BGR) in `dienste/schutzgebiete.js`, die der Länder in `dienste/schutz_laender.js` (Inhalt muss gültiges JSON bleiben)
 - Die Handy-Ansicht (`css/handy.css`, untere Leiste `#mobbar`) und die PC-Ansicht (klappbare Schritte, Werkzeugleiste `#toolbar`) bei Änderungen beide prüfen.
 - `bahnkm/`, `bahngleise/` und `grenzen/` werden von der GitHub Action „Bahnkilometer aktualisieren“, `dienste/status.json` von „Kartendienste prüfen“ erzeugt und direkt nach `main` committet: nicht von Hand ändern. Vor eigenen Änderungen deshalb immer erst `main` nachziehen.
@@ -53,4 +53,4 @@
 - Fremde Bibliotheken nur lokal unter `vendor/`, neue nur nach Rückfrage. Keine Schlüssel im Repo.
 - Rechenlogik als reine Funktionen in `lib/` mit Tests in `tests/*.test.js` (`node --test tests/*.test.js`). Kein ungenutzter Code.
 - Vor dem Commit `python3 scripts/pruefen.py --basis origin/main`. Die Action „Prüfen“ macht dasselbe bei jedem PR.
-- Aussehen: `docs/entscheidungen/design.md`. Farben nur in `css/farben.css` (CSS `var(--…)`, JS `farbe("…")`), Schriftgrößen nur in `css/schrift.css` (`var(--schrift…)`, rem), Ecken nur in `css/masse.css` (`var(--ecke…)`), Abstände auf dem 4-px-Raster; die Prüfung achtet darauf. Handy und PC auch mit 150 % Browserschrift prüfen. Oberfläche: Karte vor Werkzeugen, eine Hauptaktion je Ansicht, Neues zuerst ins ⋯, „einer rein, einer raus“, Platz-Check in jedem Vorschlag.
+- Aussehen: `docs/entscheidungen/design.md`. Farben nur in `css/farben.css` (CSS `var(--…)`, JS `farbe("…")`), Schriftgrößen nur in `css/schrift.css` (`var(--schrift…)`, rem), Ecken nur in `css/masse.css` (`var(--ecke…)`), Abstände auf dem 4-px-Raster, Symbole nur über `sym("…")` aus `vendor/lucide-1.89.0/symbole.js` (keine Emoji); die Prüfung achtet darauf. Handy und PC auch mit 150 % Browserschrift prüfen. Oberfläche: Karte vor Werkzeugen, eine Hauptaktion je Ansicht, Neues zuerst ins ⋯, „einer rein, einer raus“, Platz-Check in jedem Vorschlag.

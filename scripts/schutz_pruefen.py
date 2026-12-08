@@ -12,6 +12,13 @@ from dienste_pruefen import INFO_FORMATE, BAUM, capabilities, pruefe, hole
 CSW = "https://gdk.gdi-de.org/gdi-de/srv/ger/csw"
 
 
+def liste(angeboten, alle):
+    """Angebotene Ebenen für den Bericht: alle, wenn die Ebene gesucht wird, sonst die ersten 40."""
+    if alle or len(angeboten) <= 40:
+        return ", ".join(angeboten)
+    return ", ".join(angeboten[:40]) + f" … ({len(angeboten) - 40} weitere)"
+
+
 def zeichen(r):
     return "✅" if r["ok"] and not r["meldung"] else ("🔁" if r["ok"] else "❌")
 
@@ -37,9 +44,9 @@ def pruefe_schutz(sd):
         c = dict(sd["dienste"][k["dienst"]], url=urls[k["dienst"]])
         cfg = {"url": c["url"], "version": c.get("version", "1.3.0"), "layers": k["layers"], "suche": k.get("suche")}
         r = pruefe(cfg, c.get("test") or [51.16, 10.45])
-        angeboten = r.pop("angeboten", "")
         erg["kategorien"][k["id"]] = r
         z = zeichen(r)
+        angeboten = liste(r.pop("angeboten", []), True)
         if z != "✅":
             probleme += 1
         if c["url"] != sd["dienste"][k["dienst"]]["url"] and r["ok"]:
@@ -50,7 +57,7 @@ def pruefe_schutz(sd):
     for d, c in sd["dienste"].items():   # weitere Dienste nur auflisten (z. B. getrennte Ebenen je Szenario gesucht)
         for u in c.get("kandidaten", []):
             try:
-                namen = ", ".join(f"{n} ({t})" for n, t in list(capabilities(dict(c, url=u))[0].items())[:40])
+                namen = ", ".join(f"{n} ({t})" for n, t in capabilities(dict(c, url=u))[0].items())
             except Exception as e:
                 namen = f"nicht lesbar ({e})"
             zeilen.append(f"| Kandidat ({d.upper()}) | `{u}` | 🔎 | Angeboten: {namen} |")
@@ -107,9 +114,9 @@ def pruefe_schutz_laender(sl, laender):
     for art, cfg in sl.get("bund", {}).items():   # bundesweiter Ersatz für Länder ohne eigenen Dienst
         a = sl["arten"][art]
         r = pruefe(dict(cfg, suche=cfg.get("suche") or a["suche"], waehle=zonen_ebenen if a.get("zonen") else None, mit_info=True), [51.16, 10.45])
-        angeboten = r.pop("angeboten", "")
         erg["_bund"][art] = r
         z = zeichen(r)
+        angeboten = liste(r.pop("angeboten", []), z != "✅")
         probleme += z != "✅"
         zeilen.append(f"| Bund (BfG) | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}<br>Angeboten: {angeboten or '–'} |")
         print(f"bund {art}: {z} {r['layers']} {r['meldung']}", flush=True)
@@ -128,13 +135,13 @@ def pruefe_schutz_laender(sl, laender):
             c = dict(cfg, suche=a["suche"], waehle=zonen_ebenen if a.get("zonen") else None, mit_info=True,
                      fremde=[v.get("name", kk) for kk, v in laender.items() if kk != k])
             r = pruefe(c, land.get("test") or [51.16, 10.45])
-            angeboten = r.pop("angeboten", "")
             erg.setdefault(k, {})[art] = r
             z = zeichen(r)
+            angeboten = liste(r.pop("angeboten", []), z != "✅" or cfg.get("nur_bericht"))
             if z != "✅":
                 probleme += 1
             zeilen.append(f"| {land.get('name', k)} | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}"
-                          + (f"<br>Angeboten: {angeboten}" if angeboten and not r["meldung"].startswith("Keine Ebene") else "") + " |")
+                          + (f"<br>Angeboten: {angeboten}" if angeboten else "") + " |")
             print(f"{k} {art}: {z} {r['layers']} {r['meldung']}", flush=True)
     print("\n".join(offen), flush=True)
     return erg, zeilen, probleme, offen

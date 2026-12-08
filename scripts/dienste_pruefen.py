@@ -19,7 +19,7 @@ Ausgabe auf stdout am Ende: PROBLEME=<Anzahl>
 """
 import json, math, re, sys, time, datetime, urllib.request, urllib.parse
 import xml.etree.ElementTree as ET
-from ebenen_wahl import per_suchwort, ersatz, aehnlich
+from ebenen_wahl import per_suchwort, per_titel, ersatz, aehnlich
 
 UA = "plan-einpassen-dienstpruefung/1.0 (GitHub Action)"
 TIMEOUT = 40
@@ -144,7 +144,7 @@ def pruefe(cfg, ll):
     try:
         vorhanden, hat3857, info = capabilities(cfg)
         passt = lambda n: any(w.lower() in (n + " " + vorhanden[n]).lower() for w in cfg.get("suche") or [])
-        erg["angeboten"] = ", ".join(f"{n} ({vorhanden[n]})" for n in sorted(vorhanden, key=lambda n: not passt(n))[:40])   # nur Bericht, passende zuerst
+        erg["angeboten"] = [f"{n} ({vorhanden[n]})" for n in sorted(vorhanden, key=lambda n: not passt(n))]   # nur Bericht, passende zuerst
         if cfg.get("mit_info"):
             erg["info"] = next((f for f in INFO_FORMATE if f in info), None)
     except Exception as e:
@@ -152,11 +152,16 @@ def pruefe(cfg, ll):
         hinweise.append(f"GetCapabilities fehlerhaft ({e})")
     neu, fehlt, ersetzt = [], [], []
     namen = [n.strip() for n in cfg["layers"].split(",") if n.strip()]
+    if cfg.get("titel") and vorhanden:   # Ebenen über den gleichbleibenden Titel, sonst die eingetragenen Namen
+        gefunden, fehlt_t = per_titel(cfg["titel"], vorhanden)
+        if fehlt_t:
+            hinweise.append("Titel nicht gefunden: " + ", ".join(fehlt_t))
+        else:
+            namen = gefunden
     if not namen:   # Ebene nicht eingetragen: über die Suchwörter finden
         e = ((cfg.get("waehle") and cfg["waehle"](vorhanden)) or per_suchwort(cfg.get("suche"), vorhanden, cfg.get("fremde"))) if vorhanden else None
         if not e:
-            erg["meldung"] = ("Keine Ebene zu „" + "“, „".join(cfg.get("suche") or []) + "“. Angeboten werden: " +
-                              (", ".join(f"{n} ({t})" for n, t in sorted(vorhanden.items())[:40]) if vorhanden else "–"))
+            erg["meldung"] = "Keine Ebene zu „" + "“, „".join(cfg.get("suche") or []) + "“" + ("" if vorhanden else ", Dienst nennt keine Ebenen")
             return erg
         neu.extend(e.split(","))
     for name in namen:
@@ -218,6 +223,7 @@ def main():
             if not cfg:
                 continue
             r = pruefe(cfg, c.get("test") or [51.16, 10.45])
+            r.pop("angeboten", None)   # nur für den Bericht der Schutzgebiete, nicht in status.json
             ergebnis[k][art] = r
             zeichen = "✅" if r["ok"] and not r["meldung"] else ("🔁" if r["ok"] else "❌")
             if zeichen != "✅":
