@@ -172,5 +172,5 @@ async function exportKmzWarp(base){
 <LatLonBox><north>${f(N)}</north><south>${f(S)}</south><east>${f(E)}</east><west>${f(Wl)}</west><rotation>0</rotation></LatLonBox></GroundOverlay></kml>`;
     download(zipStore([{name:"doc.kml",data:new TextEncoder().encode(kml)},{name:"files/plan.png",data:png}]),base+".kmz");
     status(`Gespeichert: ${base}.kmz (entzerrt, ${Wd} × ${Ht} Pixel)`,"ok",8000);
-  }catch(e){ console.error(e); status("KMZ konnte nicht erstellt werden.","err",8000); }
+  }catch(e){ console.error(e); status("KMZ erstellen nicht möglich. GeoTIFF speichern oder noch einmal versuchen.","err",8000); }
 }

@@ -75,7 +75,7 @@ async function exportTiff(){
     const buf=writeGeoTiff(R.Wd,R.Ht,strips,rps,canZip,R.E,R.N,R.res,R.epsg);
     download(new Blob([buf],{type:"image/tiff"}),base+".tif");
     status(`Gespeichert: ${base}.tif (${R.Wd} × ${R.Ht} Pixel, ${R.res.toFixed(2)} m pro Pixel, ${(buf.byteLength/1048576).toFixed(1)} MB).`,"ok",10000);
-  }catch(e){ console.error(e); status("Speichern fehlgeschlagen. Ecken prüfen und erneut versuchen.","err",8000); }
+  }catch(e){ console.error(e); status("Speichern nicht möglich. Ecken prüfen und noch einmal versuchen.","err",8000); }
 }
 $("exportBtn").onclick=exportTiff;
 

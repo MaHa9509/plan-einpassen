@@ -20,7 +20,7 @@ async function modusWechseln(id, {adresse=true}={}){
   if(m.dateien&&!m.geladen){
     status(`Lade ${m.titel} …`,"info");
     try{ for(const d of m.dateien) await skriptLaden(d+"?v="+VERSION); }
-    catch(e){ status(`${m.titel} konnte nicht geladen werden. Bitte Seite neu laden.`,"err",8000);
+    catch(e){ status(`${m.titel} laden nicht möglich. Seite neu laden.`,"err",8000);
       if(!modusAktiv) modusWechseln(Object.keys(MODI)[0],{adresse:false}); return; }
     MODI[id].geladen=true; status("");
   }

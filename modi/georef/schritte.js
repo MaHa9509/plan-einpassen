@@ -43,14 +43,14 @@ function updateMobBar(){
   $("mbEye").lastChild.textContent=planVisible?"Plan aus":"Plan an"; $("mbEye").firstChild.innerHTML=sym(planVisible?"eye-off":"eye");
   $("eyeBtn").innerHTML=planVisible?sym("eye-off")+" Plan aus":sym("eye")+" Plan an"; $("eyeBtn").className=planVisible?"sec":"on";
 }
-$("eyeBtn").onclick=e=>{ e.currentTarget.blur(); if(!src) return status("Bitte zuerst einen Plan laden.","warn",3000); planVisible=!planVisible; redraw(); };
+$("eyeBtn").onclick=e=>{ e.currentTarget.blur(); if(!src) return status("Zuerst einen Plan laden.","warn",3000); planVisible=!planVisible; redraw(); };
 document.querySelectorAll("#mobbar button").forEach(b=>b.onclick=()=>{
   const a=b.dataset.a;
   if(SHEETS[a]) return openSheet(a);
   closeSheet();
   if(a==="plan") $("fileMob").click();
   else if(a==="punkte") $("gcpBtn").click();
-  else if(a==="eye"){ if(!src) return status("Bitte zuerst einen Plan laden.","warn",3000); planVisible=!planVisible; redraw(); }
+  else if(a==="eye"){ if(!src) return status("Zuerst einen Plan laden.","warn",3000); planVisible=!planVisible; redraw(); }
   else if(a==="pin") $("pinBtn").click();
   else if(a==="undo") undo();
   updateMobBar();

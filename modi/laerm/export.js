@@ -64,23 +64,23 @@ async function lmBlattPng(){
   const vorher=lmBlattAn(); if(!vorher) lmBlattUmschalten(true);
   try{
     await kachelnFertig(); const {cv,fehlen}=await lmBlattBild();
-    if(fehlen) status("Ein Teil der Karte ließ sich nicht ins Bild übernehmen. Bitte kurz warten und noch einmal versuchen.","err",7000);
+    if(fehlen) status("Ein Teil der Karte ließ sich nicht ins Bild übernehmen. Kurz warten und noch einmal versuchen.","err",7000);
     return await new Promise((ok,fehler)=>cv.toBlob(b=>b?ok(b):fehler(new Error("leer")),"image/png"));
   }finally{ if(!vorher) lmBlattUmschalten(false); }
 }
 const lmDatum=()=>new Date().toLocaleDateString("de-DE").replace(/\./g,"-");
 $("lmPng").onclick=async()=>{
   try{ download(await lmBlattPng(),"Lageplan_"+lmDateiname()+"_"+lmDatum()+".png"); }
-  catch(e){ console.error(e); status("Bild konnte nicht erstellt werden.","err",6000); }
+  catch(e){ console.error(e); status("Bild erstellen nicht möglich. Kurz warten und noch einmal versuchen.","err",6000); }
 };
 $("lmBildKopie").onclick=async()=>{
   try{ await navigator.clipboard.write([new ClipboardItem({"image/png":lmBlattPng()})]); status("Bild kopiert, z. B. in Word einfügen.","ok",4000); }
-  catch(e){ console.error(e); status("Kopieren geht in diesem Browser nicht. Bitte „Bild speichern“ nutzen.","err",6000); }
+  catch(e){ console.error(e); status("Kopieren in diesem Browser nicht möglich. „Bild speichern“ nutzen.","err",6000); }
 };
 /* Drucken: das fertige Bild drucken, dann sieht der Ausdruck aus wie das PNG (css/laerm.css, @media print) */
 $("lmDruck").onclick=async()=>{
   try{ await bildDrucken(await lmBlattPng(),"lmDruckBild"); }
-  catch(e){ console.error(e); status("Drucken nicht möglich.","err",6000); }
+  catch(e){ console.error(e); status("Drucken nicht möglich. „Bild speichern“ nutzen und das Bild drucken.","err",6000); }
 };
 $("lmTabKopie").onclick=async()=>{
   const z=[["IO","Maschine","Messort","s_M [m]","s_I [m]","dL [dB]","L_M [dB(A)]","L_I [dB(A)]","IRW [dB(A)]","Überschreitung [dB]"].join("\t")];
@@ -89,5 +89,5 @@ $("lmTabKopie").onclick=async()=>{
     z.push([x.i.name,x.parts.length>1?"Summe (energetisch)":"Ergebnis","","","","","",lmFmt(x.sum),x.irw??"",lmFmt(x.ue)].join("\t"));
   });
   try{ await navigator.clipboard.writeText(z.join("\n")); status("Tabelle kopiert, z. B. in Excel einfügen.","ok",4000); }
-  catch(e){ status("Kopieren nicht erlaubt.","err",4000); }
+  catch(e){ status("Kopieren nicht möglich, der Browser erlaubt es nicht. Text markieren und mit Strg+C kopieren.","err",4000); }
 };

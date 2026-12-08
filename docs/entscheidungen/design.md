@@ -3,7 +3,7 @@
 Ergänzt `gestaltung.md` (Aufbau der Bedienung) um das Aussehen. Wird gemeinsam Thema für Thema erarbeitet:
 Ist-Stand mit Screenshot, Vorschlag mit Empfehlung, Entscheidung im Auswahlfenster. Danach wird die CSS angeglichen (eigener PR).
 
-Stand: Farben, Schrift, Abstände und Ecken beschlossen (2026-12-08); Symbole und Texte offen.
+Stand: alle fünf Themen beschlossen (2026-12-08): Farben, Schrift, Abstände und Ecken, Symbole, Texte. Neue Themen kommen auf dieselbe Weise dazu.
 
 ## 1. Farben (beschlossen 2026-12-08, Version 2026-12-09 k)
 Jede Farbe hat genau eine Bedeutung. Alle Werte stehen nur in `css/farben.css` als CSS-Variablen; CSS nutzt `var(--…)`,
@@ -115,7 +115,15 @@ Einfarbige Linien-Symbole aus **Lucide** (Lizenz ISC) statt Emoji. Emoji sehen a
 
 `scripts/pruefen.py` meldet Emoji in der Oberfläche und Symbolnamen, die im Auszug fehlen.
 
-## 5. Sprache der Texte
-Ist-Stand: Deutsch, kurze Knopfnamen, Hinweise in ganzen Sätzen, Rechtsgrundlagen mit Paragraf.
+## 5. Sprache der Texte (beschlossen 2026-12-08, Version 2026-12-09 q)
+- **Neutral im Infinitiv**, ohne Anrede und ohne „Bitte“: „Zuerst einen Plan laden.“, „Weiter hineinzoomen.“ Kurz und sachlich, passt auch auf Ausdrucke.
+- **Knöpfe:**
+  - Handy-Leiste: ein kurzes Wort („Ort“, „Punkte“, „Sichern“). „Sichern“ ist dort die Kurzform von „Speichern“, weil „Speichern“ in der Leiste mit 8 Knöpfen abgeschnitten würde.
+  - Seitenfeld und Werkzeugleiste: Objekt + Verb, beim Speichern mit Format („Bild speichern (PNG)“, „GeoTIFF für QGIS speichern“).
+  - Auswahlknöpfe nennen, was gewählt wird („Baumaschine (A)“, „Ganzer Plan“).
+- **Meldungen:** zuerst, was ist, dann, was zu tun ist.
+  - Fehler: „… nicht möglich.“ plus Ausweg, z. B. „Kopieren nicht möglich. Text markieren und mit Strg+C kopieren.“
+  - Erfolg kurz im Perfekt-Partizip: „Bild kopiert.“
+- **Abkürzungen:** Fachkürzel (WSG, ÜSG, HQ100, FFH, Bahn-km) ohne Erklärung; Kategorienamen ausgeschrieben, Rechtsgrundlagen mit Paragraf. „z. B.“, „d. h.“, „u. a.“ mit Leerzeichen.
 
-Offene Fragen: Verb oder Nomen auf Knöpfen („Speichern“ / „Bild speichern (PNG)“)? Du oder neutral in Hinweisen? Schreibweise von Abkürzungen (UBÜ, WSG, HQ100)?
+`scripts/pruefen.py` meldet in der Oberfläche (index.html und Zeichenketten in JS) „z.B.“ ohne Leerzeichen, Anrede (du, Sie, Ihr) und „Bitte“.

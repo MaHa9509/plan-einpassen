@@ -33,5 +33,5 @@ function lmProjektOeffnen(j){
 }
 async function lmDateiLaden(f){
   try{ lmProjektOeffnen(JSON.parse(await f.text())); }
-  catch(e){ console.error(e); status("Datei konnte nicht gelesen werden. Erwartet wird eine gespeicherte Lageplan-Datei (.json).","err",7000); }
+  catch(e){ console.error(e); status("Datei lesen nicht möglich. Erwartet wird eine gespeicherte Lageplan-Datei (.json).","err",7000); }
 }

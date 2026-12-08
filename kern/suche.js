@@ -29,7 +29,7 @@ async function search(){
     const j=await r.json();
     if(!j.length){ status("Nichts gefunden. Anders schreiben oder in der Karte zoomen.","warn",6000); return; }
     map.setView([+j[0].lat,+j[0].lon],17); applyAddress(j[0].address); status(""); if(isMob()) closeSheet(); else openStep(src?2:1);
-  }catch(e){ status("Suche nicht erreichbar. Bitte in der Karte zoomen.","err",6000); }
+  }catch(e){ status("Suche nicht erreichbar. Ort in der Karte anfahren.","err",6000); }
 }
 $("searchBtn").onclick=search;
 $("q").addEventListener("keydown",e=>{ if(e.key==="Enter") search(); });

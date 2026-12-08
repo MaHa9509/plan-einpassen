@@ -12,7 +12,7 @@ function setGcpMode(on){
   else { status(""); hideLoupe(); }
   redraw();
 }
-$("gcpBtn").onclick=()=>{ if(!src){ status("Bitte zuerst einen Plan laden.","warn",4000); return; } setGcpMode(!gcpMode); };
+$("gcpBtn").onclick=()=>{ if(!src){ status("Zuerst einen Plan laden.","warn",4000); return; } setGcpMode(!gcpMode); };
 $("gcpClear").onclick=()=>{ pushHist(); gcps=[]; pending=null; renderGcpList(); redraw(); };
 
 map.on("mousemove",e=>{ if(gcpMode) showLoupe(e.latlng,{x:e.originalEvent.clientX,y:e.originalEvent.clientY}); });
@@ -21,14 +21,14 @@ map.on("click",e=>{
   if(!gcpMode||!src) return;
   if(!pending){
     const ip=planInv()(W(e.latlng));
-    if(!(ip[0]>=0&&ip[1]>=0&&ip[0]<=src.w&&ip[1]<=src.h)){ status("Dieser Punkt liegt nicht auf dem Plan. Bitte zuerst auf den Plan klicken.","warn",5000); return; }
+    if(!(ip[0]>=0&&ip[1]>=0&&ip[0]<=src.w&&ip[1]<=src.h)){ status("Dieser Punkt liegt nicht auf dem Plan. Zuerst auf den Plan klicken.","warn",5000); return; }
     pending={img:ip,ll:e.latlng};
     status("Jetzt auf dieselbe Stelle im Luftbild klicken. Tipp: Leertaste blendet den Plan aus.","info");
     redraw();
   } else {
     pushHist();
     gcps.push({img:pending.img,ll:[e.latlng.lat,e.latlng.lng]}); pending=null;
-    if(!fitGcps()){ gcps.pop(); hist.pop(); status("Dieser Punkt passt nicht zu den anderen und wurde verworfen. Bitte genauer setzen.","warn",7000); redraw(); return; }
+    if(!fitGcps()){ gcps.pop(); hist.pop(); status("Dieser Punkt passt nicht zu den anderen und wurde verworfen. Genauer setzen.","warn",7000); redraw(); return; }
     renderGcpList(); redraw();
     status(gcps.length<2?"Gut. Noch mindestens einen weiteren Punkt setzen, am besten weit entfernt.":"Plan neu eingerechnet. Weitere Punkte verbessern das Ergebnis.","ok",6000);
   }

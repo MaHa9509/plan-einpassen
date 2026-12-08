@@ -99,7 +99,7 @@ async function loadFile(f){ AS.off=false;
       canvas.getContext("2d").drawImage(bmp,0,0,canvas.width,canvas.height);
       const m=f.name.match(/(\d{2,4})\s*dpi/i); if(m) dpi=+m[1]*sc;
     }
-    status("Bitte Kartenausschnitt wählen …","info");
+    status("Kartenausschnitt wählen …","info");
     const res=await cropDialog(canvas,pdf,renderPage);
     const finalDpi=typeof dpi==="function"?dpi():dpi;
     src={canvas:res.canvas,base:res.canvas,w:res.canvas.width,h:res.canvas.height,name:f.name.replace(/\.[^.]+$/,""),dpi:finalDpi};
@@ -113,7 +113,7 @@ async function loadFile(f){ AS.off=false;
     buildHandles(); redraw(); openStep(2);
     if(map.getZoom()>=12) reverseGeocode(map.getCenter());
     status(map.getZoom()<14?"Plan geladen. Tipp: Erst nah an den Ort zoomen, dann den Plan neu laden.":"Plan geladen. Jetzt einpassen.","ok",7000);
-  }catch(e){ console.error(e); status("Datei konnte nicht gelesen werden. Bitte als JPG, PNG oder PDF speichern.","err",8000); }
+  }catch(e){ console.error(e); status("Datei lesen nicht möglich. Als JPG, PNG oder PDF speichern und neu laden.","err",8000); }
 }
 $("file").onchange=e=>{ const f=e.target.files[0]; if(f) loadFile(f); e.target.value=""; };
 $("fileMob").onchange=$("file").onchange;

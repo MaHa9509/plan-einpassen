@@ -25,4 +25,4 @@ $("testBtn").onclick=async e=>{ if(e) e.preventDefault();
   testText="Test Kartendienste "+new Date().toLocaleString("de-DE")+"\n"+keys.map(k=>`${LAENDER[k].name}: Luftbild ${out[k].d?"OK":"FEHLER"}`+(LAENDER[k].alkis?`, Flurstücke ${out[k].a?"OK":"FEHLER"}`:"")).join("\n");
 };
 $("testClose").onclick=()=>$("testModal").style.display="none";
-$("testCopy").onclick=async()=>{ try{ await navigator.clipboard.writeText(testText||"Test läuft noch"); status("Ergebnis kopiert.","ok",3000); }catch(e){ status("Kopieren nicht möglich.","err",3000); } };
+$("testCopy").onclick=async()=>{ try{ await navigator.clipboard.writeText(testText||"Test läuft noch"); status("Ergebnis kopiert.","ok",3000); }catch(e){ status("Kopieren nicht möglich. Text markieren und mit Strg+C kopieren.","err",3000); } };

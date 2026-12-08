@@ -94,7 +94,7 @@ function giElek(t){
 async function giClick(ll){
   if(map.getZoom()<13){ status("Gleis-Info: zum Abfragen weiter hineinzoomen (ab Zoomstufe 13).","info",4000); return; }
   status("Gleis-Info wird geladen …","info");
-  let res; try{ res=await giWays(ll); }catch(e){ status("Gleis-Info: "+(e.message||e)+". Bitte gleich noch einmal klicken.","err",8000); return; }
+  let res; try{ res=await giWays(ll); }catch(e){ status("Gleis-Info: "+(e.message||e)+". Gleich noch einmal klicken.","err",8000); return; }
   const n=giNearest(res.ways,ll), maxPx=TOUCH?32:22;
   if(!n||n.d>maxPx){ status("Kein Gleis in der Nähe. Direkt auf ein Gleis klicken oder weiter hineinzoomen.","info",4000); return; }
   status("");
@@ -129,7 +129,7 @@ async function giClick(ll){
     <div class="gif">Quelle: OpenStreetMap (${esc(res.src)}), <a href="https://www.openstreetmap.org/way/${n.w.id}" target="_blank" rel="noopener">Weg ${n.w.id}</a>.
     Keine amtliche DB-Angabe; Bahn-km aus Kilometersteinen berechnet.</div>`;
   GI.popup=L.popup({maxWidth:isMob()?270:340,className:"gipop",autoPanPaddingTopLeft:L.point(isMob()?56:20,isMob()?70:20),autoPanPaddingBottomRight:L.point(20,20)}).setLatLng(ll).setContent(html).openOn(map);
-  const cb=document.getElementById("giCopy"); if(cb) cb.onclick=async()=>{ try{ await navigator.clipboard.writeText(GI.text); status("Angaben kopiert.","ok",3000); }catch(e){ status("Kopieren nicht möglich.","err",3000); } };
+  const cb=document.getElementById("giCopy"); if(cb) cb.onclick=async()=>{ try{ await navigator.clipboard.writeText(GI.text); status("Angaben kopiert.","ok",3000); }catch(e){ status("Kopieren nicht möglich. Text markieren und mit Strg+C kopieren.","err",3000); } };
   return true;
 }
 map.on("popupclose",e=>{ if(e.popup===GI.popup&&GI.sel){ map.removeLayer(GI.sel); GI.sel=null; } });

@@ -90,7 +90,7 @@ function makeAmtlich(watch){
     l.on("tileerror",()=>{ err++;
       if(err===6&&ok===0&&map.hasLayer(l)){
         setBase("esri",false);
-        status(`Das amtliche Luftbild ${c.name} lädt gerade nicht. Ich habe auf das Esri-Luftbild umgeschaltet.`,"warn",9000);
+        status(`Das amtliche Luftbild ${c.name} lädt gerade nicht. Auf das Esri-Luftbild umgeschaltet.`,"warn",9000);
       }});
   }
   return l;
