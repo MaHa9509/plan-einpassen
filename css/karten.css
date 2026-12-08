@@ -1,7 +1,7 @@
 /* Karten: Seitenfeld und Handy-Leiste (wird mit dem Modus geladen) */
 #kaSeite{display:none}
 body.modus-karten #kaSeite{display:block}
-#kaSeite h2{font-size:var(--schrift-schrift);margin:4px 0 6px;color:var(--aktion)}
+#kaSeite h2{font-size:var(--schrift);margin:4px 0 8px;color:var(--aktion)}
 #kaLeiste{display:none}
 @media (max-width:820px){
   body.modus-karten #kaLeiste{display:flex}
@@ -9,21 +9,21 @@ body.modus-karten #kaSeite{display:block}
 }
 @media (max-width:820px){ body.modus-karten #layerBtn{display:none} }   /* am Handy öffnet „🗂 Karte“ in der unteren Leiste das Feld */
 /* Schutzgebiete */
-#schutzAbschnitt{margin-top:10px}
-#schutzAbschnitt .chk{display:flex;align-items:flex-start;gap:6px;margin:5px 0}
+#schutzAbschnitt{margin-top:12px}
+#schutzAbschnitt .chk{display:flex;align-items:flex-start;gap:8px;margin:4px 0}
 .schutzLeg{width:24px;height:16px;object-fit:cover;object-position:left top;flex:none;margin-top:1px;border:1px solid var(--linie)}
-.schutzTreffer{margin:4px 0 6px;line-height:1.35}
+.schutzTreffer{margin:4px 0 8px;line-height:1.35}
 @media (max-width:820px){
   #kaSeite .lsek{display:none}
   #kaSeite .lsek.show{display:block}
   #schutzAbschnitt{margin-top:0}
 }
 #schutzAbschnitt details{border-top:1px solid var(--linie);padding:4px 0}
-#schutzAbschnitt summary{cursor:pointer;font-weight:600;padding:6px 0;color:var(--aktion)}
-.schutzZahl{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--aktion);color:var(--weiss);font-size:var(--schrift-klein);text-align:center;font-weight:600}
+#schutzAbschnitt summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--aktion)}
+.schutzZahl{display:inline-block;min-width:18px;padding:0 4px;border-radius:var(--ecke-rund);background:var(--aktion);color:var(--weiss);font-size:var(--schrift-klein);text-align:center;font-weight:600}
 span.schutzLeg{display:inline-block;box-sizing:border-box;background:repeating-linear-gradient(45deg,var(--info-hell) 0 4px,var(--weiss) 4px 8px)}
-#kaSeite section[data-k=sichern]{margin-top:10px}
-#kaTitel{width:100%;box-sizing:border-box;margin-bottom:6px}
+#kaSeite section[data-k=sichern]{margin-top:12px}
+#kaTitel{width:100%;box-sizing:border-box;margin-bottom:8px}
 /* Drucken: nur das fertige Bild des Ausschnitts (modi/karten/ausschnitt.js) */
 #kaDruckBild{display:none}
 @media print{

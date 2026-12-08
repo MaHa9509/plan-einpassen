@@ -3,7 +3,7 @@
 Ergänzt `gestaltung.md` (Aufbau der Bedienung) um das Aussehen. Wird gemeinsam Thema für Thema erarbeitet:
 Ist-Stand mit Screenshot, Vorschlag mit Empfehlung, Entscheidung im Auswahlfenster. Danach wird die CSS angeglichen (eigener PR).
 
-Stand: Farben und Schrift beschlossen (2026-12-08); Abstände, Symbole und Texte offen.
+Stand: Farben, Schrift, Abstände und Ecken beschlossen (2026-12-08); Symbole und Texte offen.
 
 ## 1. Farben (beschlossen 2026-12-08, Version 2026-12-09 k)
 Jede Farbe hat genau eine Bedeutung. Alle Werte stehen nur in `css/farben.css` als CSS-Variablen; CSS nutzt `var(--…)`,
@@ -59,10 +59,32 @@ Regeln:
   - Lange Namen kürzen mit „…“ (Modus-Reiter, Modus-Knopf).
   - Die Werkzeugleiste am PC bricht um.
 
-## 3. Abstände und Ecken
-Ist-Stand: Ecken 3, 6, 8, 9, 10, 12, 22 px gemischt.
+## 3. Abstände und Ecken (beschlossen 2026-12-08, Version 2026-12-09 n)
+Vorher gab es 8 Eckenmaße und 16 Abstandswerte (1–20 px).
 
-Offene Fragen: zwei Eckenmaße (klein für Knöpfe, groß für Fenster)? Feste Abstandsstufen?
+| Variable (`css/masse.css`) | Maß | Wofür |
+|---|---|---|
+| `--ecke-klein` | 3 px | Kartenbeschriftung (Bahn-km), Tasten |
+| `--ecke` | 6 px | Knöpfe, Eingaben, Kacheln, Schritte |
+| `--ecke-gross` | 12 px | Fenster, Meldungen, Handy-Blatt |
+| `--ecke-rund` | 999 px | Pillen (Modus-Knopf, Zahl an der Gruppe); Punkte und Kreise mit `50%` |
+
+**Abstände auf dem 4-px-Raster:**
+
+| Abstand | Wofür |
+|---|---|
+| 4 px | eng, z. B. zwischen Symbol und Text |
+| 8 px | zwischen Knöpfen und Feldern |
+| 12 px | Innenabstand von Knöpfen und Fenstern |
+| 16 px | Rand des Seitenfelds, zwischen Abschnitten |
+| 24 px | große Trennung |
+
+Ausnahmen:
+- Bis 3 px für Feinarbeit an Kartenbeschriftungen und Linien.
+- Größere Vielfache von 4 nur für Platzhalter, z. B. den Platz für die Handy-Leiste.
+- Abstände stehen als Zahl in px (keine Variablen), Ecken nur als Variable.
+
+`scripts/pruefen.py` (Teil `scripts/pruefen_design.py`) prüft beides und meldet außerdem jede Variable `var(--…)` oder `farbe("…")`, die nirgends definiert ist.
 
 ## 4. Symbole
 Ist-Stand: Emoji in Reitern, Knöpfen und unterer Leiste (📐 🔊 🗺 🗂 💾 🌿 📄), Aussehen je Gerät verschieden.

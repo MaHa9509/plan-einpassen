@@ -8,16 +8,17 @@
 <!-- Aufbau: kern/ = für alle Modi, modi/<name>/ = je Modus, lib/ = Rechenteil, vendor/ = fremde Bibliotheken.
      ?v= in allen eigenen Adressen = Version im Kopf (gegen veraltete Dateien im Browser-Zwischenspeicher); die Prüfung achtet darauf. -->
 <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
-<link rel="stylesheet" href="css/farben.css?v=2026-12-09m">
-<link rel="stylesheet" href="css/schrift.css?v=2026-12-09m">
-<link rel="stylesheet" href="css/basis.css?v=2026-12-09m">
-<link rel="stylesheet" href="css/handy.css?v=2026-12-09m">
+<link rel="stylesheet" href="css/farben.css?v=2026-12-09n">
+<link rel="stylesheet" href="css/schrift.css?v=2026-12-09n">
+<link rel="stylesheet" href="css/masse.css?v=2026-12-09n">
+<link rel="stylesheet" href="css/basis.css?v=2026-12-09n">
+<link rel="stylesheet" href="css/handy.css?v=2026-12-09n">
 </head>
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:var(--schrift-klein);color:var(--text-hinweis);font-weight:400">Version 2026-12-09 m</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>UBÜ Maps <span style="font-size:var(--schrift-klein);color:var(--text-hinweis);font-weight:400">Version 2026-12-09 m</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:var(--schrift-klein);color:var(--text-hinweis);font-weight:400">Version 2026-12-09 n</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>UBÜ Maps <span style="font-size:var(--schrift-klein);color:var(--text-hinweis);font-weight:400">Version 2026-12-09 n</span></h1>
 
     <div id="toolbar" class="deskonly">
       <button id="undoBtn" class="sec" title="Rückgängig (Strg+Z)">↶ Zurück</button>
@@ -75,7 +76,7 @@
         <input type="number" id="scale" min="1" placeholder="z. B. 1000">
         <input type="number" id="dpi" min="1" placeholder="DPI">
       </div>
-      <button id="scaleBtn" class="sec" style="margin-top:6px">Größe nach Maßstab setzen</button>
+      <button id="scaleBtn" class="sec" style="margin-top:8px">Größe nach Maßstab setzen</button>
       <div class="hint">Maßstab steht meist auf dem Plan. DPI bei PDFs wird automatisch eingetragen, bei Bildern oft im Dateinamen (z. B. „126dpi“).</div>
       </details>
     </div>
@@ -96,7 +97,7 @@
       </select>
       <div class="hint" id="methodHint"></div>
       <div id="gcpList"></div>
-      <button id="gcpClear" class="sec" style="margin-top:6px;display:none">Alle Passpunkte löschen</button>
+      <button id="gcpClear" class="sec" style="margin-top:8px;display:none">Alle Passpunkte löschen</button>
     </div>
 
     <div class="step" style="border-bottom:none">
@@ -111,9 +112,9 @@
         <button id="saveCropBtn" class="sec" disabled>Bereich wählen</button>
         <button id="saveCropReset" class="sec fix" style="display:none">Ganzer Plan</button>
       </div>
-      <button id="exportBtn" style="margin-top:10px" disabled>GeoTIFF für QGIS speichern</button>
-      <button id="kmzBtn" class="sec" style="margin-top:6px" disabled>KMZ für Google Earth speichern</button>
-      <button id="projBtn" class="sec" style="margin-top:6px" disabled>Projekt speichern (zum Weiterarbeiten)</button>
+      <button id="exportBtn" style="margin-top:12px" disabled>GeoTIFF für QGIS speichern</button>
+      <button id="kmzBtn" class="sec" style="margin-top:8px" disabled>KMZ für Google Earth speichern</button>
+      <button id="projBtn" class="sec" style="margin-top:8px" disabled>Projekt speichern (zum Weiterarbeiten)</button>
       <div class="hint">Dateiname: <b id="fnPreview">jjmmtt_ort</b> (Ort unter <a href="#" id="toOrt">Ort finden</a> ändern). Das GeoTIFF in QGIS einfach ins Kartenfenster ziehen.</div>
       <div class="hint">Der Stand wird automatisch im Browser zwischengespeichert. <a href="#" id="asClear">Zwischenspeicher löschen</a></div>
     </div>
@@ -129,7 +130,7 @@
       <div class="lpSec">Über jeder Grundkarte einblenden</div>
       <label class="chk" id="roadRow"><input type="checkbox" id="roadChk"><span>Straßen und Ortsnamen<br><span class="hint">Esri, bundesweit, auch über dem Luftbild</span></span></label>
       <label class="chk" id="railRow"><input type="checkbox" id="railChk"><span>Bahnstrecken (OpenRailwayMap)</span></label>
-      <select id="railStyle" style="display:none;margin:4px 0 0 22px;width:calc(100% - 22px)">
+      <select id="railStyle" style="display:none;margin:4px 0 0 24px;width:calc(100% - 22px)">
         <option value="standard">Strecken, Streckennummern, Kilometrierung</option>
         <option value="signals">Signale und Zugbeeinflussung</option>
         <option value="maxspeed">Höchstgeschwindigkeit</option>
@@ -138,7 +139,7 @@
       <label class="chk" id="kmRow"><input type="checkbox" id="kmChk"><span>Bahnkilometer (Kilometersteine)<br><span class="hint" id="kmInfo">Ab Zoomstufe 13 sichtbar. Volle Kilometer gelb, ab Zoomstufe 16 auch die Hektometer.</span></span></label>
       <label class="chk" id="alkisRow"><input type="checkbox" id="alkisChk"><span>Flurstücke (ALKIS)</span></label>
       <div class="hint" id="alkisNone" style="display:none">Flurstücke gibt es für dieses Bundesland nicht, oder es ist noch kein Bundesland gewählt.</div>
-      <div class="hint" id="giHint" style="display:none;border-top:1px solid var(--linie);padding-top:6px">Tipp: Auf ein Gleis klicken zeigt Strecke, Bahn-km, Bahnseite, Elektrifizierung und mehr. Für die Bahnseite neben das Gleis auf die gewünschte Seite klicken.</div>
+      <div class="hint" id="giHint" style="display:none;border-top:1px solid var(--linie);padding-top:8px">Tipp: Auf ein Gleis klicken zeigt Strecke, Bahn-km, Bahnseite, Elektrifizierung und mehr. Für die Bahnseite neben das Gleis auf die gewünschte Seite klicken.</div>
     </div>
   </div>
 </div>
@@ -156,10 +157,10 @@
 </nav>
 <div id="dropHint">Datei hier loslassen</div>
 <div id="testModal" style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5000;display:none;align-items:center;justify-content:center">
-  <div style="background:var(--weiss);border-radius:10px;padding:16px 18px;max-height:88vh;overflow:auto;min-width:460px">
+  <div style="background:var(--weiss);border-radius:var(--ecke-gross);padding:16px 16px;max-height:88vh;overflow:auto;min-width:460px">
     <div style="font-weight:600;font-size:var(--schrift-titel)">Test der Kartendienste</div>
     <div class="hint">Je Land wird ein kleines Kartenbild in der Landeshauptstadt abgerufen.</div>
-    <table id="testTable" style="border-collapse:collapse;margin:10px 0;font-size:var(--schrift);width:100%"></table>
+    <table id="testTable" style="border-collapse:collapse;margin:12px 0;font-size:var(--schrift);width:100%"></table>
     <div class="row"><button id="testCopy" class="sec">Ergebnis kopieren</button><button id="testClose">Schließen</button></div>
   </div></div>
 <div id="cropModal"><div class="box">
@@ -175,29 +176,29 @@
 
 <script src="vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="vendor/proj4-2.9.0/proj4.js"></script>
-<script src="dienste/laender.js?v=2026-12-09m"></script>
-<script src="kern/grund.js?v=2026-12-09m"></script>
-<script src="kern/karte.js?v=2026-12-09m"></script>
-<script src="kern/laender.js?v=2026-12-09m"></script>
-<script src="kern/ebenen.js?v=2026-12-09m"></script>
-<script src="kern/kartenwahl.js?v=2026-12-09m"></script>
-<script src="kern/bahnkm.js?v=2026-12-09m"></script>
-<script src="kern/gleisinfo.js?v=2026-12-09m"></script>
-<script src="kern/dienstetest.js?v=2026-12-09m"></script>
-<script src="kern/suche.js?v=2026-12-09m"></script>
-<script src="kern/modi.js?v=2026-12-09m"></script>
-<script src="lib/mathe.js?v=2026-12-09m"></script>
-<script src="modi/georef/schritte.js?v=2026-12-09m"></script>
-<script src="modi/georef/plan.js?v=2026-12-09m"></script>
-<script src="modi/georef/passpunkte.js?v=2026-12-09m"></script>
-<script src="modi/georef/entzerrung.js?v=2026-12-09m"></script>
-<script src="modi/georef/fixpunkt.js?v=2026-12-09m"></script>
-<script src="modi/georef/laden.js?v=2026-12-09m"></script>
-<script src="modi/georef/projekt.js?v=2026-12-09m"></script>
-<script src="modi/georef/export.js?v=2026-12-09m"></script>
-<script src="modi/georef/modus.js?v=2026-12-09m"></script>
-<script src="modi/laerm/modus.js?v=2026-12-09m"></script>
-<script src="modi/karten/modus.js?v=2026-12-09m"></script>
-<script src="kern/start.js?v=2026-12-09m"></script>
+<script src="dienste/laender.js?v=2026-12-09n"></script>
+<script src="kern/grund.js?v=2026-12-09n"></script>
+<script src="kern/karte.js?v=2026-12-09n"></script>
+<script src="kern/laender.js?v=2026-12-09n"></script>
+<script src="kern/ebenen.js?v=2026-12-09n"></script>
+<script src="kern/kartenwahl.js?v=2026-12-09n"></script>
+<script src="kern/bahnkm.js?v=2026-12-09n"></script>
+<script src="kern/gleisinfo.js?v=2026-12-09n"></script>
+<script src="kern/dienstetest.js?v=2026-12-09n"></script>
+<script src="kern/suche.js?v=2026-12-09n"></script>
+<script src="kern/modi.js?v=2026-12-09n"></script>
+<script src="lib/mathe.js?v=2026-12-09n"></script>
+<script src="modi/georef/schritte.js?v=2026-12-09n"></script>
+<script src="modi/georef/plan.js?v=2026-12-09n"></script>
+<script src="modi/georef/passpunkte.js?v=2026-12-09n"></script>
+<script src="modi/georef/entzerrung.js?v=2026-12-09n"></script>
+<script src="modi/georef/fixpunkt.js?v=2026-12-09n"></script>
+<script src="modi/georef/laden.js?v=2026-12-09n"></script>
+<script src="modi/georef/projekt.js?v=2026-12-09n"></script>
+<script src="modi/georef/export.js?v=2026-12-09n"></script>
+<script src="modi/georef/modus.js?v=2026-12-09n"></script>
+<script src="modi/laerm/modus.js?v=2026-12-09n"></script>
+<script src="modi/karten/modus.js?v=2026-12-09n"></script>
+<script src="kern/start.js?v=2026-12-09n"></script>
 </body>
 </html>

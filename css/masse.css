@@ -1,0 +1,8 @@
+/* Maße von UBÜ Maps (docs/entscheidungen/design.md): Ecken als Variablen, Abstände auf dem 4-px-Raster (4, 8, 12, 16, 24).
+   Ecken nur hier; Abstände bis 3 px nur für Feinarbeit an Kartenbeschriftungen und Linien. scripts/pruefen.py achtet darauf. */
+:root{
+  --ecke-klein:3px;   /* Kartenbeschriftung (Bahn-km), Tasten */
+  --ecke:6px;         /* Knöpfe, Eingaben, Kacheln, Schritte */
+  --ecke-gross:12px;  /* Fenster, Meldungen, Handy-Blatt */
+  --ecke-rund:999px;  /* Pillen (Modus-Knopf, Zahl an der Gruppe); Punkte mit 50 % */
+}
