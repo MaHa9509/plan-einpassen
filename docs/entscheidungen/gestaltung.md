@@ -25,7 +25,8 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
   - Länder-Kategorien (WSG, ÜSG, § 30-Biotope) stehen in derselben Gruppe wie die Bundesdaten, mit „x von 16 Ländern“; ohne Dienst nicht schaltbar.
   - „Ausschnitt speichern“ am Ende des Seitenfelds (Handy: „💾 Sichern“): Bild wie am Bildschirm, kein eigenes Blatt mit festem Maßstab.
   - Aufklappbare Gruppen Natur, Wasser, Boden, Denkmal (Natur offen, Zahl der eingeschalteten an der Gruppe). Was es nicht als Karte gibt (Altlasten, Kampfmittel, Denkmale, Gewässerrandstreifen), steht als fester Hinweis in der Gruppe.
-  - Je Kategorie ein Schalter mit Legendenbild und Rechtsgrundlage; Start mit FFH, Vogelschutz und NSG. Klick zeigt die Gebiete an der Stelle, die Gleis-Info hat Vorrang.
+  - Je Kategorie ein Schalter mit Legendenbild und Rechtsgrundlage; Start mit FFH, Vogelschutz und NSG. Klick zeigt die Gebiete an der Stelle (bei Wasserschutzgebieten mit Zone), die Gleis-Info hat Vorrang.
+  - Länderkategorien: kleine Legende des Landes in der Kartenmitte, eingeschaltet die ganze Legende darunter. Fehlt ein Landesdienst, springt der BfG-Dienst ein (zugeschnitten, als Quelle genannt).
 - Andere Modi zeigen nur ihre Werkzeuge.
 - Umschalten: am PC Reiter unter dem Titel, am Handy ein Knopf oben mittig in der Karte. Am PC steht das Symbol über dem Namen, damit mehrere Reiter in die Seitenleiste passen. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`, `#karten`).
 - Jeder Modus bietet nur die Karten an, die seine Aufgabe braucht (`karten` in `modusAnmelden`, `kern/kartenwahl.js`):

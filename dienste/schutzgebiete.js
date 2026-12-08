@@ -8,7 +8,7 @@ const SCHUTZ_DIENST={
  "gruppen": [
   {"id": "natur", "name": "Natur", "offen": true},
   {"id": "wasser", "name": "Wasser",
-   "hinweis": "Die Hochwasser-Gefahrenkarten (§ 74 WHG) zeigen Überflutungsflächen, keine festgesetzten Überschwemmungsgebiete (§ 76 WHG, Verordnung der Länder). Wasserschutzgebiete (§§ 51–53 WHG) und Überschwemmungsgebiete folgen über die Landesdienste. Gewässerrandstreifen: § 38 WHG, Breite nach Landesrecht (z. B. § 29 WG BW, Art. 16 BayNatSchG)."},
+   "hinweis": "Die Hochwasser-Gefahrenkarten (§ 74 WHG) zeigen Überflutungsflächen, keine festgesetzten Überschwemmungsgebiete (§ 76 WHG, Verordnung der Länder). Wasserschutzgebiete (§§ 51–53 WHG) und Überschwemmungsgebiete folgen über die Landesdienste. Gewässerrandstreifen: § 38 WHG, Breite nach Landesrecht (z. B. § 29 WG BW, Art. 16 BayNatSchG). Wasserschutzzonen: Zone I Fassungsbereich, Zone II engere, Zone III (IIIA/IIIB) weitere Schutzzone (Abgrenzung nach DVGW W 101/W 102). Verbote und Genehmigungspflichten stehen in der jeweiligen Schutzgebietsverordnung (§§ 51, 52 WHG); Befreiung oder Genehmigung bei der unteren Wasserbehörde."},
   {"id": "boden", "name": "Boden",
    "hinweis": "Altlasten und Verdachtsflächen (§ 11 BBodSchG, Landeskataster) sind nicht öffentlich: Auskunft bei der unteren Bodenschutzbehörde. Kampfmittelverdacht beim Kampfmittelbeseitigungsdienst des Landes erfragen."},
   {"id": "denkmal", "name": "Denkmal",
@@ -17,8 +17,8 @@ const SCHUTZ_DIENST={
  "dienste": {
   "bfn": {"url": "https://geodienste.bfn.de/ogc/wms/schutzgebiet", "version": "1.3.0", "info": "application/vnd.ogc.gml", "z": 3, "opacity": 0.75,
    "test": [53.17, 9.93], "quelle": "Bundesamt für Naturschutz (BfN), Schutzgebiete in Deutschland", "attribution": "Schutzgebiete © BfN"},
-  "bfg": {"url": "https://geoportal.bafg.de/arcgis1/rest/services/INSPIRE/NZ/MapServer/exts/InspireView/service",
-   "alternativen": ["https://geoportal.bafg.de/arcgis1/services/INSPIRE/NZ/MapServer/WMSServer", "https://geoportal.bafg.de/arcgis3/services/nHWGK_HWRK_2027/RWMe/MapServer/WMSServer", "https://geoportal.bafg.de/arcgis/services/INSPIRE/NZ/MapServer/WMSServer"],
+  "bfg": {"url": "https://geoportal.bafg.de/arcgis1/services/INSPIRE/NZ/MapServer/WMSServer",
+   "alternativen": ["https://geoportal.bafg.de/arcgis3/services/nHWGK_HWRK_2027/RWMe/MapServer/WMSServer", "https://geoportal.bafg.de/arcgis/services/INSPIRE/NZ/MapServer/WMSServer"],
    "version": "1.3.0", "info": "text/xml", "z": 2, "opacity": 0.6,
    "test": [50.94, 6.97], "quelle": "Bundesanstalt für Gewässerkunde (BfG), Hochwassergefahrenkarten nach HWRM-RL (Daten der Länder)", "attribution": "Hochwasser © BfG / Länder"},
   "bgr": {"url": "https://services.bgr.de/wms/boden/buek200/", "version": "1.3.0", "info": "text/xml", "z": 1, "opacity": 0.5,

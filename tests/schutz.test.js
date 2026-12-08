@@ -30,7 +30,15 @@ test("Lesen: Text und Fehlermeldung",()=>{
   assert.deepStrictEqual(S.schutzInfoLesen(""),[]);
 });
 test("Name und Kennung",()=>{
-  assert.deepStrictEqual(S.schutzName({NAME:"Moor",SITECODE:"DE 1"}),{name:"Moor",kennung:"DE 1"});
-  assert.deepStrictEqual(S.schutzName({GEBIETSNAME_LANG:"X"}),{name:"X",kennung:""});
-  assert.deepStrictEqual(S.schutzName({FLAECHE:"3"}),{name:"",kennung:""});
+  assert.deepStrictEqual(S.schutzName({NAME:"Moor",SITECODE:"DE 1"}),{name:"Moor",kennung:"DE 1",zone:""});
+  assert.deepStrictEqual(S.schutzName({GEBIETSNAME_LANG:"X"}),{name:"X",kennung:"",zone:""});
+  assert.deepStrictEqual(S.schutzName({FLAECHE:"3"}),{name:"",kennung:"",zone:""});
+});
+test("Wasserschutzzone: Feld finden, Zonen-Name nicht als Gebietsname",()=>{
+  assert.deepStrictEqual(S.schutzName({WSG_NAME:"Musterbrunnen",ZONE:"2",GEBIETSNUMMER:"2150771300"}),{name:"Musterbrunnen",kennung:"2150771300",zone:"Zone II"});
+  assert.deepStrictEqual(S.schutzName({ZONENNAME:"III A",BEZEICHNUNG:"WSG Talsperre"}),{name:"WSG Talsperre",kennung:"",zone:"Zone IIIA"});
+});
+test("Wasserschutzzone einheitlich schreiben",()=>{
+  for(const [v,z] of [["1","Zone I"],["II","Zone II"],["iii","Zone III"],["3a","Zone IIIA"],["Zone II","Zone II"],["Schutzzone IIIB","Zone IIIB"],
+    ["Zone III A","Zone IIIA"],["weitere Schutzzone","weitere Schutzzone"],["Fassungsbereich","Fassungsbereich"],["Z2","Zone Z2"],["",""]]) assert.strictEqual(S.schutzZone(v),z,v);
 });

@@ -11,7 +11,8 @@ try{ const a=JSON.parse(localStorage.getItem(SCHUTZ_KEY)); if(Array.isArray(a)) 
 const schutzStatus=()=>(DIENSTSTATUS&&DIENSTSTATUS.schutz)||{};
 /* Kategorie mit dem Stand der letzten Prüfung (umbenannte Ebene, gestört) */
 function schutzKat(k){
-  if(k.dienst==="laender"){ const n=schutzLaenderAbdeckung(k.art); return {...k,gestoert:n?"":"noch in keinem Land verfügbar",abdeckung:`${n} von 16 Ländern, ab Zoomstufe 8`}; }
+  if(k.dienst==="laender"){ const a=schutzLaenderAbdeckung(k.art), l=schutzLaenderLegende(k.art);
+    return {...k,gestoert:a.n?"":"noch in keinem Land verfügbar",abdeckung:a.text,legende:l&&l.url,legendeLand:l&&l.land}; }
   const st=(schutzStatus().kategorien||{})[k.id];
   return {...k,layers:st&&st.ok&&st.layers?st.layers:k.layers,gestoert:st&&!st.ok?(st.meldung||"gestört"):""};
 }
@@ -25,11 +26,13 @@ function schutzListe(){
   const offen=new Set([...schutzAbschnitt.querySelectorAll("details[open]")].map(d=>d.dataset.g));
   const leg=k=>`${schutzUrl(k.dienst)}?SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=1.3.0&FORMAT=image/png&SLD_VERSION=1.1.0&LAYER=${encodeURIComponent(k.layers)}`;
   const zeile=k=>`<label class="chk"><input type="checkbox" data-schutz="${k.id}" ${schutzAn.includes(k.id)?"checked":""} ${k.gestoert?"disabled":""}>
-    ${k.dienst==="laender"?'<span class="schutzLeg"></span>':`<img class="schutzLeg" alt="" src="${leg(k)}" onerror="this.style.visibility='hidden'">`}
-    <span>${k.name}<br><span class="hint">${k.recht}${k.abdeckung?" · "+k.abdeckung:""}${k.gestoert&&k.dienst!=="laender"?" · Dienst gerade gestört":""}</span></span></label>`;
+    ${k.legende?`<img class="schutzLeg" alt="" src="${k.legende}" onerror="this.outerHTML='<span class=schutzLeg></span>'">`:k.dienst==="laender"?'<span class="schutzLeg"></span>'
+      :`<img class="schutzLeg" alt="" src="${leg(k)}" onerror="this.style.visibility='hidden'">`}
+    <span>${k.name}<br><span class="hint">${k.recht}${k.abdeckung?" · "+k.abdeckung:""}${k.gestoert&&k.dienst!=="laender"?" · Dienst gerade gestört":""}</span>
+    ${k.legende&&schutzAn.includes(k.id)?`<img class="schutzLegVoll" alt="Legende ${esc(k.legendeLand)}" src="${k.legende}" onerror="this.remove()">`:""}</span></label>`;
   schutzAbschnitt.innerHTML=`<h2>Schutzgebiete und Restriktionen</h2>`+SD.gruppen.map(g=>{
     const ks=SD.kategorien.filter(k=>k.gruppe===g.id).reverse().map(schutzKat), n=ks.filter(k=>schutzAn.includes(k.id)).length;
-    const quellen=[...new Set(ks.map(k=>SD.dienste[k.dienst].quelle))];
+    const quellen=[...new Set(ks.flatMap(k=>[SD.dienste[k.dienst].quelle].concat(k.dienst==="laender"&&/über/.test(k.abdeckung)?[SL.bund[k.art].quelle]:[])))];
     return `<details data-g="${g.id}" ${offen.size?(offen.has(g.id)?"open":""):(g.offen?"open":"")}>
       <summary>${g.name}${n?` <span class="schutzZahl">${n}</span>`:""}</summary>${ks.map(zeile).join("")}
       ${g.hinweis?`<div class="hint">${g.hinweis}</div>`:""}${quellen.length?`<div class="hint">Quelle: ${quellen.join("; ")}.</div>`:""}</details>`;
@@ -67,13 +70,13 @@ map.on("click",async e=>{
     if(!d){ ohne.push(k.name.replace(" (Länder)","")); return []; }   // Land ohne Dienst
     try{ const r=await fetch(schutzInfoUrl(d.url,d.layers,p.x,p.y,res,d.info,d.version));
       if(!r.ok) throw new Error(r.status);
-      return schutzInfoLesen(await r.text()).map(f=>({k,...schutzName(f)})); }
+      return schutzInfoLesen(await r.text()).map(f=>({k,q:d.quelle,...schutzName(f)})); }
     catch(x){ fehler++; return []; }
   }))).flat();
   if(!treffer.length&&!fehler){ status(ohne.length?`Keine Treffer. Für dieses Land fehlt noch der Landesdienst: ${ohne.join(", ")}.`:"Hier liegt keines der eingeschalteten Gebiete.","info",4500); return; }
-  const zeilen=treffer.reverse().map(t=>`<div class="schutzTreffer"><b>${esc(t.name||t.k.name)}</b>${t.kennung?` <span class="hint">${esc(t.kennung)}</span>`:""}
+  const zeilen=treffer.reverse().map(t=>`<div class="schutzTreffer"><b>${esc(t.name||t.k.name)}</b>${t.zone?` · <b>${esc(t.zone)}</b>`:""}${t.kennung?` <span class="hint">${esc(t.kennung)}</span>`:""}
     <br>${t.name?esc(t.k.name)+" · ":""}${esc(t.k.recht)}</div>`).join("");
-  const quellen=[...new Set((treffer.length?treffer.map(t=>t.k):ks).map(k=>SD.dienste[k.dienst].quelle))].map(esc).join("; ");
+  const quellen=[...new Set(treffer.length?treffer.map(t=>t.q||SD.dienste[t.k.dienst].quelle):ks.map(k=>SD.dienste[k.dienst].quelle))].map(esc).join("; ");
   const html=`<div class="gih">Gebiete hier</div>${zeilen}`+
     (fehler?`<div class="hint">${fehler===ks.length?"Die Dienste geben die Gebietsnamen nicht an den Browser heraus. Welche Gebiete hier liegen, zeigen die Farben und die Legende im Seitenfeld."
       :"Einige Kategorien konnten nicht abgefragt werden."}</div>`:"")+
