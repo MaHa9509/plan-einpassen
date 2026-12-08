@@ -35,3 +35,38 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 - Modus: alle
 - Repository und Seitenadresse auf den Namen UBÜ Maps umstellen (alte Adresse leitet weiter).
 - Stand: offen
+
+### Naturdenkmale und geschützte Landschaftsbestandteile
+- Modus: Karten (Gruppe Natur)
+- Einzelbäume, Alleen, Hecken am Baufeld (§§ 28, 29 BNatSchG), aus den Diensten der Länder.
+- Stand: offen
+
+### Kompensationsflächen und Ökokonten
+- Modus: Karten (Gruppe Natur)
+- Bestehende Ausgleichsflächen erkennen und Eingriffe vermeiden, Bezug zum LBP (Kompensationsverzeichnis, § 17 Abs. 6 BNatSchG), wo die Länder sie veröffentlichen (z. B. BB, NW, SH).
+- Stand: offen
+
+### Risikogebiete und Hochwasserentstehungsgebiete
+- Modus: Karten (Gruppe Wasser)
+- Risikogebiete außerhalb von Überschwemmungsgebieten (§ 78b WHG) und Hochwasserentstehungsgebiete (§ 78d WHG), wichtig für Lagerflächen und wassergefährdende Stoffe. Niedersachsen bietet die Risikogebiete im schon eingebundenen Dienst an.
+- Stand: offen
+
+### Schutz- und Bannwald
+- Modus: Karten (neue Gruppe Wald)
+- Schutz-, Bann- und Erholungswald (§ 12 BWaldG, Landeswaldgesetze) für Rodung und Zuwegung, aus den Waldfunktionskarten der Länder.
+- Stand: offen
+
+### Wasserkörper nach Wasserrahmenrichtlinie
+- Modus: Karten (Gruppe Wasser)
+- Oberflächen- und Grundwasserkörper für das Verschlechterungsverbot (§ 27 WHG); die BfG bietet sie bundesweit an (AM.WaterBodyForWFD).
+- Stand: offen
+
+### Biotopverbund
+- Modus: Karten (Gruppe Natur)
+- Flächen und Korridore des Biotopverbunds (§ 21 BNatSchG), wo die Länder sie anbieten.
+- Stand: offen
+
+### Lärmkarten als Vorbelastung
+- Modus: Karten, Lärmmessung
+- Lärmkarten nach der Umgebungslärmrichtlinie (§ 47c BImSchG) zeigen die Vorbelastung an Straßen, Schienen und in Ballungsräumen.
+- Stand: offen
