@@ -140,8 +140,8 @@
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 r</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 r</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 s</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 s</span></h1>
 
     <div id="toolbar" class="deskonly">
       <button id="undoBtn" class="sec" title="Rückgängig (Strg+Z)">↶ Zurück</button>
@@ -300,7 +300,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.0/proj4.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script src="dienste/laender.js"></script>
 <script>
 "use strict";
@@ -1090,7 +1089,6 @@ function undo(){
 $("undoBtn").onclick=undo;
 
 /* ======================= Anfasser ======================= */
-function containerToClient(cp){ const r=map.getContainer().getBoundingClientRect(); return {x:cp.x+r.left,y:cp.y+r.top}; }
 let dragIdx=-1, rotating=false, rotHandle=null, rafId=0;
 function scheduleRedraw(){ if(!rafId) rafId=requestAnimationFrame(()=>{ rafId=0; redraw(); }); }
 function cpts(){ return corners.map(c=>map.latLngToContainerPoint(c)); }

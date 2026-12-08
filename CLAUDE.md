@@ -12,6 +12,7 @@
 - **Erst ein Vorschlag, dann umsetzen.** Vor jeder Änderung beschreiben, was geändert wird und wie, bei mehreren Wegen mit Empfehlung. Erst nach ausdrücklicher Bestätigung Dateien ändern, committen oder pushen. Fragen beantworten und Ursachen untersuchen geht ohne Bestätigung.
 - Offene Fragen über das Auswahlfenster (AskUserQuestion) stellen, Empfehlung zuerst.
 - **Nie selbst mergen.** PR-Link schicken, der Nutzer merged.
+- **Der PR-Link steht immer ganz am Ende der Antwort** (letzte Zeile), auch wenn nur auf einen offenen PR verwiesen wird.
 - Neue Entscheidungen in `docs/entscheidungen/` einarbeiten (aktuellen Stand ändern, nicht nur anhängen).
 
 ## Projekt

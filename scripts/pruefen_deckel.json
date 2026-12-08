@@ -1,6 +1,6 @@
 {
  "_hinweis": "Altlasten über den Regeln aus docs/entscheidungen/technik.md. Werte dürfen nur sinken; nicht mehr gebrauchte Einträge austragen.",
- "zeilen": {"index.html": 1840},
- "startgroesse_kb": 495,
- "ungenutzt": ["containerToClient"]
+ "zeilen": {
+  "index.html": 1838
+ }
 }

@@ -21,11 +21,10 @@ Es gibt keine Aufräum-Runden. Eine Datei über dem Deckel wird aufgeteilt, wenn
    - Heutige Ausreißer stehen mit ihrer Länge als Deckel in einer Liste. Der Deckel darf nur sinken, nie steigen.
    - Wird eine Datei aufgeteilt, fliegt sie aus der Liste. Die Prüfung meldet veraltete Einträge.
    - Es gibt keine Aufräum-Runden. Neuer Code kommt in neue Dateien, und eine Datei über dem Deckel wird aufgeteilt, wenn ohnehin an ihr gearbeitet wird (z. B. `index.html` beim Bau des Gerüsts).
-   - Heute über der Grenze: `index.html` mit 1840 Zeilen.
+   - Heute über der Grenze: `index.html` mit 1838 Zeilen.
    - Ausgenommen sind reine Daten (`dienste/laender.js`, `bahnkm/`, `bahngleise/`, `grenzen/`) und `vendor/`.
 2. **Startgröße höchstens 250 KB gepackt (gzip).** Gezählt wird alles, was beim Öffnen sofort geladen wird: HTML, eigene Skripte, Leaflet, proj4. Kartenkacheln und Daten zählen nicht.
-   - Stand 2026-12-08: 486 KB. Davon entfallen 283 KB auf `pdf.worker.min.js`, das beim Start als normales Skript mitgeladen wird, obwohl pdf.js den Worker selbst nachlädt, und 87 KB auf pdf.js.
-   - Bis das behoben ist, gilt der Deckel `startgroesse_kb` in `scripts/pruefen_deckel.json`.
+   - Stand 2026-12-08 (Version s): etwa 200 KB. Der PDF-Worker (283 KB) wird nicht mehr beim Start geladen, pdf.js holt ihn erst beim Öffnen eines PDF.
 3. **Selten Gebrauchtes wird erst bei Bedarf geladen.** Dazu gehören pdf.js (erst beim Öffnen eines PDF) und jeder Modus (erst beim ersten Wechsel in den Modus).
 4. **Aufbau der Dateien:**
    - `index.html`: nur das Gerüst
