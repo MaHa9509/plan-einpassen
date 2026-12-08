@@ -4,7 +4,7 @@ Ein einfaches Kartenprogramm im Browser für die Umweltfachliche Bauüberwachung
 
 - **📐 Georeferenzierung** (bisher „Plan einpassen“): Pläne, Kartenauszüge und Orthofotos einpassen. Ergebnis ist ein GeoTIFF, das man in QGIS einfach ins Kartenfenster zieht.
 - **🔊 Lärmmessung:** Lageplan für das Baulärm-Protokoll als A4-Blatt mit Entfernungskorrektur nach AVV Baulärm.
-- **🗺 Karten:** alle Grundkarten und Ebenen zum Anschauen (Luftbilder, basemap.de, OpenStreetMap, TopPlus, Straßen, Bahn, Flurstücke). Später kommen hier die Schutzgebiete dazu.
+- **🗺 Karten:** alle Grundkarten und Ebenen zum Anschauen (Luftbilder, basemap.de, OpenStreetMap, TopPlus, Straßen, Bahn, Flurstücke) und die Schutzgebiete des BfN.
 
 Am PC stehen die Modi als Reiter unter dem Titel, am Handy im Knopf oben in der Karte. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`, `#karten`). Ohne Zusatz öffnet sich der zuletzt benutzte. Beim Wechsel bleiben Ort, Ausschnitt und die Daten aller Modi erhalten.
 
@@ -49,6 +49,23 @@ Dateiname: `jjmmtt_ort`, z. B. `261206_Ludwigsfelde.tif`
 Am PC ist die Karte immer das A4-Blatt (quer) mit Legende, Nordpfeil und Maßstab: Was man sieht, kommt aufs Blatt. Am Handy arbeitet man in der ganzen Karte, „📄 Blatt“ zeigt den Ausschnitt auf dem Blatt.
 Der Stand wird automatisch im Browser gespeichert. Eine Lärm-Projektdatei lässt sich auch in der Georeferenzierung öffnen oder ins Fenster ziehen, UBÜ Maps wechselt dann in die Lärmmessung.
 
+## Schutzgebiete (Modus Karten)
+
+Im Seitenfeld (am Handy „🌿 Gebiete“) lässt sich jede Kategorie mit Legende ein- und ausschalten. Beim ersten Öffnen sind FFH-, Vogelschutz- und Naturschutzgebiete an, die Wahl bleibt im Browser gespeichert. Ein Klick in die Karte zeigt Name, Kennung, Kategorie und Rechtsgrundlage der Gebiete an dieser Stelle. Gibt der Dienst die Namen nicht an den Browser heraus, bleiben Farben und Legende.
+
+| Kategorie | Rechtsgrundlage |
+|---|---|
+| FFH-Gebiete (Natura 2000) | §§ 31–36 BNatSchG, FFH-RL 92/43/EWG |
+| Vogelschutzgebiete (Natura 2000) | §§ 31–36 BNatSchG, Vogelschutz-RL 2009/147/EG |
+| Naturschutzgebiete | § 23 BNatSchG |
+| Nationale Naturmonumente | § 24 Abs. 4 BNatSchG |
+| Nationalparke | § 24 Abs. 1 BNatSchG |
+| Biosphärenreservate | § 25 BNatSchG |
+| Landschaftsschutzgebiete | § 26 BNatSchG |
+| Naturparke | § 27 BNatSchG |
+
+Quelle: Bundesamt für Naturschutz (BfN), WMS „Schutzgebiete in Deutschland“, Daten der Länder, Nutzung nach GeoNutzV. Der Dienst steht in `dienste/schutzgebiete.js` und wird mit den Länderdiensten monatlich geprüft. Nur zur Orientierung: Maßgeblich sind die Schutzgebietsverordnungen und die Daten der Länder, deren Stand teils neuer ist als der des BfN. Landesdienste (z. B. LSG, § 30-Biotope, Wasserschutz- und Überschwemmungsgebiete) folgen.
+
 ## Kartendienste
 
 **Karte und Ebenen:** Knopf „🗂 Karte“ oben rechts in der Karte (im Modus Karten am Handy in der unteren Leiste). Jeder Modus zeigt nur, was er braucht:
@@ -85,7 +102,9 @@ Die GitHub Action **„Kartendienste prüfen“** (`.github/workflows/kartendien
 - Wurde eine Ebene ohne Jahreszahl umbenannt (z. B. `sn_dop_020` → `sn_dop_020_rgb`), wird die neue Ebene genommen.
 - Liefert der Dienst an der Landeshauptstadt ein Bild? Wenn nicht, probiert die Action ohne Stil, als JPEG und mit der anderen WMS-Version. Die Variante, die funktioniert, übernimmt das Tool automatisch.
 
-Das Ergebnis steht in `dienste/status.json`. Das Tool verwendet ersetzte Ebenen automatisch und überspringt gestörte Dienste (dort erscheint das Esri-Luftbild). Bei Auffälligkeiten legt die Action ein GitHub-Issue mit dem Label `kartendienste` an. Sind alle Dienste wieder in Ordnung, schließt sie es. Von Hand: **Actions** → **Kartendienste prüfen** → **Run workflow**.
+- Schutzgebiete (`dienste/schutzgebiete.js`): jede Kategorie am Testpunkt. Fehlt eine Ebene, sucht die Action sie über das Suchwort in Name oder Titel. Dazu wählt sie das Format für die Klick-Abfrage.
+
+Das Ergebnis steht in `dienste/status.json`. Das Tool verwendet ersetzte Ebenen automatisch und überspringt gestörte Dienste (dort erscheint das Esri-Luftbild; gestörte Schutzgebiets-Kategorien lassen sich nicht einschalten). Bei Auffälligkeiten legt die Action ein GitHub-Issue mit dem Label `kartendienste` an. Sind alle Dienste wieder in Ordnung, schließt sie es. Von Hand: **Actions** → **Kartendienste prüfen** → **Run workflow**.
 
 ## Landesgrenzen
 

@@ -1,0 +1,36 @@
+"use strict";
+const test=require("node:test"), assert=require("node:assert");
+const S=require("../lib/schutz.js");
+
+test("GetFeatureInfo 1.3.0: Mitte des 101-px-Fensters, EPSG:3857, I/J",()=>{
+  const u=new URL(S.schutzInfoUrl("https://x.de/wms","Naturschutzgebiete",1000,2000,2,"application/json"));
+  const p=Object.fromEntries(u.searchParams);
+  assert.strictEqual(p.REQUEST,"GetFeatureInfo"); assert.strictEqual(p.CRS,"EPSG:3857"); assert.strictEqual(p.I,"50");
+  assert.strictEqual(p.BBOX,"900,1900,1100,2100"); assert.strictEqual(p.QUERY_LAYERS,"Naturschutzgebiete"); assert.strictEqual(p.INFO_FORMAT,"application/json");
+});
+test("GetFeatureInfo 1.1.1: SRS und X/Y, vorhandenes ? in der Adresse",()=>{
+  const u=S.schutzInfoUrl("https://x.de/wms?map=a","L",0,0,1,"text/plain","1.1.1");
+  assert.ok(u.startsWith("https://x.de/wms?map=a&")); assert.ok(u.includes("SRS=EPSG%3A3857")); assert.ok(u.includes("X=50"));
+});
+test("Lesen: GeoJSON",()=>{
+  const f=S.schutzInfoLesen('{"type":"FeatureCollection","features":[{"properties":{"NAME":"Lüneburger Heide","CODE":"DE 2725-301"}}]}');
+  assert.deepStrictEqual(f,[{NAME:"Lüneburger Heide",CODE:"DE 2725-301"}]);
+});
+test("Lesen: GML (MapServer) mit zwei Gebieten",()=>{
+  const x=`<?xml version="1.0"?><msGMLOutput><Naturschutzgebiete_layer>
+    <Naturschutzgebiete_feature><gml:boundedBy><gml:Box><gml:coordinates>1,2 3,4</gml:coordinates></gml:Box></gml:boundedBy>
+    <NAME>Heide A</NAME><KENNUNG>NSG LÜ 1</KENNUNG></Naturschutzgebiete_feature>
+    <Naturschutzgebiete_feature><NAME>Heide B</NAME><KENNUNG>NSG LÜ 2</KENNUNG></Naturschutzgebiete_feature>
+    </Naturschutzgebiete_layer></msGMLOutput>`;
+  assert.deepStrictEqual(S.schutzInfoLesen(x),[{NAME:"Heide A",KENNUNG:"NSG LÜ 1"},{NAME:"Heide B",KENNUNG:"NSG LÜ 2"}]);
+});
+test("Lesen: Text und Fehlermeldung",()=>{
+  assert.deepStrictEqual(S.schutzInfoLesen("Layer 'NSG'\n  Feature 1:\n    NAME = 'Moor'\n    CODE = '42'\n"),[{NAME:"Moor",CODE:"42"}]);
+  assert.deepStrictEqual(S.schutzInfoLesen('<ServiceExceptionReport><ServiceException>x</ServiceException></ServiceExceptionReport>'),[]);
+  assert.deepStrictEqual(S.schutzInfoLesen(""),[]);
+});
+test("Name und Kennung",()=>{
+  assert.deepStrictEqual(S.schutzName({NAME:"Moor",SITECODE:"DE 1"}),{name:"Moor",kennung:"DE 1"});
+  assert.deepStrictEqual(S.schutzName({GEBIETSNAME_LANG:"X"}),{name:"X",kennung:""});
+  assert.deepStrictEqual(S.schutzName({FLAECHE:"3"}),{name:"",kennung:""});
+});
