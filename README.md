@@ -16,6 +16,7 @@ Alles läuft im Browser. Die Pläne werden nirgendwo hochgeladen.
    - Grüner Griff ↻ = drehen (mit `Umschalt` in 5°-Schritten)
    - Oder Maßstab und DPI eintragen und „Größe nach Maßstab setzen“
 4. **Feinjustieren (optional):** Passpunkte setzen, erst im Plan, dann im Luftbild. Das Tool zeigt die Abweichung in Metern.
+   Verfahren wählbar: Helmert, affin, projektiv sowie zum Entzerren Polynom 2. Ordnung (ab 6 Punkten), Thin-Plate-Spline und Gummituch/Dreiecksnetz (je ab 3 Punkten). Bei den Entzerrungsverfahren wird das Bild neu gerechnet; GeoTIFF und KMZ (nordausgerichtet, LatLonBox) enthalten das entzerrte Bild.
 5. **Speichern:** Ort eintragen, optional einen Bereich wählen, dann GeoTIFF, KMZ (Google Earth) oder Projektdatei speichern.
 
 Dateiname: `jjmmtt_ort`, z. B. `261206_Ludwigsfelde.tif`
