@@ -3,6 +3,10 @@
 /* ======================= Karte & Ebenen ======================= */
 const map=L.map("map",{zoomAnimation:false,scrollWheelZoom:false,zoomSnap:1,maxZoom:22}).setView([51.16,10.45],6);
 L.control.scale({imperial:false,position:"bottomright"}).addTo(map);
+/* Quellenangaben: am Handy zu einem ©-Knopf zugeklappt (css/handy.css), Tipp öffnet, Tipp neben einen Link oder Kartenbewegung schließt */
+{ const ac=map.attributionControl.getContainer(); ac.classList.add("zu");
+  ac.addEventListener("click",e=>{ if(!matchMedia("(max-width:820px)").matches) return; if(ac.classList.contains("zu")){ ac.classList.remove("zu"); e.preventDefault(); } else if(!e.target.closest("a")) ac.classList.add("zu"); });
+  map.on("movestart",()=>ac.classList.add("zu")); }
 /* Mausrad: Bewegung sammeln, je volle Raststufe genau eine Zoomstufe,
    höchstens alle 200 ms. Funktioniert mit Rastrad, Freilaufrad und Touchpad. */
 /* Mausrad, gestenbasiert:

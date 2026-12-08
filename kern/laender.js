@@ -75,9 +75,10 @@ let amtAttr=[];
 function updateAmtAttr(){
   const ac=map.attributionControl; amtAttr.forEach(a=>ac.removeAttribution(a)); amtAttr=[];
   if(!alleLaender) return;
-  const v=map.getBounds(), on=(amtlich&&map.hasLayer(amtlich))||(alkisLayer&&map.hasLayer(alkisLayer)); if(!on) return;
+  const z=map.getZoom(), dop=amtlich&&map.hasLayer(amtlich)&&z>=10, alk=alkisLayer&&map.hasLayer(alkisLayer)&&z>=14;   // erst ab der Zoomstufe, ab der die Länder-Ebene sichtbar ist
+  if(!dop&&!alk) return; const v=map.getBounds();
   const qs=new Set(); for(const k in LAENDER_BOX){ const c=LAENDER[k]; if(!c||!v.intersects(boxOf(k))) continue;
-    if((amtlich&&map.hasLayer(amtlich)&&c.dop&&!c.dop.gestoert)||(alkisLayer&&map.hasLayer(alkisLayer)&&c.alkis&&!c.alkis.gestoert)) qs.add(c.q); }
+    if((dop&&c.dop&&!c.dop.gestoert)||(alk&&c.alkis&&!c.alkis.gestoert)) qs.add(c.q); }
   qs.forEach(q=>{ ac.addAttribution(q); amtAttr.push(q); });
 }
 map.on("moveend",updateAmtAttr);

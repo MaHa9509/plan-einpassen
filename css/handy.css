@@ -40,4 +40,7 @@
   #modusKnopf.offen .liste{display:block}
   #modusKnopf .liste button{font-weight:400;border-bottom:1px solid #eee}
   #modusKnopf .liste button.an{color:#1f6f43;font-weight:600}
+  .leaflet-control-attribution.zu{font-size:0;min-width:44px;height:44px;padding:0;background:none!important;cursor:pointer;text-align:center}
+  .leaflet-control-attribution.zu::before{content:"©";display:inline-block;margin-top:8px;width:28px;height:28px;line-height:28px;border-radius:50%;background:rgba(255,255,255,.85);color:#333;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .leaflet-control-attribution:not(.zu){font-size:11px}
 }
