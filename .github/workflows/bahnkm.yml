@@ -1,0 +1,59 @@
+# Bahnkilometer aus OpenStreetMap aufbereiten.
+# Lädt den Deutschland-Auszug von Geofabrik, filtert alle Kilometersteine (railway=milestone)
+# und legt sie als kleine Kacheldateien unter bahnkm/ ab. Das Tool lädt sie dann von GitHub Pages.
+# Läuft am 3. jedes Monats und lässt sich unter „Actions“ → „Bahnkilometer aktualisieren“ → „Run workflow“ von Hand starten.
+name: Bahnkilometer aktualisieren
+
+on:
+  schedule:
+    - cron: "17 3 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bahnkm
+  cancel-in-progress: false
+
+jobs:
+  aktualisieren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: osmium installieren
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool
+
+      - name: Deutschland-Auszug laden (Geofabrik)
+        run: |
+          curl -fL --retry 5 --retry-delay 30 -o germany.osm.pbf \
+            https://download.geofabrik.de/europe/germany-latest.osm.pbf
+          ls -lh germany.osm.pbf
+          # Datenstand des Auszugs (osmosis_replication_timestamp), sonst heutiges Datum
+          STAND=$(osmium fileinfo -g header.option.osmosis_replication_timestamp germany.osm.pbf 2>/dev/null | cut -c1-10)
+          echo "STAND=${STAND:-$(date -u +%F)}" >> "$GITHUB_ENV"
+
+      - name: Kilometersteine filtern
+        run: |
+          osmium tags-filter germany.osm.pbf n/railway=milestone -o milestones.osm.pbf --overwrite
+          osmium export milestones.osm.pbf -f geojsonseq -o milestones.geojsonseq --overwrite
+          rm germany.osm.pbf
+
+      - name: Kacheln erzeugen
+        run: python3 scripts/bahnkm_kacheln.py milestones.geojsonseq bahnkm "$STAND"
+
+      - name: Änderungen speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A bahnkm
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen an den Bahnkilometern."
+          else
+            git commit -m "Bahnkilometer aktualisiert (OSM-Stand $STAND)"
+            git push
+          fi
