@@ -1,0 +1,23 @@
+# Gestaltungsregeln (Oberfläche)
+
+Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App.
+
+1. **Karte vor Werkzeugen.** Die Karte bekommt den meisten Platz. Werkzeuge stehen am Rand, in Fenstern oder im ⋯-Menü.
+2. **Eine Hauptaktion je Ansicht** als farbiger Knopf. Alles andere ist ein Randknopf, ein Symbol oder steht im ⋯.
+3. **Seltenes einklappen und nichts doppelt zeigen.** Eine Aufgabe hat genau einen Weg.
+4. **Neues startet unauffällig.** Eine neue Funktion kommt zuerst ins ⋯ oder in ein vorhandenes Fenster. Sichtbar auf der Oberfläche erst nach Rückfrage.
+5. **Einer rein, einer raus.** Kommt etwas sichtbar dazu, wird im selben Schritt geprüft, was dafür ins ⋯ wandert.
+6. **Guter Standard statt Schalter.** Ein neuer Schalter nur, wenn es keine Voreinstellung gibt, die für fast alle passt.
+7. **Nur zeigen, wenn es passt.** Ein Beispiel: ALKIS-Knopf erst ab der Zoomstufe, in der Flurstücke sichtbar sind.
+8. **Feste Bedeutung der Farben.** Eine Farbe für Aktion, eine für Achtung, eine für Fehler oder Überschreitung. Keine neuen Knopfarten.
+9. **Handy mitdenken:**
+    - Tippflächen mindestens 44 px
+    - Bedienung mit einer Hand
+    - große Systemschrift darf nichts zerschießen
+    - Handy und PC bei jeder Änderung prüfen
+10. **Platz-Check in jedem Vorschlag:** Wo erscheint es? Was steht dort schon? Was weicht?
+
+## Modi
+- Nummerierte Schritte gibt es nur in der **Georeferenzierung**.
+- Das A4-Blatt (Legende, Nordpfeil, Maßstab, Bildexport) gibt es nur in der **Lärmmessung**.
+- Andere Modi zeigen nur ihre Werkzeuge.

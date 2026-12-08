@@ -77,3 +77,9 @@ Kilometersteine (`bahnkm/`) und Gleise mit ihren Merkmalen (`bahngleise/`) liege
 - Läuft automatisch am 3. jedes Monats.
 - Von Hand: auf GitHub **Actions** → **Bahnkilometer aktualisieren** → **Run workflow**.
 - Sind die Ordner noch leer (oder wird `index.html` lokal als Datei geöffnet), fragt das Tool ersatzweise die Overpass-API ab und versucht es bei Überlastung automatisch erneut.
+
+## Entwicklung
+
+Regeln für die Weiterentwicklung stehen in `docs/entscheidungen/` (`technik.md`, `gestaltung.md`), das Konzept für UBÜ Maps in `KONZEPT.md`.
+Jeder Pull Request wird von der Action **„Prüfen“** geprüft: Dateigröße, Startgröße, Syntax, Dienste-JSON, ungenutzter Code, Versionsangabe und Tests.
+Lokal geht das mit `python3 scripts/pruefen.py --basis origin/main`.
