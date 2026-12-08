@@ -6,7 +6,7 @@ Alles läuft im Browser. Die Pläne werden nirgendwo hochgeladen.
 
 ## Benutzung
 
-Über GitHub Pages aufrufen, oder `index.html` mit dem ganzen Ordner (inkl. `dienste/`) lokal im Browser öffnen (Chrome, Edge oder Firefox).
+Über GitHub Pages aufrufen, oder das ganze Repo als ZIP herunterladen und `index.html` lokal im Browser öffnen (Chrome, Edge oder Firefox). `index.html` braucht die Ordner `css/`, `kern/`, `modi/`, `lib/`, `vendor/` und `dienste/` daneben. Alle Bibliotheken liegen im Repo, Internet braucht es nur für Karten und Ortssuche.
 
 1. **Ort finden:** Adresse suchen. Ort (für den Dateinamen), Bundesland und Koordinatensystem werden automatisch gesetzt.
 2. **Plan laden:** JPG, PNG oder PDF auswählen oder ins Fenster ziehen. Optional einen Ausschnitt wählen.
@@ -83,3 +83,5 @@ Kilometersteine (`bahnkm/`) und Gleise mit ihren Merkmalen (`bahngleise/`) liege
 Regeln für die Weiterentwicklung stehen in `docs/entscheidungen/` (`technik.md`, `gestaltung.md`), das Konzept für UBÜ Maps in `KONZEPT.md`.
 Jeder Pull Request wird von der Action **„Prüfen“** geprüft: Dateigröße, Startgröße, Syntax, Dienste-JSON, ungenutzter Code, Versionsangabe und Tests.
 Lokal geht das mit `python3 scripts/pruefen.py --basis origin/main`.
+
+Aufbau: `index.html` ist nur das Gerüst. Gemeinsame Teile stehen in `kern/`, jeder Modus in `modi/<name>/` (heute `modi/georef/`), Rechenlogik mit Tests in `lib/` und `tests/`, fremde Bibliotheken in `vendor/`.

@@ -21,17 +21,19 @@ Es gibt keine Aufräum-Runden. Eine Datei über dem Deckel wird aufgeteilt, wenn
    - Heutige Ausreißer stehen mit ihrer Länge als Deckel in einer Liste. Der Deckel darf nur sinken, nie steigen.
    - Wird eine Datei aufgeteilt, fliegt sie aus der Liste. Die Prüfung meldet veraltete Einträge.
    - Es gibt keine Aufräum-Runden. Neuer Code kommt in neue Dateien, und eine Datei über dem Deckel wird aufgeteilt, wenn ohnehin an ihr gearbeitet wird (z. B. `index.html` beim Bau des Gerüsts).
-   - Heute über der Grenze: `index.html` mit 1838 Zeilen.
+   - Seit Version 2026-12-09 a liegt keine Datei mehr darüber, der Deckel ist leer.
    - Ausgenommen sind reine Daten (`dienste/laender.js`, `bahnkm/`, `bahngleise/`, `grenzen/`) und `vendor/`.
 2. **Startgröße höchstens 250 KB gepackt (gzip).** Gezählt wird alles, was beim Öffnen sofort geladen wird: HTML, eigene Skripte, Leaflet, proj4. Kartenkacheln und Daten zählen nicht.
-   - Stand 2026-12-08 (Version s): etwa 200 KB. Der PDF-Worker (283 KB) wird nicht mehr beim Start geladen, pdf.js holt ihn erst beim Öffnen eines PDF.
+   - Stand 2026-12-09 (Version a): 130 KB in 27 Dateien, davon Leaflet 41 KB und proj4 29 KB.
 3. **Selten Gebrauchtes wird erst bei Bedarf geladen.** Dazu gehören pdf.js (erst beim Öffnen eines PDF) und jeder Modus (erst beim ersten Wechsel in den Modus).
 4. **Aufbau der Dateien:**
-   - `index.html`: nur das Gerüst
-   - `kern/`: Karte, Ebenen, Ortssuche, Projektdatei
-   - `modi/<name>/`: ein Ordner je Modus
-   - `lib/`: Rechenlogik ohne Oberfläche
+   - `index.html`: nur das Gerüst. Es lädt die Skripte der Reihe nach als einfache Skripte (keine Module), die sich globale Namen teilen. Was beim Laden sofort läuft, darf nur Namen aus früher geladenen Dateien nutzen.
+   - `kern/`: Karte, Ebenen, Länderdienste, Ortssuche, Modus-Verwaltung (`modi.js`), Start (`start.js`, immer zuletzt)
+   - `modi/<name>/`: ein Ordner je Modus, angemeldet mit `modusAnmelden()`. Weitere Modi werden erst beim ersten Öffnen geladen (`dateien`). Die Georeferenzierung wird vorerst immer geladen, weil der Kern noch an einigen Stellen auf sie zugreift.
+   - `lib/`: Rechenlogik ohne Oberfläche, auch in Node ladbar (`module.exports`)
+   - `css/`: `basis.css`, `handy.css` (Reihenfolge beibehalten)
    - `vendor/`: fremde Bibliotheken
+   - **Version:** `?v=` an allen eigenen Adressen in `index.html` entspricht der Version im Kopf. So lädt der Browser nach einem Update keine veralteten Dateien aus dem Zwischenspeicher. Nachgeladene Dateien bekommen die Version über `VERSION` (`kern/grund.js`).
    - Wiederkehrende Oberflächenteile werden einmal als Baustein gebaut.
 5. **Datendateien der Actions:** eine Kachel höchstens 1 MB (heute höchstens 0,55 MB). Ein Ordner wird größer als 100 MB → Rückfrage, z. B. stärker vereinfachen.
 
@@ -46,8 +48,8 @@ Es gibt keine Aufräum-Runden. Eine Datei über dem Deckel wird aufgeteilt, wenn
    - `dienste/*.js` muss gültiges JSON enthalten
    - Dateigröße und Startgröße einhalten
    - Tests laufen lassen
-   - die Versionsangabe in `index.html` wurde hochgezählt, wenn `index.html` geändert wurde
+   - die Versionsangabe wurde hochgezählt, wenn sich ein Teil der App geändert hat, und alle `?v=` passen dazu
 10. **Rechenlogik immer mit Tests**, z. B. Entfernungskorrektur, energetische Summe, Koordinatenumrechnung, Bahn-km.
     - Die Logik liegt in `lib/` als reine Funktionen.
-    - Tests laufen mit `node --test` ohne Pakete.
+    - Tests liegen in `tests/*.test.js` und laufen mit `node --test tests/*.test.js` ohne Pakete.
 11. **Kein ungenutzter Code.** Die Prüfung meldet Funktionen, die nirgends aufgerufen werden. Bekannte Altlasten stehen unter `ungenutzt` in `scripts/pruefen_deckel.json`.
