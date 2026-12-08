@@ -32,16 +32,15 @@ map.on("moveend",()=>landAuto());
 const ClipWMS=L.TileLayer.WMS.extend({
   createTile(coords,done){
     const tile=document.createElement("canvas"), size=this.getTileSize(); tile.width=size.x; tile.height=size.y;
-    const img=new Image();
-    img.onload=()=>{ const karte=this._map; if(!karte){ done(null,tile); return; }   // Ebene inzwischen entfernt (z. B. Landwechsel)
-      const ctx=tile.getContext("2d"), keys=this.options.clipKeys||[];
-      const o=coords.scaleBy(size), z=coords.z;
-      ctx.beginPath();
+    const img=new Image(), karte=this._map, keys=this.options.clipKeys||[], o=coords.scaleBy(size), z=coords.z;
+    tile._zeichne=(cv,bild)=>{ const ctx=cv.getContext("2d"); ctx.beginPath();   // auch für das Bild der Karte (kern/bild.js)
       keys.forEach(k=>{ const g=GRENZEN&&GRENZEN[k]; if(!g) return;
         g.p.forEach(poly=>poly.forEach(r=>{ r.forEach((q,i)=>{ const p=karte.project([q[0],q[1]],z).subtract(o); if(i) ctx.lineTo(p.x,p.y); else ctx.moveTo(p.x,p.y); }); ctx.closePath(); })); });
-      ctx.clip("evenodd"); ctx.drawImage(img,0,0,size.x,size.y); done(null,tile); };
+      ctx.clip("evenodd"); ctx.drawImage(bild,0,0,size.x,size.y); };
+    img.onload=()=>{ if(!this._map){ done(null,tile); return; }   // Ebene inzwischen entfernt (z. B. Landwechsel)
+      tile._zeichne(tile,img); done(null,tile); };
     img.onerror=e=>done(e,tile);
-    img.src=this.getTileUrl(coords);
+    img.src=tile._src=this.getTileUrl(coords);
     return tile;
   }
 });

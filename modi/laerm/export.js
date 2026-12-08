@@ -1,27 +1,13 @@
 "use strict";
-/* Lärmmessung: A4-Blatt als Bild (PNG), Bild kopieren, Drucken, Tabelle kopieren.
+/* Lärmmessung: A4-Blatt als Bild (PNG), Bild kopieren, Drucken, Tabelle kopieren (Hilfen in kern/bild.js).
    Gezeichnet wird in Blatt-Koordinaten (1100 × 778), unabhängig davon, wie stark das Blatt am Bildschirm verkleinert ist. */
-
-/* Kachel für das Bild: Kopie mit CORS laden; Dienste ohne CORS fehlen im Bild (null) */
-function lmKachel(t){
-  return new Promise(ok=>{
-    if(t.tagName==="CANVAS"){ try{ t.getContext("2d").getImageData(0,0,1,1); ok(t); }catch(e){ ok(null); } return; }
-    const i=new Image(); i.crossOrigin="anonymous"; i.onload=()=>ok(i); i.onerror=()=>ok(null); i.src=t.src;
-  });
-}
-/* Warten, bis die Kacheln im Ausschnitt geladen sind (höchstens 5 s) */
-async function lmKachelnFertig(){
-  const ende=Date.now()+5000;
-  do await new Promise(r=>setTimeout(r,250));
-  while(Date.now()<ende&&$("map").querySelector("img.leaflet-tile:not(.leaflet-tile-loaded)"));
-}
 
 async function lmBlattBild(){
   const sr=lmBlatt.getBoundingClientRect(), s=sr.width/LM_BLATT.b;
   const R=el=>{ const r=el.getBoundingClientRect(); return {x:(r.left-sr.left)/s,y:(r.top-sr.top)/s,w:r.width/s,h:r.height/s}; };
   const m=R($("map"));
   const kacheln=[...$("map").querySelectorAll(".leaflet-tile-loaded")].map(t=>({t,r:R(t),o:+getComputedStyle(t.closest(".leaflet-layer")||t).opacity}));
-  const bilder=await Promise.all(kacheln.map(k=>lmKachel(k.t)));
+  const bilder=await Promise.all(kacheln.map(k=>kachelKopie(k.t)));
   const cv=document.createElement("canvas"); cv.width=LM_BLATT.b*2; cv.height=LM_BLATT.h*2;
   const c=cv.getContext("2d"); c.scale(2,2); c.fillStyle="#fff"; c.fillRect(0,0,LM_BLATT.b,LM_BLATT.h); c.textBaseline="middle";
   // Karte
@@ -44,11 +30,7 @@ async function lmBlattBild(){
     c.strokeStyle="#555"; c.lineWidth=1; c.strokeRect(q.x+7.5,q.y-19.5,b-1,15);
     c.fillStyle="#000"; c.fillText(p.name,q.x+10,q.y-11.5);
   });
-  const sl=$("map").querySelector(".leaflet-control-scale-line");
-  if(sl){ const r=R(sl);
-    c.fillStyle="rgba(255,255,255,.85)"; c.fillRect(r.x,r.y,r.w,r.h); c.strokeStyle="#555"; c.lineWidth=2;
-    c.beginPath(); c.moveTo(r.x+1,r.y); c.lineTo(r.x+1,r.y+r.h-1); c.lineTo(r.x+r.w-1,r.y+r.h-1); c.lineTo(r.x+r.w-1,r.y); c.stroke();
-    c.font="11px Arial"; c.fillStyle="#333"; c.fillText(sl.textContent,r.x+5,r.y+r.h/2); }
+  massstabZeichnen(c,R);
   c.restore();
   lmLegendeZeichnen(c,R);
   // Rahmen
@@ -57,16 +39,10 @@ async function lmBlattBild(){
   return {cv,fehlen:bilder.filter(b=>!b).length};
 }
 
-/* Text in eine Breite umbrechen */
-function lmZeilen(c,text,breite){
-  const z=[]; text.split("\n").forEach(line=>{ let cur="";
-    line.split(" ").forEach(wd=>{ const t=cur?cur+" "+wd:wd; if(c.measureText(t).width>breite&&cur){ z.push(cur); cur=wd; } else cur=t; }); z.push(cur); });
-  return z;
-}
 function lmLegendeZeichnen(c,R){
   c.fillStyle="#000";
   const lt=R($("lmLTitel")); c.font="15px Arial";
-  lmZeilen(c,LS.title,lt.w).forEach((z,k)=>c.fillText(z,lt.x,lt.y+10+k*19.5));
+  textZeilen(c,LS.title,lt.w).forEach((z,k)=>c.fillText(z,lt.x,lt.y+10+k*19.5));
   lmBlatt.querySelectorAll("#lmLegende h3, #lmLegende h4").forEach(h=>{ const r=R(h); c.font=(h.tagName==="H3"?"600 14px":"13px")+" Arial"; c.fillText(h.textContent,r.x,r.y+r.h/2); });
   c.font="13px Arial";
   lmBlatt.querySelectorAll("#lmLegende .li").forEach(li=>{
@@ -76,12 +52,9 @@ function lmLegendeZeichnen(c,R){
     c.fillText(li.textContent.trim(),r.x+r.w+10,cy);
   });
   const st=R($("lmStand")); c.font="11px Arial"; c.fillStyle="#5b6670"; c.fillText($("lmStand").textContent,st.x,st.y+st.h/2);
-  const na=R(lmBlatt.querySelector("#lmLegende .foot svg"));
-  c.save(); c.translate(na.x,na.y); c.scale(na.w/22,na.h/40);
-  c.beginPath(); c.moveTo(11,2); c.lineTo(20,34); c.lineTo(11,27); c.lineTo(2,34); c.closePath(); c.fillStyle="#fff"; c.fill(); c.strokeStyle="#000"; c.lineWidth=1.4; c.stroke();
-  c.beginPath(); c.moveTo(11,2); c.lineTo(11,27); c.lineTo(2,34); c.closePath(); c.fillStyle="#000"; c.fill(); c.restore();
+  const na=R(lmBlatt.querySelector("#lmLegende .foot svg")); nordpfeil(c,na.x,na.y,na.w,na.h);
   const ft=R(lmBlatt.querySelector("#lmLegende .foot div")); c.font="11px Arial"; c.fillStyle="#000";
-  const fl=lmZeilen(c,"Kartengrundlage:\n"+$("lmQuelle").textContent,ft.w);
+  const fl=textZeilen(c,"Kartengrundlage:\n"+$("lmQuelle").textContent,ft.w);
   fl.forEach((z,k)=>c.fillText(z,ft.x,ft.y+ft.h-(fl.length-k-0.5)*14));
 }
 
@@ -90,7 +63,7 @@ async function lmBlattPng(){
   if(lmSetzen) lmSetzenUm(lmSetzen);
   const vorher=lmBlattAn(); if(!vorher) lmBlattUmschalten(true);
   try{
-    await lmKachelnFertig(); const {cv,fehlen}=await lmBlattBild();
+    await kachelnFertig(); const {cv,fehlen}=await lmBlattBild();
     if(fehlen) status("Ein Teil der Karte ließ sich nicht ins Bild übernehmen. Bitte kurz warten und noch einmal versuchen.","err",7000);
     return await new Promise((ok,fehler)=>cv.toBlob(b=>b?ok(b):fehler(new Error("leer")),"image/png"));
   }finally{ if(!vorher) lmBlattUmschalten(false); }
@@ -106,9 +79,7 @@ $("lmBildKopie").onclick=async()=>{
 };
 /* Drucken: das fertige Bild drucken, dann sieht der Ausdruck aus wie das PNG (css/laerm.css, @media print) */
 $("lmDruck").onclick=async()=>{
-  try{ const url=URL.createObjectURL(await lmBlattPng());
-    let d=$("lmDruckBild"); if(!d){ d=document.createElement("img"); d.id="lmDruckBild"; document.body.appendChild(d); }
-    d.onload=()=>{ window.print(); setTimeout(()=>URL.revokeObjectURL(url),60000); }; d.src=url; }
+  try{ await bildDrucken(await lmBlattPng(),"lmDruckBild"); }
   catch(e){ console.error(e); status("Drucken nicht möglich.","err",6000); }
 };
 $("lmTabKopie").onclick=async()=>{
