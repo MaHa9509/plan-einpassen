@@ -7,7 +7,7 @@ Ersatzadressen und passende Dienste aus dem GDI-DE-Geodatenkatalog.
 """
 from dienste_pruefen import pruefe
 
-SUCHE = {"dop": ["dop20", "dop_20", "rgb", "dop", "orthophoto", "luftbild"], "alkis": ["flurstueck", "flurstück", "alkis"]}
+SUCHE = {"dop": ["dop20", "dop_20", "rgb", "dop", "orthophoto", "orthofoto", "orthoimage", "luftbild"], "alkis": ["flurstueck", "flurstück", "alkis"]}
 KATALOG = {"dop": "Orthophoto", "alkis": "Flurstück"}
 
 
