@@ -1,11 +1,11 @@
 {
- "geprueft": "2026-12-08T14:52Z",
+ "geprueft": "2026-12-08T18:32Z",
  "laender": {
   "BW": {
    "dop": {
     "ok": false,
     "layers": "IMAGES_DOP_20_RGB",
-    "meldung": "GetMap liefert kein Bild: <?xml version=\"1.0\" encoding=\"UTF-8\" ?> <ServiceExceptionReport xmlns=\"http://www.opengis.net/ogc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.opengis.net/ogc "
+    "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „default“: <ServiceException code=\"LayerNotDefined\"> An error has occurred: Error 86&quot;File not found&quot; location &quot;NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath&quot; Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.3.0/image/jpeg/Stil „default“: <ServiceException code=\"LayerNotDefined\"> An error has occurred: Error 86&quot;File not found&quot; location &quot;NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath&quot; Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.3.0/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> An error has occurred: Error 86&quot;File not found&quot; location &quot;NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath&quot; Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.3.0/image/jpeg/Stil „“: <ServiceException code=\"LayerNotDefined\"> An error has occurred: Error 86&quot;File not found&quot; location &quot;NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath&quot; Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.1.1/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\">An error has occurred: Error 86\"File not found\" location \"NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath\" Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.1.1/image/jpeg/Stil „“: <ServiceException code=\"LayerNotDefined\">An error has occurred: Error 86\"File not found\" location \"NCS::IWS::ServerDa"
    }
   },
   "BY": {
@@ -74,9 +74,9 @@
   },
   "NI": {
    "dop": {
-    "ok": false,
+    "ok": true,
     "layers": "ni_dop20",
-    "meldung": "GetCapabilities nicht abrufbar: no element found: line 69, column 1"
+    "meldung": ""
    },
    "alkis": {
     "ok": true,
@@ -114,7 +114,7 @@
    "dop": {
     "ok": false,
     "layers": "sn_dop_020",
-    "meldung": "Ebene(n) nicht mehr vorhanden: sn_dop_020"
+    "meldung": "Ebene(n) nicht mehr vorhanden: sn_dop_020. Angeboten werden: "
    },
    "alkis": {
     "ok": true,
@@ -140,6 +140,81 @@
    "dop": {
     "ok": true,
     "layers": "th_dop",
+    "meldung": ""
+   }
+  }
+ },
+ "schutz": {
+  "dienste": {
+   "bfn": {
+    "info": "application/geo+json"
+   },
+   "bfg": {
+    "info": "text/xml"
+   },
+   "bgr": {
+    "info": "application/geo+json"
+   }
+  },
+  "kategorien": {
+   "naturparke": {
+    "ok": true,
+    "layers": "Naturparke",
+    "meldung": ""
+   },
+   "lsg": {
+    "ok": true,
+    "layers": "Landschaftsschutzgebiete",
+    "meldung": ""
+   },
+   "br": {
+    "ok": true,
+    "layers": "Biosphaerenreservate",
+    "meldung": ""
+   },
+   "np": {
+    "ok": true,
+    "layers": "Nationalparke",
+    "meldung": ""
+   },
+   "nnm": {
+    "ok": true,
+    "layers": "Nationale_Naturmonumente",
+    "meldung": ""
+   },
+   "nsg": {
+    "ok": true,
+    "layers": "Naturschutzgebiete",
+    "meldung": ""
+   },
+   "vsg": {
+    "ok": true,
+    "layers": "Vogelschutzgebiete",
+    "meldung": ""
+   },
+   "ffh": {
+    "ok": true,
+    "layers": "Fauna_Flora_Habitat_Gebiete",
+    "meldung": ""
+   },
+   "hqextrem": {
+    "ok": false,
+    "layers": "NZ.HazardArea.LowProbability",
+    "meldung": "GetCapabilities fehlerhaft (HTTP Error 500: Internal Server Error); GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: HTTP Error 500: Internal Server Error || 1.1.1/image/png/Stil „“: HTTP Error 500: Internal Server Error || 1.1.1/image/jpeg/Stil „“: HTTP Error 500: Internal Server Error"
+   },
+   "hq100": {
+    "ok": false,
+    "layers": "NZ.HazardArea.MediumProbability",
+    "meldung": "GetCapabilities fehlerhaft (HTTP Error 500: Internal Server Error); GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: HTTP Error 500: Internal Server Error || 1.1.1/image/png/Stil „“: HTTP Error 500: Internal Server Error || 1.1.1/image/jpeg/Stil „“: HTTP Error 500: Internal Server Error"
+   },
+   "hqhaeufig": {
+    "ok": false,
+    "layers": "NZ.HazardArea.HighProbability",
+    "meldung": "GetCapabilities fehlerhaft (HTTP Error 500: Internal Server Error); GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: HTTP Error 500: Internal Server Error || 1.1.1/image/png/Stil „“: HTTP Error 500: Internal Server Error || 1.1.1/image/jpeg/Stil „“: HTTP Error 500: Internal Server Error"
+   },
+   "buek200": {
+    "ok": true,
+    "layers": "0",
     "meldung": ""
    }
   }
