@@ -1041,7 +1041,12 @@ $("scaleBtn").onclick=()=>{
 /* ======================= Tastatur ======================= */
 let lastKeyHist=0;
 document.addEventListener("keydown",e=>{
-  const t=e.target.tagName; if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA") return;
+  const el=e.target, t=el.tagName;
+  const typing=t==="TEXTAREA"||(t==="INPUT"&&/^(text|number|search|email|url|tel|password)$/i.test(el.type||"text"));
+  if(typing) return;
+  // Regler, Häkchen, Auswahl und Knöpfe behalten nach dem Klick den Fokus und schlucken sonst die Leertaste
+  if(e.key===" "&&el!==document.body&&el.blur){ e.preventDefault(); el.blur(); }
+  else if(t==="SELECT"||t==="INPUT") return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){ e.preventDefault(); undo(); return; }
   if(!src) return;
   if(e.key===" "){ e.preventDefault(); planVisible=!planVisible; redraw(); return; }
