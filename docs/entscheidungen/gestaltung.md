@@ -13,7 +13,7 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 9. **Handy mitdenken:**
     - Tippflächen mindestens 44 px
     - Bedienung mit einer Hand
-    - große Systemschrift darf nichts zerschießen
+    - große Systemschrift darf nichts zerschießen (Schrift in rem, Test mit 150 %, siehe `design.md`)
     - Handy und PC bei jeder Änderung prüfen
 10. **Platz-Check in jedem Vorschlag:** Wo erscheint es? Was steht dort schon? Was weicht?
 
