@@ -1,168 +1,146 @@
 {
- "geprueft": "2026-12-08T19:37Z",
+ "geprueft": "2026-12-08T19:55Z",
  "laender": {
   "BW": {
    "dop": {
     "ok": false,
     "layers": "IMAGES_DOP_20_RGB",
-    "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „default“: <ServiceException code=\"LayerNotDefined\"> An error has occurred: Error 86&quot;File not found&quot; location &quot;NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath&quot; Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.3.0/image/jpeg/Stil „default“: <ServiceException code=\"LayerNotDefined\"> An error has occurred: Error 86&quot;File not found&quot; location &quot;NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath&quot; Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.3.0/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> An error has occurred: Error 86&quot;File not found&quot; location &quot;NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath&quot; Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.3.0/image/jpeg/Stil „“: <ServiceException code=\"LayerNotDefined\"> An error has occurred: Error 86&quot;File not found&quot; location &quot;NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath&quot; Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.1.1/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\">An error has occurred: Error 86\"File not found\" location \"NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath\" Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.1.1/image/jpeg/Stil „“: <ServiceException code=\"LayerNotDefined\">An error has occurred: Error 86\"File not found\" location \"NCS::IWS::ServerDa",
-    "angeboten": "IMAGES_DOP_20_RGB (Digitale Orthophotos 20 cm Farbe grenzscharf - Landesgrenze)"
+    "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „default“: <ServiceException code=\"LayerNotDefined\"> An error has occurred: Error 86&quot;File not found&quot; location &quot;NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath&quot; Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.3.0/image/jpeg/Stil „default“: <ServiceException code=\"LayerNotDefined\"> An error has occurred: Error 86&quot;File not found&quot; location &quot;NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath&quot; Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.3.0/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> An error has occurred: Error 86&quot;File not found&quot; location &quot;NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath&quot; Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.3.0/image/jpeg/Stil „“: <ServiceException code=\"LayerNotDefined\"> An error has occurred: Error 86&quot;File not found&quot; location &quot;NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath&quot; Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.1.1/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\">An error has occurred: Error 86\"File not found\" location \"NCS::IWS::ServerDatastore::CServerDatastore::ReparentDatasetPath\" Dataset IMAGES_DOP_20_RGB not found in the datastore || 1.1.1/image/jpeg/Stil „“: <ServiceException code=\"LayerNotDefined\">An error has occurred: Error 86\"File not found\" location \"NCS::IWS::ServerDa"
    }
   },
   "BY": {
    "dop": {
     "ok": true,
     "layers": "by_dop20c",
-    "meldung": "",
-    "angeboten": "DOP20 (Digitales Orthophoto 20cm (BVV)), by_dop20c (DOP 20 (Farbe)), by_dop20g (DOP 20 (Graustufen)), by_dop20cir (DOP 20 (Colorinfrarot)), by_dop20_info (Metadaten DOP)"
+    "meldung": ""
    },
    "alkis": {
     "ok": true,
     "layers": "by_alkis_parzellarkarte_umr_gelb",
-    "meldung": "",
-    "angeboten": "by_alkis_parzellarkarte_farbe (ALKIS-Parzellarkarte (Farbe)), by_alkis_parzellarkarte_grau (ALKIS-Parzellarkarte (Graustufen)), by_alkis_parzellarkarte_umr_gelb (ALKIS-Parzellarkarte (Umring, Gelb)), by_alkis_parzellarkarte_umr_schwarz (ALKIS-Parzellarkarte (Umring, Schwarz))"
+    "meldung": ""
    }
   },
   "BE": {
    "dop": {
     "ok": true,
     "layers": "bebb_dop20c",
-    "meldung": "",
-    "angeboten": "bebb_dop20c (DOP20c BB-BE (WMS)), bb_dop_info (DOP - Aktualitätsübersicht)"
+    "meldung": ""
    }
   },
   "BB": {
    "dop": {
     "ok": true,
     "layers": "bebb_dop20c",
-    "meldung": "",
-    "angeboten": "bebb_dop20c (DOP20c BB-BE (WMS)), bb_dop_info (DOP - Aktualitätsübersicht)"
+    "meldung": ""
    },
    "alkis": {
     "ok": true,
     "layers": "adv_alkis_flurstuecke",
-    "meldung": "",
-    "angeboten": "adv_alkis_gesetzl_festlegungen (Gesetzliche Festlegungen), adv_alkis_bodensch (Bodenschätzung), adv_alkis_oeff_rechtl_sonst_festl (Öffentlich-rechtliche und sonstige Festlegungen), adv_alkis_tatsaechliche_nutzung (Tatsächliche Nutzung), adv_alkis_gewaesser (Gewässer), adv_alkis_vegetation (Vegetation), adv_alkis_verkehr (Verkehr), adv_alkis_siedlung (Siedlung), adv_alkis_gebaeude (Gebäude), adv_alkis_flurstuecke (Flurstücke)"
+    "meldung": ""
    }
   },
   "HB": {
    "dop": {
     "ok": true,
     "layers": "dop10_2025_HB,dop10_2025_BHV",
-    "meldung": "",
-    "angeboten": "DOP Luftbilder Land Bremen (DOP Luftbilder Land Bremen), dop10_2025_HB (DOP10 2025 HB), dop10_cir_2025_HB (DOP10 CIR 2025 HB), dop10_2023_HB (DOP10 2023 HB), dop10_cir_2023_HB (DOP10 CIR 2023 HB), dop10_2021_HB (DOP10 2021 HB), dop10_cir_2021_HB (DOP10 CIR 2021 HB), dop10_2019_HB (DOP10 2019 HB), dop10_2017_HB (DOP10 2017 HB), dop20_2015_HB (DOP20 2015 HB), dop10_2012_HB (DOP10 2012 HB), dop10_2009_HB (DOP10 2009 HB), dop10_2008_HB (DOP10 2008 HB), dop10_2005_HB (DOP10 2005 HB), dop10_2002_HB (DOP10 2002 HB), luftbild_1997_HB (Luftbild 1997 HB), luftbild_1991_HB (Luftbild 1991 HB), luftbild_1987_HB (Luftbild 1987 HB), luftbild_1982_HB (Luftbild 1982 HB), luftbild_1978_HB (Luftbild 1978 HB), luftbild_1974_HB (Luftbild 1974 HB), luftbild_1972_HB (Luftbild 1972 HB), luftbild_1968_HB (Luftbild 1968 HB), luftbild_1962_HB (Luftbild 1962 HB), luftbild_1956_HB (Luftbild 1956 HB), luftbild_1951_HB (Luftbild 1951 HB), dop10_2025_BHV (DOP10 2025 BHV), dop10_cir_2025_BHV (DOP10 CIR 2025 BHV), dop10_2023_BHV (DOP10 2023 BHV), dop10_cir_2023_BHV (DOP10 CIR 2023 BHV), dop10_2021_BHV (DOP10 2021 BHV), dop10_cir_2021_BHV (DOP10 CIR 2021 BHV), dop20_2018_BHV (DOP20 2018 BHV), dop20_2015_BHV (DOP20 2015 BHV), dop10_2012_BHV (DOP10 2012 BHV), dop10_2010_BHV (DOP10 2010 BHV), dop25_2008_BHV (DOP25 2008 BHV), dop10_2007_BHV (DOP10 2007 BHV), dop12_5_2004_BHV (DOP12_5 2004 BHV), luftbild_2000_BHV (Luftbild 2000 BHV)"
+    "meldung": ""
    }
   },
   "HH": {
    "dop": {
     "ok": true,
     "layers": "dop_zeitreihe_belaubt",
-    "meldung": "",
-    "angeboten": "wms_dop_zeitreihe_belaubt (WMS Luftbilder Hamburg - DOP Zeitreihe belaubt), dop_zeitreihe_belaubt (DOP Zeitreihe belaubt)"
+    "meldung": ""
    }
   },
   "HE": {
    "dop": {
     "ok": true,
     "layers": "he_dop20_rgb",
-    "meldung": "",
-    "angeboten": "wms_he_dop (WMS HE DOP), he_dop20_rgb (DOP20 rgb), el_dop320_rgb (el_dop320_rgb), el_dop5000_rgb (el_dop5000_rgb), he_dop_rgb (DOP rgb), el_alk_tk (el_alk_tk), he_dop_alk_t (DOP rgb - ALK t), he_dop_rgb_info (DOP rgb Info), he_dop20_cir (DOP20 cir), el_dop320_cir (el_dop320 cir), he_dop_cir (DOP cir), he_dop_cir_info (DOP cir Info)"
+    "meldung": ""
    }
   },
   "MV": {
    "dop": {
     "ok": true,
     "layers": "mv_dop",
-    "meldung": "",
-    "angeboten": "WMS_MV_DOP (Digitale Orthophotos), mv_dop (Digitale Orthophotos), mv_dop_info (Digitale Orthophotos Metadaten)"
+    "meldung": ""
    },
    "alkis": {
     "ok": true,
     "layers": "adv_alkis_flurstuecke",
-    "meldung": "",
-    "angeboten": "adv_alkis_tatsaechliche_nutzung (Tatsaechliche Nutzung), adv_alkis_gewaesser (Gewaesser), adv_alkis_vegetation (Vegetation), adv_alkis_verkehr (Verkehr), adv_alkis_siedlung (Siedlung), adv_alkis_gesetzl_festlegungen (Gesetzliche Festlegungen), Bodenschaetzung (Bodenschätzung), OeffentlichRechtlicheFestlegungen (Öffentlich-rechtliche und sonstige Festlegungen), adv_alkis_weiteres (Weiteres), adv_alkis_relief (Relief), adv_alkis_bauw_einricht (Bauwerke und Einrichtungen), adv_alkis_gebaeude (Gebaeude), adv_alkis_flurstuecke (Flurstuecke)"
+    "meldung": ""
    }
   },
   "NI": {
    "dop": {
     "ok": true,
     "layers": "ni_dop20",
-    "meldung": "",
-    "angeboten": "WMS_NI_DOP20 (WMS NI DOP20), ni_dop20 (DOP20), ni_dop20_info (DOP20 Info)"
+    "meldung": ""
    },
    "alkis": {
     "ok": true,
     "layers": "ALKIS",
-    "meldung": "",
-    "angeboten": "ALKIS (ALKIS), Bodenschaetzung (Bodenschätzung), OeffentlichRechtlicheFestlegungen (Öffentlich-rechtliche und sonstige Festlegungen)"
+    "meldung": ""
    }
   },
   "NW": {
    "dop": {
     "ok": true,
     "layers": "nw_dop_rgb",
-    "meldung": "",
-    "angeboten": "WMS_NW_DOP (WMS NW DOP), nw_dop_utm_info (DOP Metadaten), nw_dop_rgb (DOP Farbe), nw_dop_cir (DOP Colorinfrarot), nw_dop_nir (DOP Nahes Infrarot)"
+    "meldung": ""
    },
    "alkis": {
     "ok": true,
     "layers": "adv_alkis_flurstuecke",
-    "meldung": "",
-    "angeboten": "adv_alkis_tatsaechliche_nutzung (Tatsächliche Nutzung), adv_alkis_gewaesser (Gewässer), adv_alkis_vegetation (Vegetation), adv_alkis_verkehr (Verkehr), adv_alkis_siedlung (Siedlung), adv_alkis_gesetzl_festlegungen (Gesetzliche Festlegungen), adv_alkis_bodensch (Bodenschätzung), adv_alkis_oeff_rechtl_sonst_festl (Öffentlich-rechtliche und sonstige Festlegungen), adv_alkis_weiteres (Weiteres), adv_alkis_relief (Relief), adv_alkis_bauw_einricht (Bauwerke und Einrichtungen), adv_alkis_gebaeude (Gebäude), adv_alkis_flurstuecke (Flurstücke)"
+    "meldung": ""
    }
   },
   "RP": {
    "dop": {
     "ok": true,
     "layers": "rp_dop20",
-    "meldung": "",
-    "angeboten": "wms_rp_dop20 (WMS RP DOP20), rp_dop20 (DOP20), rp_dop20_info (Metadaten der DOP20)"
+    "meldung": ""
    }
   },
   "SL": {
    "dop": {
     "ok": true,
     "layers": "sl_dop",
-    "meldung": "",
-    "angeboten": "WMS_SL_DOP (DOP20 (2026)), sl_dop (DOP 2026), sl_dop_info (DOP 2026 (Metadaten))"
+    "meldung": ""
    }
   },
   "SN": {
    "dop": {
     "ok": true,
     "layers": "sn_dop_020",
-    "meldung": "",
-    "angeboten": "sn_dop_020 (SN DOP 020 RGB), sn_dop_020_info (SN DOP 020 Metadaten)"
+    "meldung": ""
    },
    "alkis": {
     "ok": true,
     "layers": "adv_alkis_flurstuecke",
-    "meldung": "",
-    "angeboten": "adv_alkis_tatsaechliche_nutzung (Tatsaechliche Nutzung), adv_alkis_gewaesser (Gewaesser), adv_alkis_vegetation (Vegetation), adv_alkis_verkehr (Verkehr), adv_alkis_siedlung (Siedlung), adv_alkis_gesetzl_festlegungen (Gesetzliche Festlegungen), adv_alkis_oeff_rechtl_sonst_festl (Oeffentlich-rechtliche und sonstige Festlegungen), adv_alkis_weiteres (Weiteres), adv_alkis_bauw_einricht (Bauwerke und Einrichtungen), adv_alkis_gebaeude (Gebaeude), adv_alkis_flurstuecke (Flurstuecke), adv_alkis_fgp (Festgestellte Grenzpunkte)"
+    "meldung": ""
    }
   },
   "ST": {
    "dop": {
     "ok": true,
     "layers": "lsa_lvermgeo_dop20",
-    "meldung": "",
-    "angeboten": "lsa_lvermgeo_dop20 (DOP20)"
+    "meldung": ""
    }
   },
   "SH": {
    "dop": {
     "ok": true,
     "layers": "sh_dop20_rgb",
-    "meldung": "",
-    "angeboten": "sh_dop20_rgb (SH DOP20 RGB)"
+    "meldung": ""
    }
   },
   "TH": {
    "dop": {
     "ok": true,
     "layers": "th_dop",
-    "meldung": "",
-    "angeboten": "th_dop200cir (DOP Infrarot 2m), th_dop200pan (DOP Grau 2m), th_dop200rgb (DOP Farbe 2m), th_dop20cir (DOP Infrarot), th_dop20pan (DOP Grau), th_dop (DOP Farbe), th_dop_info (DOP Metainformationen)"
+    "meldung": ""
    }
   }
  },
@@ -329,6 +307,26 @@
      "info": "application/vnd.ogc.gml"
     }
    },
+   "HE": {
+    "wsg": {
+     "ok": false,
+     "layers": "2e_Wasserschutzgebiete_(Zonen_I_und_II)",
+     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/jpeg/Stil „“: <ServiceException>Parameter REQUEST invalid",
+     "info": "application/geo+json"
+    },
+    "uesg": {
+     "ok": false,
+     "layers": "38",
+     "meldung": "Dienst nennt EPSG:3857 nicht in den Capabilities; GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/jpeg/Stil „“: <ServiceException>Parameter REQUEST invalid",
+     "info": "application/geo+json"
+    },
+    "biotope": {
+     "ok": false,
+     "layers": "BIOTOPE",
+     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/jpeg/Stil „“: <ServiceException>Parameter REQUEST invalid",
+     "info": "application/geo+json"
+    }
+   },
    "MV": {
     "wsg": {
      "ok": true,
@@ -341,27 +339,32 @@
      "layers": "uesg",
      "meldung": "",
      "info": "application/json"
+    },
+    "biotope": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „gesetzlich geschützte biotope“, „geschützte biotope“, „geschuetzte biotope“, „biotop“, Dienst nennt keine Ebenen"
     }
    },
    "NI": {
     "wsg": {
-     "ok": false,
+     "ok": true,
      "layers": "Trinkwasserschutzgebiete_(WSG)_nach_Schutzzone39147,Heilquellenschutzgebiete_(HQSG)_nach_Schutzzone19380",
-     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names. || 1.1.1/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names. || 1.1.1/image/jpeg/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names.",
+     "meldung": "",
      "info": "application/geo+json"
     },
     "uesg": {
      "ok": true,
-     "layers": "Überschwemmungsgebiete_Verordnungsfläechen_Niedersachsen11182",
-     "meldung": "Funktioniert mit version=1.1.1",
-     "info": "application/geo+json",
-     "version": "1.1.1"
+     "layers": "Überschwemmungsgebiete_Verordnungsfläechen_Niedersachsen11182,vorläufig_gesicherte_Überschwemmungsgebiete_Niedersachsen45895",
+     "meldung": "",
+     "info": "application/geo+json"
     },
     "biotope": {
      "ok": true,
      "layers": "Gesetzlich_geschützte_Biotope_mit_Moor-_und_Torfanteil_(klimaschutzrelevant)48448",
-     "meldung": "",
-     "info": "application/geo+json"
+     "meldung": "Funktioniert mit version=1.1.1",
+     "info": "application/geo+json",
+     "version": "1.1.1"
     }
    },
    "NW": {
@@ -381,6 +384,14 @@
      "ok": true,
      "layers": "11",
      "meldung": "",
+     "info": "application/geo+json"
+    }
+   },
+   "SN": {
+    "biotope": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „gesetzlich geschützte biotope“, „geschützte biotope“, „geschuetzte biotope“, „biotop“",
      "info": "application/geo+json"
     }
    }
