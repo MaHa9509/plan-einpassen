@@ -73,7 +73,7 @@ Diese Landesdienste stehen wie die Luftbilder in `dienste/` und werden monatlich
 Hinweis: Altlasten-/Bodenschutzkataster (§ 11 BBodSchG i. V. m. Landesrecht) sind meist nicht öffentlich und deshalb nicht vorgesehen.
 Die Gebiete werden nur angezeigt, jede Kategorie lässt sich ein- und ausschalten. Ein Klick zeigt Name, Kategorie und Quelle des Gebiets.
 
-## Entwicklungsregeln (Entwurf, übernommen aus der Kochhelfer-App)
+## Entwicklungsregeln (beschlossen, nach Vorbild der Kochhelfer-App)
 
 Angepasst an UBÜ Maps: kein Build, reines JavaScript, GitHub Pages. Was sich prüfen lässt, prüft eine Action bei jedem Pull Request. Der PR wird dann rot, statt nur eine Warnung zu zeigen.
 
@@ -81,6 +81,7 @@ Angepasst an UBÜ Maps: kein Build, reines JavaScript, GitHub Pages. Was sich pr
 1. **Dateien höchstens 300 Zeilen** (`.js`, `.html`, `.css`, `.py`). Größere Teile kommen in eigene Dateien oder Unterordner.
    - Heutige Ausreißer stehen mit ihrer Länge als Deckel in einer Liste. Der Deckel darf nur sinken, nie steigen.
    - Wird eine Datei aufgeteilt, fliegt sie aus der Liste. Die Prüfung meldet veraltete Einträge.
+   - Es gibt keine Aufräum-Runden. Neuer Code kommt in neue Dateien, und eine Datei über dem Deckel wird aufgeteilt, wenn ohnehin an ihr gearbeitet wird (z. B. `index.html` beim Bau des Gerüsts).
    - Heute über dem Deckel: `index.html` mit 1840 Zeilen.
    - Ausgenommen sind reine Daten (`dienste/laender.js`, `bahnkm/`, `bahngleise/`, `grenzen/`) und `vendor/`.
 2. **Startgröße höchstens 250 KB gepackt (gzip).** Gezählt wird alles, was beim Öffnen sofort geladen wird: HTML, eigene Skripte, Leaflet, proj4. Kartenkacheln und Daten zählen nicht.
@@ -97,7 +98,7 @@ Angepasst an UBÜ Maps: kein Build, reines JavaScript, GitHub Pages. Was sich pr
 
 ### Abhängigkeiten und Sicherheit
 6. **Fremde Bibliotheken nur lokal unter `vendor/`.** Mit Versionsnummer im Ordnernamen und Lizenzdatei, ohne CDN. Neue Bibliotheken nur nach Rückfrage.
-7. **Dependabot monatlich für die GitHub-Actions.** Updates von `vendor/` prüft die Aufräum-Runde von Hand.
+7. **Dependabot monatlich für die GitHub-Actions.** `vendor/` wird nur bei Bedarf aktualisiert, z. B. bei einer Sicherheitslücke oder einem Fehler.
 8. **Keine Schlüssel oder Zugangsdaten im Repo.** Dienste, die eine Anmeldung brauchen, kommen nicht in `dienste/`.
 
 ### Qualität
@@ -111,34 +112,29 @@ Angepasst an UBÜ Maps: kein Build, reines JavaScript, GitHub Pages. Was sich pr
     - Die Logik liegt in `lib/` als reine Funktionen.
     - Tests laufen mit `node --test` ohne Pakete.
 11. **Kein ungenutzter Code.** Die Prüfung meldet Funktionen, die nirgends aufgerufen werden.
-12. **Aufräum-Runde bei jeder 10. Version:**
-    - mindestens eine Datei unter den Deckel bringen
-    - ungenutzte Funktionen entfernen
-    - `vendor/` auf neue Versionen prüfen
-    - Selten Gebrauchtes mit Vorschlag zur Entscheidung vorlegen: entfernen, ins ⋯ verschieben oder behalten
 
 ### Oberfläche (aus den Gestaltungsregeln der Kochhelfer-App)
-13. **Karte vor Werkzeugen.** Die Karte bekommt den meisten Platz. Werkzeuge stehen am Rand, in Fenstern oder im ⋯-Menü.
-14. **Eine Hauptaktion je Ansicht** als farbiger Knopf. Alles andere ist ein Randknopf, ein Symbol oder steht im ⋯.
-15. **Seltenes einklappen und nichts doppelt zeigen.** Eine Aufgabe hat genau einen Weg.
-16. **Neues startet unauffällig.** Eine neue Funktion kommt zuerst ins ⋯ oder in ein vorhandenes Fenster. Sichtbar auf der Oberfläche erst nach Rückfrage.
-17. **Einer rein, einer raus.** Kommt etwas sichtbar dazu, wird im selben Schritt geprüft, was dafür ins ⋯ wandert.
-18. **Guter Standard statt Schalter.** Ein neuer Schalter nur, wenn es keine Voreinstellung gibt, die für fast alle passt.
-19. **Nur zeigen, wenn es passt.** Ein Beispiel: ALKIS-Knopf erst ab der Zoomstufe, in der Flurstücke sichtbar sind.
-20. **Feste Bedeutung der Farben.** Eine Farbe für Aktion, eine für Achtung, eine für Fehler oder Überschreitung. Keine neuen Knopfarten.
-21. **Handy mitdenken:**
+12. **Karte vor Werkzeugen.** Die Karte bekommt den meisten Platz. Werkzeuge stehen am Rand, in Fenstern oder im ⋯-Menü.
+13. **Eine Hauptaktion je Ansicht** als farbiger Knopf. Alles andere ist ein Randknopf, ein Symbol oder steht im ⋯.
+14. **Seltenes einklappen und nichts doppelt zeigen.** Eine Aufgabe hat genau einen Weg.
+15. **Neues startet unauffällig.** Eine neue Funktion kommt zuerst ins ⋯ oder in ein vorhandenes Fenster. Sichtbar auf der Oberfläche erst nach Rückfrage.
+16. **Einer rein, einer raus.** Kommt etwas sichtbar dazu, wird im selben Schritt geprüft, was dafür ins ⋯ wandert.
+17. **Guter Standard statt Schalter.** Ein neuer Schalter nur, wenn es keine Voreinstellung gibt, die für fast alle passt.
+18. **Nur zeigen, wenn es passt.** Ein Beispiel: ALKIS-Knopf erst ab der Zoomstufe, in der Flurstücke sichtbar sind.
+19. **Feste Bedeutung der Farben.** Eine Farbe für Aktion, eine für Achtung, eine für Fehler oder Überschreitung. Keine neuen Knopfarten.
+20. **Handy mitdenken:**
     - Tippflächen mindestens 44 px
     - Bedienung mit einer Hand
     - große Systemschrift darf nichts zerschießen
     - Handy und PC bei jeder Änderung prüfen
-22. **Platz-Check in jedem Vorschlag:** Wo erscheint es? Was steht dort schon? Was weicht?
+21. **Platz-Check in jedem Vorschlag:** Wo erscheint es? Was steht dort schon? Was weicht?
 
 ### Arbeitsweise
-23. **Erst ein Vorschlag, dann umsetzen.** Vor jeder Änderung beschreiben, was geändert wird und wie. Bei mehreren Wegen gibt es eine Empfehlung. Umgesetzt wird erst nach Bestätigung.
-24. **Fragen über das Auswahlfenster**, mit Empfehlung zuerst.
-25. **Nie selbst mergen.** Den PR-Link schicken, gemergt wird von Hand.
-26. **Entscheidungen festhalten** in `docs/entscheidungen/` (je Modus eine Datei plus `technik.md` und `gestaltung.md`). Den aktuellen Stand ändern, nicht nur anhängen. `CLAUDE.md` bleibt eine kurze Zusammenfassung.
+22. **Erst ein Vorschlag, dann umsetzen.** Vor jeder Änderung beschreiben, was geändert wird und wie. Bei mehreren Wegen gibt es eine Empfehlung. Umgesetzt wird erst nach Bestätigung.
+23. **Fragen über das Auswahlfenster**, mit Empfehlung zuerst.
+24. **Nie selbst mergen.** Den PR-Link schicken, gemergt wird von Hand.
+25. **Entscheidungen festhalten** in `docs/entscheidungen/` (je Modus eine Datei plus `technik.md` und `gestaltung.md`). Den aktuellen Stand ändern, nicht nur anhängen. `CLAUDE.md` bleibt eine kurze Zusammenfassung.
 
 ## Offene Punkte
 
-- Entwicklungsregeln bestätigen. Danach kommen sie in `CLAUDE.md` und `docs/entscheidungen/`, und die Prüf-Action wird gebaut.
+- Keine. Nächste Schritte: Regeln in `CLAUDE.md` und `docs/entscheidungen/` übernehmen, Prüf-Action bauen, danach das Gerüst.
