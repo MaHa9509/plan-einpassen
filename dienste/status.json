@@ -1,0 +1,147 @@
+{
+ "geprueft": "2026-12-08T14:52Z",
+ "laender": {
+  "BW": {
+   "dop": {
+    "ok": false,
+    "layers": "IMAGES_DOP_20_RGB",
+    "meldung": "GetMap liefert kein Bild: <?xml version=\"1.0\" encoding=\"UTF-8\" ?> <ServiceExceptionReport xmlns=\"http://www.opengis.net/ogc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.opengis.net/ogc "
+   }
+  },
+  "BY": {
+   "dop": {
+    "ok": true,
+    "layers": "by_dop20c",
+    "meldung": ""
+   },
+   "alkis": {
+    "ok": true,
+    "layers": "by_alkis_parzellarkarte_umr_gelb",
+    "meldung": ""
+   }
+  },
+  "BE": {
+   "dop": {
+    "ok": true,
+    "layers": "bebb_dop20c",
+    "meldung": ""
+   }
+  },
+  "BB": {
+   "dop": {
+    "ok": true,
+    "layers": "bebb_dop20c",
+    "meldung": ""
+   },
+   "alkis": {
+    "ok": true,
+    "layers": "adv_alkis_flurstuecke",
+    "meldung": ""
+   }
+  },
+  "HB": {
+   "dop": {
+    "ok": true,
+    "layers": "dop10_2025_HB,dop10_2025_BHV",
+    "meldung": ""
+   }
+  },
+  "HH": {
+   "dop": {
+    "ok": true,
+    "layers": "dop_zeitreihe_belaubt",
+    "meldung": ""
+   }
+  },
+  "HE": {
+   "dop": {
+    "ok": true,
+    "layers": "he_dop20_rgb",
+    "meldung": ""
+   }
+  },
+  "MV": {
+   "dop": {
+    "ok": true,
+    "layers": "mv_dop",
+    "meldung": ""
+   },
+   "alkis": {
+    "ok": true,
+    "layers": "adv_alkis_flurstuecke",
+    "meldung": ""
+   }
+  },
+  "NI": {
+   "dop": {
+    "ok": false,
+    "layers": "ni_dop20",
+    "meldung": "GetCapabilities nicht abrufbar: no element found: line 69, column 1"
+   },
+   "alkis": {
+    "ok": true,
+    "layers": "ALKIS",
+    "meldung": ""
+   }
+  },
+  "NW": {
+   "dop": {
+    "ok": true,
+    "layers": "nw_dop_rgb",
+    "meldung": ""
+   },
+   "alkis": {
+    "ok": true,
+    "layers": "adv_alkis_flurstuecke",
+    "meldung": ""
+   }
+  },
+  "RP": {
+   "dop": {
+    "ok": true,
+    "layers": "rp_dop20",
+    "meldung": ""
+   }
+  },
+  "SL": {
+   "dop": {
+    "ok": true,
+    "layers": "sl_dop",
+    "meldung": ""
+   }
+  },
+  "SN": {
+   "dop": {
+    "ok": false,
+    "layers": "sn_dop_020",
+    "meldung": "Ebene(n) nicht mehr vorhanden: sn_dop_020"
+   },
+   "alkis": {
+    "ok": true,
+    "layers": "adv_alkis_flurstuecke",
+    "meldung": ""
+   }
+  },
+  "ST": {
+   "dop": {
+    "ok": true,
+    "layers": "lsa_lvermgeo_dop20",
+    "meldung": ""
+   }
+  },
+  "SH": {
+   "dop": {
+    "ok": true,
+    "layers": "sh_dop20_rgb",
+    "meldung": ""
+   }
+  },
+  "TH": {
+   "dop": {
+    "ok": true,
+    "layers": "th_dop",
+    "meldung": ""
+   }
+  }
+ }
+}
