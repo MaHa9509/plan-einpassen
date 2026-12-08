@@ -86,10 +86,34 @@ Ausnahmen:
 
 `scripts/pruefen.py` (Teil `scripts/pruefen_design.py`) prüft beides und meldet außerdem jede Variable `var(--…)` oder `farbe("…")`, die nirgends definiert ist.
 
-## 4. Symbole
-Ist-Stand: Emoji in Reitern, Knöpfen und unterer Leiste (📐 🔊 🗺 🗂 💾 🌿 📄), Aussehen je Gerät verschieden.
+## 4. Symbole (beschlossen 2026-12-08, Version 2026-12-09 p)
+Einfarbige Linien-Symbole aus **Lucide** (Lizenz ISC) statt Emoji. Emoji sehen auf jedem Gerät anders aus und passen nicht zu den Farben; die Symbole nehmen die Textfarbe an (grün, weiß auf dunkelgrün, grau).
 
-Offene Fragen: bei Emoji bleiben oder eigene einfarbige Symbole (SVG)? Feste Zuordnung Symbol ↔ Bedeutung?
+- Der Auszug liegt in `vendor/lucide-1.89.0/symbole.js`, nur die Symbole, die die App nutzt. Ein weiteres Symbol: Datei `icons/<name>.svg` aus dem npm-Paket `lucide-static` dort eintragen.
+- Einbinden: in JS `sym("search")`, im festen HTML `<i data-sym="search"></i>` (`kern/symbole.js`). Größe 1,25 × Schrift, Linienstärke 2.
+- Gilt überall in der Oberfläche: Modus-Wahl, Handy-Leisten, PC-Werkzeugleiste, Knopf „Karte“, Hinweise. Kartenmarken (Passpunkte, Lärmpunkte, Drehgriff ↻) bleiben eigene Zeichen.
+- Textzeichen wie ✓ ✕ ▸ ▾ ↻ bleiben, sie sehen überall gleich aus.
+- **Ein Symbol je Bedeutung**, auch über die Modi hinweg:
+
+| Bedeutung | Symbol (Lucide) |
+|---|---|
+| Georeferenzierung / Lärmmessung / Karten | `triangle-right` / `volume-2` / `map` |
+| Ort suchen | `search` |
+| Plan laden | `image` |
+| Passpunkte setzen | `crosshair` |
+| Messpunkte (Lärm) | `mic` |
+| Plan aus / Plan an | `eye-off` / `eye` |
+| Fixpunkt setzen / lösen | `pin` / `pin-off` |
+| Zurück | `undo-2` |
+| Mehr | `ellipsis` (⋯) |
+| Sichern, Speichern | `download` |
+| Messwerte | `table` |
+| A4-Blatt, Drucken | `printer` |
+| Schutzgebiete | `leaf` |
+| Karte und Ebenen | `layers` |
+| Bahnstrecken | `train-front` |
+
+`scripts/pruefen.py` meldet Emoji in der Oberfläche und Symbolnamen, die im Auszug fehlen.
 
 ## 5. Sprache der Texte
 Ist-Stand: Deutsch, kurze Knopfnamen, Hinweise in ganzen Sätzen, Rechtsgrundlagen mit Paragraf.

@@ -5,7 +5,7 @@
 let kartenErlaubt=null;   // null = alles
 const grundErlaubt=k=>!kartenErlaubt||kartenErlaubt.grund.includes(k);
 const ebeneErlaubt=k=>!kartenErlaubt||kartenErlaubt.ebenen.includes(k);
-/* Ebenen mit Schalter im Feld „🗂 Karte“: an = Schalter an und im Modus vorgesehen */
+/* Ebenen mit Schalter im Feld „Karte“: an = Schalter an und im Modus vorgesehen */
 const KARTEN_EBENEN={
   strassen:{an:()=>$("roadChk").checked, zeigen(on){ if(on) roadLayer.addTo(map); else map.removeLayer(roadLayer); }},
   bahn:{an:()=>$("railChk").checked, zeigen(on){ if(railLayer){ if(on) railLayer.addTo(map); else map.removeLayer(railLayer); } }},

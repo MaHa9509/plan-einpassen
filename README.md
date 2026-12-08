@@ -2,9 +2,9 @@
 
 Ein einfaches Kartenprogramm im Browser für die Umweltfachliche Bauüberwachung, ohne QGIS-Kenntnisse. Oben wählt man die Aufgabe (Modus):
 
-- **📐 Georeferenzierung** (bisher „Plan einpassen“): Pläne, Kartenauszüge und Orthofotos einpassen. Ergebnis ist ein GeoTIFF, das man in QGIS einfach ins Kartenfenster zieht.
-- **🔊 Lärmmessung:** Lageplan für das Baulärm-Protokoll als A4-Blatt mit Entfernungskorrektur nach AVV Baulärm.
-- **🗺 Karten:** alle Grundkarten und Ebenen zum Anschauen (Luftbilder, basemap.de, OpenStreetMap, TopPlus, Straßen, Bahn, Flurstücke), dazu Schutzgebiete und Restriktionen (Natur, Wasser, Boden, Denkmal). Der Ausschnitt lässt sich als Bild speichern oder drucken.
+- **Georeferenzierung** (bisher „Plan einpassen“): Pläne, Kartenauszüge und Orthofotos einpassen. Ergebnis ist ein GeoTIFF, das man in QGIS einfach ins Kartenfenster zieht.
+- **Lärmmessung:** Lageplan für das Baulärm-Protokoll als A4-Blatt mit Entfernungskorrektur nach AVV Baulärm.
+- **Karten:** alle Grundkarten und Ebenen zum Anschauen (Luftbilder, basemap.de, OpenStreetMap, TopPlus, Straßen, Bahn, Flurstücke), dazu Schutzgebiete und Restriktionen (Natur, Wasser, Boden, Denkmal). Der Ausschnitt lässt sich als Bild speichern oder drucken.
 
 Am PC stehen die Modi als Reiter unter dem Titel, am Handy im Knopf oben in der Karte. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`, `#karten`). Ohne Zusatz öffnet sich der zuletzt benutzte. Beim Wechsel bleiben Ort, Ausschnitt und die Daten aller Modi erhalten.
 
@@ -25,7 +25,7 @@ Alles läuft im Browser. Pläne und Messwerte werden nirgendwo hochgeladen.
    Verfahren wählbar: Helmert, affin, projektiv sowie zum Entzerren Polynom 2. Ordnung (ab 6 Punkten), Thin-Plate-Spline und Gummituch/Dreiecksnetz (je ab 3 Punkten). Bei den Entzerrungsverfahren wird das Bild neu gerechnet; GeoTIFF und KMZ (nordausgerichtet, LatLonBox) enthalten das entzerrte Bild.
 4. **Speichern:** Optional einen Bereich wählen, dann GeoTIFF, KMZ (Google Earth) oder Projektdatei speichern.
 
-Am PC stehen Rückgängig, Plan ein/aus, Fixpunkt und Bahnstrecken (🚆) immer oben in einer festen Leiste. Erledigte Schritte bekommen ein grünes ✓. Die Schritte sind klappbar: Ein Klick auf die Überschrift öffnet den Schritt, die anderen klappen zu und zeigen rechts eine Kurzinfo (Ort, Plan, Drehung, Passpunkte, Dateiname). Nach Suche, Laden und beim Setzen von Passpunkten öffnet sich der passende Schritt von selbst. Selten gebrauchte Einstellungen (Maßstab, Weiß ausblenden, Form) liegen unter „Weitere Werkzeuge“.
+Am PC stehen Rückgängig, Plan ein/aus, Fixpunkt und Bahnstrecken immer oben in einer festen Leiste. Erledigte Schritte bekommen ein grünes ✓. Die Schritte sind klappbar: Ein Klick auf die Überschrift öffnet den Schritt, die anderen klappen zu und zeigen rechts eine Kurzinfo (Ort, Plan, Drehung, Passpunkte, Dateiname). Nach Suche, Laden und beim Setzen von Passpunkten öffnet sich der passende Schritt von selbst. Selten gebrauchte Einstellungen (Maßstab, Weiß ausblenden, Form) liegen unter „Weitere Werkzeuge“.
 
 Dateiname: `jjmmtt_ort`, z. B. `261206_Ludwigsfelde.tif`
 
@@ -51,11 +51,11 @@ Der Stand wird automatisch im Browser gespeichert. Eine Lärm-Projektdatei läss
 
 ## Ausschnitt speichern (Modus Karten)
 
-Im Seitenfeld unter „Ausschnitt speichern“ (am Handy „💾 Sichern“): Titel eintragen, dann **Bild speichern (PNG)** oder **Drucken / PDF**. Das Bild zeigt den Ausschnitt wie am Bildschirm mit Titel, Datum, Maßstab, Nordpfeil, der Legende der eingeschalteten Schutzgebiete mit Rechtsgrundlage und den Quellen. Ebenen von Diensten, die keine Kopie erlauben (CORS), fehlen im Bild; sie werden in der Quellenzeile genannt.
+Im Seitenfeld unter „Ausschnitt speichern“ (am Handy „Sichern“): Titel eintragen, dann **Bild speichern (PNG)** oder **Drucken / PDF**. Das Bild zeigt den Ausschnitt wie am Bildschirm mit Titel, Datum, Maßstab, Nordpfeil, der Legende der eingeschalteten Schutzgebiete mit Rechtsgrundlage und den Quellen. Ebenen von Diensten, die keine Kopie erlauben (CORS), fehlen im Bild; sie werden in der Quellenzeile genannt.
 
 ## Schutzgebiete und Restriktionen (Modus Karten)
 
-Im Seitenfeld (am Handy „🌿 Gebiete“) stehen aufklappbare Gruppen Natur, Wasser, Boden und Denkmal. Jede Kategorie lässt sich mit Legende ein- und ausschalten, die Zahl an der Gruppe zeigt, wie viele an sind. Beim ersten Öffnen sind FFH-, Vogelschutz- und Naturschutzgebiete an, die Wahl bleibt im Browser gespeichert. Ein Klick in die Karte zeigt Name, Kennung, Kategorie und Rechtsgrundlage der Gebiete an dieser Stelle. Gibt der Dienst die Namen nicht an den Browser heraus, bleiben Farben und Legende.
+Im Seitenfeld (am Handy „Gebiete“) stehen aufklappbare Gruppen Natur, Wasser, Boden und Denkmal. Jede Kategorie lässt sich mit Legende ein- und ausschalten, die Zahl an der Gruppe zeigt, wie viele an sind. Beim ersten Öffnen sind FFH-, Vogelschutz- und Naturschutzgebiete an, die Wahl bleibt im Browser gespeichert. Ein Klick in die Karte zeigt Name, Kennung, Kategorie und Rechtsgrundlage der Gebiete an dieser Stelle. Gibt der Dienst die Namen nicht an den Browser heraus, bleiben Farben und Legende.
 
 Bei den Länderkategorien zeigt die Zeile die Legende des Landes in der Kartenmitte; ist die Kategorie an, steht darunter die ganze Legende (sie wechselt mit dem Land). Bei Wasserschutzgebieten nennt der Klick auch die Schutzzone (Zone I, II, IIIA, IIIB), die Gruppe Wasser erklärt die Zonen. Länder ohne eigenen oder mit gestörtem Dienst bekommen bei Wasserschutz- und Überschwemmungsgebieten den bundesweiten Dienst der BfG (Meldungen der Länder, Stand oft älter), an der Landesgrenze zugeschnitten; die Zeile zeigt, wie viele Länder das betrifft, Klick und Legende nennen dann die BfG als Quelle.
 
@@ -86,12 +86,12 @@ Quellen: Bundesamt für Naturschutz (BfN), WMS „Schutzgebiete in Deutschland�
 
 ## Kartendienste
 
-**Karte und Ebenen:** Knopf „🗂 Karte“ oben rechts in der Karte (im Modus Karten am Handy in der unteren Leiste). Jeder Modus zeigt nur, was er braucht:
+**Karte und Ebenen:** Knopf „Karte“ (Ebenen-Symbol) oben rechts in der Karte (im Modus Karten am Handy in der unteren Leiste). Jeder Modus zeigt nur, was er braucht:
 
 | Modus | Grundkarten | Ebenen |
 |---|---|---|
 | Georeferenzierung | amtliches Luftbild, Esri-Luftbild, basemap.de farbig und grau | Bahnstrecken, Bahnkilometer, Flurstücke |
-| Lärmmessung | basemap.de farbig oder grau (Wahl im Seitenfeld, kein Knopf „🗂 Karte“) | keine |
+| Lärmmessung | basemap.de farbig oder grau (Wahl im Seitenfeld, kein Knopf „Karte“) | keine |
 | Karten | alle | alle |
 
 Die eigene Wahl bleibt erhalten: Was ein Modus nicht anbietet, wird dort nur ausgeblendet und ist im Modus Karten wieder da.
@@ -122,7 +122,7 @@ Die GitHub Action **„Kartendienste prüfen“** (`.github/workflows/kartendien
 
 - Schutzgebiete und Restriktionen (`dienste/schutzgebiete.js`, BfN, BfG, BGR): jede Kategorie am Testpunkt ihres Dienstes. Fehlt eine Ebene, sucht die Action sie über die Suchwörter in Name oder Titel. Dazu wählt sie je Dienst das Format für die Klick-Abfrage.
 
-- Schutzgebiete der Länder (`dienste/schutz_laender.js`): je Land und Art den Dienst an der Landeshauptstadt. Die Ebene findet die Action über Suchwörter (die Datei braucht nur die Adresse). Für Länder ohne Dienst sucht sie im GDI-DE-Geodatenkatalog nach passenden WMS und listet die Kandidaten im Bericht; eingetragen wird von Hand. Bei Wasserschutzgebieten wählt sie die Ebenen der Schutzzonen. Den bundesweiten Ersatz der BfG (`bund`) prüft sie mit; der Bericht listet die angebotenen Ebenen, passende zuerst. Ebenen, die ein anderes Land nennen (z. B. „Bremen“ im Dienst von Niedersachsen), wählt die Suche nicht. Einträge mit `nur_bericht` prüft die Action, das Tool zeigt sie aber erst, wenn die Ebene fest eingetragen ist.
+- Schutzgebiete der Länder (`dienste/schutz_laender.js`): je Land und Art den Dienst an der Landeshauptstadt. Die Ebene findet die Action über Suchwörter (die Datei braucht nur die Adresse). Für Länder ohne Dienst sucht sie im GDI-DE-Geodatenkatalog nach passenden WMS und listet die Kandidaten im Bericht; eingetragen wird von Hand. Bei Wasserschutzgebieten wählt sie die Ebenen der Schutzzonen. Den bundesweiten Ersatz der BfG (`bund`) prüft sie mit; der Bericht listet die angebotenen Ebenen, passende zuerst. Ebenen, die ein anderes Land nennen (z. B. „Bremen“ im Dienst von Niedersachsen), wählt die Suche nicht. Einträge mit `nur_bericht` prüft die Action, das Tool zeigt sie aber erst, wenn die Ebene fest eingetragen ist. Mit `titel` sucht die Action die Ebenen über ihren Titel, falls der Anbieter die Namen ändert (Niedersachsen hängt Zahlen an); findet sie einen Titel nicht, nimmt sie die eingetragenen Namen und meldet das. Bei gestörten Diensten und bei `nur_bericht` listet der Bericht alle angebotenen Ebenen, sonst die ersten 40.
 
 Das Ergebnis steht in `dienste/status.json`. Das Tool verwendet ersetzte Ebenen automatisch und überspringt gestörte Dienste (dort erscheint das Esri-Luftbild; gestörte Schutzgebiets-Kategorien lassen sich nicht einschalten). Bei Auffälligkeiten legt die Action ein GitHub-Issue mit dem Label `kartendienste` an. Sind alle Dienste wieder in Ordnung, schließt sie es. Von Hand: **Actions** → **Kartendienste prüfen** → **Run workflow**.
 

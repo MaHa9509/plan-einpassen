@@ -1,4 +1,4 @@
-"""Designregeln (docs/entscheidungen/design.md) für scripts/pruefen.py: Farben, Schrift, Ecken und Abstände, Variablen."""
+"""Designregeln (docs/entscheidungen/design.md) für scripts/pruefen.py: Farben, Schrift, Ecken und Abstände, Variablen, Symbole."""
 import re
 
 DATEIEN, LESEN, fehler, APP_ORDNER = [], None, [], ()
@@ -11,6 +11,7 @@ def pruefe_design(dateien, lesen, fehlerliste, app_ordner):
     pruefe_schrift()
     pruefe_masse()
     pruefe_variablen()
+    pruefe_symbole()
 
 
 def pruefe_farben():
@@ -70,3 +71,18 @@ def pruefe_variablen():
         for n in sorted(set(re.findall(r"var\((--[\w-]+)", t)) | {"--" + x for x in re.findall(r"farbe\(\"([\w-]+)\"\)", t)}):
             if n not in da:
                 fehler.append(f"Variablen: {r} nutzt {n}, das in css/ nicht definiert ist.")
+
+
+def pruefe_symbole():
+    """Symbole nur aus vendor/lucide-1.89.0/symbole.js über sym("…") bzw. data-sym="…", keine Emoji (sehen je Gerät anders aus).
+    Erlaubt bleiben Textzeichen wie ✓ ✕ ▸ ↻."""
+    emoji = re.compile("[\U0001F000-\U0001FAFF\u2600-\u26FF\u2B50\u2B55]")
+    da = set(re.findall(r'^ "([\w-]+)":', LESEN("vendor/lucide-1.89.0/symbole.js"), re.M))
+    for r in DATEIEN:
+        if not (r == "index.html" or (r.startswith(APP_ORDNER) and r.endswith((".js", ".css")))):
+            continue
+        t = LESEN(r)
+        for m in emoji.finditer(t):
+            fehler.append(f"Symbole: {r}:{t[:m.start()].count(chr(10)) + 1} {m.group(0)} – keine Emoji, Symbole über sym(\"…\") aus vendor/lucide-1.89.0/symbole.js.")
+        for n in sorted(set(re.findall(r'(?:sym\(|data-sym=|symbol:)"([\w-]+)"', t)) - da):
+            fehler.append(f"Symbole: {r} nutzt „{n}“, das in vendor/lucide-1.89.0/symbole.js fehlt.")

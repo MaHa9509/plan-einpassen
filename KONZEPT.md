@@ -9,7 +9,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 |---|---|
 | Name | **UBÜ Maps** |
 | Repository | `plan-einpassen` wird ausgebaut (Actions, Bahndaten, Landesdienste, Grenzen bleiben) und später in `ubue-maps` umbenannt |
-| Bibliotheken | Leaflet, proj4 und pdf.js lokal unter `vendor/` statt von cdnjs |
+| Bibliotheken | Leaflet, proj4, pdf.js und Lucide-Symbole lokal unter `vendor/` statt von cdnjs |
 | Umschalter | Reiter unter dem Titel; am Handy als Knopf oben in der Karte |
 | Modi | Georeferenzierung (bisher „Plan einpassen“), Lärmmessung, Karten (alle Grundkarten und Ebenen, Schutzgebiete und Restriktionen) |
 | Karten je Modus | Georeferenzierung Luftbild (amtlich, Esri), basemap.de farbig/grau, Flurstücke, Bahn; Lärmmessung nur basemap.de farbig/grau; alles andere im Modus Karten |
@@ -24,7 +24,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
    - Nummerierte Schritte gibt es nur in der **Georeferenzierung**.
    - Das A4-Blatt (Legende, Nordpfeil, Maßstab, Bildexport) gibt es nur in der **Lärmmessung**.
    - Andere Modi zeigen nur ihre Werkzeuge. Jede Einstellung hat eine sinnvolle Voreinstellung.
-3. **Gemeinsame Grundfunktionen, einmal gebaut.** Das sind Karte, Ebenen-Feld „🗂 Karte“, Ortssuche und die Projektdatei.
+3. **Gemeinsame Grundfunktionen, einmal gebaut.** Das sind Karte, Ebenen-Feld „Karte“, Ortssuche und die Projektdatei.
    Kein Modus baut sich eine eigene Version davon.
 4. **Beim Wechsel geht nichts verloren.** Ort, Ausschnitt und Kartenebenen bleiben erhalten, ebenso die Daten jedes Modus.
    Eine Projektdatei (JSON) enthält alle Modi, und ältere Dateien beider Tools lassen sich weiter laden.

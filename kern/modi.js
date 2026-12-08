@@ -43,9 +43,9 @@ function modusLeiste(){
   if(!reiter){ reiter=document.createElement("nav"); reiter.id="modi"; document.querySelector("#side h1").after(reiter); }
   if(!knopf){ knopf=document.createElement("div"); knopf.id="modusKnopf"; $("mapwrap").appendChild(knopf); }
   const aktiv=MODI[modusAktiv]||MODI[ids[0]];
-  reiter.innerHTML=ids.map(id=>`<button data-modus="${id}" class="${id===aktiv.id?"an":""}"><span>${MODI[id].symbol}</span>${MODI[id].titel}</button>`).join("");
-  knopf.innerHTML=`<button class="zu">${aktiv.symbol} ${aktiv.titel} ▾</button><div class="liste">`+
-    ids.map(id=>`<button data-modus="${id}" class="${id===aktiv.id?"an":""}">${MODI[id].symbol} ${MODI[id].titel}${id===aktiv.id?" ✓":""}</button>`).join("")+"</div>";
+  reiter.innerHTML=ids.map(id=>`<button data-modus="${id}" class="${id===aktiv.id?"an":""}"><span>${sym(MODI[id].symbol)}</span>${MODI[id].titel}</button>`).join("");
+  knopf.innerHTML=`<button class="zu">${sym(aktiv.symbol)} ${aktiv.titel} ▾</button><div class="liste">`+
+    ids.map(id=>`<button data-modus="${id}" class="${id===aktiv.id?"an":""}">${sym(MODI[id].symbol)} ${MODI[id].titel}${id===aktiv.id?" ✓":""}</button>`).join("")+"</div>";
   knopf.querySelector(".zu").onclick=()=>knopf.classList.toggle("offen");
   for(const b of [...reiter.querySelectorAll("button"),...knopf.querySelectorAll(".liste button")])
     b.onclick=()=>{ knopf.classList.remove("offen"); modusWechseln(b.dataset.modus); };

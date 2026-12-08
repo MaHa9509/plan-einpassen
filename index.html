@@ -8,23 +8,23 @@
 <!-- Aufbau: kern/ = für alle Modi, modi/<name>/ = je Modus, lib/ = Rechenteil, vendor/ = fremde Bibliotheken.
      ?v= in allen eigenen Adressen = Version im Kopf (gegen veraltete Dateien im Browser-Zwischenspeicher); die Prüfung achtet darauf. -->
 <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
-<link rel="stylesheet" href="css/farben.css?v=2026-12-09o">
-<link rel="stylesheet" href="css/schrift.css?v=2026-12-09o">
-<link rel="stylesheet" href="css/masse.css?v=2026-12-09o">
-<link rel="stylesheet" href="css/basis.css?v=2026-12-09o">
-<link rel="stylesheet" href="css/handy.css?v=2026-12-09o">
+<link rel="stylesheet" href="css/farben.css?v=2026-12-09p">
+<link rel="stylesheet" href="css/schrift.css?v=2026-12-09p">
+<link rel="stylesheet" href="css/masse.css?v=2026-12-09p">
+<link rel="stylesheet" href="css/basis.css?v=2026-12-09p">
+<link rel="stylesheet" href="css/handy.css?v=2026-12-09p">
 </head>
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:var(--schrift-klein);color:var(--text-hinweis);font-weight:400">Version 2026-12-09 o</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>UBÜ Maps <span style="font-size:var(--schrift-klein);color:var(--text-hinweis);font-weight:400">Version 2026-12-09 o</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:var(--schrift-klein);color:var(--text-hinweis);font-weight:400">Version 2026-12-09 p</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>UBÜ Maps <span style="font-size:var(--schrift-klein);color:var(--text-hinweis);font-weight:400">Version 2026-12-09 p</span></h1>
 
     <div id="toolbar" class="deskonly">
-      <button id="undoBtn" class="sec" title="Rückgängig (Strg+Z)">↶ Zurück</button>
-      <button id="eyeBtn" class="sec" title="Leertaste">👁 Plan aus</button>
-      <button id="pinBtn" class="sec" title="Fixpunkt auf eine Stelle setzen, die schon passt. Drehen und Größe ändern gehen dann von dort aus.">📌 Fix</button>
-      <button id="railBtn" class="sec" title="Bahnstrecken (OpenRailwayMap) ein-/ausblenden. Darstellung unter „Grob einpassen“ wählbar.">🚆 Bahn</button>
+      <button id="undoBtn" class="sec" title="Rückgängig (Strg+Z)"><i data-sym="undo-2"></i> Zurück</button>
+      <button id="eyeBtn" class="sec" title="Leertaste"><i data-sym="eye-off"></i> Plan aus</button>
+      <button id="pinBtn" class="sec" title="Fixpunkt auf eine Stelle setzen, die schon passt. Drehen und Größe ändern gehen dann von dort aus."><i data-sym="pin"></i> Fix</button>
+      <button id="railBtn" class="sec" title="Bahnstrecken (OpenRailwayMap) ein-/ausblenden. Darstellung unter „Grob einpassen“ wählbar."><i data-sym="train-front"></i> Bahn</button>
     </div>
 
     <div class="step">
@@ -37,7 +37,7 @@
       <input type="text" id="ort" placeholder="z. B. Ludwigsfelde">
       <div class="lbl">Bundesland (für Koordinatensystem und Luftbild)</div>
       <select id="land"></select>
-      <div class="hint">Wird automatisch nach Kartenmitte gesetzt (oder hier fest wählen). Bestimmt das Koordinatensystem. Grundkarte und Ebenen: Knopf „🗂 Karte“ oben rechts in der Karte.</div>
+      <div class="hint">Wird automatisch nach Kartenmitte gesetzt (oder hier fest wählen). Bestimmt das Koordinatensystem. Grundkarte und Ebenen: Knopf „<i data-sym="layers"></i> Karte“ oben rechts in der Karte.</div>
       <a href="#" id="testBtn" class="link">Kartendienste aller Länder testen</a>
     </div>
 
@@ -49,7 +49,7 @@
 
     <div class="step">
       <div class="title"><span class="num" data-n="3">3</span>Grob einpassen<span class="sum" id="sum3"></span><span class="chev deskonly">▶</span></div>
-      <div class="hint mobhint" style="margin-top:0">Roten Punkt ziehen = verschieben. Rote Ecke = größer/kleiner. Grüner Griff ↻ = drehen. 📌 Fixpunkt = diese Stelle bleibt dabei liegen. Karte mit zwei Fingern zoomen.</div>
+      <div class="hint mobhint" style="margin-top:0">Roten Punkt ziehen = verschieben. Rote Ecke = größer/kleiner. Grüner Griff ↻ = drehen. <i data-sym="pin"></i> Fix = diese Stelle bleibt dabei liegen. Karte mit zwei Fingern zoomen.</div>
       <details class="more deskonly" style="margin-top:0">
         <summary>Bedienung mit Maus und Tastatur</summary>
         <div class="hint" style="margin-top:0"><b>Plan anfassen</b> und ziehen = verschieben. <b>Ecke</b> = größer/kleiner um die Mitte (mit <kbd>Alt</kbd>: Gegenecke bleibt fest). <b>Grüner Griff ↻</b> = drehen (mit <kbd>Umschalt</kbd> in 5°-Schritten). Karte verschieben: neben dem Plan ziehen oder Plan mit <kbd>Leertaste</kbd> ausblenden.</div>
@@ -120,7 +120,7 @@
     </div>
   </div>
   <div id="mapwrap"><div id="map"></div><div id="status"></div>
-    <button id="layerBtn" title="Grundkarte und Ebenen">🗂 <span>Karte</span></button>
+    <button id="layerBtn" title="Grundkarte und Ebenen"><i data-sym="layers"></i> <span>Karte</span></button>
     <div id="layerPanel" role="dialog" aria-label="Grundkarte und Ebenen">
       <div class="lpHead"><span>Karte und Ebenen</span><button id="layerClose" aria-label="Schließen">✕</button></div>
       <div class="lpSec">Grundkarte</div>
@@ -146,14 +146,14 @@
 
 <input type="file" id="fileMob" accept="image/*,application/pdf,.pdf,.json" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <nav id="mobbar" class="mobbar">
-  <button data-a="ort"><span>🔍</span>Ort</button>
-  <button data-a="plan"><span>📄</span>Plan</button>
-  <button data-a="punkte" id="mbPunkte"><span>📍</span>Punkte</button>
-  <button data-a="eye" id="mbEye"><span>👁</span>Plan aus</button>
-  <button data-a="pin" id="mbPin"><span>📌</span>Fix</button>
-  <button data-a="undo"><span>↶</span>Zurück</button>
-  <button data-a="mehr"><span>⚙</span>Mehr</button>
-  <button data-a="speichern"><span>💾</span>Sichern</button>
+  <button data-a="ort"><span><i data-sym="search"></i></span>Ort</button>
+  <button data-a="plan"><span><i data-sym="image"></i></span>Plan</button>
+  <button data-a="punkte" id="mbPunkte"><span><i data-sym="crosshair"></i></span>Punkte</button>
+  <button data-a="eye" id="mbEye"><span><i data-sym="eye-off"></i></span>Plan aus</button>
+  <button data-a="pin" id="mbPin"><span><i data-sym="pin"></i></span>Fix</button>
+  <button data-a="undo"><span><i data-sym="undo-2"></i></span>Zurück</button>
+  <button data-a="mehr"><span><i data-sym="ellipsis"></i></span>Mehr</button>
+  <button data-a="speichern"><span><i data-sym="download"></i></span>Sichern</button>
 </nav>
 <div id="dropHint">Datei hier loslassen</div>
 <div id="testModal" style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5000;display:none;align-items:center;justify-content:center">
@@ -176,29 +176,31 @@
 
 <script src="vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="vendor/proj4-2.9.0/proj4.js"></script>
-<script src="dienste/laender.js?v=2026-12-09o"></script>
-<script src="kern/grund.js?v=2026-12-09o"></script>
-<script src="kern/karte.js?v=2026-12-09o"></script>
-<script src="kern/laender.js?v=2026-12-09o"></script>
-<script src="kern/ebenen.js?v=2026-12-09o"></script>
-<script src="kern/kartenwahl.js?v=2026-12-09o"></script>
-<script src="kern/bahnkm.js?v=2026-12-09o"></script>
-<script src="kern/gleisinfo.js?v=2026-12-09o"></script>
-<script src="kern/dienstetest.js?v=2026-12-09o"></script>
-<script src="kern/suche.js?v=2026-12-09o"></script>
-<script src="kern/modi.js?v=2026-12-09o"></script>
-<script src="lib/mathe.js?v=2026-12-09o"></script>
-<script src="modi/georef/schritte.js?v=2026-12-09o"></script>
-<script src="modi/georef/plan.js?v=2026-12-09o"></script>
-<script src="modi/georef/passpunkte.js?v=2026-12-09o"></script>
-<script src="modi/georef/entzerrung.js?v=2026-12-09o"></script>
-<script src="modi/georef/fixpunkt.js?v=2026-12-09o"></script>
-<script src="modi/georef/laden.js?v=2026-12-09o"></script>
-<script src="modi/georef/projekt.js?v=2026-12-09o"></script>
-<script src="modi/georef/export.js?v=2026-12-09o"></script>
-<script src="modi/georef/modus.js?v=2026-12-09o"></script>
-<script src="modi/laerm/modus.js?v=2026-12-09o"></script>
-<script src="modi/karten/modus.js?v=2026-12-09o"></script>
-<script src="kern/start.js?v=2026-12-09o"></script>
+<script src="vendor/lucide-1.89.0/symbole.js?v=2026-12-09p"></script>
+<script src="kern/symbole.js?v=2026-12-09p"></script>
+<script src="dienste/laender.js?v=2026-12-09p"></script>
+<script src="kern/grund.js?v=2026-12-09p"></script>
+<script src="kern/karte.js?v=2026-12-09p"></script>
+<script src="kern/laender.js?v=2026-12-09p"></script>
+<script src="kern/ebenen.js?v=2026-12-09p"></script>
+<script src="kern/kartenwahl.js?v=2026-12-09p"></script>
+<script src="kern/bahnkm.js?v=2026-12-09p"></script>
+<script src="kern/gleisinfo.js?v=2026-12-09p"></script>
+<script src="kern/dienstetest.js?v=2026-12-09p"></script>
+<script src="kern/suche.js?v=2026-12-09p"></script>
+<script src="kern/modi.js?v=2026-12-09p"></script>
+<script src="lib/mathe.js?v=2026-12-09p"></script>
+<script src="modi/georef/schritte.js?v=2026-12-09p"></script>
+<script src="modi/georef/plan.js?v=2026-12-09p"></script>
+<script src="modi/georef/passpunkte.js?v=2026-12-09p"></script>
+<script src="modi/georef/entzerrung.js?v=2026-12-09p"></script>
+<script src="modi/georef/fixpunkt.js?v=2026-12-09p"></script>
+<script src="modi/georef/laden.js?v=2026-12-09p"></script>
+<script src="modi/georef/projekt.js?v=2026-12-09p"></script>
+<script src="modi/georef/export.js?v=2026-12-09p"></script>
+<script src="modi/georef/modus.js?v=2026-12-09p"></script>
+<script src="modi/laerm/modus.js?v=2026-12-09p"></script>
+<script src="modi/karten/modus.js?v=2026-12-09p"></script>
+<script src="kern/start.js?v=2026-12-09p"></script>
 </body>
 </html>

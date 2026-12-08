@@ -3,7 +3,7 @@
 const LM_KEY="ubue_laerm";
 const LM_BASIS={bm:"basemap",bmg:"basemapgrau"};   // gespeicherte Schlüssel → Grundkarten von UBÜ Maps
 const lmBasis=()=>LM_BASIS[LS.base]||"basemap";
-const lmKarten=()=>({grund:[lmBasis()],ebenen:[],knopf:false});   // nur basemap.de, keine Ebenen, kein Knopf „🗂 Karte“
+const lmKarten=()=>({grund:[lmBasis()],ebenen:[],knopf:false});   // nur basemap.de, keine Ebenen, kein Knopf „Karte“
 const lmNeu=()=>({title:"Baustelle\nOrt",k:20,view:null,base:"bm",lines:"all",pts:[],seq:1,v:2});
 const lmDist=(a,b)=>map.distance([a.lat,a.lng],[b.lat,b.lng]);
 let LS=lmNeu();

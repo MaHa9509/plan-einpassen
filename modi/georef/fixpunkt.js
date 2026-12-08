@@ -6,7 +6,7 @@ let pin=null, pinMode=false, pinMarker=null;   // pin = Stelle im Plan (Bildpixe
 function pinLatLng(){ return pin&&src&&corners.length?unW(imgToWorldFn()(pin)):null; }
 function pivotPx(startPx){ const ll=pinLatLng(); return ll?map.latLngToContainerPoint(ll):startPx.reduce((s,p)=>s.add(p),L.point(0,0)).divideBy(4); }
 function updatePinUi(){
-  $("pinBtn").textContent=pinMode?"Abbrechen":pin?"📌 Lösen":"📌 Fix";
+  $("pinBtn").innerHTML=pinMode?"Abbrechen":pin?sym("pin-off")+" Lösen":sym("pin")+" Fix";
   $("pinBtn").className=pinMode?"on":"sec"; updateMobBar();
 }
 function drawPin(){

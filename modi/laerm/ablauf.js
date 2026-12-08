@@ -2,7 +2,7 @@
 /* Lärmmessung: Handy-Leiste, Start und Ende des Modus, Anmeldung mit den Modus-Funktionen */
 const lmLeiste=document.createElement("nav");
 lmLeiste.id="lmLeiste"; lmLeiste.className="mobbar";
-lmLeiste.innerHTML=[["ort","🔍","Ort"],["punkte","📍","Punkte"],["werte","🔢","Werte"],["blatt","📄","Blatt"],["sichern","💾","Sichern"]]
+lmLeiste.innerHTML=[["ort",sym("search"),"Ort"],["punkte",sym("mic"),"Punkte"],["werte",sym("table"),"Werte"],["blatt",sym("printer"),"Blatt"],["sichern",sym("download"),"Sichern"]]
   .map(([a,s,t])=>`<button data-a="${a}"><span>${s}</span>${t}</button>`).join("");
 document.body.appendChild(lmLeiste);
 
