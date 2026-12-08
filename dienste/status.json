@@ -1,5 +1,5 @@
 {
- "geprueft": "2026-12-08T18:32Z",
+ "geprueft": "2026-12-08T18:55Z",
  "laender": {
   "BW": {
    "dop": {
@@ -150,7 +150,8 @@
     "info": "application/geo+json"
    },
    "bfg": {
-    "info": "text/xml"
+    "info": "text/xml",
+    "url": "https://geoportal.bafg.de/arcgis1/services/INSPIRE/NZ/MapServer/WMSServer"
    },
    "bgr": {
     "info": "application/geo+json"
@@ -198,24 +199,123 @@
     "meldung": ""
    },
    "hqextrem": {
-    "ok": false,
-    "layers": "NZ.HazardArea.LowProbability",
-    "meldung": "GetCapabilities fehlerhaft (HTTP Error 500: Internal Server Error); GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: HTTP Error 500: Internal Server Error || 1.1.1/image/png/Stil „“: HTTP Error 500: Internal Server Error || 1.1.1/image/jpeg/Stil „“: HTTP Error 500: Internal Server Error"
+    "ok": true,
+    "layers": "NZ.HazardArea",
+    "meldung": "Ausweich-Adresse https://geoportal.bafg.de/arcgis1/services/INSPIRE/NZ/MapServer/WMSServer; Neuere/umbenannte Ebene verwendet: NZ.HazardArea.LowProbability → NZ.HazardArea"
    },
    "hq100": {
-    "ok": false,
-    "layers": "NZ.HazardArea.MediumProbability",
-    "meldung": "GetCapabilities fehlerhaft (HTTP Error 500: Internal Server Error); GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: HTTP Error 500: Internal Server Error || 1.1.1/image/png/Stil „“: HTTP Error 500: Internal Server Error || 1.1.1/image/jpeg/Stil „“: HTTP Error 500: Internal Server Error"
+    "ok": true,
+    "layers": "NZ.HazardArea",
+    "meldung": "Ausweich-Adresse https://geoportal.bafg.de/arcgis1/services/INSPIRE/NZ/MapServer/WMSServer; Neuere/umbenannte Ebene verwendet: NZ.HazardArea.MediumProbability → NZ.HazardArea"
    },
    "hqhaeufig": {
-    "ok": false,
-    "layers": "NZ.HazardArea.HighProbability",
-    "meldung": "GetCapabilities fehlerhaft (HTTP Error 500: Internal Server Error); GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: HTTP Error 500: Internal Server Error || 1.1.1/image/png/Stil „“: HTTP Error 500: Internal Server Error || 1.1.1/image/jpeg/Stil „“: HTTP Error 500: Internal Server Error"
+    "ok": true,
+    "layers": "NZ.HazardArea",
+    "meldung": "Ausweich-Adresse https://geoportal.bafg.de/arcgis1/services/INSPIRE/NZ/MapServer/WMSServer; Neuere/umbenannte Ebene verwendet: NZ.HazardArea.HighProbability → NZ.HazardArea"
    },
    "buek200": {
     "ok": true,
     "layers": "0",
     "meldung": ""
+   }
+  },
+  "laender": {
+   "BW": {
+    "wsg": {
+     "ok": true,
+     "layers": "0",
+     "meldung": "",
+     "info": "application/geo+json"
+    }
+   },
+   "BY": {
+    "wsg": {
+     "ok": true,
+     "layers": "twsg",
+     "meldung": "",
+     "info": "text/xml"
+    },
+    "uesg": {
+     "ok": true,
+     "layers": "sicherung",
+     "meldung": "",
+     "info": "text/xml"
+    },
+    "biotope": {
+     "ok": true,
+     "layers": "bio_abk",
+     "meldung": "",
+     "info": "application/geo+json"
+    }
+   },
+   "HE": {
+    "wsg": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „wasserschutzgebiet“, „trinkwasserschutz“, „wasserschutz“, „wsg“. Angeboten werden: –",
+     "info": null
+    }
+   },
+   "MV": {
+    "wsg": {
+     "ok": true,
+     "layers": "wsg",
+     "meldung": "",
+     "info": "application/json"
+    },
+    "uesg": {
+     "ok": true,
+     "layers": "uesg",
+     "meldung": "",
+     "info": "application/json"
+    },
+    "biotope": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „gesetzlich geschützte biotope“, „geschützte biotope“, „geschuetzte biotope“, „biotop“. Angeboten werden: –"
+    }
+   },
+   "NI": {
+    "wsg": {
+     "ok": true,
+     "layers": "Trinkwasserschutzgebiete_(WSG)_nach_Zustand17349",
+     "meldung": "",
+     "info": "application/geo+json"
+    },
+    "uesg": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „überschwemmungsgebiet“, „ueberschwemmungsgebiet“, „uesg“, „üsg“. Angeboten werden: –",
+     "info": "application/geo+json"
+    }
+   },
+   "NW": {
+    "wsg": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „wasserschutzgebiet“, „trinkwasserschutz“, „wasserschutz“, „wsg“. Angeboten werden: 1 (Heilquellen geplant), 2 (Heilquellen fest), 3 (Trinkwasser geplant), 4 (Trinkwasser festgesetzt)",
+     "info": "application/geo+json"
+    },
+    "uesg": {
+     "ok": true,
+     "layers": "3",
+     "meldung": "",
+     "info": "application/geo+json"
+    },
+    "biotope": {
+     "ok": true,
+     "layers": "11",
+     "meldung": "",
+     "info": "application/geo+json"
+    }
+   },
+   "RP": {
+    "wsg": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „wasserschutzgebiet“, „trinkwasserschutz“, „wasserschutz“, „wsg“. Angeboten werden: hqsg_abgegrenzt (Heilquellenschutzgebiete (abgegrenzt))",
+     "info": "application/vnd.ogc.gml"
+    }
    }
   }
  }
