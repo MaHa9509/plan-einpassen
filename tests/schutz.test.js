@@ -42,3 +42,10 @@ test("Wasserschutzzone einheitlich schreiben",()=>{
   for(const [v,z] of [["1","Zone I"],["II","Zone II"],["iii","Zone III"],["3a","Zone IIIA"],["Zone II","Zone II"],["Schutzzone IIIB","Zone IIIB"],
     ["Zone III A","Zone IIIA"],["weitere Schutzzone","weitere Schutzzone"],["Fassungsbereich","Fassungsbereich"],["Z2","Zone Z2"],["",""]]) assert.strictEqual(S.schutzZone(v),z,v);
 });
+test("Alle Angaben: technische Felder weg, Namen lesbar, Datum, Link",()=>{
+  const f=S.schutzFelder({OBJECTID:"7","SHAPE.AREA":"123",GEBIETSNAME:"Moor",Verordnung_Datum:"2001-05-03T00:00:00Z",LINK:"https://x.de/vo.pdf",BEMERKUNG:"Null",Flaeche_ha:"12,5"});
+  assert.deepStrictEqual(f,[["Gebietsname","Moor",false],["Verordnung Datum","03.05.2001",false],["Link","https://x.de/vo.pdf",true],["Fläche ha","12,5",false]]);
+});
+test("Alle Angaben: Umlaute in bekannten Feldnamen, sonst unverändert",()=>{
+  assert.deepStrictEqual(S.schutzFelder({ZUSTAENDIGE_BEHOERDE:"a",QUELLE:"b",Gueltig_ab:"c"}).map(z=>z[0]),["Zuständige behörde","Quelle","Gültig ab"]);
+});

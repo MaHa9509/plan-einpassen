@@ -69,6 +69,10 @@ kbd{background:var(--weiss);border:1px solid var(--rand-feld);border-radius:var(
 .gipop .gih{font-weight:600;font-size:var(--schrift);margin-bottom:4px}
 .gipop .gikm{font-weight:600;color:var(--text)}
 .gipop .gif{font-size:var(--schrift-klein);color:var(--text-hinweis);margin-top:8px}
+.gipop .schutzMehr > summary{cursor:pointer;color:var(--aktion);font-weight:600;padding:4px 0}
+.gipop .schutzMehr table{margin-bottom:4px}
+.gipop .schutzMehr td:first-child{white-space:normal;width:40%;hyphens:auto}
+.gipop .schutzMehr td:last-child{overflow-wrap:anywhere}
 .gipop button{width:auto;padding:4px 8px;font-size:var(--schrift-klein);margin-top:8px}
 /* Übersicht am PC: Schritte klappbar, immer nur einer offen */
 .title .sum{margin-left:auto;font-weight:400;font-size:var(--schrift-klein);color:var(--text-hinweis);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;padding-left:8px}
