@@ -30,7 +30,7 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 - Andere Modi zeigen nur ihre Werkzeuge.
 - Umschalten: am PC Reiter unter dem Titel, am Handy ein Knopf oben mittig in der Karte. Am PC steht das Symbol über dem Namen, damit mehrere Reiter in die Seitenleiste passen. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`, `#karten`).
 - Jeder Modus bietet nur die Karten an, die seine Aufgabe braucht (`karten` in `modusAnmelden`, `kern/kartenwahl.js`):
-  - **Georeferenzierung:** amtliches Luftbild und Esri-Luftbild, Bahnstrecken, Bahnkilometer, Flurstücke. Straßen und Kartenbilder (basemap.de, OSM, TopPlus) taugen nicht für Passpunkte.
+  - **Georeferenzierung:** amtliches Luftbild und Esri-Luftbild, basemap.de farbig und grau, Bahnstrecken, Bahnkilometer, Flurstücke. basemap.de kommt aus ALKIS/ATKIS und ist lagegleich mit den Flurstücken, als Passpunkte dienen Gebäude und Straßenkanten (grau, wenn der Plan halbdurchsichtig darüberliegt). OSM und TopPlus sind zu ungenau bzw. zu grob.
   - **Lärmmessung:** nur basemap.de farbig oder grau (Wahl im Seitenfeld), kein Knopf „🗂 Karte“, keine Ebenen.
   - **Karten:** alles.
   - Die Wahl des Nutzers geht dabei nicht verloren: Was ein Modus nicht anbietet, wird nur ausgeblendet und kommt im nächsten passenden Modus wieder.

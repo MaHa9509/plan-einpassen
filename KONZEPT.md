@@ -12,7 +12,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 | Bibliotheken | Leaflet, proj4 und pdf.js lokal unter `vendor/` statt von cdnjs |
 | Umschalter | Reiter unter dem Titel; am Handy als Knopf oben in der Karte |
 | Modi | Georeferenzierung (bisher „Plan einpassen“), Lärmmessung, Karten (alle Grundkarten und Ebenen, Schutzgebiete und Restriktionen) |
-| Karten je Modus | Georeferenzierung nur Luftbild (amtlich, Esri), Flurstücke, Bahn; Lärmmessung nur basemap.de farbig/grau; alles andere im Modus Karten |
+| Karten je Modus | Georeferenzierung Luftbild (amtlich, Esri), basemap.de farbig/grau, Flurstücke, Bahn; Lärmmessung nur basemap.de farbig/grau; alles andere im Modus Karten |
 | Screenshots für Abgaben | kommt später als eigenes Tool |
 | Alte Tools | Das Lärm-Tool wurde nie genutzt: abschalten ohne Datenübernahme (Pages aus, Repo archivieren) |
 
