@@ -74,7 +74,7 @@
     .num.opt{background:#fff!important;color:#1f7a4d;border:2px solid #1f7a4d;line-height:20px;box-sizing:border-box;font-size:16px}
     .step.done .num.opt{background:#1f7a4d!important;color:#fff}
     #toolbar{position:sticky;top:-14px;z-index:5;background:#f6f6f3;display:flex;gap:6px;padding:8px 0 10px;margin:-4px 0 6px;border-bottom:1px solid #e2e2dc}
-    #toolbar button{padding:6px 4px;font-size:13px}
+    #toolbar button{padding:6px 2px;font-size:12.5px;white-space:nowrap;min-width:0}
   }
   @media (max-width:820px){
     #app{display:block}
@@ -112,13 +112,14 @@
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 i</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 i</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 j</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 j</span></h1>
 
     <div id="toolbar" class="deskonly">
-      <button id="undoBtn" class="sec" title="Strg+Z">↶ Rückgängig</button>
+      <button id="undoBtn" class="sec" title="Rückgängig (Strg+Z)">↶ Zurück</button>
       <button id="eyeBtn" class="sec" title="Leertaste">👁 Plan aus</button>
-      <button id="pinBtn" class="sec" title="Fixpunkt auf eine Stelle setzen, die schon passt. Drehen und Größe ändern gehen dann von dort aus.">📌 Fixpunkt</button>
+      <button id="pinBtn" class="sec" title="Fixpunkt auf eine Stelle setzen, die schon passt. Drehen und Größe ändern gehen dann von dort aus.">📌 Fix</button>
+      <button id="railBtn" class="sec" title="Bahnstrecken (OpenRailwayMap) ein-/ausblenden. Darstellung unter „Grob einpassen“ wählbar.">🚆 Bahn</button>
     </div>
 
     <div class="step">
@@ -153,15 +154,15 @@
         <div class="lbl" style="margin-top:0">Hintergrundkarte</div>
         <select id="baseSel"></select>
         <label class="chk" id="alkisRow"><input type="checkbox" id="alkisChk"><span>Flurstücke einblenden</span></label>
-        <label class="chk"><input type="checkbox" id="railChk"><span>Bahnstrecken einblenden (OpenRailwayMap)</span></label>
+        <div class="hint" id="alkisNone" style="display:none">Flurstücke gibt es für dieses Bundesland nicht. Bundesland unter 🔍 Ort prüfen.</div>
+      </div>
+      <label class="chk"><input type="checkbox" id="railChk"><span>Bahnstrecken einblenden (OpenRailwayMap)</span></label>
         <select id="railStyle" style="display:none;margin-top:4px">
           <option value="standard">Strecken, Streckennummern, Kilometrierung</option>
           <option value="signals">Signale und Zugbeeinflussung</option>
           <option value="maxspeed">Höchstgeschwindigkeit</option>
           <option value="electrification">Elektrifizierung</option>
         </select>
-        <div class="hint" id="alkisNone" style="display:none">Flurstücke gibt es für dieses Bundesland nicht. Bundesland unter 🔍 Ort prüfen.</div>
-      </div>
       <div class="lbl">Durchsichtigkeit</div>
       <input type="range" id="opacity" min="0.1" max="1" step="0.05" value="0.6">
       <div class="lbl">Drehung in Grad (0 = Norden)</div>
@@ -464,12 +465,15 @@ let railLayer=null;
 function setRail(){
   const on=$("railChk").checked, st=$("railStyle").value;
   $("railStyle").style.display=on?"":"none";
+  $("railBtn").className=on?"":"sec";
   if(railLayer){ map.removeLayer(railLayer); railLayer=null; }
   if(on) railLayer=L.tileLayer("https://tiles.openrailwaymap.org/"+st+"/{z}/{x}/{y}.png",{pane:"rail",maxZoom:22,maxNativeZoom:19,
     attribution:'Bahn: <a href="https://www.openrailwaymap.org/">OpenRailwayMap</a> (CC-BY-SA 2.0), Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   try{ localStorage.setItem("pe_rail",on?st:""); }catch(e){}
 }
 $("railChk").onchange=e=>{ setRail(); e.target.blur(); };
+$("railBtn").onclick=e=>{ e.currentTarget.blur(); $("railChk").checked=!$("railChk").checked; setRail();
+  if($("railChk").checked) status(map.getZoom()<8?"Bahnstrecken eingeblendet. Zum Ort hineinzoomen, dann werden sie sichtbar.":"Bahnstrecken eingeblendet (OpenRailwayMap).","info",4000); };
 $("railStyle").onchange=e=>{ setRail(); e.target.blur(); };
 try{ const r=localStorage.getItem("pe_rail"); if(r){ $("railChk").checked=true; $("railStyle").value=r; setRail(); } }catch(e){}
 $("alkisChk").onchange=e=>{ if(!alkisLayer) return; if(e.target.checked) alkisLayer.addTo(map); else map.removeLayer(alkisLayer); };
@@ -1057,7 +1061,7 @@ let pin=null, pinMode=false, pinMarker=null;   // pin = Stelle im Plan (Bildpixe
 function pinLatLng(){ return pin&&src&&corners.length?unW(imgToWorldFn()(pin)):null; }
 function pivotPx(startPx){ const ll=pinLatLng(); return ll?map.latLngToContainerPoint(ll):startPx.reduce((s,p)=>s.add(p),L.point(0,0)).divideBy(4); }
 function updatePinUi(){
-  $("pinBtn").textContent=pinMode?"Abbrechen":pin?"📌 Entfernen":"📌 Fixpunkt";
+  $("pinBtn").textContent=pinMode?"Abbrechen":pin?"📌 Lösen":"📌 Fix";
   $("pinBtn").className=pinMode?"on":"sec"; updateMobBar();
 }
 function drawPin(){
