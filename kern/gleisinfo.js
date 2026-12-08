@@ -5,7 +5,7 @@
    Notlösung ohne Kacheln: Overpass, eine kleine Abfrage je Klick. */
 map.createPane("gleisSel").style.zIndex=630; map.getPane("gleisSel").style.pointerEvents="none";
 const GI={idx:undefined,cells:new Map(),sel:null,popup:null,text:""};
-function giActive(){ return ($("railChk").checked||$("kmChk").checked)&&!gcpMode&&!pinMode; }
+function giActive(){ return ($("railChk").checked||$("kmChk").checked)&&!gcpMode&&!pinMode&&!grundkarteFest; }
 function giUpdateHint(){ $("giHint").style.display=($("railChk").checked||$("kmChk").checked)?"":"none"; }
 async function giIndex(){
   if(GI.idx!==undefined) return GI.idx;

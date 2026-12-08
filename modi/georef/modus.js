@@ -1,5 +1,9 @@
 "use strict";
 /* Georeferenzierung (bisher „Plan einpassen“) als Modus anmelden.
    Die Dateien dieses Modus werden vorerst immer beim Start geladen, weil Teile des Kerns (Bundesland nach Planmitte,
-   Tastatur, Klicks in der Karte) noch direkt auf sie zugreifen. Das wird beim Einbau weiterer Modi schrittweise entflochten. */
-modusAnmelden({id:"georef", titel:"Georeferenzierung", symbol:"📐"});
+   Tastatur, Klicks in der Karte) noch direkt auf sie zugreifen. In anderen Modi bleibt der Plan erhalten,
+   ist aber ausgeblendet (css/basis.css) und reagiert nicht auf Klicks und Tasten. */
+modusAnmelden({id:"georef", titel:"Georeferenzierung", symbol:"📐",
+  start(){ redraw(); },
+  ende(){ if(gcpMode) setGcpMode(false); if(pinMode) setPinMode(false); closeSheet(); }
+});

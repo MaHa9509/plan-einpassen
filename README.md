@@ -1,10 +1,15 @@
-# Plan einpassen
+# UBÜ Maps
 
-Ein einfaches Browser-Tool, um Pläne, Kartenauszüge und Orthofotos zu georeferenzieren, ohne QGIS-Kenntnisse. Ergebnis ist ein GeoTIFF, das man in QGIS einfach ins Kartenfenster zieht.
+Ein einfaches Kartenprogramm im Browser für die Umweltfachliche Bauüberwachung, ohne QGIS-Kenntnisse. Oben wählt man die Aufgabe (Modus):
 
-Alles läuft im Browser. Die Pläne werden nirgendwo hochgeladen.
+- **📐 Georeferenzierung** (bisher „Plan einpassen“): Pläne, Kartenauszüge und Orthofotos einpassen. Ergebnis ist ein GeoTIFF, das man in QGIS einfach ins Kartenfenster zieht.
+- **🔊 Lärmmessung** (bisher „Lageplan Baulärmmessung“): Lageplan für das Baulärm-Protokoll als A4-Blatt mit Entfernungskorrektur nach AVV Baulärm.
 
-## Benutzung
+Am PC stehen die Modi als Reiter unter dem Titel, am Handy im Knopf oben in der Karte. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`). Ohne Zusatz öffnet sich der zuletzt benutzte. Beim Wechsel bleiben Ort, Ausschnitt und die Daten beider Modi erhalten.
+
+Alles läuft im Browser. Pläne und Messwerte werden nirgendwo hochgeladen.
+
+## Georeferenzierung
 
 Über GitHub Pages aufrufen, oder das ganze Repo als ZIP herunterladen und `index.html` lokal im Browser öffnen (Chrome, Edge oder Firefox). `index.html` braucht die Ordner `css/`, `kern/`, `modi/`, `lib/`, `vendor/` und `dienste/` daneben. Alle Bibliotheken liegen im Repo, Internet braucht es nur für Karten und Ortssuche.
 
@@ -31,6 +36,17 @@ Dateiname: `jjmmtt_ort`, z. B. `261206_Ludwigsfelde.tif`
 | Leertaste | Plan ein-/ausblenden |
 | `Strg` + `Z` | Rückgängig |
 | `Esc` | Passpunkt abbrechen |
+
+## Lärmmessung
+
+1. **Kopf und Ort:** Titel für das Blatt eintragen, Adresse suchen, Kartengrundlage wählen (basemap.de farbig oder grau; andere Grundkarten und Ebenen gibt es in diesem Modus nicht).
+2. **Punkte setzen:** Baumaschine (A), Immissionsort (I) oder Messort (M) wählen und in die Karte klicken. Punkte lassen sich verschieben und umbenennen.
+3. **Maschinen und Messwerte:** je Maschine Messort und dort gemessenen Pegel L<sub>M</sub> eintragen.
+4. **Entfernungskorrektur:** ΔL = k·lg(s<sub>I</sub>/s<sub>M</sub>) mit k = 20 (Punktquelle) oder 10 (Linienquelle), L<sub>I</sub> = L<sub>M</sub> − ΔL, mehrere Maschinen energetisch summiert. Je Immissionsort Gebiet und Tageszeit wählen: Vergleich mit den Immissionsrichtwerten nach AVV Baulärm Nr. 3.1.1, Hinweis auf Maßnahmen ab mehr als 5 dB Überschreitung (Nr. 4.1).
+5. **Speichern:** Bild (PNG), Bild kopieren, Drucken/PDF (A4 quer), Tabelle kopieren (für Excel), Projekt speichern/laden (.json).
+
+Am PC ist die Karte immer das A4-Blatt (quer) mit Legende, Nordpfeil und Maßstab: Was man sieht, kommt aufs Blatt. Am Handy arbeitet man in der ganzen Karte, „📄 Blatt“ zeigt den Ausschnitt auf dem Blatt.
+Der Stand wird automatisch im Browser gespeichert. Projektdateien und der automatisch gespeicherte Stand des alten Tools „Lageplan Baulärmmessung“ werden übernommen (der Stand einmalig beim ersten Öffnen). Eine Lärm-Projektdatei lässt sich auch in der Georeferenzierung öffnen oder ins Fenster ziehen, UBÜ Maps wechselt dann in die Lärmmessung.
 
 ## Kartendienste
 
@@ -84,4 +100,4 @@ Regeln für die Weiterentwicklung stehen in `docs/entscheidungen/` (`technik.md`
 Jeder Pull Request wird von der Action **„Prüfen“** geprüft: Dateigröße, Startgröße, Syntax, Dienste-JSON, ungenutzter Code, Versionsangabe und Tests.
 Lokal geht das mit `python3 scripts/pruefen.py --basis origin/main`.
 
-Aufbau: `index.html` ist nur das Gerüst. Gemeinsame Teile stehen in `kern/`, jeder Modus in `modi/<name>/` (heute `modi/georef/`), Rechenlogik mit Tests in `lib/` und `tests/`, fremde Bibliotheken in `vendor/`.
+Aufbau: `index.html` ist nur das Gerüst. Gemeinsame Teile stehen in `kern/`, jeder Modus in `modi/<name>/` (`modi/georef/`, `modi/laerm/`), Rechenlogik mit Tests in `lib/` und `tests/`, fremde Bibliotheken in `vendor/`.

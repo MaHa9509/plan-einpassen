@@ -20,6 +20,7 @@
 - Kein Build-Schritt. `index.html` ist nur das Gerüst und lädt die Skripte der Reihe nach (einfache Skripte mit gemeinsamen globalen Namen, keine Module):
   - `kern/`: Karte, Ebenen, Länderdienste und Grenzen, Bahn, Gleis-Info, Suche, Modus-Verwaltung (`kern/modi.js`), Start (`kern/start.js`)
   - `modi/georef/`: Georeferenzierung (Schritte, Plan, Passpunkte, Entzerrung, Laden, Projekt, Export); meldet sich in `modus.js` an
+  - `modi/laerm/`: Lärmmessung (Daten, Karte, Seitenfeld, A4-Blatt, Export, Ablauf), Rechnung in `lib/laerm.js`; nur `modus.js` lädt beim Start, der Rest beim ersten Öffnen
   - `lib/`: Rechenteil ohne Karte, mit Tests in `tests/`
   - `css/`, `vendor/` (Leaflet, proj4, pdf.js lokal; pdf.js wird erst beim Öffnen eines PDF geladen)
   - Landesdienste in `dienste/laender.js` (Inhalt muss gültiges JSON bleiben)

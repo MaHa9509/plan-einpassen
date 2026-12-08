@@ -2,7 +2,9 @@
 /* Georeferenzierung: Projektdatei, Zwischenspeicher (IndexedDB), Dateiname */
 /* ======================= Projekt ======================= */
 async function loadProject(f){
-  try{ await openProject(JSON.parse(await f.text())); status("Projekt geöffnet.","ok",4000); }
+  try{ const j=JSON.parse(await f.text());
+    if(Array.isArray(j.pts)&&!j.app){ await modusWechseln("laerm"); MODI.laerm.laden(j); return; }   // Lageplan der Lärmmessung
+    await openProject(j); status("Projekt geöffnet.","ok",4000); }
   catch(e){ console.error(e); status("Projektdatei konnte nicht geöffnet werden.","err",6000); }
 }
 async function openProject(j){
