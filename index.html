@@ -50,6 +50,20 @@
   #dropHint{position:fixed;inset:0;background:rgba(31,122,77,.25);border:4px dashed #1f7a4d;z-index:6000;display:none;align-items:center;justify-content:center;font-size:26px;color:#124d30;font-weight:600}
   #cropModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5000;display:none;align-items:center;justify-content:center}
   #mobbar,#sheetHead{display:none}
+  #layerBtn{position:absolute;top:10px;right:10px;z-index:1050;width:auto;background:#fff;color:#222;border:1px solid #bbb;box-shadow:0 1px 5px rgba(0,0,0,.25);padding:7px 11px;font-weight:600}
+  #layerBtn.open{background:#1f7a4d;color:#fff;border-color:#1f7a4d}
+  #layerPanel{position:absolute;top:54px;right:10px;width:292px;max-height:calc(100% - 100px);overflow:auto;z-index:1100;background:#fff;border-radius:10px;
+    box-shadow:0 4px 18px rgba(0,0,0,.28);padding:4px 12px 12px;box-sizing:border-box;display:none}
+  #layerPanel.open{display:block}
+  .lpHead{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;padding:6px 0 2px;position:sticky;top:-4px;background:#fff;z-index:2}
+  .lpHead button{width:auto;background:none;border:none;color:#555;font-size:18px;padding:0 2px}
+  .lpSec{font-size:12px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.4px;margin:10px 0 6px}
+  #baseGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .baseOpt{background:#fff;border:2px solid #ddd;border-radius:8px;padding:0 0 3px;color:#222;font-size:11px;line-height:1.2;display:flex;flex-direction:column;overflow:hidden;width:100%}
+  .baseOpt img{width:100%;height:58px;object-fit:cover;background:#e9ece6;display:block;margin-bottom:3px}
+  .baseOpt.sel{border-color:#1f7a4d;box-shadow:0 0 0 1px #1f7a4d;font-weight:600}
+  .baseOpt:disabled{opacity:.45}
+  #layerPanel label.chk{font-size:13.5px}
   .kmlab{background:#fff;border:1.5px solid #222;border-radius:3px;font:600 11px/14px system-ui,Arial,sans-serif;color:#111;padding:0 3px;white-space:nowrap;
     box-shadow:0 1px 3px rgba(0,0,0,.35);width:auto!important;height:auto!important;transform-origin:0 50%}
   .kmlab:before{content:"";position:absolute;left:-5px;top:50%;width:6px;height:6px;margin-top:-3px;background:#c0392b;border:1px solid #fff;border-radius:50%}
@@ -103,7 +117,9 @@
     .mobhint{display:inline!important}
     .mobonly{display:block!important}
     .deskonly{display:none!important}
-    #status{top:8px;bottom:auto;left:56px;right:56px;font-size:13px}
+    #status{top:8px;bottom:auto;left:56px;right:110px;font-size:13px}
+    #layerPanel{top:52px;right:8px;left:8px;width:auto;max-height:calc(100% - 64px)}
+    #layerBtn span{display:none}
     #testModal > div{min-width:0!important;width:92vw}
     input,select,textarea{font-size:16px!important}   /* verhindert Auto-Zoom von iOS beim Tippen */
     #mobbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;padding-bottom:env(safe-area-inset-bottom);background:#fff;
@@ -124,8 +140,8 @@
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 n</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 n</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 o</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 o</span></h1>
 
     <div id="toolbar" class="deskonly">
       <button id="undoBtn" class="sec" title="Rückgängig (Strg+Z)">↶ Zurück</button>
@@ -144,7 +160,7 @@
       <input type="text" id="ort" placeholder="z. B. Ludwigsfelde">
       <div class="lbl">Bundesland (für das amtliche Luftbild)</div>
       <select id="land"></select>
-      <div class="hint">Wird bei der Suche automatisch gesetzt. Kartenwechsel oben rechts in der Karte.</div>
+      <div class="hint">Wird bei der Suche automatisch gesetzt. Grundkarte und Ebenen: Knopf „🗂 Karte“ oben rechts in der Karte.</div>
       <a href="#" id="testBtn" class="link">Kartendienste aller Länder testen</a>
     </div>
 
@@ -162,21 +178,6 @@
         <div class="hint" style="margin-top:0"><b>Plan anfassen</b> und ziehen = verschieben. <b>Ecke</b> = größer/kleiner um die Mitte (mit <kbd>Alt</kbd>: Gegenecke bleibt fest). <b>Grüner Griff ↻</b> = drehen (mit <kbd>Umschalt</kbd> in 5°-Schritten). Karte verschieben: neben dem Plan ziehen oder Plan mit <kbd>Leertaste</kbd> ausblenden.</div>
         <div class="hint"><kbd>←↑→↓</kbd> verschieben (mit <kbd>Umschalt</kbd> größere Schritte) · <kbd>Leertaste</kbd> Plan ein/aus · <kbd>Strg</kbd>+<kbd>Z</kbd> rückgängig</div>
       </details>
-      <div class="mobonly">
-        <div class="lbl" style="margin-top:0">Hintergrundkarte</div>
-        <select id="baseSel"></select>
-        <label class="chk" id="alkisRow"><input type="checkbox" id="alkisChk"><span>Flurstücke einblenden</span></label>
-        <div class="hint" id="alkisNone" style="display:none">Flurstücke gibt es für dieses Bundesland nicht. Bundesland unter 🔍 Ort prüfen.</div>
-      </div>
-      <label class="chk"><input type="checkbox" id="railChk"><span>Bahnstrecken einblenden (OpenRailwayMap)</span></label>
-        <select id="railStyle" style="display:none;margin-top:4px">
-          <option value="standard">Strecken, Streckennummern, Kilometrierung</option>
-          <option value="signals">Signale und Zugbeeinflussung</option>
-          <option value="maxspeed">Höchstgeschwindigkeit</option>
-          <option value="electrification">Elektrifizierung</option>
-        </select>
-      <div class="hint" id="giHint" style="display:none">Tipp: Auf ein Gleis klicken zeigt Strecke, Bahn-km, Bahnseite, Elektrifizierung und mehr. Für die Bahnseite neben das Gleis auf die gewünschte Seite klicken.</div>
-      <label class="chk"><input type="checkbox" id="kmChk"><span>Bahnkilometer anzeigen (Kilometersteine aus OpenStreetMap)<br><span class="hint" id="kmInfo">Ab Zoomstufe 13 sichtbar. Volle Kilometer gelb, ab Zoomstufe 16 auch die Hektometer.</span></span></label>
       <div class="lbl">Durchsichtigkeit</div>
       <input type="range" id="opacity" min="0.1" max="1" step="0.05" value="0.6">
       <div class="lbl">Drehung in Grad (0 = Norden)</div>
@@ -241,7 +242,28 @@
       <div class="hint">Der Stand wird automatisch im Browser zwischengespeichert. <a href="#" id="asClear">Zwischenspeicher löschen</a></div>
     </div>
   </div>
-  <div id="mapwrap"><div id="map"></div><div id="status"></div></div>
+  <div id="mapwrap"><div id="map"></div><div id="status"></div>
+    <button id="layerBtn" title="Grundkarte und Ebenen">🗂 <span>Karte</span></button>
+    <div id="layerPanel" role="dialog" aria-label="Grundkarte und Ebenen">
+      <div class="lpHead"><span>Karte und Ebenen</span><button id="layerClose" aria-label="Schließen">✕</button></div>
+      <div class="lpSec">Grundkarte</div>
+      <div id="baseGrid"></div>
+      <div class="hint" id="amtlichHint" style="display:none">Amtliches Luftbild: erst unter „Ort finden“ suchen oder ein Bundesland wählen.</div>
+      <div class="lpSec">Über jeder Grundkarte einblenden</div>
+      <label class="chk"><input type="checkbox" id="roadChk"><span>Straßen und Ortsnamen<br><span class="hint">Esri, bundesweit, auch über dem Luftbild</span></span></label>
+      <label class="chk"><input type="checkbox" id="railChk"><span>Bahnstrecken (OpenRailwayMap)</span></label>
+      <select id="railStyle" style="display:none;margin:4px 0 0 22px;width:calc(100% - 22px)">
+        <option value="standard">Strecken, Streckennummern, Kilometrierung</option>
+        <option value="signals">Signale und Zugbeeinflussung</option>
+        <option value="maxspeed">Höchstgeschwindigkeit</option>
+        <option value="electrification">Elektrifizierung</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="kmChk"><span>Bahnkilometer (Kilometersteine)<br><span class="hint" id="kmInfo">Ab Zoomstufe 13 sichtbar. Volle Kilometer gelb, ab Zoomstufe 16 auch die Hektometer.</span></span></label>
+      <label class="chk" id="alkisRow"><input type="checkbox" id="alkisChk"><span>Flurstücke (ALKIS)</span></label>
+      <div class="hint" id="alkisNone" style="display:none">Flurstücke gibt es für dieses Bundesland nicht, oder es ist noch kein Bundesland gewählt.</div>
+      <div class="hint" id="giHint" style="display:none;border-top:1px solid #eee;padding-top:6px">Tipp: Auf ein Gleis klicken zeigt Strecke, Bahn-km, Bahnseite, Elektrifizierung und mehr. Für die Bahnseite neben das Gleis auf die gewünschte Seite klicken.</div>
+    </div>
+  </div>
 </div>
 
 <input type="file" id="fileMob" accept="image/*,application/pdf,.pdf,.json" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -415,13 +437,26 @@ document.addEventListener("wheel",e=>{
 })();
 
 const FIXED={
-  esri:{name:"Luftbild (Esri, bundesweit)",make:()=>L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:22,maxNativeZoom:19,attribution:"Luftbild © Esri, Maxar, Earthstar Geographics"})},
-  topplus:{name:"Karte (BKG TopPlus)",make:()=>L.tileLayer("https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web/default/WEBMERCATOR/{z}/{y}/{x}.png",{maxZoom:22,maxNativeZoom:18,attribution:"© BKG, dl-de/by-2-0"})},
-  basemap:{name:"Karte (basemap.de)",make:()=>L.tileLayer("https://sgx.geodatenzentrum.de/wmts_basemapde/tile/1.0.0/de_basemapde_web_raster_farbe/default/GLOBAL_WEBMERCATOR/{z}/{y}/{x}.png",{maxZoom:22,maxNativeZoom:18,attribution:"© basemap.de / BKG, CC BY 4.0"})}
+  esri:{name:"Luftbild Esri",tpl:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",nz:19,attribution:"Luftbild © Esri, Maxar, Earthstar Geographics"},
+  basemap:{name:"basemap.de",tpl:"https://sgx.geodatenzentrum.de/wmts_basemapde/tile/1.0.0/de_basemapde_web_raster_farbe/default/GLOBAL_WEBMERCATOR/{z}/{y}/{x}.png",nz:18,attribution:"© basemap.de / BKG, CC BY 4.0"},
+  basemapgrau:{name:"basemap.de grau",tpl:"https://sgx.geodatenzentrum.de/wmts_basemapde/tile/1.0.0/de_basemapde_web_raster_grau/default/GLOBAL_WEBMERCATOR/{z}/{y}/{x}.png",nz:18,attribution:"© basemap.de / BKG, CC BY 4.0"},
+  osm:{name:"OpenStreetMap",tpl:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",nz:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'},
+  topplus:{name:"TopPlus",tpl:"https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web/default/WEBMERCATOR/{z}/{y}/{x}.png",nz:18,attribution:"© BKG, dl-de/by-2-0"},
+  topplusgrau:{name:"TopPlus grau",tpl:"https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web_grau/default/WEBMERCATOR/{z}/{y}/{x}.png",nz:18,attribution:"© BKG, dl-de/by-2-0"}
 };
-const fixedLayers={}; for(const k in FIXED) fixedLayers[k]=FIXED[k].make();
-let land="", amtlich=null, alkisLayer=null, ctl=null, currentBase="esri";
-fixedLayers.esri.addTo(map);
+const fixedLayers={}; for(const k in FIXED) fixedLayers[k]=L.tileLayer(FIXED[k].tpl,{maxZoom:22,maxNativeZoom:FIXED[k].nz,attribution:FIXED[k].attribution});
+let land="", amtlich=null, alkisLayer=null, currentBase="esri", basePref="";
+try{ basePref=localStorage.getItem("pe_base")||""; }catch(e){}
+(fixedLayers[basePref]||fixedLayers.esri).addTo(map); if(fixedLayers[basePref]) currentBase=basePref;
+
+/* Straßen und Ortsnamen (Esri-Referenzkarten, transparent), über jeder Grundkarte und über dem Plan */
+map.createPane("roads").style.zIndex=440; map.getPane("roads").style.pointerEvents="none";
+const roadLayer=L.layerGroup([
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",{pane:"roads",maxZoom:22,maxNativeZoom:19,attribution:"Straßen © Esri, HERE, Garmin, OpenStreetMap-Mitwirkende"}),
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{pane:"roads",maxZoom:22,maxNativeZoom:19})]);
+$("roadChk").onchange=e=>{ if(e.target.checked) roadLayer.addTo(map); else map.removeLayer(roadLayer);
+  try{ localStorage.setItem("pe_roads",e.target.checked?"1":""); }catch(x){} e.target.blur(); };
+try{ if(localStorage.getItem("pe_roads")){ $("roadChk").checked=true; roadLayer.addTo(map); } }catch(e){}
 
 function wms(cfg,attr,transparent){
   return L.tileLayer.wms(cfg.url,{layers:cfg.layers,format:cfg.format||"image/png",transparent:!!transparent,version:cfg.version||"1.1.1",
@@ -434,11 +469,20 @@ function makeAmtlich(watch){
     l.on("tileload",()=>ok++);
     l.on("tileerror",()=>{ err++;
       if(err===6&&ok===0&&map.hasLayer(l)){
-        map.removeLayer(l); fixedLayers.esri.addTo(map); detectBase(); fillLayerUi();
+        setBase("esri",false);
         status(`Das amtliche Luftbild ${c.name} lädt gerade nicht. Ich habe auf das Esri-Luftbild umgeschaltet.`,"err",9000);
       }});
   }
   return l;
+}
+function baseEntries(){ const e=[["amtlich",land?"Luftbild "+land:"Luftbild amtlich",amtlich]];
+  for(const k in FIXED) e.push([k,FIXED[k].name,fixedLayers[k]]); return e; }
+function setBase(k,save){
+  const sel=baseEntries().find(x=>x[0]===k); if(!sel||!sel[2]) return;
+  baseEntries().forEach(([,,l])=>{ if(l&&map.hasLayer(l)) map.removeLayer(l); });
+  sel[2].addTo(map); sel[2].bringToBack(); currentBase=k;
+  if(save!==false){ basePref=k; try{ localStorage.setItem("pe_base",k); }catch(e){} }
+  fillLayerUi();
 }
 function rebuildLayers(){
   const alkisWasOn=alkisLayer&&map.hasLayer(alkisLayer);
@@ -447,32 +491,42 @@ function rebuildLayers(){
   amtlich=makeAmtlich(true);
   const c=LAENDER[land];
   alkisLayer=c&&c.alkis?wms(c.alkis,c.q,true):null;
-  if(ctl) ctl.remove();
-  const bases={}; if(amtlich) bases["Amtliches Luftbild "+c.name]=amtlich;
-  for(const k in FIXED) bases[FIXED[k].name]=fixedLayers[k];
-  const ov={}; if(alkisLayer) ov["Flurstücke (ALKIS)"]=alkisLayer;
-  ctl=L.control.layers(bases,ov,{collapsed:TOUCH||innerWidth<820}).addTo(map);
-  if(amtlich){ for(const k in fixedLayers) map.removeLayer(fixedLayers[k]); amtlich.addTo(map); }
-  else if(!Object.values(fixedLayers).some(l=>map.hasLayer(l))) fixedLayers.esri.addTo(map);
+  // Amtliches Luftbild bevorzugen, außer der Nutzer hat bewusst eine andere Grundkarte gewählt
+  if(amtlich&&(!basePref||basePref==="amtlich"||currentBase==="amtlich")) setBase("amtlich",false);
+  else if(!baseEntries().some(([,,l])=>l&&map.hasLayer(l))) setBase("esri",false);
   if(alkisWasOn&&alkisLayer) alkisLayer.addTo(map);
-  detectBase(); fillLayerUi();
+  fillLayerUi();
 }
-function detectBase(){
-  if(amtlich&&map.hasLayer(amtlich)) currentBase="amtlich";
-  else for(const k in fixedLayers) if(map.hasLayer(fixedLayers[k])) currentBase=k;
+/* Vorschaubild je Grundkarte: Kachel an der Kartenmitte */
+function thumbUrl(k){
+  const z=Math.max(11,Math.min(16,Math.round(map.getZoom()))), c=map.getCenter(), n=2**z;
+  const x=Math.floor((c.lng+180)/360*n), lr=c.lat*Math.PI/180, y=Math.floor((1-Math.log(Math.tan(lr)+1/Math.cos(lr))/Math.PI)/2*n);
+  if(k==="amtlich"){ const d=LAENDER[land]&&LAENDER[land].dop; if(!d) return "";
+    const R=20037508.342789244, sz=2*R/n, x0=-R+x*sz, y1=R-y*sz, v=d.version||"1.1.1";
+    return d.url+(d.url.includes("?")?"&":"?")+`SERVICE=WMS&REQUEST=GetMap&VERSION=${v}&LAYERS=${encodeURIComponent(d.layers)}&STYLES=${encodeURIComponent(d.styles||"")}&FORMAT=${encodeURIComponent(d.format||"image/png")}&TRANSPARENT=false&WIDTH=256&HEIGHT=256&${v==="1.3.0"?"CRS":"SRS"}=EPSG:3857&BBOX=${x0},${y1-sz},${x0+sz},${y1}`; }
+  return FIXED[k].tpl.replace("{z}",z).replace("{x}",x).replace("{y}",y);
 }
-map.on("baselayerchange",()=>{ detectBase(); fillLayerUi(); });
-map.on("overlayadd overlayremove",()=>fillLayerUi());
-function baseEntries(){ const e=[]; if(amtlich) e.push(["amtlich","Amtliches Luftbild "+LAENDER[land].name,amtlich]);
-  for(const k in FIXED) e.push([k,FIXED[k].name,fixedLayers[k]]); return e; }
+let thumbKey="";
 function fillLayerUi(){
-  const s=$("baseSel"); if(!s) return;
-  s.innerHTML=baseEntries().map(([k,n])=>`<option value="${k}">${n}</option>`).join(""); s.value=currentBase;
+  const open=$("layerPanel").classList.contains("open");
+  const key=open?[land,Math.round(map.getZoom()),map.getCenter().lat.toFixed(2),map.getCenter().lng.toFixed(2)].join("|"):thumbKey;
+  const grid=$("baseGrid");
+  if(key!==thumbKey||!grid.children.length){ thumbKey=key;
+    grid.innerHTML=baseEntries().map(([k,n,l])=>`<button class="baseOpt" data-k="${k}" ${l?"":"disabled"} title="${n}"><img alt="" loading="lazy" src="${open&&l?thumbUrl(k):""}">${n}</button>`).join("");
+    grid.querySelectorAll(".baseOpt").forEach(b=>b.onclick=()=>setBase(b.dataset.k));
+  }
+  grid.querySelectorAll(".baseOpt").forEach(b=>b.classList.toggle("sel",b.dataset.k===currentBase));
+  $("amtlichHint").style.display=amtlich?"none":"";
   $("alkisRow").style.display=alkisLayer?"":"none"; $("alkisNone").style.display=alkisLayer?"none":"";
   $("alkisChk").checked=!!(alkisLayer&&map.hasLayer(alkisLayer));
 }
-$("baseSel").onchange=e=>{ const sel=baseEntries().find(x=>x[0]===e.target.value); if(!sel) return;
-  baseEntries().forEach(([,,l])=>{ if(map.hasLayer(l)) map.removeLayer(l); }); sel[2].addTo(map); detectBase(); };
+function setLayerPanel(on){ $("layerPanel").classList.toggle("open",on); $("layerBtn").classList.toggle("open",on); if(on){ if(isMob()) closeSheet(); fillLayerUi(); } }
+$("layerBtn").onclick=e=>{ e.stopPropagation(); setLayerPanel(!$("layerPanel").classList.contains("open")); e.currentTarget.blur(); };
+$("layerClose").onclick=()=>setLayerPanel(false);
+L.DomEvent.disableClickPropagation($("layerPanel")); L.DomEvent.disableScrollPropagation($("layerPanel"));
+L.DomEvent.disableClickPropagation($("layerBtn"));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("layerPanel").classList.contains("open")) setLayerPanel(false); });
+map.on("moveend",()=>{ if($("layerPanel").classList.contains("open")) fillLayerUi(); });
 /* OpenRailwayMap: eigene Ebene über dem Plan, damit Gleise beim Einpassen sichtbar bleiben */
 map.createPane("rail").style.zIndex=450; map.getPane("rail").style.pointerEvents="none";
 let railLayer=null, railNative=19;   // höchste Zoomstufe, die der Kachelserver liefert (wird bei Fehlern gesenkt)
