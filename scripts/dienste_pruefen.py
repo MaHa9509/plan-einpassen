@@ -19,6 +19,7 @@ Ausgabe auf stdout am Ende: PROBLEME=<Anzahl>
 """
 import json, math, re, sys, time, datetime, urllib.request, urllib.parse
 import xml.etree.ElementTree as ET
+from ebenen_wahl import per_suchwort, ersatz, aehnlich
 
 UA = "plan-einpassen-dienstpruefung/1.0 (GitHub Action)"
 TIMEOUT = 40
@@ -78,42 +79,6 @@ def ebenen_namen(xml_bytes):
         elif tag == "GetFeatureInfo":
             info += [(k.text or "").strip() for k in el if k.tag.split("}")[-1] == "Format"]
     return namen, info
-
-
-def per_suchwort(woerter, vorhanden):
-    """Ebene, deren Name oder Titel ein Suchwort enthält; das erste Wort mit Treffer zählt, bei mehreren der kürzeste Name."""
-    for w in [x.lower() for x in (woerter or []) if x]:
-        kand = [n for n, t in vorhanden.items() if w in n.lower() or w in t.lower()]
-        if kand:
-            return min(kand, key=lambda n: (len(n), n))
-    return None
-
-
-def ersatz(name, vorhanden):
-    """Neueste Ebene mit gleichem Aufbau, aber anderer (höherer) Jahreszahl."""
-    m = list(re.finditer(r"(19|20)\d{2}", name))
-    if not m:
-        return None
-    best = None
-    for jm in m:
-        muster = re.compile("^" + re.escape(name[:jm.start()]) + r"((?:19|20)\d{2})" + re.escape(name[jm.end():]) + "$")
-        for v in vorhanden:
-            t = muster.match(v)
-            if t and int(t.group(1)) > int(jm.group(0)) and (best is None or int(t.group(1)) > best[0]):
-                best = (int(t.group(1)), v)
-    return best[1] if best else None
-
-
-def aehnlich(name, vorhanden):
-    """Umbenannte Ebene ohne Jahreszahl: Namen, die mit dem alten beginnen (sn_dop_020 → sn_dop_020_rgb)
-    oder mit denen der alte beginnt. Infrarot-Ebenen (cir/nir/ir) werden nicht genommen, bei mehreren der kürzeste."""
-    n = name.lower()
-    kand = [v for v in vorhanden if v.lower() != n and (v.lower().startswith(n) or n.startswith(v.lower()))
-            and not re.search(r"(^|[_\-])(c?ir|nir|cir)([_\-]|$)", v.lower()) and len(v) >= 4]
-    if not kand:
-        return None
-    kand.sort(key=lambda v: (0 if "rgb" in v.lower() else 1, len(v), v))
-    return kand[0]
 
 
 def fehlertext(body):
@@ -178,7 +143,8 @@ def pruefe(cfg, ll):
     hinweise = []
     try:
         vorhanden, hat3857, info = capabilities(cfg)
-        erg["angeboten"] = ", ".join(f"{n} ({t})" for n, t in list(vorhanden.items())[:30])   # nur für den Bericht
+        passt = lambda n: any(w.lower() in (n + " " + vorhanden[n]).lower() for w in cfg.get("suche") or [])
+        erg["angeboten"] = ", ".join(f"{n} ({vorhanden[n]})" for n in sorted(vorhanden, key=lambda n: not passt(n))[:40])   # nur Bericht, passende zuerst
         if cfg.get("mit_info"):
             erg["info"] = next((f for f in INFO_FORMATE if f in info), None)
     except Exception as e:
@@ -187,7 +153,7 @@ def pruefe(cfg, ll):
     neu, fehlt, ersetzt = [], [], []
     namen = [n.strip() for n in cfg["layers"].split(",") if n.strip()]
     if not namen:   # Ebene nicht eingetragen: über die Suchwörter finden
-        e = ((cfg.get("waehle") and cfg["waehle"](vorhanden)) or per_suchwort(cfg.get("suche"), vorhanden)) if vorhanden else None
+        e = ((cfg.get("waehle") and cfg["waehle"](vorhanden)) or per_suchwort(cfg.get("suche"), vorhanden, cfg.get("fremde"))) if vorhanden else None
         if not e:
             erg["meldung"] = ("Keine Ebene zu „" + "“, „".join(cfg.get("suche") or []) + "“. Angeboten werden: " +
                               (", ".join(f"{n} ({t})" for n, t in sorted(vorhanden.items())[:40]) if vorhanden else "–"))
@@ -197,7 +163,7 @@ def pruefe(cfg, ll):
         if vorhanden is None or name in vorhanden:
             neu.append(name)
             continue
-        e = ersatz(name, vorhanden) or per_suchwort(cfg.get("suche"), vorhanden) or aehnlich(name, vorhanden)   # Suchwörter vor Ähnlichkeit: sonst würde eine Sammelebene gewählt
+        e = ersatz(name, vorhanden) or per_suchwort(cfg.get("suche"), vorhanden, cfg.get("fremde")) or aehnlich(name, vorhanden)   # Suchwörter vor Ähnlichkeit: sonst würde eine Sammelebene gewählt
         if e:
             neu.append(e); ersetzt.append(f"{name} → {e}")
         else:
