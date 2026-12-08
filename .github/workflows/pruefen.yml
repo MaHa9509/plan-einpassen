@@ -1,0 +1,36 @@
+# Prüft jeden Pull Request gegen die Entwicklungsregeln (docs/entscheidungen/technik.md):
+# Dateigröße, Startgröße, Syntax, gültiges JSON in dienste/, ungenutzter Code, Versionsangabe, Tests.
+# Schlägt eine Prüfung fehl, wird der Pull Request rot. Skript: scripts/pruefen.py, Altlasten: scripts/pruefen_deckel.json.
+name: Prüfen
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Regeln prüfen
+        run: |
+          set +eo pipefail   # Ergebnis auch bei Fehlern in die Zusammenfassung schreiben
+          if [ -n "${GITHUB_BASE_REF}" ]; then
+            python3 scripts/pruefen.py --basis "origin/${GITHUB_BASE_REF}" | tee "$RUNNER_TEMP/ergebnis.txt"
+          else
+            python3 scripts/pruefen.py | tee "$RUNNER_TEMP/ergebnis.txt"
+          fi
+          status=${PIPESTATUS[0]}
+          { echo '```'; cat "$RUNNER_TEMP/ergebnis.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status

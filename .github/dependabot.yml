@@ -1,0 +1,8 @@
+# Monatliche Updates für die GitHub-Actions (actions/checkout usw.). Jeder Update-PR läuft durch „Prüfen“, gemergt wird von Hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5

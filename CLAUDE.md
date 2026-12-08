@@ -9,10 +9,24 @@
 - Ist der letzte PR schon gemergt, gehören neue Commits in einen **neuen** PR. Dem Nutzer sagen, welche Änderungen noch in keinem PR liegen.
 - Bei jeder Änderung an `index.html` die Versionsangabe im Kopf („Version JJJJ-MM-TT x“, zweimal vorhanden) hochzählen, damit der Nutzer sieht, welcher Stand online ist.
 - README anpassen, wenn sich die Bedienung ändert.
+- **Erst ein Vorschlag, dann umsetzen.** Vor jeder Änderung beschreiben, was geändert wird und wie, bei mehreren Wegen mit Empfehlung. Erst nach ausdrücklicher Bestätigung Dateien ändern, committen oder pushen. Fragen beantworten und Ursachen untersuchen geht ohne Bestätigung.
+- Offene Fragen über das Auswahlfenster (AskUserQuestion) stellen, Empfehlung zuerst.
+- **Nie selbst mergen.** PR-Link schicken, der Nutzer merged.
+- Neue Entscheidungen in `docs/entscheidungen/` einarbeiten (aktuellen Stand ändern, nicht nur anhängen).
 
 ## Projekt
 
 - Das Tool steckt in `index.html` (Leaflet, proj4, pdf.js über cdnjs), die Landesdienste in `dienste/laender.js` (Inhalt muss gültiges JSON bleiben). Kein Build-Schritt.
 - Die Handy-Ansicht (`@media (max-width:820px)`, untere Leiste `#mobbar`) und die PC-Ansicht (klappbare Schritte, Werkzeugleiste `#toolbar`) bei Änderungen beide prüfen.
 - `bahnkm/`, `bahngleise/` und `grenzen/` werden von der GitHub Action „Bahnkilometer aktualisieren“, `dienste/status.json` von „Kartendienste prüfen“ erzeugt und direkt nach `main` committet: nicht von Hand ändern. Vor eigenen Änderungen deshalb immer erst `main` nachziehen.
+- Ziel ist **UBÜ Maps** mit umschaltbaren Modi (Georeferenzierung, Lärmmessung, Schutzgebiete): Konzept in `KONZEPT.md`.
 - Antworten an den Nutzer auf Deutsch, per Du.
+
+## Entwicklungsregeln (Details: `docs/entscheidungen/technik.md` und `gestaltung.md`)
+
+- Dateien höchstens 300 Zeilen, Startgröße höchstens 250 KB gepackt. Altlasten mit Deckel in `scripts/pruefen_deckel.json`, der nur sinken darf.
+- Neuer Code in neue Dateien (`kern/`, `modi/<name>/`, `lib/`), nicht in `index.html`. Selten Gebrauchtes erst bei Bedarf laden.
+- Fremde Bibliotheken nur lokal unter `vendor/`, neue nur nach Rückfrage. Keine Schlüssel im Repo.
+- Rechenlogik als reine Funktionen in `lib/` mit Tests in `tests/` (`node --test`). Kein ungenutzter Code.
+- Vor dem Commit `python3 scripts/pruefen.py --basis origin/main`. Die Action „Prüfen“ macht dasselbe bei jedem PR.
+- Oberfläche: Karte vor Werkzeugen, eine Hauptaktion je Ansicht, Neues zuerst ins ⋯, „einer rein, einer raus“, Platz-Check in jedem Vorschlag.
