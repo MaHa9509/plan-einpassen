@@ -42,4 +42,12 @@ Wenn ein amtliches Luftbild nicht lädt, schaltet das Tool automatisch auf das E
 
 Luftbilder und Karten: Vermessungsverwaltungen der Länder, BKG (basemap.de, TopPlusOpen), Esri.
 Bahnstrecken (optional): OpenRailwayMap, Daten © OpenStreetMap-Mitwirkende.
-Bahnkilometer (optional): Kilometersteine (`railway=milestone`) aus OpenStreetMap, abgefragt über die Overpass-API (overpass-api.de), Daten © OpenStreetMap-Mitwirkende (ODbL). Sichtbar ab Zoomstufe 13, volle Kilometer gelb, ab Zoomstufe 16 auch Hektometer. Die Quellenangaben erscheinen in der Karte.
+Bahnkilometer (optional): Kilometersteine (`railway=milestone`) aus OpenStreetMap, Daten © OpenStreetMap-Mitwirkende (ODbL). Sichtbar ab Zoomstufe 13, volle Kilometer gelb, ab Zoomstufe 16 auch Hektometer. Keine amtlichen DB-Angaben.
+
+## Bahnkilometer aktualisieren (GitHub Action)
+
+Die Kilometersteine liegen als kleine Kacheldateien im Ordner `bahnkm/` und werden mit der Seite ausgeliefert. Erzeugt werden sie von der GitHub Action **„Bahnkilometer aktualisieren“** (`.github/workflows/bahnkm.yml`): Sie lädt den Deutschland-Auszug von Geofabrik, filtert die Kilometersteine mit `osmium` und schreibt die Kacheln mit `scripts/bahnkm_kacheln.py`.
+
+- Läuft automatisch am 3. jedes Monats.
+- Von Hand: auf GitHub **Actions** → **Bahnkilometer aktualisieren** → **Run workflow**.
+- Ist `bahnkm/` noch leer (oder wird `index.html` lokal als Datei geöffnet), fragt das Tool ersatzweise die Overpass-API ab und versucht es bei Überlastung automatisch erneut.

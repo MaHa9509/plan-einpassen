@@ -14,4 +14,5 @@
 
 - Das ganze Tool steckt in `index.html` (Leaflet, proj4, pdf.js über cdnjs). Kein Build-Schritt.
 - Die Handy-Ansicht (`@media (max-width:820px)`, untere Leiste `#mobbar`) und die PC-Ansicht (klappbare Schritte, Werkzeugleiste `#toolbar`) bei Änderungen beide prüfen.
+- `bahnkm/` wird von der GitHub Action „Bahnkilometer aktualisieren“ erzeugt und direkt nach `main` committet: nicht von Hand ändern. Vor eigenen Änderungen deshalb immer erst `main` nachziehen.
 - Antworten an den Nutzer auf Deutsch, per Du.
