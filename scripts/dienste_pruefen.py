@@ -137,15 +137,23 @@ def getmap_url(cfg, layers, ll):
     return mit_parametern(cfg["url"], p)
 
 
+CAPS = {}   # je Adresse nur einmal lesen (mehrere Kategorien teilen sich einen Dienst)
 def capabilities(cfg):
-    """Ebenen und angebotene Koordinatensysteme; bei kaputtem oder abgeschnittenem XML die andere WMS-Version versuchen."""
-    v = cfg.get("version", "1.1.1")
+    """Ebenen und Koordinatensysteme; bei kaputtem, abgeschnittenem oder leerem XML erneut bzw. die andere WMS-Version versuchen."""
+    k = (cfg["url"], cfg.get("version", "1.1.1"))
+    CAPS[k] = CAPS.get(k) or _capabilities(cfg, k[1])
+    return CAPS[k]
+
+
+def _capabilities(cfg, v):
     letzter = None
     for version in [v] + [x for x in ("1.3.0", "1.1.1") if x != v]:
         for _ in range(2):
             try:
                 st, ct, body = hole(mit_parametern(cfg["url"], {"SERVICE": "WMS", "REQUEST": "GetCapabilities", "VERSION": version}))
                 namen, info = ebenen_namen(body)
+                if not namen:   # leere Ebenenliste ist ein Lesefehler, kein Wegfall aller Ebenen
+                    raise ValueError("keine Ebenen in den Capabilities")
                 txt = body.decode("utf-8", "replace")
                 return namen, ("EPSG:3857" in txt or "EPSG:900913" in txt), info
             except Exception as e:

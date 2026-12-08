@@ -69,7 +69,7 @@ Diese Landesdienste stehen wie die Luftbilder in `dienste/` und werden monatlich
 | Wasserschutzgebiete, Heilquellenschutzgebiete | §§ 51, 53 WHG | Länder |
 | Überschwemmungsgebiete (festgesetzt/vorläufig) | §§ 76, 78 WHG | Länder |
 | Schutz- und Bannwald | Landeswaldgesetze (z. B. § 12 BayWaldG) | Länder (soweit veröffentlicht) |
-| Hochwasser-Gefahrenkarten (HQ häufig, 100, extrem) | §§ 73, 74, 78b WHG | BfG (bundesweit) |
+| Hochwasser-Gefahrenkarten (HQ häufig, 100, extrem; vorerst eine Ebene, getrennte Szenarien sucht die Action im nHWGK-Dienst) | §§ 73, 74, 78b WHG | BfG (bundesweit) |
 | Bodenübersichtskarte BÜK 200 | § 2 Abs. 2 BBodSchG | BGR (bundesweit) |
 | Bau- und Bodendenkmale | Denkmalschutzgesetze der Länder | Länder (Bodendenkmale oft nicht öffentlich) |
 
