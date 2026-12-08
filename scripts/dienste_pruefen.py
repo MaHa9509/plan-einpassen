@@ -3,9 +3,11 @@
 
 Liest dienste/laender.js, prüft für jedes Land den Luftbild- (dop) und den Flurstücksdienst (alkis):
   1. GetCapabilities abrufbar? Sind die eingetragenen Ebenen noch vorhanden?
-  2. Fehlt eine Ebene mit Jahreszahl im Namen (z. B. dop10_2025_HB), wird die neueste gleich
-     aufgebaute Ebene gesucht (dop10_2026_HB) und als Ersatz eingetragen.
-  3. GetMap an der Landeshauptstadt liefert ein Bild?
+  2. Fehlt eine Ebene, wird Ersatz gesucht: mit Jahreszahl die neueste gleich aufgebaute Ebene
+     (dop10_2025_HB → dop10_2026_HB), sonst eine umbenannte (sn_dop_020 → sn_dop_020_rgb).
+     Kaputte Capabilities: andere WMS-Version versuchen, notfalls nur GetMap prüfen.
+  3. GetMap an der Landeshauptstadt liefert ein Bild? Sonst Varianten (ohne Stil, JPEG, andere
+     WMS-Version) versuchen und die funktionierende in status.json eintragen.
 Ergebnis: dienste/status.json (vom Tool gelesen) und ein Bericht in Markdown (für das GitHub-Issue).
 status.json wird nur neu geschrieben, wenn sich am Ergebnis etwas geändert hat.
 
@@ -70,6 +72,27 @@ def ersatz(name, vorhanden):
     return best[1] if best else None
 
 
+def aehnlich(name, vorhanden):
+    """Umbenannte Ebene ohne Jahreszahl: Namen, die mit dem alten beginnen (sn_dop_020 → sn_dop_020_rgb)
+    oder mit denen der alte beginnt. Infrarot-Ebenen (cir/nir/ir) werden nicht genommen, bei mehreren der kürzeste."""
+    n = name.lower()
+    kand = [v for v in vorhanden if v.lower() != n and (v.lower().startswith(n) or n.startswith(v.lower()))
+            and not re.search(r"(^|[_\-])(c?ir|nir|cir)([_\-]|$)", v.lower()) and len(v) >= 4]
+    if not kand:
+        return None
+    kand.sort(key=lambda v: (0 if "rgb" in v.lower() else 1, len(v), v))
+    return kand[0]
+
+
+def fehlertext(body):
+    """Text einer WMS-ServiceException ohne XML-Hülle."""
+    t = body[:2000].decode("utf-8", "replace")
+    m = re.findall(r"<(?:\w+:)?ServiceException[^>]*>(.*?)</(?:\w+:)?ServiceException>", t, re.S)
+    if m:
+        return " | ".join(" ".join(x.split()) for x in m)[:400]
+    return " ".join(re.sub(r"<[^>]+>", " ", t).split())[:400]
+
+
 def getmap_url(cfg, layers, ll):
     v = cfg.get("version", "1.1.1")
     R = 6378137.0
@@ -82,40 +105,86 @@ def getmap_url(cfg, layers, ll):
     return mit_parametern(cfg["url"], p)
 
 
+def capabilities(cfg):
+    """Ebenen und angebotene Koordinatensysteme; bei kaputtem oder abgeschnittenem XML die andere WMS-Version versuchen."""
+    v = cfg.get("version", "1.1.1")
+    letzter = None
+    for version in [v] + [x for x in ("1.3.0", "1.1.1") if x != v]:
+        for _ in range(2):
+            try:
+                st, ct, body = hole(mit_parametern(cfg["url"], {"SERVICE": "WMS", "REQUEST": "GetCapabilities", "VERSION": version}))
+                namen = ebenen_namen(body)
+                txt = body.decode("utf-8", "replace")
+                return namen, ("EPSG:3857" in txt or "EPSG:900913" in txt)
+            except Exception as e:
+                letzter = e
+                time.sleep(5)
+    raise letzter
+
+
+def getmap_varianten(cfg):
+    """Zuerst wie eingetragen (PNG, wie es der Modus „alle Bundesländer“ lädt), dann Ausweich-Varianten."""
+    v = cfg.get("version", "1.1.1"); st = cfg.get("styles", ""); fm = cfg.get("format", "image/png")
+    gesehen, out = set(), []
+    for var in [(v, st, "image/png"), (v, st, fm), (v, "", "image/png"), (v, "", fm),
+                ("1.1.1" if v >= "1.3" else "1.3.0", "", "image/png"), ("1.1.1" if v >= "1.3" else "1.3.0", "", "image/jpeg")]:
+        if var not in gesehen:
+            gesehen.add(var); out.append(var)
+    return out
+
+
 def pruefe(cfg, ll):
     erg = {"ok": False, "layers": cfg["layers"], "meldung": ""}
-    v = cfg.get("version", "1.1.1")
+    hinweise = []
     try:
-        st, ct, body = hole(mit_parametern(cfg["url"], {"SERVICE": "WMS", "REQUEST": "GetCapabilities", "VERSION": v}))
-        vorhanden = ebenen_namen(body)
+        vorhanden, hat3857 = capabilities(cfg)
     except Exception as e:
-        erg["meldung"] = f"GetCapabilities nicht abrufbar: {e}"
-        return erg
+        vorhanden, hat3857 = None, True
+        hinweise.append(f"GetCapabilities fehlerhaft ({e})")
     neu, fehlt, ersetzt = [], [], []
     for name in [n.strip() for n in cfg["layers"].split(",") if n.strip()]:
-        if name in vorhanden:
+        if vorhanden is None or name in vorhanden:
             neu.append(name)
             continue
-        e = ersatz(name, vorhanden)
+        e = ersatz(name, vorhanden) or aehnlich(name, vorhanden)
         if e:
             neu.append(e); ersetzt.append(f"{name} → {e}")
         else:
             fehlt.append(name)
     if fehlt:
-        erg["meldung"] = "Ebene(n) nicht mehr vorhanden: " + ", ".join(fehlt)
+        erg["meldung"] = ("Ebene(n) nicht mehr vorhanden: " + ", ".join(fehlt) +
+                          ". Angeboten werden: " + ", ".join(sorted(vorhanden)[:40]))
         return erg
+    if not hat3857:
+        hinweise.append("Dienst nennt EPSG:3857 nicht in den Capabilities")
     erg["layers"] = ",".join(neu)
-    try:
-        st, ct, body = hole(getmap_url(cfg, erg["layers"], ll))
-        if not ct.startswith("image/") or len(body) < 100:
-            erg["meldung"] = "GetMap liefert kein Bild: " + body[:200].decode("utf-8", "replace").replace("\n", " ")
-            return erg
-    except Exception as e:
-        erg["meldung"] = f"GetMap fehlgeschlagen: {e}"
+    fehler = []
+    for version, styles, fmt in getmap_varianten(cfg):
+        c = dict(cfg, version=version, styles=styles, format=fmt)
+        try:
+            st, ct, body = hole(getmap_url(c, erg["layers"], ll), versuche=2)
+        except Exception as e:
+            fehler.append(f"{version}/{fmt}/Stil „{styles}“: {e}")
+            continue
+        if ct.startswith("image/") and len(body) >= 100:
+            erg["ok"] = True
+            if version != cfg.get("version", "1.1.1"):
+                erg["version"] = version
+            if styles != cfg.get("styles", ""):
+                erg["styles"] = styles
+            if fmt != "image/png":
+                erg["format"] = fmt          # PNG geht nicht: Tool nimmt dieses Format auch im Modus „alle Bundesländer“
+            break
+        fehler.append(f"{version}/{fmt}/Stil „{styles}“: {fehlertext(body)}")
+    if not erg["ok"]:
+        erg["meldung"] = "; ".join(hinweise + ["GetMap liefert kein Bild – " + " || ".join(fehler)])[:1500]
         return erg
-    erg["ok"] = True
     if ersetzt:
-        erg["meldung"] = "Neuere Ebene verwendet: " + "; ".join(ersetzt)
+        hinweise.insert(0, "Neuere/umbenannte Ebene verwendet: " + "; ".join(ersetzt))
+    anders = [f"{k}={erg[k] or '(leer)'}" for k in ("version", "styles", "format") if k in erg]
+    if anders:
+        hinweise.append("Funktioniert mit " + ", ".join(anders))
+    erg["meldung"] = "; ".join(hinweise)
     return erg
 
 
@@ -154,7 +223,7 @@ def main():
 
     with open(berichtpfad, "w", encoding="utf-8") as f:
         f.write(f"Prüfung der Kartendienste vom {jetzt}.\n\n"
-                "✅ in Ordnung · 🔁 neuere Ebene wird automatisch verwendet (bitte in `dienste/laender.js` nachtragen) · ❌ gestört\n\n"
+                "✅ in Ordnung · 🔁 läuft mit automatischer Anpassung (Ebene, Version, Stil oder Format; bitte in `dienste/laender.js` nachtragen) · ❌ gestört\n\n"
                 "| Land | Dienst | Status | Meldung |\n|---|---|---|---|\n" + "\n".join(zeilen) + "\n\n"
                 "Gestörte Dienste überspringt das Tool und zeigt dort das Esri-Luftbild. "
                 "Dauerhafte Änderungen bitte in `dienste/laender.js` eintragen.\n")

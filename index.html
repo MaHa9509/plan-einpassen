@@ -140,8 +140,8 @@
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 q</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 q</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 r</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 r</span></h1>
 
     <div id="toolbar" class="deskonly">
       <button id="undoBtn" class="sec" title="Rückgängig (Strg+Z)">↶ Zurück</button>
@@ -481,6 +481,8 @@ async function ladeDienststatus(){
   try{ const r=await fetch("dienste/status.json",{cache:"no-cache"}); if(!r.ok) return; const j=await r.json(); let neu=false;
     for(const k in j.laender||{}) for(const art of ["dop","alkis"]){ const st=j.laender[k][art], cfg=LAENDER[k]&&LAENDER[k][art]; if(!st||!cfg) continue;
       if(st.ok&&st.layers&&st.layers!==cfg.layers){ cfg.layers=st.layers; neu=true; }        // neuere Ebene automatisch verwenden
+      if(st.ok&&st.format==="image/jpeg") cfg.nurJpeg=true;                                  // PNG geht bei diesem Dienst nicht
+      if(st.ok) for(const f of ["version","styles","format"]) if(f in st&&st[f]!==cfg[f]){ cfg[f]=st[f]; neu=true; }   // funktionierende Variante aus der Prüfung
       if(!st.ok&&!cfg.gestoert){ cfg.gestoert=st.meldung||"gestört"; neu=true; } }
     DIENSTSTATUS=j; if(neu) rebuildLayers(true);
   }catch(e){}
@@ -493,7 +495,7 @@ function makeAllLaender(kind){
   const g=L.layerGroup(); g._alle=true; g._kind=kind;
   if(kind==="dop") g.addLayer(L.tileLayer(FIXED.esri.tpl,{maxZoom:22,maxNativeZoom:FIXED.esri.nz,attribution:FIXED.esri.attribution}));   // Lückenfüller
   by.forEach(({cfg,keys})=>{ const bounds=keys.map(boxOf).reduce((a,b)=>a.extend(b),L.latLngBounds(boxOf(keys[0]).getSouthWest(),boxOf(keys[0]).getNorthEast()));
-    const opt={layers:cfg.layers,format:"image/png",transparent:true,version:cfg.version||"1.1.1",styles:cfg.styles||"",
+    const opt={layers:cfg.layers,format:cfg.format==="image/jpeg"&&cfg.nurJpeg?"image/jpeg":"image/png",transparent:true,version:cfg.version||"1.1.1",styles:cfg.styles||"",
       maxZoom:22,maxNativeZoom:20,minZoom:kind==="dop"?10:14,bounds,clipKeys:keys};
     const l=GRENZEN&&keys.every(k=>GRENZEN[k])?new ClipWMS(cfg.url,opt):L.tileLayer.wms(cfg.url,opt); l._keys=keys; g.addLayer(l); });
   return g;
