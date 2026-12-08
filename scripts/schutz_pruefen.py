@@ -1,6 +1,6 @@
 """Schutzgebiete für die Action „Kartendienste prüfen“ (aufgerufen aus dienste_pruefen.py).
 
-pruefe_schutz: bundesweite Dienste aus dienste/schutzgebiete.js (BfN, BfG, BGR).
+pruefe_schutz: bundesweite Dienste aus dienste/schutzgebiete.js (BfN, BfG, BGR), notfalls über Ausweich-Adressen.
 pruefe_schutz_laender: Dienste der Länder aus dienste/schutz_laender.js. Fehlt die Ebene, wird sie über die Suchwörter
 gefunden. Für Länder ohne Dienst sucht katalog_kandidaten im GDI-DE-Geodatenkatalog (CSW) nach passenden WMS;
 die Treffer stehen nur im Bericht und werden nicht selbst eingetragen.
@@ -19,21 +19,30 @@ def zeichen(r):
 def pruefe_schutz(sd):
     """Je Dienst das Format der Klick-Abfrage, jede Kategorie am Testpunkt ihres Dienstes."""
     erg, zeilen, probleme = {"dienste": {}, "kategorien": {}}, [], 0
+    urls = {}
     for d, c in sd["dienste"].items():
         erg["dienste"][d] = {"info": c.get("info")}
-        try:
-            _, _, info = capabilities(c)
+        urls[d] = c["url"]
+        for u in [c["url"]] + c.get("alternativen", []):   # erste Adresse, die Capabilities liefert
+            try:
+                _, _, info = capabilities(dict(c, url=u))
+            except Exception as e:
+                print(f"Schutzgebiete {d}: {u} nicht lesbar ({e})", flush=True)
+                continue
             erg["dienste"][d]["info"] = next((f for f in INFO_FORMATE if f in info), c.get("info"))
-        except Exception as e:
-            print(f"Schutzgebiete {d}: Capabilities nicht lesbar ({e})", flush=True)
+            if u != c["url"]:
+                erg["dienste"][d]["url"] = urls[d] = u
+            break
     for k in sd["kategorien"]:
-        c = sd["dienste"][k["dienst"]]
+        c = dict(sd["dienste"][k["dienst"]], url=urls[k["dienst"]])
         cfg = {"url": c["url"], "version": c.get("version", "1.3.0"), "layers": k["layers"], "suche": k.get("suche")}
         r = pruefe(cfg, c.get("test") or [51.16, 10.45])
         erg["kategorien"][k["id"]] = r
         z = zeichen(r)
         if z != "✅":
             probleme += 1
+        if c["url"] != sd["dienste"][k["dienst"]]["url"] and r["ok"]:
+            r["meldung"] = ("Ausweich-Adresse " + c["url"] + "; " + r["meldung"]).rstrip("; ")
         zeilen.append(f"| Schutzgebiete ({k['dienst'].upper()}) | {k['name']} | {z} | {r['meldung'] or 'in Ordnung'} |")
         print(f"schutz {k['id']}: {z} {r['meldung']}", flush=True)
     return erg, zeilen, probleme

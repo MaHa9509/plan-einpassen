@@ -16,13 +16,14 @@ function schutzKat(k){
   return {...k,layers:st&&st.ok&&st.layers?st.layers:k.layers,gestoert:st&&!st.ok?(st.meldung||"gestört"):""};
 }
 const schutzInfoFormat=d=>((schutzStatus().dienste||{})[d]||{}).info||SD.dienste[d].info;
+const schutzUrl=d=>((schutzStatus().dienste||{})[d]||{}).url||SD.dienste[d].url;   // Ausweich-Adresse aus der Prüfung
 const schutzAktiv=()=>SD.kategorien.map(schutzKat).filter(k=>schutzAn.includes(k.id)&&!k.gestoert);
 
 const schutzAbschnitt=document.createElement("div");
 schutzAbschnitt.id="schutzAbschnitt";
 function schutzListe(){
   const offen=new Set([...schutzAbschnitt.querySelectorAll("details[open]")].map(d=>d.dataset.g));
-  const leg=k=>`${SD.dienste[k.dienst].url}?SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=1.3.0&FORMAT=image/png&SLD_VERSION=1.1.0&LAYER=${encodeURIComponent(k.layers)}`;
+  const leg=k=>`${schutzUrl(k.dienst)}?SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=1.3.0&FORMAT=image/png&SLD_VERSION=1.1.0&LAYER=${encodeURIComponent(k.layers)}`;
   const zeile=k=>`<label class="chk"><input type="checkbox" data-schutz="${k.id}" ${schutzAn.includes(k.id)?"checked":""} ${k.gestoert?"disabled":""}>
     ${k.dienst==="laender"?'<span class="schutzLeg"></span>':`<img class="schutzLeg" alt="" src="${leg(k)}" onerror="this.style.visibility='hidden'">`}
     <span>${k.name}<br><span class="hint">${k.recht}${k.abdeckung?" · "+k.abdeckung:""}${k.gestoert&&k.dienst!=="laender"?" · Dienst gerade gestört":""}</span></span></label>`;
@@ -50,7 +51,7 @@ function schutzZeigen(an){
     const layers=ks.filter(k=>k.dienst===d).map(k=>k.layers).join(","), e=schutzEbenen[d];
     if(!layers){ if(e) map.removeLayer(e); delete schutzEbenen[d]; continue; }
     if(e){ e.setParams({layers}); continue; }
-    schutzEbenen[d]=L.tileLayer.wms(c.url,{layers,format:"image/png",transparent:true,version:c.version,pane:"schutz",
+    schutzEbenen[d]=L.tileLayer.wms(schutzUrl(d),{layers,format:"image/png",transparent:true,version:c.version,pane:"schutz",
       zIndex:c.z,opacity:c.opacity,maxZoom:22,attribution:c.attribution}).addTo(map);
   }
 }
@@ -62,7 +63,7 @@ map.on("click",async e=>{
   const ks=schutzAktiv(), p=map.options.crs.project(e.latlng), res=2*Math.PI*6378137/(256*2**map.getZoom());
   let fehler=0; const ohne=[];
   const treffer=(await Promise.all(ks.map(async k=>{
-    const d=k.dienst==="laender"?schutzLaenderZiel(k.art,e.latlng):{...SD.dienste[k.dienst],layers:k.layers,info:schutzInfoFormat(k.dienst)};
+    const d=k.dienst==="laender"?schutzLaenderZiel(k.art,e.latlng):{...SD.dienste[k.dienst],url:schutzUrl(k.dienst),layers:k.layers,info:schutzInfoFormat(k.dienst)};
     if(!d){ ohne.push(k.name.replace(" (Länder)","")); return []; }   // Land ohne Dienst
     try{ const r=await fetch(schutzInfoUrl(d.url,d.layers,p.x,p.y,res,d.info,d.version));
       if(!r.ok) throw new Error(r.status);
