@@ -45,6 +45,13 @@ schutzAbschnitt.addEventListener("change",e=>{
   schutzZeigen(true); schutzListe();
 });
 
+/* Lädt ein Dienst in diesem Browser keine einzige Kachel: Meldung statt leerer Karte (einmal je Dienst) */
+function schutzLadefehler(l,name){ let ok=0,err=0,gemeldet=false;
+  l.on("tileload",()=>ok++);
+  l.on("tileerror",()=>{ if(++err>=4&&!ok&&!gemeldet){ gemeldet=true;
+    status(`Laden der Schutzgebiete (${name}) in diesem Browser nicht möglich. Später noch einmal oder einen anderen Browser versuchen.`,"warn",9000); } });
+  return l;
+}
 /* Je Dienst eine WMS-Ebene mit allen eingeschalteten Kategorien in Zeichenreihenfolge */
 function schutzZeigen(an){
   const ks=an?schutzAktiv():[];
@@ -54,8 +61,8 @@ function schutzZeigen(an){
     const layers=ks.filter(k=>k.dienst===d).map(k=>k.layers).join(","), e=schutzEbenen[d];
     if(!layers){ if(e) map.removeLayer(e); delete schutzEbenen[d]; continue; }
     if(e){ e.setParams({layers}); continue; }
-    schutzEbenen[d]=L.tileLayer.wms(schutzUrl(d),{layers,format:"image/png",transparent:true,version:c.version,pane:"schutz",
-      zIndex:c.z,opacity:c.opacity,maxZoom:22,attribution:c.attribution}).addTo(map);
+    schutzEbenen[d]=schutzLadefehler(L.tileLayer.wms(schutzUrl(d),{layers,format:"image/png",transparent:true,version:c.version,pane:"schutz",
+      zIndex:c.z,opacity:c.opacity,maxZoom:22,attribution:c.attribution}),(c.quelle.match(/\(([^)]+)\)/)||[,d.toUpperCase()])[1]).addTo(map);
   }
 }
 
