@@ -34,7 +34,7 @@ def klick(url, layers, info, version, ll, zoom=14):
     except Exception as e:
         return f"Klick-Angaben: Abfrage nicht möglich ({str(e)[:120]})"
     if frei not in ("*", HERKUNFT):
-        return "Klick-Angaben im Browser: nein (Dienst gibt sie nicht frei, die App zeigt nur den Hinweis)"
+        return "Klick-Angaben im Browser: nein (Dienst gibt sie nicht frei, die App öffnet dort kein Fenster)"
     try:
         gebiete = node({"text": text})
     except Exception as e:

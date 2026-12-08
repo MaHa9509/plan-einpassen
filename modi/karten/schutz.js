@@ -73,27 +73,30 @@ function schutzTabelle(f){
     `<a href="${esc(w)}" target="_blank" rel="noopener">${esc(w.replace(/^https?:\/\/(www\.)?/i,"").split("/")[0])} öffnen</a>`:esc(w)}</td></tr>`).join("")}</table></details>`;
 }
 
-/* Klick: je eingeschalteter Kategorie GetFeatureInfo; die Gleis-Info hat Vorrang, wenn sie ein Gleis gefunden hat */
+/* Klick: je eingeschalteter Kategorie GetFeatureInfo; Fenster nur bei Treffer. Die Gleis-Info hat Vorrang, wenn sie ein Gleis gefunden hat.
+   Antwortet ein Dienst nicht, einmal je Sitzung eine Meldung (ob dort ein Gebiet liegt, bleibt dann offen) */
+let schutzKlickGemeldet=false;
 map.on("click",async e=>{
   if(modusAktiv!=="karten"||!schutzAktiv().length) return;
   if(giActive()&&await GI.klick) return;
   const ks=schutzAktiv(), p=map.options.crs.project(e.latlng), res=2*Math.PI*6378137/(256*2**map.getZoom());
-  let fehler=0; const ohne=[];
+  let fehler=0;
   const treffer=(await Promise.all(ks.map(async k=>{
     const d=k.dienst==="laender"?schutzLaenderZiel(k.art,e.latlng):{...SD.dienste[k.dienst],url:schutzUrl(k.dienst),layers:k.layers,info:schutzInfoFormat(k.dienst)};
-    if(!d){ ohne.push(k.name.replace(" (Länder)","")); return []; }   // Land ohne Dienst
+    if(!d) return [];   // Land ohne Dienst
     try{ const r=await fetch(schutzInfoUrl(d.url,d.layers,p.x,p.y,res,d.info,d.version));
       if(!r.ok) throw new Error(r.status);
       return schutzInfoLesen(await r.text()).map(f=>({k,q:d.quelle,f,...schutzName(f)})); }
     catch(x){ fehler++; return []; }
   }))).flat();
-  if(!treffer.length&&!fehler){ status(ohne.length?`Keine Treffer. Für dieses Land fehlt noch der Landesdienst: ${ohne.join(", ")}.`:"Hier liegt keines der eingeschalteten Gebiete.","info",4500); return; }
+  if(fehler&&!schutzKlickGemeldet){ schutzKlickGemeldet=true;
+    status("Angaben zu Gebieten in diesem Browser nicht abrufbar. Welche Gebiete hier liegen, zeigen die Farben und die Legende.","info",6000); }
+  if(!treffer.length) return;
   const zeilen=treffer.reverse().map(t=>`<div class="schutzTreffer"><b>${esc(t.name||t.k.name)}</b>${t.zone?` · <b>${esc(t.zone)}</b>`:""}${t.kennung?` <span class="hint">${esc(t.kennung)}</span>`:""}
     <br>${t.name?esc(t.k.name)+" · ":""}${esc(t.k.recht)}${schutzTabelle(t.f)}</div>`).join("");
-  const quellen=[...new Set(treffer.length?treffer.map(t=>t.q||SD.dienste[t.k.dienst].quelle):ks.map(k=>SD.dienste[k.dienst].quelle))].map(esc).join("; ");
+  const quellen=[...new Set(treffer.map(t=>t.q||SD.dienste[t.k.dienst].quelle))].map(esc).join("; ");
   const html=`<div class="gih">Gebiete hier</div>${zeilen}`+
-    (fehler?`<div class="hint">${fehler===ks.length?"Die Dienste geben die Gebietsnamen nicht an den Browser heraus. Welche Gebiete hier liegen, zeigen die Farben und die Legende im Seitenfeld."
-      :"Einige Kategorien konnten nicht abgefragt werden."}</div>`:"")+
+    (fehler?`<div class="hint">Einige Kategorien konnten nicht abgefragt werden.</div>`:"")+
     `<div class="gif">Quelle: ${quellen}. Nur zur Orientierung, maßgeblich sind die Verordnungen.</div>`;
   const pop=L.popup({maxWidth:isMob()?270:340,maxHeight:Math.round(map.getSize().y*.6),className:"gipop",
     autoPanPaddingTopLeft:L.point(isMob()?56:20,isMob()?70:20),autoPanPaddingBottomRight:L.point(20,20)}).setLatLng(e.latlng).setContent(html).openOn(map);
