@@ -90,7 +90,7 @@ Quellen: Bundesamt für Naturschutz (BfN), WMS „Schutzgebiete in Deutschland�
 
 | Modus | Grundkarten | Ebenen |
 |---|---|---|
-| Georeferenzierung | amtliches Luftbild, Esri-Luftbild | Bahnstrecken, Bahnkilometer, Flurstücke |
+| Georeferenzierung | amtliches Luftbild, Esri-Luftbild, basemap.de farbig und grau | Bahnstrecken, Bahnkilometer, Flurstücke |
 | Lärmmessung | basemap.de farbig oder grau (Wahl im Seitenfeld, kein Knopf „🗂 Karte“) | keine |
 | Karten | alle | alle |
 
