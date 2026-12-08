@@ -47,6 +47,13 @@ def pruefe_schutz(sd):
         zeilen.append(f"| Schutzgebiete ({k['dienst'].upper()}) | {k['name']} | {z} | {r['meldung'] or 'in Ordnung'}"
                       + (f"<br>Angeboten: {angeboten}" if z != "✅" and angeboten else "") + " |")
         print(f"schutz {k['id']}: {z} {r['meldung']}", flush=True)
+    for d, c in sd["dienste"].items():   # weitere Dienste nur auflisten (z. B. getrennte Ebenen je Szenario gesucht)
+        for u in c.get("kandidaten", []):
+            try:
+                namen = ", ".join(f"{n} ({t})" for n, t in list(capabilities(dict(c, url=u))[0].items())[:40])
+            except Exception as e:
+                namen = f"nicht lesbar ({e})"
+            zeilen.append(f"| Kandidat ({d.upper()}) | `{u}` | 🔎 | Angeboten: {namen} |")
     return erg, zeilen, probleme
 
 

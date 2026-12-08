@@ -69,10 +69,10 @@ Bei den Länderkategorien zeigt die Zeile die Legende des Landes in der Kartenmi
 | Biosphärenreservate | § 25 BNatSchG |
 | Landschaftsschutzgebiete | § 26 BNatSchG |
 | Naturparke | § 27 BNatSchG |
-| Hochwasser HQ häufig, HQ100, HQ extrem (Gefahrenkarten, Überflutungsflächen) | § 74 Abs. 2 WHG |
+| Hochwasser-Gefahrenflächen, alle Szenarien zusammen (HQ häufig, HQ100, HQ extrem; der BfG-Dienst trennt sie nicht) | § 74 Abs. 2 WHG |
 | Bodenübersichtskarte BÜK 200 | Bodenfunktionen § 2 Abs. 2 BBodSchG |
 | Wasserschutzgebiete (Länder) | §§ 51–53 WHG, Verordnungen der Länder |
-| Überschwemmungsgebiete festgesetzt (Länder) | §§ 76, 78 WHG |
+| Überschwemmungsgebiete festgesetzt und vorläufig gesichert (Länder) | § 76 Abs. 2 und 3, § 78 WHG |
 | Geschützte Biotope (Länder) | § 30 BNatSchG i. V. m. Landesrecht |
 
 Die Länder-Kategorien zeigen die Dienste der Länder im Kartenausschnitt ab Zoomstufe 8, an der Landesgrenze abgeschnitten. Unter dem Schalter steht, für wie viele Länder ein Dienst da ist. Klickt man in einem Land ohne Dienst, sagt das Tool das.
