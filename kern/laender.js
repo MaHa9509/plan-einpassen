@@ -115,6 +115,7 @@ function rebuildLayers(force){
   if(alleLaender){ amtlich=makeAllLaender("dop"); alkisLayer=makeAllLaender("alkis"); }
   else { amtlich=makeAmtlich(true); alkisLayer=c&&c.alkis&&!c.alkis.gestoert?wms(c.alkis,c.q,true):null; }
   // Amtliches Luftbild bevorzugen, außer der Nutzer hat bewusst eine andere Grundkarte gewählt
+  if(grundkarteFest){ fillLayerUi(); return; }   // ein Modus hat die Grundkarte festgelegt
   if(amtlich&&(!basePref||basePref==="amtlich"||currentBase==="amtlich")) setBase("amtlich",false);
   else if(!baseEntries().some(([,,l])=>l&&map.hasLayer(l))) setBase("esri",false);
   if(alkisWasOn&&alkisLayer) alkisLayer.addTo(map);

@@ -1,0 +1,58 @@
+/* Lärmmessung: Seitenfeld und A4-Blatt (wird mit dem Modus geladen) */
+#lmSeite{display:none}
+body.modus-laerm #lmSeite{display:block}
+#lmSeite h2{font-size:14px;margin:16px 0 6px;color:#1f7a4d}
+#lmSeite section:first-child h2{margin-top:4px}
+#lmSeite textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:6px 7px;border:1px solid #bbb;border-radius:6px}
+#lmSeite .lmTypen button{padding:7px 2px;font-size:12.5px}
+#lmSeite .lmTypen button.on{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+#lmSuche .row{margin-top:2px}
+.lmTab{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.lmTab th,.lmTab td{border-bottom:1px solid #e2e2dc;padding:4px 3px;text-align:left;vertical-align:middle}
+.lmTab .n{text-align:right;white-space:nowrap}
+.lmTab input,.lmTab select{padding:3px 4px;font-size:12px}
+.lmTab td.lmIo{padding-top:10px}
+.lmTab td.lmEin{padding-left:12px}
+.lmTab .row{margin-top:2px}
+.lmTab .row .fix{width:84px}
+button.lmDel{width:auto;background:none;border:none;color:#c0392b;padding:2px 6px}
+.lmOk{color:#1f7a4d}
+/* Blatt: feste Größe, per transform aufs Fenster verkleinert (modi/laerm/blatt.js) */
+#lmBlatt{display:none}
+body.modus-laerm #mapwrap{background:#e4e6e9}
+body.modus-laerm #lmBlatt{display:grid;grid-template-columns:1fr 230px;position:absolute;left:50%;top:50%;width:1100px;height:778px;
+  background:#fff;border:1px solid #888;box-sizing:border-box;box-shadow:0 2px 10px rgba(0,0,0,.2);transform-origin:50% 50%}
+#lmBlatt #map{position:relative;inset:auto;border-right:1px solid #888}
+#lmLegende{padding:14px;display:flex;flex-direction:column;font:13px Arial,sans-serif;color:#000}
+#lmLegende .t{font-size:15px;line-height:1.3;margin-bottom:14px;white-space:pre-line}
+#lmLegende h3{font-size:14px;font-weight:600;margin:6px 0 8px}
+#lmLegende h4{font-size:13px;font-weight:400;margin:8px 0 6px}
+#lmLegende .li{display:flex;align-items:center;gap:10px;margin:4px 0 4px 4px}
+#lmLegende .dot{width:10px;height:10px;border-radius:50%;background:#000;flex:none}
+#lmLegende .ln{width:26px;border-top:1.5px solid #8a5a4a;flex:none}
+#lmLegende .stamp{font-size:11px;color:#5b6670;margin-top:10px}
+#lmLegende .foot{margin-top:auto;font-size:11px;display:flex;gap:10px;align-items:flex-end}
+/* Punkte und Entfernungen in der Karte */
+.lmPt i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#000;border:1.5px solid #fff}
+.lmPt b{position:absolute;left:7px;top:-20px;font:600 12px Arial,sans-serif;background:rgba(255,255,255,.95);border:1px solid #555;padding:0 3px;white-space:nowrap}
+.lmDl span{position:absolute;left:0;top:0;transform-origin:0 0;font:12px Arial,sans-serif;background:rgba(255,255,255,.9);padding:0 3px;white-space:nowrap}
+#lmLeiste{display:none}
+#lmDruckBild{display:none}
+@media (max-width:820px){
+  body.modus-laerm #lmLeiste{display:flex}
+  #lmSeite .lsek{display:none}
+  #lmSeite .lsek.show{display:block}
+  #lmSeite h2{display:none}
+  #lmSeite .lsek h2 ~ h2{display:block}
+  body.modus-laerm:not(.lm-blatt) #mapwrap{background:none}
+  body.modus-laerm:not(.lm-blatt) #lmBlatt{display:block;left:0;top:0;width:100%;height:100%;border:0;box-shadow:none}
+  body.modus-laerm:not(.lm-blatt) #lmLegende{display:none}
+  body.modus-laerm:not(.lm-blatt) #lmBlatt #map{position:absolute;inset:0;border:0}
+  .lmTab input,.lmTab select{font-size:16px!important}
+}
+/* Drucken: nur das fertige Bild des Blatts (modi/laerm/export.js) */
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body.modus-laerm > *{display:none!important}
+  body.modus-laerm #lmDruckBild{display:block!important;width:100%}
+}

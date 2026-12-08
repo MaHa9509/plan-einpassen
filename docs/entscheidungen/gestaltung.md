@@ -21,3 +21,6 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 - Nummerierte Schritte gibt es nur in der **Georeferenzierung**.
 - Das A4-Blatt (Legende, Nordpfeil, Maßstab, Bildexport) gibt es nur in der **Lärmmessung**.
 - Andere Modi zeigen nur ihre Werkzeuge.
+- Umschalten: am PC Reiter unter dem Titel, am Handy ein Knopf oben mittig in der Karte. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`).
+- Ein Modus darf die Grundkarte festlegen (`grundkarteFestlegen()`): Die **Lärmmessung** nutzt nur basemap.de farbig oder grau (Wahl im Seitenfeld), der Knopf „🗂 Karte“ und die Zusatzebenen sind dort ausgeblendet. Beim Verlassen kommt der vorherige Stand zurück.
+- Das A4-Blatt hat eine feste Größe und wird aufs Fenster verkleinert, damit Bild und Ausdruck auf jedem Gerät gleich aussehen. Am Handy arbeitet man in der ganzen Karte und schaltet das Blatt mit „📄 Blatt“ ein.

@@ -34,7 +34,7 @@ function openSheet(k){
   if(k==="ort") setTimeout(()=>$("q").focus(),60);
 }
 function closeSheet(){ const side=$("side"); side.classList.remove("open"); side.dataset.open="";
-  document.querySelectorAll("#mobbar button").forEach(b=>b.classList.remove("sel")); }
+  document.querySelectorAll(".mobbar button").forEach(b=>b.classList.remove("sel")); }
 $("sheetClose").onclick=closeSheet;
 function updateMobBar(){
   $("mbPin").classList.toggle("act",pinMode); $("mbPin").classList.toggle("sel",!!pin&&!pinMode);

@@ -10,7 +10,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 | Name | **UBÜ Maps** |
 | Repository | `plan-einpassen` wird ausgebaut (Actions, Bahndaten, Landesdienste, Grenzen bleiben) und später in `ubue-maps` umbenannt |
 | Bibliotheken | Leaflet, proj4 und pdf.js lokal unter `vendor/` statt von cdnjs |
-| Umschalter | Reiter in der Kopfleiste; am Handy als Auswahl in der unteren Leiste |
+| Umschalter | Reiter unter dem Titel; am Handy als Knopf oben in der Karte |
 | Erste Modi | Georeferenzierung (bisher „Plan einpassen“), Lärmmessung |
 | Spätere Modi | Schutzgebiete anzeigen (siehe unten) |
 | Screenshots für Abgaben | kommt später als eigenes Tool |
@@ -28,8 +28,8 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
    Kein Modus baut sich eine eigene Version davon.
 4. **Beim Wechsel geht nichts verloren.** Ort, Ausschnitt und Kartenebenen bleiben erhalten, ebenso die Daten jedes Modus.
    Eine Projektdatei (JSON) enthält alle Modi, und ältere Dateien beider Tools lassen sich weiter laden.
-5. **Jeder Modus in einer eigenen Datei** (`modi/<name>.js`) mit fester Schnittstelle:
-   `id, titel, symbol, schritte, start(karte), ende(), speichern() → Daten, laden(Daten), legende()`.
+5. **Jeder Modus in einem eigenen Ordner** (`modi/<name>/`) mit fester Schnittstelle (`kern/modi.js`):
+   `id, titel, symbol, start(), ende(), speichern() → Daten, laden(Daten)`, dazu `dateien` (erst beim ersten Öffnen laden) und `datei(f)` (hineingezogene Datei öffnen).
    Ein Modus greift nur über diese Schnittstelle und die gemeinsamen Funktionen auf das Programm zu.
 6. **Handy und PC** werden bei jeder Änderung geprüft.
 7. **Neue Einstellungen nur, wenn sie wirklich gebraucht werden.** Wer eine Option hinzufügt, prüft zuerst, ob sich eine bestehende entfernen lässt.
@@ -40,7 +40,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 1. **Konzept festlegen.** Diese Datei abstimmen und ins Repo übernehmen.
 2. **Gerüst bauen** (erledigt mit Version 2026-12-09 a: Aufteilung, `vendor/`, Modus-Schnittstelle; Reiter folgen mit dem zweiten Modus). Dazu gehören die Reiterleiste, die Modus-Schnittstelle, das Laden von `modi/*.js` und Leaflet unter `vendor/`.
    „Plan einpassen“ wird als Modus **Georeferenzierung** herausgelöst und behält seine nummerierten Schritte.
-3. **Lärmmessung übernehmen** als `modi/laerm.js`:
+3. **Lärmmessung übernehmen** als `modi/laerm/` (erledigt mit Version 2026-12-09 c, mit Reitern; Grundkarte nur basemap.de farbig/grau):
    - Datenformat v2 einschließlich `migrate()` übernehmen
    - JSON-Projekte des alten Tools lassen sich laden
    - Die Autospeicherung des alten Tools (gleiche Adresse `maha9509.github.io`, also derselbe Browser-Speicher) wird beim ersten Start automatisch übernommen
@@ -82,4 +82,4 @@ Beschlossen am 2026-12-08, nach Vorbild der Kochhelfer-App. Sie stehen in:
 
 ## Offene Punkte
 
-- Keine. Nächster Schritt ist das Gerüst (Vorgehen, Schritt 2).
+- Keine. Nächster Schritt ist die gemeinsame Projektdatei (Vorgehen, Schritt 4).

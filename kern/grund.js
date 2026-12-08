@@ -15,7 +15,8 @@ proj4.defs("EPSG:25833","+proj=utm +zone=33 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 
 const VERSION=(document.currentScript&&new URL(document.currentScript.src).searchParams.get("v"))||"";
 /* Skript nachladen (einmal je Adresse): für pdf.js und Modi, die erst beim ersten Öffnen gebraucht werden */
 const skriptLaden=(()=>{ const geladen={}; return src=>geladen[src]||(geladen[src]=new Promise((ok,fehler)=>{
-  const s=document.createElement("script"); s.src=src; s.onload=ok;
+  const css=/\.css(\?|$)/.test(src), s=document.createElement(css?"link":"script");   // auch Stildateien (.css)
+  if(css){ s.rel="stylesheet"; s.href=src; } else s.src=src; s.onload=ok;
   s.onerror=()=>{ delete geladen[src]; fehler(new Error("Nicht ladbar: "+src)); }; document.head.appendChild(s); })); })();
 /* pdf.js erst beim Öffnen eines PDF laden */
 async function pdfjsLaden(){ await skriptLaden("vendor/pdfjs-3.11.174/pdf.min.js");

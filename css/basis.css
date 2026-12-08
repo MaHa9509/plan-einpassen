@@ -41,7 +41,7 @@ kbd{background:#fff;border:1px solid #bbb;border-radius:3px;padding:0 4px;font-s
 .gcpmode .leaflet-container,.gcpmode #map{cursor:crosshair!important}
 #dropHint{position:fixed;inset:0;background:rgba(31,122,77,.25);border:4px dashed #1f7a4d;z-index:6000;display:none;align-items:center;justify-content:center;font-size:26px;color:#124d30;font-weight:600}
 #cropModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5000;display:none;align-items:center;justify-content:center}
-#mobbar,#sheetHead{display:none}
+.mobbar,#sheetHead{display:none}
 #layerBtn{position:absolute;top:10px;right:10px;z-index:1050;width:auto;background:#fff;color:#222;border:1px solid #bbb;box-shadow:0 1px 5px rgba(0,0,0,.25);padding:7px 11px;font-weight:600}
 #layerBtn.open{background:#1f7a4d;color:#fff;border-color:#1f7a4d}
 #layerPanel{position:absolute;top:54px;right:10px;width:292px;max-height:calc(100% - 100px);overflow:auto;z-index:1100;background:#fff;border-radius:10px;
@@ -99,3 +99,8 @@ a.link{font-size:12.5px;color:#1f7a4d;display:inline-block;margin-top:8px}
 #modi button{all:unset;cursor:pointer;white-space:nowrap;padding:8px 10px 7px;font-size:14px;color:#666;border-bottom:3px solid transparent;margin-bottom:-1px}
 #modi button.an{color:#1f6f43;font-weight:600;border-bottom-color:#1f6f43}
 #modusKnopf{display:none}
+/* Modi: Georeferenzierung (Schritte, Werkzeugleiste, Plan) nur im eigenen Modus; festgelegte Grundkarte ohne Ebenen-Knopf */
+body:not(.modus-georef) #side .step,body:not(.modus-georef) #toolbar,body:not(.modus-georef) #mobbar{display:none!important}
+body:not(.modus-georef) .leaflet-overlay-pane,body:not(.modus-georef) .leaflet-marker-pane{visibility:hidden}
+body.karte-fest #layerBtn,body.karte-fest #layerPanel{display:none!important}
+body.setzen .leaflet-container{cursor:crosshair}

@@ -123,4 +123,4 @@ window.addEventListener("dragenter",e=>{ e.preventDefault(); dragDepth++; $("dro
 window.addEventListener("dragleave",e=>{ dragDepth--; if(dragDepth<=0){ dragDepth=0; $("dropHint").style.display="none"; } });
 window.addEventListener("dragover",e=>e.preventDefault());
 window.addEventListener("drop",e=>{ e.preventDefault(); dragDepth=0; $("dropHint").style.display="none";
-  const f=e.dataTransfer.files[0]; if(f) loadFile(f); });
+  const f=e.dataTransfer.files[0], m=MODI[modusAktiv]; if(f) (m&&m.datei?m.datei:loadFile)(f); });

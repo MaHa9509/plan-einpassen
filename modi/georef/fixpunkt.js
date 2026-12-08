@@ -68,6 +68,7 @@ $("scaleBtn").onclick=()=>{
 /* ======================= Tastatur ======================= */
 let lastKeyHist=0;
 document.addEventListener("keydown",e=>{
+  if(modusAktiv!=="georef") return;
   const el=e.target, t=el.tagName;
   const typing=t==="TEXTAREA"||(t==="INPUT"&&/^(text|number|search|email|url|tel|password)$/i.test(el.type||"text"));
   if(typing) return;

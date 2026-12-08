@@ -2,20 +2,20 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Plan einpassen</title>
+<title>UBÜ Maps</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!-- Aufbau: kern/ = für alle Modi, modi/<name>/ = je Modus, lib/ = Rechenteil, vendor/ = fremde Bibliotheken.
      ?v= in allen eigenen Adressen = Version im Kopf (gegen veraltete Dateien im Browser-Zwischenspeicher); die Prüfung achtet darauf. -->
 <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
-<link rel="stylesheet" href="css/basis.css?v=2026-12-09b">
-<link rel="stylesheet" href="css/handy.css?v=2026-12-09b">
+<link rel="stylesheet" href="css/basis.css?v=2026-12-09c">
+<link rel="stylesheet" href="css/handy.css?v=2026-12-09c">
 </head>
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-09 b</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-09 b</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-09 c</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>UBÜ Maps <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-09 c</span></h1>
 
     <div id="toolbar" class="deskonly">
       <button id="undoBtn" class="sec" title="Rückgängig (Strg+Z)">↶ Zurück</button>
@@ -142,7 +142,7 @@
 </div>
 
 <input type="file" id="fileMob" accept="image/*,application/pdf,.pdf,.json" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-<nav id="mobbar">
+<nav id="mobbar" class="mobbar">
   <button data-a="ort"><span>🔍</span>Ort</button>
   <button data-a="plan"><span>📄</span>Plan</button>
   <button data-a="punkte" id="mbPunkte"><span>📍</span>Punkte</button>
@@ -173,26 +173,28 @@
 
 <script src="vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="vendor/proj4-2.9.0/proj4.js"></script>
-<script src="dienste/laender.js?v=2026-12-09b"></script>
-<script src="kern/grund.js?v=2026-12-09b"></script>
-<script src="kern/karte.js?v=2026-12-09b"></script>
-<script src="kern/laender.js?v=2026-12-09b"></script>
-<script src="kern/ebenen.js?v=2026-12-09b"></script>
-<script src="kern/bahnkm.js?v=2026-12-09b"></script>
-<script src="kern/gleisinfo.js?v=2026-12-09b"></script>
-<script src="kern/dienstetest.js?v=2026-12-09b"></script>
-<script src="kern/suche.js?v=2026-12-09b"></script>
-<script src="kern/modi.js?v=2026-12-09b"></script>
-<script src="lib/mathe.js?v=2026-12-09b"></script>
-<script src="modi/georef/schritte.js?v=2026-12-09b"></script>
-<script src="modi/georef/plan.js?v=2026-12-09b"></script>
-<script src="modi/georef/passpunkte.js?v=2026-12-09b"></script>
-<script src="modi/georef/entzerrung.js?v=2026-12-09b"></script>
-<script src="modi/georef/fixpunkt.js?v=2026-12-09b"></script>
-<script src="modi/georef/laden.js?v=2026-12-09b"></script>
-<script src="modi/georef/projekt.js?v=2026-12-09b"></script>
-<script src="modi/georef/export.js?v=2026-12-09b"></script>
-<script src="modi/georef/modus.js?v=2026-12-09b"></script>
-<script src="kern/start.js?v=2026-12-09b"></script>
+<script src="dienste/laender.js?v=2026-12-09c"></script>
+<script src="kern/grund.js?v=2026-12-09c"></script>
+<script src="kern/karte.js?v=2026-12-09c"></script>
+<script src="kern/grundkarte.js?v=2026-12-09c"></script>
+<script src="kern/laender.js?v=2026-12-09c"></script>
+<script src="kern/ebenen.js?v=2026-12-09c"></script>
+<script src="kern/bahnkm.js?v=2026-12-09c"></script>
+<script src="kern/gleisinfo.js?v=2026-12-09c"></script>
+<script src="kern/dienstetest.js?v=2026-12-09c"></script>
+<script src="kern/suche.js?v=2026-12-09c"></script>
+<script src="kern/modi.js?v=2026-12-09c"></script>
+<script src="lib/mathe.js?v=2026-12-09c"></script>
+<script src="modi/georef/schritte.js?v=2026-12-09c"></script>
+<script src="modi/georef/plan.js?v=2026-12-09c"></script>
+<script src="modi/georef/passpunkte.js?v=2026-12-09c"></script>
+<script src="modi/georef/entzerrung.js?v=2026-12-09c"></script>
+<script src="modi/georef/fixpunkt.js?v=2026-12-09c"></script>
+<script src="modi/georef/laden.js?v=2026-12-09c"></script>
+<script src="modi/georef/projekt.js?v=2026-12-09c"></script>
+<script src="modi/georef/export.js?v=2026-12-09c"></script>
+<script src="modi/georef/modus.js?v=2026-12-09c"></script>
+<script src="modi/laerm/modus.js?v=2026-12-09c"></script>
+<script src="kern/start.js?v=2026-12-09c"></script>
 </body>
 </html>
