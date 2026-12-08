@@ -69,7 +69,12 @@
     .step:not(.zu) .title{margin-bottom:8px}
     .step:not(.zu) .title .sum{display:none}
     .step:not(.zu) .title .chev{transform:rotate(90deg);margin-left:auto}
-    .step.zu .num{background:#9bb8a8}
+    .step.zu .num{background:#b9c7bf}
+    .step.done .num{background:#1f7a4d}
+    .num.opt{background:#fff!important;color:#1f7a4d;border:2px solid #1f7a4d;line-height:20px;box-sizing:border-box;font-size:16px}
+    .step.done .num.opt{background:#1f7a4d!important;color:#fff}
+    #toolbar{position:sticky;top:-14px;z-index:5;background:#f6f6f3;display:flex;gap:6px;padding:8px 0 10px;margin:-4px 0 6px;border-bottom:1px solid #e2e2dc}
+    #toolbar button{padding:6px 4px;font-size:13px}
   }
   @media (max-width:820px){
     #app{display:block}
@@ -107,15 +112,23 @@
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 h</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 h</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 i</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 i</span></h1>
+
+    <div id="toolbar" class="deskonly">
+      <button id="undoBtn" class="sec" title="Strg+Z">↶ Rückgängig</button>
+      <button id="eyeBtn" class="sec" title="Leertaste">👁 Plan aus</button>
+      <button id="pinBtn" class="sec" title="Fixpunkt auf eine Stelle setzen, die schon passt. Drehen und Größe ändern gehen dann von dort aus.">📌 Fixpunkt</button>
+    </div>
 
     <div class="step">
-      <div class="title"><span class="num">1</span>Ort finden<span class="sum" id="sum1"></span><span class="chev deskonly">▶</span></div>
+      <div class="title"><span class="num" data-n="1">1</span>Ort finden<span class="sum" id="sum1"></span><span class="chev deskonly">▶</span></div>
       <div class="row" style="margin-top:0">
         <input type="text" id="q" placeholder="Adresse, Ort oder Koordinaten">
         <button id="searchBtn" class="fix">Suchen</button>
       </div>
+      <div class="lbl">Ort (für den Dateinamen)</div>
+      <input type="text" id="ort" placeholder="z. B. Ludwigsfelde">
       <div class="lbl">Bundesland (für das amtliche Luftbild)</div>
       <select id="land"></select>
       <div class="hint">Wird bei der Suche automatisch gesetzt. Kartenwechsel oben rechts in der Karte.</div>
@@ -123,13 +136,13 @@
     </div>
 
     <div class="step">
-      <div class="title"><span class="num">2</span>Plan laden<span class="sum" id="sum2"></span><span class="chev deskonly">▶</span></div>
+      <div class="title"><span class="num" data-n="2">2</span>Plan laden<span class="sum" id="sum2"></span><span class="chev deskonly">▶</span></div>
       <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,application/pdf,.pdf,.json">
       <div class="hint">JPG, PNG oder PDF. Oder Datei einfach ins Fenster ziehen. Eine gespeicherte Projektdatei (.json) lässt sich hier auch wieder öffnen.</div>
     </div>
 
     <div class="step">
-      <div class="title"><span class="num">3</span>Grob einpassen<span class="sum" id="sum3"></span><span class="chev deskonly">▶</span></div>
+      <div class="title"><span class="num" data-n="3">3</span>Grob einpassen<span class="sum" id="sum3"></span><span class="chev deskonly">▶</span></div>
       <div class="hint mobhint" style="margin-top:0">Roten Punkt ziehen = verschieben. Rote Ecke = größer/kleiner. Grüner Griff ↻ = drehen. 📌 Fixpunkt = diese Stelle bleibt dabei liegen. Karte mit zwei Fingern zoomen.</div>
       <details class="more deskonly" style="margin-top:0">
         <summary>Bedienung mit Maus und Tastatur</summary>
@@ -156,11 +169,6 @@
         <input type="number" id="rot" step="0.1" value="0">
         <button id="northBtn" class="sec fix">Nach Norden</button>
       </div>
-      <div class="row" style="margin-top:8px">
-        <button id="pinBtn" class="sec">📌 Fixpunkt setzen</button>
-        <button id="undoBtn" class="sec">↶ Rückgängig</button>
-      </div>
-      <div class="hint">Fixpunkt auf eine Stelle setzen, die schon passt. Drehen und Größe ändern gehen dann von dort aus.</div>
       <details class="more" id="moreTools">
       <summary>Weitere Werkzeuge (Maßstab, Weiß ausblenden, Form)</summary>
       <label class="chk" style="margin-top:0"><input type="checkbox" id="whiteOn"><span>Weiß durchsichtig machen<br><span class="hint">Für Strichpläne: nur Linien und Schrift bleiben sichtbar. Nicht für Pläne mit Luftbild.</span></span></label>
@@ -181,7 +189,7 @@
     </div>
 
     <div class="step">
-      <div class="title"><span class="num">4</span>Feinjustieren (optional)<span class="sum" id="sum4"></span><span class="chev deskonly">▶</span></div>
+      <div class="title"><span class="num opt" data-n="+">+</span>Feinjustieren (optional)<span class="sum" id="sum4"></span><span class="chev deskonly">▶</span></div>
       <button id="gcpBtn" class="sec">Passpunkte setzen</button>
       <div class="hint" id="gcpHint">Je Punkt zweimal klicken: zuerst auf eine markante Stelle <b>im Plan</b>, dann auf dieselbe Stelle <b>im Luftbild</b>. Ab 2 Punkten rechnet das Tool den Plan genau ein. 3–6 gut verteilte Punkte sind ideal.</div>
       <div class="lbl">Verfahren</div>
@@ -200,10 +208,8 @@
     </div>
 
     <div class="step" style="border-bottom:none">
-      <div class="title"><span class="num">5</span>Speichern<span class="sum" id="sum5"></span><span class="chev deskonly">▶</span></div>
-      <div class="lbl" style="margin-top:0">Ort (für den Dateinamen)</div>
-      <input type="text" id="ort" placeholder="z. B. Ludwigsfelde">
-      <div class="lbl">Koordinatensystem</div>
+      <div class="title"><span class="num" data-n="4">4</span>Speichern<span class="sum" id="sum5"></span><span class="chev deskonly">▶</span></div>
+      <div class="lbl" style="margin-top:0">Koordinatensystem</div>
       <select id="epsg">
         <option value="25832">ETRS89 / UTM 32N (EPSG:25832)</option>
         <option value="25833">ETRS89 / UTM 33N (EPSG:25833)</option>
@@ -216,7 +222,7 @@
       <button id="exportBtn" style="margin-top:10px" disabled>GeoTIFF für QGIS speichern</button>
       <button id="kmzBtn" class="sec" style="margin-top:6px" disabled>KMZ für Google Earth speichern</button>
       <button id="projBtn" class="sec" style="margin-top:6px" disabled>Projekt speichern (zum Weiterarbeiten)</button>
-      <div class="hint">Dateiname: <b id="fnPreview">jjmmtt_ort</b>. Das GeoTIFF in QGIS einfach ins Kartenfenster ziehen.</div>
+      <div class="hint">Dateiname: <b id="fnPreview">jjmmtt_ort</b> (Ort unter <a href="#" id="toOrt">Ort finden</a> ändern). Das GeoTIFF in QGIS einfach ins Kartenfenster ziehen.</div>
       <div class="hint">Der Stand wird automatisch im Browser zwischengespeichert. <a href="#" id="asClear">Zwischenspeicher löschen</a></div>
     </div>
   </div>
@@ -510,7 +516,10 @@ STEPS.forEach((s,i)=>s.querySelector(".title").addEventListener("click",()=>{
   if(isMob()) return;
   if(s.classList.contains("zu")) openStep(i); else s.classList.add("zu");
 }));
+let fitDone=false, savedOnce=false;   // für die Häkchen bei Schritt 3 und 4
 function updateSums(){ try{   // try: Variablen weiter unten sind beim Start evtl. noch nicht angelegt
+  const done=[!!(land||$("ort").value.trim()), !!src, !!(src&&(fitDone||hist.length||pin)), gcps.length>=2, !!(src&&savedOnce)];
+  STEPS.forEach((st,i)=>{ const nm=st.querySelector(".num"); st.classList.toggle("done",done[i]); nm.textContent=done[i]?"✓":nm.dataset.n; });
   const set=(n,t)=>{ const e=$("sum"+n); if(e){ e.textContent=t||""; e.title=t||""; } };
   set(1,$("ort").value.trim()||(LAENDER[land]?LAENDER[land].name:""));
   set(5,/_ort$/.test($("fnPreview").textContent)?"":$("fnPreview").textContent);
@@ -519,6 +528,8 @@ function updateSums(){ try{   // try: Variablen weiter unten sind beim Start evt
   set(4,gcps.length?gcps.length+" Punkt"+(gcps.length>1?"e":""):"");
 }catch(e){} }
 openStep(0);
+$("toOrt").onclick=e=>{ e.preventDefault(); openStep(0); setTimeout(()=>$("ort").focus(),30); };
+["exportBtn","kmzBtn","projBtn"].forEach(id=>$(id).addEventListener("click",()=>{ if(src&&$("ort").value.trim()){ savedOnce=true; updateSums(); } }));
 
 /* ======================= Handy-Leiste ======================= */
 const isMob=()=>matchMedia("(max-width:820px)").matches;
@@ -539,7 +550,9 @@ function updateMobBar(){
   $("mbPunkte").classList.toggle("act",gcpMode);
   $("mbEye").classList.toggle("act",!planVisible);
   $("mbEye").lastChild.textContent=planVisible?"Plan aus":"Plan an";
+  $("eyeBtn").textContent=planVisible?"👁 Plan aus":"👁 Plan an"; $("eyeBtn").className=planVisible?"sec":"on";
 }
+$("eyeBtn").onclick=e=>{ e.currentTarget.blur(); if(!src) return status("Bitte zuerst einen Plan laden.","err",3000); planVisible=!planVisible; redraw(); };
 document.querySelectorAll("#mobbar button").forEach(b=>b.onclick=()=>{
   const a=b.dataset.a;
   if(SHEETS[a]) return openSheet(a);
@@ -1044,7 +1057,7 @@ let pin=null, pinMode=false, pinMarker=null;   // pin = Stelle im Plan (Bildpixe
 function pinLatLng(){ return pin&&src&&corners.length?unW(imgToWorldFn()(pin)):null; }
 function pivotPx(startPx){ const ll=pinLatLng(); return ll?map.latLngToContainerPoint(ll):startPx.reduce((s,p)=>s.add(p),L.point(0,0)).divideBy(4); }
 function updatePinUi(){
-  $("pinBtn").textContent=pinMode?"Abbrechen":pin?"📌 Fixpunkt entfernen":"📌 Fixpunkt setzen";
+  $("pinBtn").textContent=pinMode?"Abbrechen":pin?"📌 Entfernen":"📌 Fixpunkt";
   $("pinBtn").className=pinMode?"on":"sec"; updateMobBar();
 }
 function drawPin(){
@@ -1199,7 +1212,7 @@ async function setPlanCanvas(canvas){
   [img].forEach(el=>{ el.src=url; el.width=canvas.width; el.height=canvas.height; });
   srcCache={}; warpPrevKey=null; if(corners.length) redraw();
 }
-function resetState(){ pin=null; if(pinMode) setPinMode(false); updatePinUi(); saveRect=null; updateSaveInfo(); hist=[]; gcps=[]; pending=null; planVisible=true; if(gcpMode) setGcpMode(false); renderGcpList(); }
+function resetState(){ fitDone=false; savedOnce=false; pin=null; if(pinMode) setPinMode(false); updatePinUi(); saveRect=null; updateSaveInfo(); hist=[]; gcps=[]; pending=null; planVisible=true; if(gcpMode) setGcpMode(false); renderGcpList(); }
 
 async function loadFile(f){ AS.off=false;
   if(/\.json$/i.test(f.name)) return loadProject(f);
@@ -1270,7 +1283,7 @@ async function openProject(j){
     $("dpi").value=j.dpi||"";
     $("gcpMethod").value=j.method||"auto"; updateMethodHint();
     corners=j.corners.map(a=>L.latLng(a[0],a[1])); gcps=j.gcps||[]; saveRect=j.saveRect||null; pin=j.pin||null; updatePinUi(); updateSaveInfo();
-    buildHandles(); map.fitBounds(L.latLngBounds(corners),{padding:[40,40]}); redraw(); renderGcpList(); updateFn(); if(!isMob()) openStep(2);
+    buildHandles(); map.fitBounds(L.latLngBounds(corners),{padding:[40,40]}); fitDone=true; redraw(); renderGcpList(); updateFn(); if(!isMob()) openStep(2);
   }
 }
 function projectState(){ return {app:"plan-einpassen",v:1,name:src.name,ort:$("ort").value.trim(),land,epsg:+$("epsg").value,scale:$("scale").value,dpi:src.dpi,
@@ -1318,7 +1331,8 @@ function datePart(){ const d=new Date(); return String(d.getFullYear()).slice(2)
 function cleanOrt(s){ return s.trim().replace(/\s+/g,"-").replace(/[^\p{L}\p{N}_-]/gu,"").replace(/-+/g,"-"); }
 function updateFn(){ const o=cleanOrt($("ort").value); $("fnPreview").textContent=datePart()+"_"+(o||"ort"); updateSums(); }
 function fileBase(){ const o=cleanOrt($("ort").value);
-  if(!o){ status("Bitte unter „Speichern“ den Ort eintragen.","err",6000); $("ort").focus(); return null; }
+  if(!o){ status("Bitte unter „Ort finden“ den Ort eintragen.","err",6000);
+    if(isMob()) openSheet("ort"); else openStep(0); setTimeout(()=>$("ort").focus(),60); return null; }
   return datePart()+"_"+o; }
 updateFn();
 
