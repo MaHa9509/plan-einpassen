@@ -35,11 +35,11 @@ def lade_konfig(pfad, name="LAENDER_DIENSTE"):
     return json.loads(t[a:e + 1])
 
 
-def hole(url, versuche=3):
+def hole(url, versuche=3, kopf=None):
     letzter = None
     for i in range(versuche):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            req = urllib.request.Request(url, headers={"User-Agent": UA, **(kopf or {})})
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 return r.status, r.headers.get("Content-Type", ""), r.read()
         except Exception as e:      # Netzfehler, HTTP-Fehler, Zeitüberschreitung
