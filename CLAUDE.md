@@ -12,7 +12,7 @@
 
 ## Projekt
 
-- Das ganze Tool steckt in `index.html` (Leaflet, proj4, pdf.js über cdnjs). Kein Build-Schritt.
+- Das Tool steckt in `index.html` (Leaflet, proj4, pdf.js über cdnjs), die Landesdienste in `dienste/laender.js` (Inhalt muss gültiges JSON bleiben). Kein Build-Schritt.
 - Die Handy-Ansicht (`@media (max-width:820px)`, untere Leiste `#mobbar`) und die PC-Ansicht (klappbare Schritte, Werkzeugleiste `#toolbar`) bei Änderungen beide prüfen.
-- `bahnkm/` und `bahngleise/` werden von der GitHub Action „Bahnkilometer aktualisieren“ erzeugt und direkt nach `main` committet: nicht von Hand ändern. Vor eigenen Änderungen deshalb immer erst `main` nachziehen.
+- `bahnkm/`, `bahngleise/` und `grenzen/` werden von der GitHub Action „Bahnkilometer aktualisieren“, `dienste/status.json` von „Kartendienste prüfen“ erzeugt und direkt nach `main` committet: nicht von Hand ändern. Vor eigenen Änderungen deshalb immer erst `main` nachziehen.
 - Antworten an den Nutzer auf Deutsch, per Du.

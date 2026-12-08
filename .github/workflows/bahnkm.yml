@@ -1,7 +1,7 @@
 # Bahnkilometer und Gleise aus OpenStreetMap aufbereiten.
 # Lädt den Deutschland-Auszug von Geofabrik, filtert alle Kilometersteine (railway=milestone) und alle Gleise
 # (railway=rail/light_rail/narrow_gauge/subway) und legt sie als kleine Kacheldateien unter bahnkm/ und
-# bahngleise/ ab. Das Tool lädt sie dann von GitHub Pages (Bahnkilometer-Ebene und Gleis-Info per Klick).
+# bahngleise/ ab, dazu die Landesgrenzen (admin_level 4) nach grenzen/laender.json. Das Tool lädt sie dann von GitHub Pages (Bahnkilometer-Ebene und Gleis-Info per Klick).
 # Läuft am 3. jedes Monats und lässt sich unter „Actions“ → „Bahnkilometer aktualisieren“ → „Run workflow“ von Hand starten.
 name: Bahnkilometer aktualisieren
 
@@ -44,23 +44,28 @@ jobs:
           osmium export milestones.osm.pbf -f geojsonseq -o milestones.geojsonseq --overwrite
           osmium tags-filter germany.osm.pbf w/railway=rail,light_rail,narrow_gauge,subway -o gleise.osm.pbf --overwrite
           osmium export gleise.osm.pbf -f geojsonseq --geometry-types=linestring --add-unique-id=type_id -o gleise.geojsonseq --overwrite
-          rm germany.osm.pbf
+          # Landesgrenzen (Bundesländer = admin_level 4)
+          osmium tags-filter germany.osm.pbf r/boundary=administrative -o verwaltung.osm.pbf --overwrite
+          osmium tags-filter verwaltung.osm.pbf r/admin_level=4 -o laender.osm.pbf --overwrite
+          osmium export laender.osm.pbf -f geojsonseq --geometry-types=polygon -o laender.geojsonseq --overwrite
+          rm germany.osm.pbf verwaltung.osm.pbf
 
       - name: Kacheln erzeugen
         run: |
           python3 scripts/bahnkm_kacheln.py milestones.geojsonseq bahnkm "$STAND"
           python3 scripts/bahngleise_kacheln.py gleise.geojsonseq bahngleise "$STAND"
-          du -sh bahnkm bahngleise
+          python3 scripts/laender_grenzen.py laender.geojsonseq grenzen/laender.json "$STAND"
+          du -sh bahnkm bahngleise grenzen
 
       - name: Änderungen speichern
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A bahnkm bahngleise
+          git add -A bahnkm bahngleise grenzen
           if git diff --cached --quiet; then
             echo "Keine Änderungen an Bahnkilometern und Gleisen."
           else
-            git commit -m "Bahnkilometer und Gleise aktualisiert (OSM-Stand $STAND)"
+            git commit -m "Bahnkilometer, Gleise und Landesgrenzen aktualisiert (OSM-Stand $STAND)"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi

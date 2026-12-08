@@ -6,7 +6,7 @@ Alles läuft im Browser. Die Pläne werden nirgendwo hochgeladen.
 
 ## Benutzung
 
-`index.html` im Browser öffnen (Chrome, Edge oder Firefox), oder über GitHub Pages aufrufen.
+Über GitHub Pages aufrufen, oder `index.html` mit dem ganzen Ordner (inkl. `dienste/`) lokal im Browser öffnen (Chrome, Edge oder Firefox).
 
 1. **Ort finden:** Adresse suchen. Ort (für den Dateinamen), Bundesland und Koordinatensystem werden automatisch gesetzt.
 2. **Plan laden:** JPG, PNG oder PDF auswählen oder ins Fenster ziehen. Optional einen Ausschnitt wählen.
@@ -50,6 +50,24 @@ Bahnstrecken (optional): OpenRailwayMap, Daten © OpenStreetMap-Mitwirkende.
 Bahnkilometer (optional): Kilometersteine (`railway=milestone`) aus OpenStreetMap, Daten © OpenStreetMap-Mitwirkende (ODbL). Sichtbar ab Zoomstufe 13, volle Kilometer gelb, ab Zoomstufe 16 auch Hektometer. Keine amtlichen DB-Angaben.
 
 Gleis-Info (bei eingeschalteten Bahnstrecken oder Bahnkilometern): Klick auf ein Gleis öffnet ein Kästchen mit Strecke, Bahn-km (aus den nächsten Kilometersteinen interpoliert), Bahnseite in Kilometrierungsrichtung mit Abstand zur Gleisachse, Art und Nutzung, Gleisnummer, Elektrifizierung, Höchstgeschwindigkeit, Zugsicherung, Spurweite, Bauwerk, Betreiber und UTM-Koordinaten des Klickpunkts. „Angaben kopieren“ übernimmt die wichtigsten Werte in die Zwischenablage. Für die Bahnseite neben das Gleis auf die gewünschte Seite klicken. Daten aus OpenStreetMap, keine amtlichen DB-Angaben.
+
+## Kartendienste der Länder
+
+Die Luftbild- und Flurstücksdienste stehen in `dienste/laender.js` und lassen sich dort anpassen. Der Inhalt muss gültiges JSON bleiben.
+
+Die GitHub Action **„Kartendienste prüfen“** (`.github/workflows/kartendienste.yml`, Skript `scripts/dienste_pruefen.py`) ruft am 5. jedes Monats alle Dienste ab:
+- Sind die eingetragenen Ebenen noch vorhanden? Ebenen mit Jahreszahl im Namen (z. B. Bremen `dop10_2025_HB`) werden automatisch durch die neueste gleich aufgebaute Ebene ersetzt.
+- Liefert der Dienst an der Landeshauptstadt ein Bild?
+
+Das Ergebnis steht in `dienste/status.json`. Das Tool verwendet ersetzte Ebenen automatisch und überspringt gestörte Dienste (dort erscheint das Esri-Luftbild). Bei Auffälligkeiten legt die Action ein GitHub-Issue mit dem Label `kartendienste` an. Sind alle Dienste wieder in Ordnung, schließt sie es. Von Hand: **Actions** → **Kartendienste prüfen** → **Run workflow**.
+
+## Landesgrenzen
+
+Die Action „Bahnkilometer aktualisieren“ schreibt zusätzlich die Grenzen der Bundesländer aus OSM nach `grenzen/laender.json` (auf 15 m vereinfacht). Damit:
+- setzt das Tool das Bundesland und damit das Koordinatensystem automatisch nach Plan- bzw. Kartenmitte, solange unter „Ort finden“ „automatisch“ eingestellt ist,
+- schneidet es im Modus „aller Bundesländer“ die Luftbilder und Flurstücke genau an der Landesgrenze ab.
+
+Ohne diese Datei (vor dem ersten Lauf oder bei lokal geöffneter Datei) nimmt das Tool rechteckige Rahmen.
 
 ## Bahnkilometer aktualisieren (GitHub Action)
 
