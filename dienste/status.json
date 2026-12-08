@@ -1,5 +1,5 @@
 {
- "geprueft": "2026-12-08T20:31Z",
+ "geprueft": "2026-12-08T21:07Z",
  "laender": {
   "BW": {
    "dop": {
@@ -311,13 +311,13 @@
     "wsg": {
      "ok": false,
      "layers": "2e_Wasserschutzgebiete_(Zonen_I_und_II)",
-     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/jpeg/Stil „“: <ServiceException>Parameter REQUEST invalid",
+     "meldung": "GetMap-Adresse laut Capabilities: https://geodatendienste-umweltplanung-hessen.de/ows/services/org.2.bf8f42ac-392a-4b46-a383-d13e3476d5dc_wms?; GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/jpeg/Stil „“: <ServiceException>Parameter REQUEST invalid",
      "info": "application/geo+json"
     },
     "biotope": {
      "ok": false,
      "layers": "GESCH_BIOTOPE",
-     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/jpeg/Stil „“: <ServiceException>Parameter REQUEST invalid",
+     "meldung": "GetMap-Adresse laut Capabilities: https://geodienste-umwelt.hessen.de/arcgis/services/inspire/lebensraeume_biotope/MapServer/WMSServer?; GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/jpeg/Stil „“: <ServiceException>Parameter REQUEST invalid",
      "info": "application/geo+json"
     }
    },
@@ -343,9 +343,12 @@
      "info": "application/geo+json"
     },
     "uesg": {
-     "ok": false,
+     "ok": true,
      "layers": "Überschwemmungsgebiete_Verordnungsfläechen_Niedersachsen11182,vorläufig_gesicherte_Überschwemmungsgebiete_Niedersachsen45895",
-     "meldung": "GetCapabilities fehlerhaft (keine Ebenen in den Capabilities); GetMap liefert kein Bild – 1.1.1/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names. || 1.3.0/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names. || 1.3.0/image/jpeg/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names."
+     "meldung": "Funktioniert mit version=1.3.0, format=image/jpeg",
+     "info": "application/geo+json",
+     "version": "1.3.0",
+     "format": "image/jpeg"
     },
     "biotope": {
      "ok": true,
