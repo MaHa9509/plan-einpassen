@@ -17,7 +17,7 @@ function fillLayerUi(){
   const key=open?[land,Math.round(map.getZoom()),map.getCenter().lat.toFixed(2),map.getCenter().lng.toFixed(2)].join("|"):thumbKey;
   const grid=$("baseGrid");
   if(key!==thumbKey||!grid.children.length){ thumbKey=key;
-    grid.innerHTML=baseEntries().map(([k,n,l])=>`<button class="baseOpt" data-k="${k}" ${l?"":"disabled"} title="${n}"><img alt="" loading="lazy" src="${open&&l?thumbUrl(k):""}">${n}</button>`).join("");
+    grid.innerHTML=baseEntries().filter(([k])=>grundErlaubt(k)).map(([k,n,l])=>`<button class="baseOpt" data-k="${k}" ${l?"":"disabled"} title="${n}"><img alt="" loading="lazy" src="${open&&l?thumbUrl(k):""}">${n}</button>`).join("");
     grid.querySelectorAll(".baseOpt").forEach(b=>b.onclick=()=>setBase(b.dataset.k));
   }
   grid.querySelectorAll(".baseOpt").forEach(b=>b.classList.toggle("sel",b.dataset.k===currentBase));

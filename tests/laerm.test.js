@@ -36,9 +36,3 @@ test("Ergebnisse: Maschine ohne Messwert macht das Ergebnis unvollständig",()=>
   const [r]=L.laermErgebnisse(S,dist);
   assert.strictEqual(r.sum,null); assert.strictEqual(r.incomplete,true); assert.strictEqual(r.ue,null);
 });
-test("Migration v1 → v2: Messort mit Quelle und nächster Messort",()=>{
-  const S={pts:[{id:1,type:"A",x:0,y:0},{id:2,type:"M",x:5,y:0,src:1,lm:"71"},{id:3,type:"A",x:100,y:0},{id:4,type:"M",x:90,y:0,lm:"66"}]};
-  L.laermMigrieren(S,dist);
-  assert.strictEqual(S.v,2); assert.strictEqual(S.pts[0].mp,2); assert.strictEqual(S.pts[0].lm,"71");
-  assert.strictEqual(S.pts[2].mp,4); assert.strictEqual(S.pts[2].lm,"66");
-});

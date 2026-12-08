@@ -5,7 +5,7 @@
    Notlösung ohne Kacheln: Overpass, eine kleine Abfrage je Klick. */
 map.createPane("gleisSel").style.zIndex=630; map.getPane("gleisSel").style.pointerEvents="none";
 const GI={idx:undefined,cells:new Map(),sel:null,popup:null,text:""};
-function giActive(){ return ($("railChk").checked||$("kmChk").checked)&&!gcpMode&&!pinMode&&!grundkarteFest; }
+function giActive(){ return (($("railChk").checked&&ebeneErlaubt("bahn"))||($("kmChk").checked&&ebeneErlaubt("km")))&&!gcpMode&&!pinMode; }
 function giUpdateHint(){ $("giHint").style.display=($("railChk").checked||$("kmChk").checked)?"":"none"; }
 async function giIndex(){
   if(GI.idx!==undefined) return GI.idx;
@@ -135,7 +135,7 @@ map.on("popupclose",e=>{ if(e.popup===GI.popup&&GI.sel){ map.removeLayer(GI.sel)
 map.on("click",e=>{ if(giActive()) giClick(e.latlng); });
 $("railChk").addEventListener("change",giUpdateHint); $("kmChk").addEventListener("change",giUpdateHint);
 $("railBtn").addEventListener("click",giUpdateHint); giUpdateHint();
-$("alkisChk").onchange=e=>{ if(!alkisLayer) return; if(e.target.checked) alkisLayer.addTo(map); else map.removeLayer(alkisLayer); };
+$("alkisChk").onchange=e=>{ alkisAn=e.target.checked; if(!alkisLayer) return; if(e.target.checked) alkisLayer.addTo(map); else map.removeLayer(alkisLayer); };
 if(alleLaender) rebuildLayers(true);
 fillLayerUi();
 ladeDienststatus(); ladeGrenzen();

@@ -3,9 +3,10 @@
 Ein einfaches Kartenprogramm im Browser für die Umweltfachliche Bauüberwachung, ohne QGIS-Kenntnisse. Oben wählt man die Aufgabe (Modus):
 
 - **📐 Georeferenzierung** (bisher „Plan einpassen“): Pläne, Kartenauszüge und Orthofotos einpassen. Ergebnis ist ein GeoTIFF, das man in QGIS einfach ins Kartenfenster zieht.
-- **🔊 Lärmmessung** (bisher „Lageplan Baulärmmessung“): Lageplan für das Baulärm-Protokoll als A4-Blatt mit Entfernungskorrektur nach AVV Baulärm.
+- **🔊 Lärmmessung:** Lageplan für das Baulärm-Protokoll als A4-Blatt mit Entfernungskorrektur nach AVV Baulärm.
+- **🗺 Karten:** alle Grundkarten und Ebenen zum Anschauen (Luftbilder, basemap.de, OpenStreetMap, TopPlus, Straßen, Bahn, Flurstücke). Später kommen hier die Schutzgebiete dazu.
 
-Am PC stehen die Modi als Reiter unter dem Titel, am Handy im Knopf oben in der Karte. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`). Ohne Zusatz öffnet sich der zuletzt benutzte. Beim Wechsel bleiben Ort, Ausschnitt und die Daten beider Modi erhalten.
+Am PC stehen die Modi als Reiter unter dem Titel, am Handy im Knopf oben in der Karte. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`, `#karten`). Ohne Zusatz öffnet sich der zuletzt benutzte. Beim Wechsel bleiben Ort, Ausschnitt und die Daten aller Modi erhalten.
 
 Alles läuft im Browser. Pläne und Messwerte werden nirgendwo hochgeladen.
 
@@ -46,11 +47,19 @@ Dateiname: `jjmmtt_ort`, z. B. `261206_Ludwigsfelde.tif`
 5. **Speichern:** Bild (PNG), Bild kopieren, Drucken/PDF (A4 quer), Tabelle kopieren (für Excel), Projekt speichern/laden (.json).
 
 Am PC ist die Karte immer das A4-Blatt (quer) mit Legende, Nordpfeil und Maßstab: Was man sieht, kommt aufs Blatt. Am Handy arbeitet man in der ganzen Karte, „📄 Blatt“ zeigt den Ausschnitt auf dem Blatt.
-Der Stand wird automatisch im Browser gespeichert. Projektdateien und der automatisch gespeicherte Stand des alten Tools „Lageplan Baulärmmessung“ werden übernommen (der Stand einmalig beim ersten Öffnen). Eine Lärm-Projektdatei lässt sich auch in der Georeferenzierung öffnen oder ins Fenster ziehen, UBÜ Maps wechselt dann in die Lärmmessung.
+Der Stand wird automatisch im Browser gespeichert. Eine Lärm-Projektdatei lässt sich auch in der Georeferenzierung öffnen oder ins Fenster ziehen, UBÜ Maps wechselt dann in die Lärmmessung.
 
 ## Kartendienste
 
-**Karte und Ebenen:** Knopf „🗂 Karte“ oben rechts in der Karte.
+**Karte und Ebenen:** Knopf „🗂 Karte“ oben rechts in der Karte (im Modus Karten am Handy in der unteren Leiste). Jeder Modus zeigt nur, was er braucht:
+
+| Modus | Grundkarten | Ebenen |
+|---|---|---|
+| Georeferenzierung | amtliches Luftbild, Esri-Luftbild | Bahnstrecken, Bahnkilometer, Flurstücke |
+| Lärmmessung | basemap.de farbig oder grau (Wahl im Seitenfeld, kein Knopf „🗂 Karte“) | keine |
+| Karten | alle | alle |
+
+Die eigene Wahl bleibt erhalten: Was ein Modus nicht anbietet, wird dort nur ausgeblendet und ist im Modus Karten wieder da.
 - Grundkarte (eine aktiv, mit Vorschaubild): amtliches Luftbild des Bundeslands, Esri-Luftbild, basemap.de farbig und grau, OpenStreetMap, TopPlus farbig und grau. Die Wahl bleibt im Browser gespeichert. Ohne eigene Wahl wird nach der Ortssuche automatisch das amtliche Luftbild gezeigt.
 - Schalter **„aller Bundesländer automatisch“** (Standard: an): Luftbilder und Flurstücke aller Länder ohne Bundesland-Auswahl. Geladen werden nur die Landesdienste, deren Gebiet im Kartenausschnitt liegt (Luftbild ab Zoomstufe 10, Flurstücke ab 14), darunter das Esri-Luftbild als Lückenfüller. Die Quellenangabe zeigt die Länder im Ausschnitt, sobald ihre Ebene sichtbar ist. Am Handy ist sie zu einem ©-Knopf unten rechts zugeklappt, ein Tipp öffnet sie. Das Bundesland bestimmt dann nur noch das Koordinatensystem.
 - Über jeder Grundkarte einzeln schaltbar: Straßen und Ortsnamen (Esri), Bahnstrecken (OpenRailwayMap, Darstellung wählbar), Bahnkilometer, Flurstücke (ALKIS, wo verfügbar).

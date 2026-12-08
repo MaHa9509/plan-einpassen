@@ -33,3 +33,8 @@ async function search(){
 }
 $("searchBtn").onclick=search;
 $("q").addEventListener("keydown",e=>{ if(e.key==="Enter") search(); });
+/* Die Suchzeile gehört allen Modi: Ein Modus holt sie mit sucheNach(ziel) in sein Seitenfeld,
+   beim Moduswechsel kommt sie an ihren Platz in der Georeferenzierung zurück (kern/modi.js). */
+const SUCHE={zeile:$("q").parentNode}; SUCHE.eltern=SUCHE.zeile.parentNode; SUCHE.vor=SUCHE.zeile.nextSibling;
+function sucheNach(ziel){ ziel.appendChild(SUCHE.zeile); }
+function sucheZurueck(){ SUCHE.eltern.insertBefore(SUCHE.zeile,SUCHE.vor); }

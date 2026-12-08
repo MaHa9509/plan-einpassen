@@ -1,6 +1,7 @@
 "use strict";
 /* Modi von UBÜ Maps (Georeferenzierung, später Lärmmessung …): Anmelden, Umschalten, eigene Adresse je Modus (#georef, #laerm).
-   Ein Modus meldet sich mit modusAnmelden({id, titel, symbol, start(), ende(), speichern(), laden(daten)}) an.
+   Ein Modus meldet sich mit modusAnmelden({id, titel, symbol, start(), ende(), speichern(), laden(daten)}) an,
+   optional mit karten:{grund, ebenen, knopf} (kern/kartenwahl.js) und datei(f) für hineingezogene Dateien.
    Modi, die erst beim ersten Öffnen geladen werden, meldet der Kern vorab mit {id, titel, symbol, dateien:[…]} an;
    ihre Dateien rufen dann selbst modusAnmelden() mit den Funktionen auf.
    Reiter (PC) und Knopf in der Karte (Handy) erscheinen erst, wenn es mehr als einen Modus gibt. */
@@ -24,9 +25,10 @@ async function modusWechseln(id, {adresse=true}={}){
     MODI[id].geladen=true; status("");
   }
   const alt=MODI[modusAktiv];
-  if(alt){ alt.ende(); document.body.classList.remove("modus-"+alt.id); }
+  if(alt){ alt.ende(); document.body.classList.remove("modus-"+alt.id); sucheZurueck(); }
   modusAktiv=id;
   document.body.classList.add("modus-"+id);
+  const k=MODI[id].karten; kartenWaehlen(typeof k==="function"?k():k);
   MODI[id].start();
   try{ localStorage.setItem("ubue_modus",id); }catch(e){}
   if(adresse&&location.hash!=="#"+id) history.replaceState(null,"","#"+id);
@@ -41,7 +43,7 @@ function modusLeiste(){
   if(!reiter){ reiter=document.createElement("nav"); reiter.id="modi"; document.querySelector("#side h1").after(reiter); }
   if(!knopf){ knopf=document.createElement("div"); knopf.id="modusKnopf"; $("mapwrap").appendChild(knopf); }
   const aktiv=MODI[modusAktiv]||MODI[ids[0]];
-  reiter.innerHTML=ids.map(id=>`<button data-modus="${id}" class="${id===aktiv.id?"an":""}">${MODI[id].symbol} ${MODI[id].titel}</button>`).join("");
+  reiter.innerHTML=ids.map(id=>`<button data-modus="${id}" class="${id===aktiv.id?"an":""}"><span>${MODI[id].symbol}</span>${MODI[id].titel}</button>`).join("");
   knopf.innerHTML=`<button class="zu">${aktiv.symbol} ${aktiv.titel} ▾</button><div class="liste">`+
     ids.map(id=>`<button data-modus="${id}" class="${id===aktiv.id?"an":""}">${MODI[id].symbol} ${MODI[id].titel}${id===aktiv.id?" ✓":""}</button>`).join("")+"</div>";
   knopf.querySelector(".zu").onclick=()=>knopf.classList.toggle("offen");

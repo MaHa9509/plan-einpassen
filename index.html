@@ -8,14 +8,14 @@
 <!-- Aufbau: kern/ = für alle Modi, modi/<name>/ = je Modus, lib/ = Rechenteil, vendor/ = fremde Bibliotheken.
      ?v= in allen eigenen Adressen = Version im Kopf (gegen veraltete Dateien im Browser-Zwischenspeicher); die Prüfung achtet darauf. -->
 <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
-<link rel="stylesheet" href="css/basis.css?v=2026-12-09c">
-<link rel="stylesheet" href="css/handy.css?v=2026-12-09c">
+<link rel="stylesheet" href="css/basis.css?v=2026-12-09d">
+<link rel="stylesheet" href="css/handy.css?v=2026-12-09d">
 </head>
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-09 c</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>UBÜ Maps <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-09 c</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-09 d</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>UBÜ Maps <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-09 d</span></h1>
 
     <div id="toolbar" class="deskonly">
       <button id="undoBtn" class="sec" title="Rückgängig (Strg+Z)">↶ Zurück</button>
@@ -125,15 +125,15 @@
       <label class="chk" style="margin-top:8px"><input type="checkbox" id="alleChk"><span>Luftbilder und Flurstücke <b>aller Bundesländer</b> automatisch<br><span class="hint">Kein Bundesland wählen nötig. Geladen werden nur die Länder im Kartenausschnitt.</span></span></label>
       <div class="hint" id="amtlichHint" style="display:none">Amtliches Luftbild: erst unter „Ort finden“ suchen oder ein Bundesland wählen.</div>
       <div class="lpSec">Über jeder Grundkarte einblenden</div>
-      <label class="chk"><input type="checkbox" id="roadChk"><span>Straßen und Ortsnamen<br><span class="hint">Esri, bundesweit, auch über dem Luftbild</span></span></label>
-      <label class="chk"><input type="checkbox" id="railChk"><span>Bahnstrecken (OpenRailwayMap)</span></label>
+      <label class="chk" id="roadRow"><input type="checkbox" id="roadChk"><span>Straßen und Ortsnamen<br><span class="hint">Esri, bundesweit, auch über dem Luftbild</span></span></label>
+      <label class="chk" id="railRow"><input type="checkbox" id="railChk"><span>Bahnstrecken (OpenRailwayMap)</span></label>
       <select id="railStyle" style="display:none;margin:4px 0 0 22px;width:calc(100% - 22px)">
         <option value="standard">Strecken, Streckennummern, Kilometrierung</option>
         <option value="signals">Signale und Zugbeeinflussung</option>
         <option value="maxspeed">Höchstgeschwindigkeit</option>
         <option value="electrification">Elektrifizierung</option>
       </select>
-      <label class="chk"><input type="checkbox" id="kmChk"><span>Bahnkilometer (Kilometersteine)<br><span class="hint" id="kmInfo">Ab Zoomstufe 13 sichtbar. Volle Kilometer gelb, ab Zoomstufe 16 auch die Hektometer.</span></span></label>
+      <label class="chk" id="kmRow"><input type="checkbox" id="kmChk"><span>Bahnkilometer (Kilometersteine)<br><span class="hint" id="kmInfo">Ab Zoomstufe 13 sichtbar. Volle Kilometer gelb, ab Zoomstufe 16 auch die Hektometer.</span></span></label>
       <label class="chk" id="alkisRow"><input type="checkbox" id="alkisChk"><span>Flurstücke (ALKIS)</span></label>
       <div class="hint" id="alkisNone" style="display:none">Flurstücke gibt es für dieses Bundesland nicht, oder es ist noch kein Bundesland gewählt.</div>
       <div class="hint" id="giHint" style="display:none;border-top:1px solid #eee;padding-top:6px">Tipp: Auf ein Gleis klicken zeigt Strecke, Bahn-km, Bahnseite, Elektrifizierung und mehr. Für die Bahnseite neben das Gleis auf die gewünschte Seite klicken.</div>
@@ -173,28 +173,29 @@
 
 <script src="vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="vendor/proj4-2.9.0/proj4.js"></script>
-<script src="dienste/laender.js?v=2026-12-09c"></script>
-<script src="kern/grund.js?v=2026-12-09c"></script>
-<script src="kern/karte.js?v=2026-12-09c"></script>
-<script src="kern/grundkarte.js?v=2026-12-09c"></script>
-<script src="kern/laender.js?v=2026-12-09c"></script>
-<script src="kern/ebenen.js?v=2026-12-09c"></script>
-<script src="kern/bahnkm.js?v=2026-12-09c"></script>
-<script src="kern/gleisinfo.js?v=2026-12-09c"></script>
-<script src="kern/dienstetest.js?v=2026-12-09c"></script>
-<script src="kern/suche.js?v=2026-12-09c"></script>
-<script src="kern/modi.js?v=2026-12-09c"></script>
-<script src="lib/mathe.js?v=2026-12-09c"></script>
-<script src="modi/georef/schritte.js?v=2026-12-09c"></script>
-<script src="modi/georef/plan.js?v=2026-12-09c"></script>
-<script src="modi/georef/passpunkte.js?v=2026-12-09c"></script>
-<script src="modi/georef/entzerrung.js?v=2026-12-09c"></script>
-<script src="modi/georef/fixpunkt.js?v=2026-12-09c"></script>
-<script src="modi/georef/laden.js?v=2026-12-09c"></script>
-<script src="modi/georef/projekt.js?v=2026-12-09c"></script>
-<script src="modi/georef/export.js?v=2026-12-09c"></script>
-<script src="modi/georef/modus.js?v=2026-12-09c"></script>
-<script src="modi/laerm/modus.js?v=2026-12-09c"></script>
-<script src="kern/start.js?v=2026-12-09c"></script>
+<script src="dienste/laender.js?v=2026-12-09d"></script>
+<script src="kern/grund.js?v=2026-12-09d"></script>
+<script src="kern/karte.js?v=2026-12-09d"></script>
+<script src="kern/laender.js?v=2026-12-09d"></script>
+<script src="kern/ebenen.js?v=2026-12-09d"></script>
+<script src="kern/kartenwahl.js?v=2026-12-09d"></script>
+<script src="kern/bahnkm.js?v=2026-12-09d"></script>
+<script src="kern/gleisinfo.js?v=2026-12-09d"></script>
+<script src="kern/dienstetest.js?v=2026-12-09d"></script>
+<script src="kern/suche.js?v=2026-12-09d"></script>
+<script src="kern/modi.js?v=2026-12-09d"></script>
+<script src="lib/mathe.js?v=2026-12-09d"></script>
+<script src="modi/georef/schritte.js?v=2026-12-09d"></script>
+<script src="modi/georef/plan.js?v=2026-12-09d"></script>
+<script src="modi/georef/passpunkte.js?v=2026-12-09d"></script>
+<script src="modi/georef/entzerrung.js?v=2026-12-09d"></script>
+<script src="modi/georef/fixpunkt.js?v=2026-12-09d"></script>
+<script src="modi/georef/laden.js?v=2026-12-09d"></script>
+<script src="modi/georef/projekt.js?v=2026-12-09d"></script>
+<script src="modi/georef/export.js?v=2026-12-09d"></script>
+<script src="modi/georef/modus.js?v=2026-12-09d"></script>
+<script src="modi/laerm/modus.js?v=2026-12-09d"></script>
+<script src="modi/karten/modus.js?v=2026-12-09d"></script>
+<script src="kern/start.js?v=2026-12-09d"></script>
 </body>
 </html>

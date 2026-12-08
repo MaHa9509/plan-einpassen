@@ -1,0 +1,10 @@
+/* Karten: Seitenfeld und Handy-Leiste (wird mit dem Modus geladen) */
+#kaSeite{display:none}
+body.modus-karten #kaSeite{display:block}
+#kaSeite h2{font-size:14px;margin:4px 0 6px;color:#1f7a4d}
+#kaLeiste{display:none}
+@media (max-width:820px){
+  body.modus-karten #kaLeiste{display:flex}
+  #kaSeite h2{display:none}
+}
+@media (max-width:820px){ body.modus-karten #layerBtn{display:none} }   /* am Handy öffnet „🗂 Karte“ in der unteren Leiste das Feld */

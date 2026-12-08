@@ -11,10 +11,10 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 | Repository | `plan-einpassen` wird ausgebaut (Actions, Bahndaten, Landesdienste, Grenzen bleiben) und später in `ubue-maps` umbenannt |
 | Bibliotheken | Leaflet, proj4 und pdf.js lokal unter `vendor/` statt von cdnjs |
 | Umschalter | Reiter unter dem Titel; am Handy als Knopf oben in der Karte |
-| Erste Modi | Georeferenzierung (bisher „Plan einpassen“), Lärmmessung |
-| Spätere Modi | Schutzgebiete anzeigen (siehe unten) |
+| Modi | Georeferenzierung (bisher „Plan einpassen“), Lärmmessung, Karten (alle Grundkarten und Ebenen, später mit Schutzgebieten) |
+| Karten je Modus | Georeferenzierung nur Luftbild (amtlich, Esri), Flurstücke, Bahn; Lärmmessung nur basemap.de farbig/grau; alles andere im Modus Karten |
 | Screenshots für Abgaben | kommt später als eigenes Tool |
-| Alte Tools | Werden nach Fertigstellung abgeschaltet (vorher Datenübernahme sicherstellen) |
+| Alte Tools | Das Lärm-Tool wurde nie genutzt: abschalten ohne Datenübernahme (Pages aus, Repo archivieren) |
 
 ## Regeln
 
@@ -40,17 +40,15 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 1. **Konzept festlegen.** Diese Datei abstimmen und ins Repo übernehmen.
 2. **Gerüst bauen** (erledigt mit Version 2026-12-09 a: Aufteilung, `vendor/`, Modus-Schnittstelle; Reiter folgen mit dem zweiten Modus). Dazu gehören die Reiterleiste, die Modus-Schnittstelle, das Laden von `modi/*.js` und Leaflet unter `vendor/`.
    „Plan einpassen“ wird als Modus **Georeferenzierung** herausgelöst und behält seine nummerierten Schritte.
-3. **Lärmmessung übernehmen** als `modi/laerm/` (erledigt mit Version 2026-12-09 c, mit Reitern; Grundkarte nur basemap.de farbig/grau):
-   - Datenformat v2 einschließlich `migrate()` übernehmen
-   - JSON-Projekte des alten Tools lassen sich laden
-   - Die Autospeicherung des alten Tools (gleiche Adresse `maha9509.github.io`, also derselbe Browser-Speicher) wird beim ersten Start automatisch übernommen
+3. **Lärmmessung übernehmen** als `modi/laerm/` (erledigt mit Version 2026-12-09 c, mit Reitern; Grundkarte nur basemap.de farbig/grau). Projektdateien im Datenformat v2.
 4. **Gemeinsame Projektdatei** für alle Modi, danach testen (Handy und PC).
 5. **Alte Tools abschalten.**
-   - Das Lärm-Tool zeigt zuerst eine Weiterleitung auf den neuen Modus. Das Repo wird danach archiviert, nicht gelöscht.
+   - Das Lärm-Tool: GitHub Pages ausschalten, Repo archivieren (nicht löschen). Eine Weiterleitung ist nicht nötig, es wurde nie genutzt.
    - Das Repo wird in `ubue-maps` umbenannt. Dann ändert sich die Pages-Adresse, also Lesezeichen erneuern.
-6. **Weitere Modi:** Schutzgebiete anzeigen.
+6. **Modus Karten** (erledigt mit Version 2026-12-09 d): alle Grundkarten und Ebenen; die anderen Modi zeigen nur, was sie brauchen.
+7. **Schutzgebiete im Modus Karten:** zuerst BfN bundesweit, danach die Länderdienste.
 
-## Modus „Schutzgebiete“ (Planung, nur Anzeige)
+## Schutzgebiete im Modus Karten (Planung, nur Anzeige)
 
 Alle Kategorien, die in der ökologischen Baubegleitung vorkommen. Bundesweite Daten über das BfN, sonst über Landesdienste.
 Diese Landesdienste stehen wie die Luftbilder in `dienste/` und werden monatlich von der Action geprüft.
@@ -82,4 +80,4 @@ Beschlossen am 2026-12-08, nach Vorbild der Kochhelfer-App. Sie stehen in:
 
 ## Offene Punkte
 
-- Keine. Nächster Schritt ist die gemeinsame Projektdatei (Vorgehen, Schritt 4).
+- Keine. Nächster Schritt sind die Schutzgebiete des BfN im Modus Karten (Vorgehen, Schritt 7).
