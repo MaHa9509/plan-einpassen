@@ -31,7 +31,7 @@ const SCHUTZ_LAENDER={
   "NW": {"wsg": {"url": "https://www.wms.nrw.de/umwelt/wasser/wsg", "layers": "4,2", "version": "1.3.0"}, "uesg": {"url": "https://www.wms.nrw.de/umwelt/wasser/uesg", "layers": "", "version": "1.3.0"}, "biotope": {"url": "https://www.wms.nrw.de/umwelt/linfos", "layers": "", "version": "1.3.0"}},
   "RP": {"wsg": null, "uesg": null, "biotope": null},
   "SL": {"wsg": null, "uesg": null, "biotope": null},
-  "SN": {"wsg": null, "uesg": null, "biotope": {"url": "https://luis.sachsen.de/arcgis/services/natur/gesetz_gesch_biotope/MapServer/WMSServer", "layers": "0,1,2", "version": "1.3.0", "nur_bericht": true}},
+  "SN": {"wsg": null, "uesg": null, "biotope": {"url": "https://luis.sachsen.de/arcgis/services/natur/gesetz_gesch_biotope/MapServer/WMSServer", "layers": "0,1,2", "version": "1.3.0"}},
   "ST": {"wsg": null, "uesg": null, "biotope": null},
   "SH": {"wsg": null, "uesg": null, "biotope": null},
   "TH": {"wsg": null, "uesg": null, "biotope": null}

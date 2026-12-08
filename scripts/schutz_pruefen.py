@@ -5,9 +5,10 @@ pruefe_schutz_laender: Dienste der Länder aus dienste/schutz_laender.js. Fehlt 
 gefunden. Für Länder ohne Dienst sucht katalog_kandidaten im GDI-DE-Geodatenkatalog (CSW) nach passenden WMS;
 die Treffer stehen nur im Bericht und werden nicht selbst eingetragen.
 """
-import re, urllib.parse
+import math, re, urllib.parse
+R = 6378137.0
 import xml.etree.ElementTree as ET
-from dienste_pruefen import INFO_FORMATE, BAUM, capabilities, pruefe, hole
+from dienste_pruefen import INFO_FORMATE, BAUM, capabilities, pruefe, hole, mit_parametern, fehlertext
 
 CSW = "https://gdk.gdi-de.org/gdi-de/srv/ger/csw"
 
@@ -54,6 +55,11 @@ def pruefe_schutz(sd):
         zeilen.append(f"| Schutzgebiete ({k['dienst'].upper()}) | {k['name']} | {z} | {r['meldung'] or 'in Ordnung'}"
                       + (f"<br>Angeboten: {angeboten}" if z != "✅" and angeboten else "") + " |")
         print(f"schutz {k['id']}: {z} {r['meldung']}", flush=True)
+    for d, c in sd["dienste"].items():   # wie die App: alle Kategorien eines Dienstes in einer Kachel
+        ks = [erg["kategorien"][k["id"]]["layers"] for k in sd["kategorien"] if k["dienst"] == d and erg["kategorien"][k["id"]]["ok"]]
+        if len(ks) > 1:
+            zeilen.append(f"| Schutzgebiete ({d.upper()}) | wie die App: {len(ks)} Ebenen in einer Kachel | 🔎 | "
+                          + wie_app(dict(c, url=urls[d]), ks, c.get("test") or [51.16, 10.45]) + " |")
     for d, c in sd["dienste"].items():   # weitere Dienste nur auflisten (z. B. getrennte Ebenen je Szenario gesucht)
         for u in c.get("kandidaten", []):
             try:
@@ -69,6 +75,27 @@ def pruefe_schutz(sd):
                 namen = f"Katalog nicht erreichbar ({e})"
             zeilen.append(f"| Katalog ({d.upper()}) | {c['katalog']} | 🔎 | {namen} |")
     return erg, zeilen, probleme
+
+
+def wie_app(c, layers, ll):
+    """Kachel so anfragen wie die App (Leaflet, Zoomstufe 11, alle Ebenen zusammen), in Varianten; Antwort je Variante.
+    Leere Kacheln sind wenige hundert Byte groß, am Testpunkt liegen Gebiete."""
+    x = math.radians(ll[1]) * R
+    y = math.log(math.tan(math.pi / 4 + math.radians(ll[0]) / 2)) * R
+    g = 2 * math.pi * R / 2 ** 11   # Kachelgröße Zoomstufe 11
+    x0, y0 = math.floor(x / g) * g, math.floor(y / g) * g
+    seite = {"Referer": "https://maha9509.github.io/plan-einpassen/", "Origin": "https://maha9509.github.io"}
+    out = []
+    for name, ebenen, stile, kopf in [("zusammen", ",".join(layers), "", None), ("zusammen, styles je Ebene", ",".join(layers), "," * (len(layers) - 1), None),
+                                      ("zusammen, von GitHub Pages", ",".join(layers), "", seite), ("eine Ebene, von GitHub Pages", layers[0], "", seite)]:
+        p = {"service": "WMS", "request": "GetMap", "layers": ebenen, "styles": stile, "format": "image/png", "transparent": "true",
+             "version": c.get("version", "1.3.0"), "width": 256, "height": 256, "crs": "EPSG:3857", "bbox": f"{x0},{y0},{x0 + g},{y0 + g}"}
+        try:
+            st, ct, body = hole(mit_parametern(c["url"], p), versuche=2, kopf=kopf)
+            out.append(f"{name}: {ct}, {len(body)} Byte" + ("" if ct.startswith("image/") else " – " + fehlertext(body)[:200]))
+        except Exception as e:
+            out.append(f"{name}: {e}")
+    return "<br>".join(out)
 
 
 def katalog_kandidaten(wort, land, n=5):

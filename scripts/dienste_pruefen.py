@@ -35,11 +35,11 @@ def lade_konfig(pfad, name="LAENDER_DIENSTE"):
     return json.loads(t[a:e + 1])
 
 
-def hole(url, versuche=3):
+def hole(url, versuche=3, kopf=None):
     letzter = None
     for i in range(versuche):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            req = urllib.request.Request(url, headers={"User-Agent": UA, **(kopf or {})})
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 return r.status, r.headers.get("Content-Type", ""), r.read()
         except Exception as e:      # Netzfehler, HTTP-Fehler, Zeitüberschreitung
@@ -102,6 +102,7 @@ def getmap_url(cfg, layers, ll):
     return mit_parametern(cfg["url"], p)
 
 
+GETMAP = {}   # GetMap-Adresse laut Capabilities, wenn sie von der eingetragenen abweicht (z. B. Mapbender), nur für den Bericht
 CAPS = {}   # je Adresse nur einmal lesen (mehrere Kategorien teilen sich einen Dienst)
 def capabilities(cfg):
     """Ebenen und Koordinatensysteme; bei kaputtem, abgeschnittenem oder leerem XML erneut bzw. die andere WMS-Version versuchen."""
@@ -120,6 +121,9 @@ def _capabilities(cfg, v):
                 if not namen:   # leere Ebenenliste ist ein Lesefehler, kein Wegfall aller Ebenen
                     raise ValueError("keine Ebenen in den Capabilities")
                 txt = body.decode("utf-8", "replace")
+                m = re.search(r"<(?:\w+:)?GetMap>.*?OnlineResource[^>]*href=\"([^\"]+)\"", txt, re.S)
+                if m and m.group(1).replace("&amp;", "&").rstrip("?&") != cfg["url"].rstrip("?&"):
+                    GETMAP[cfg["url"]] = m.group(1).replace("&amp;", "&")
                 return namen, ("EPSG:3857" in txt or "EPSG:900913" in txt), info
             except Exception as e:
                 letzter = e
@@ -199,6 +203,8 @@ def pruefe(cfg, ll):
             break
         fehler.append(f"{version}/{fmt}/Stil „{styles}“: {fehlertext(body)}")
     if not erg["ok"]:
+        if cfg["url"] in GETMAP:
+            hinweise.insert(0, "GetMap-Adresse laut Capabilities: " + GETMAP[cfg["url"]])
         erg["meldung"] = "; ".join(hinweise + ["GetMap liefert kein Bild – " + " || ".join(fehler)])[:1500]
         return erg
     if ersetzt:
