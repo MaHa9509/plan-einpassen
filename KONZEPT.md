@@ -74,7 +74,7 @@ Diese Landesdienste stehen wie die Luftbilder in `dienste/` und werden monatlich
 | Bau- und Bodendenkmale | Denkmalschutzgesetze der Länder | Länder (Bodendenkmale oft nicht öffentlich) |
 
 Hinweis: Altlasten-/Bodenschutzkataster (§ 11 BBodSchG i. V. m. Landesrecht) sind meist nicht öffentlich und deshalb nicht vorgesehen.
-Die Gebiete werden nur angezeigt, jede Kategorie lässt sich ein- und ausschalten. Ein Klick zeigt Name, Kategorie und Quelle des Gebiets.
+Die Gebiete werden nur angezeigt, jede Kategorie lässt sich ein- und ausschalten. Ein Klick zeigt Name, Kategorie und Quelle des Gebiets, aufklappbar alle Angaben des Dienstes (seit Version 2026-12-09 v).
 
 ## Entwicklungsregeln
 
