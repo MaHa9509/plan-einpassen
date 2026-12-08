@@ -140,8 +140,8 @@
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 o</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 o</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 p</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>Plan einpassen <span style="font-size:11px;color:#888;font-weight:400">Version 2026-12-08 p</span></h1>
 
     <div id="toolbar" class="deskonly">
       <button id="undoBtn" class="sec" title="Rückgängig (Strg+Z)">↶ Zurück</button>
@@ -158,7 +158,7 @@
       </div>
       <div class="lbl">Ort (für den Dateinamen)</div>
       <input type="text" id="ort" placeholder="z. B. Ludwigsfelde">
-      <div class="lbl">Bundesland (für das amtliche Luftbild)</div>
+      <div class="lbl">Bundesland (für Koordinatensystem und Luftbild)</div>
       <select id="land"></select>
       <div class="hint">Wird bei der Suche automatisch gesetzt. Grundkarte und Ebenen: Knopf „🗂 Karte“ oben rechts in der Karte.</div>
       <a href="#" id="testBtn" class="link">Kartendienste aller Länder testen</a>
@@ -248,6 +248,7 @@
       <div class="lpHead"><span>Karte und Ebenen</span><button id="layerClose" aria-label="Schließen">✕</button></div>
       <div class="lpSec">Grundkarte</div>
       <div id="baseGrid"></div>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="alleChk"><span>Luftbilder und Flurstücke <b>aller Bundesländer</b> automatisch<br><span class="hint">Kein Bundesland wählen nötig. Geladen werden nur die Länder im Kartenausschnitt.</span></span></label>
       <div class="hint" id="amtlichHint" style="display:none">Amtliches Luftbild: erst unter „Ort finden“ suchen oder ein Bundesland wählen.</div>
       <div class="lpSec">Über jeder Grundkarte einblenden</div>
       <label class="chk"><input type="checkbox" id="roadChk"><span>Straßen und Ortsnamen<br><span class="hint">Esri, bundesweit, auch über dem Luftbild</span></span></label>
@@ -347,6 +348,11 @@ const LAENDER = {
       dop:{url:"https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP",layers:"th_dop"},alkis:null}
 };
 
+/* Ungefähre Rahmen der Länder (Süd, West, Nord, Ost) für „alle Bundesländer“: nur Dienste im Ausschnitt werden geladen */
+const LAENDER_BOX={BW:[47.5,7.48,49.82,10.52],BY:[47.25,8.95,50.58,13.86],BE:[52.32,13.07,52.69,13.78],BB:[51.35,11.24,53.57,14.79],
+  HB:[53.0,8.46,53.62,9.0],HH:[53.38,8.08,53.98,10.34],HE:[49.37,7.75,51.67,10.26],MV:[53.09,10.57,54.7,14.43],NI:[51.27,6.63,53.9,11.62],
+  NW:[50.3,5.85,52.54,9.48],RP:[48.95,6.09,50.95,8.53],SL:[49.09,6.34,49.65,7.42],SN:[50.15,11.85,51.7,15.06],ST:[50.92,10.54,53.05,13.21],
+  SH:[53.35,7.85,55.07,11.33],TH:[50.19,9.86,51.66,12.67]};
 proj4.defs("EPSG:25832","+proj=utm +zone=32 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs");
 proj4.defs("EPSG:25833","+proj=utm +zone=33 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs");
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -462,6 +468,32 @@ function wms(cfg,attr,transparent){
   return L.tileLayer.wms(cfg.url,{layers:cfg.layers,format:cfg.format||"image/png",transparent:!!transparent,version:cfg.version||"1.1.1",
     styles:cfg.styles||"",maxZoom:22,maxNativeZoom:20,attribution:attr});
 }
+let alleLaender=true;
+try{ alleLaender=localStorage.getItem("pe_alle")!=="0"; }catch(e){}
+const boxOf=k=>{ const b=LAENDER_BOX[k]; return L.latLngBounds([b[0],b[1]],[b[2],b[3]]); };
+/* Alle Länder: je Dienst (URL+Ebene) eine transparente WMS-Ebene, begrenzt auf die Rahmen der Länder, die ihn nutzen */
+function makeAllLaender(kind){
+  const by=new Map();
+  for(const k in LAENDER){ const cfg=LAENDER[k][kind]; if(!cfg||!LAENDER_BOX[k]) continue;
+    const id=cfg.url+"|"+cfg.layers; if(!by.has(id)) by.set(id,{cfg,keys:[]}); by.get(id).keys.push(k); }
+  const g=L.layerGroup(); g._alle=true; g._kind=kind;
+  if(kind==="dop") g.addLayer(L.tileLayer(FIXED.esri.tpl,{maxZoom:22,maxNativeZoom:FIXED.esri.nz,attribution:FIXED.esri.attribution}));   // Lückenfüller
+  by.forEach(({cfg,keys})=>{ const bounds=keys.map(boxOf).reduce((a,b)=>a.extend(b),L.latLngBounds(boxOf(keys[0]).getSouthWest(),boxOf(keys[0]).getNorthEast()));
+    const l=L.tileLayer.wms(cfg.url,{layers:cfg.layers,format:"image/png",transparent:true,version:cfg.version||"1.1.1",styles:cfg.styles||"",
+      maxZoom:22,maxNativeZoom:20,minZoom:kind==="dop"?10:14,bounds}); l._keys=keys; g.addLayer(l); });
+  return g;
+}
+/* Quellenangaben nur für die Länder im Ausschnitt */
+let amtAttr=[];
+function updateAmtAttr(){
+  const ac=map.attributionControl; amtAttr.forEach(a=>ac.removeAttribution(a)); amtAttr=[];
+  if(!alleLaender) return;
+  const v=map.getBounds(), on=(amtlich&&map.hasLayer(amtlich))||(alkisLayer&&map.hasLayer(alkisLayer)); if(!on) return;
+  const qs=new Set(); for(const k in LAENDER_BOX) if(v.intersects(boxOf(k))) qs.add(LAENDER[k].q);
+  qs.forEach(q=>{ ac.addAttribution(q); amtAttr.push(q); });
+}
+map.on("moveend",updateAmtAttr);
+map.on("layeradd layerremove",e=>{ if(e.layer===amtlich||e.layer===alkisLayer) updateAmtAttr(); });
 function makeAmtlich(watch){
   const c=LAENDER[land]; if(!c) return null;
   const l=wms(c.dop,c.q,false);
@@ -475,22 +507,24 @@ function makeAmtlich(watch){
   }
   return l;
 }
-function baseEntries(){ const e=[["amtlich",land?"Luftbild "+land:"Luftbild amtlich",amtlich]];
+function baseEntries(){ const e=[["amtlich",alleLaender?"Luftbild amtlich":land?"Luftbild "+land:"Luftbild amtlich",amtlich]];
   for(const k in FIXED) e.push([k,FIXED[k].name,fixedLayers[k]]); return e; }
 function setBase(k,save){
   const sel=baseEntries().find(x=>x[0]===k); if(!sel||!sel[2]) return;
   baseEntries().forEach(([,,l])=>{ if(l&&map.hasLayer(l)) map.removeLayer(l); });
-  sel[2].addTo(map); sel[2].bringToBack(); currentBase=k;
+  sel[2].addTo(map); currentBase=k;
+  if(sel[2].eachLayer){ const ls=[]; sel[2].eachLayer(l=>ls.push(l)); ls.reverse().forEach(l=>l.bringToBack&&l.bringToBack()); } else sel[2].bringToBack();
   if(save!==false){ basePref=k; try{ localStorage.setItem("pe_base",k); }catch(e){} }
   fillLayerUi();
 }
-function rebuildLayers(){
+function rebuildLayers(force){
+  if(alleLaender&&amtlich&&amtlich._alle&&!force){ fillLayerUi(); return; }   // Ländermodus: Bundesland egal
   const alkisWasOn=alkisLayer&&map.hasLayer(alkisLayer);
   if(amtlich&&map.hasLayer(amtlich)) map.removeLayer(amtlich);
   if(alkisLayer) map.removeLayer(alkisLayer);
-  amtlich=makeAmtlich(true);
   const c=LAENDER[land];
-  alkisLayer=c&&c.alkis?wms(c.alkis,c.q,true):null;
+  if(alleLaender){ amtlich=makeAllLaender("dop"); alkisLayer=makeAllLaender("alkis"); }
+  else { amtlich=makeAmtlich(true); alkisLayer=c&&c.alkis?wms(c.alkis,c.q,true):null; }
   // Amtliches Luftbild bevorzugen, außer der Nutzer hat bewusst eine andere Grundkarte gewählt
   if(amtlich&&(!basePref||basePref==="amtlich"||currentBase==="amtlich")) setBase("amtlich",false);
   else if(!baseEntries().some(([,,l])=>l&&map.hasLayer(l))) setBase("esri",false);
@@ -501,7 +535,9 @@ function rebuildLayers(){
 function thumbUrl(k){
   const z=Math.max(11,Math.min(16,Math.round(map.getZoom()))), c=map.getCenter(), n=2**z;
   const x=Math.floor((c.lng+180)/360*n), lr=c.lat*Math.PI/180, y=Math.floor((1-Math.log(Math.tan(lr)+1/Math.cos(lr))/Math.PI)/2*n);
-  if(k==="amtlich"){ const d=LAENDER[land]&&LAENDER[land].dop; if(!d) return "";
+  if(k==="amtlich"){ let lk=land;
+    if(alleLaender){ lk=Object.keys(LAENDER_BOX).find(x=>boxOf(x).contains(c))||land; }
+    const d=LAENDER[lk]&&LAENDER[lk].dop; if(!d) return "";
     const R=20037508.342789244, sz=2*R/n, x0=-R+x*sz, y1=R-y*sz, v=d.version||"1.1.1";
     return d.url+(d.url.includes("?")?"&":"?")+`SERVICE=WMS&REQUEST=GetMap&VERSION=${v}&LAYERS=${encodeURIComponent(d.layers)}&STYLES=${encodeURIComponent(d.styles||"")}&FORMAT=${encodeURIComponent(d.format||"image/png")}&TRANSPARENT=false&WIDTH=256&HEIGHT=256&${v==="1.3.0"?"CRS":"SRS"}=EPSG:3857&BBOX=${x0},${y1-sz},${x0+sz},${y1}`; }
   return FIXED[k].tpl.replace("{z}",z).replace("{x}",x).replace("{y}",y);
@@ -518,11 +554,16 @@ function fillLayerUi(){
   grid.querySelectorAll(".baseOpt").forEach(b=>b.classList.toggle("sel",b.dataset.k===currentBase));
   $("amtlichHint").style.display=amtlich?"none":"";
   $("alkisRow").style.display=alkisLayer?"":"none"; $("alkisNone").style.display=alkisLayer?"none":"";
+  $("alleChk").checked=alleLaender;
+  $("alkisRow").querySelector("span").textContent=alleLaender?"Flurstücke (ALKIS, wo das Land sie frei anbietet)":"Flurstücke (ALKIS)";
   $("alkisChk").checked=!!(alkisLayer&&map.hasLayer(alkisLayer));
 }
 function setLayerPanel(on){ $("layerPanel").classList.toggle("open",on); $("layerBtn").classList.toggle("open",on); if(on){ if(isMob()) closeSheet(); fillLayerUi(); } }
 $("layerBtn").onclick=e=>{ e.stopPropagation(); setLayerPanel(!$("layerPanel").classList.contains("open")); e.currentTarget.blur(); };
 $("layerClose").onclick=()=>setLayerPanel(false);
+$("alleChk").onchange=e=>{ alleLaender=e.target.checked; try{ localStorage.setItem("pe_alle",alleLaender?"1":"0"); }catch(x){}
+  const wasAmt=currentBase==="amtlich"; rebuildLayers(true); if(wasAmt&&amtlich) setBase("amtlich",false); else if(wasAmt) setBase("esri",false);
+  thumbKey=""; fillLayerUi(); updateAmtAttr(); e.target.blur(); };
 L.DomEvent.disableClickPropagation($("layerPanel")); L.DomEvent.disableScrollPropagation($("layerPanel"));
 L.DomEvent.disableClickPropagation($("layerBtn"));
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("layerPanel").classList.contains("open")) setLayerPanel(false); });
@@ -777,6 +818,7 @@ map.on("click",e=>{ if(giActive()) giClick(e.latlng); });
 $("railChk").addEventListener("change",giUpdateHint); $("kmChk").addEventListener("change",giUpdateHint);
 $("railBtn").addEventListener("click",giUpdateHint); giUpdateHint();
 $("alkisChk").onchange=e=>{ if(!alkisLayer) return; if(e.target.checked) alkisLayer.addTo(map); else map.removeLayer(alkisLayer); };
+if(alleLaender) rebuildLayers(true);
 fillLayerUi();
 
 const landSel=$("land");

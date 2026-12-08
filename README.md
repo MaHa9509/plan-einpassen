@@ -36,6 +36,7 @@ Dateiname: `jjmmtt_ort`, z. B. `261206_Ludwigsfelde.tif`
 
 **Karte und Ebenen:** Knopf „🗂 Karte“ oben rechts in der Karte.
 - Grundkarte (eine aktiv, mit Vorschaubild): amtliches Luftbild des Bundeslands, Esri-Luftbild, basemap.de farbig und grau, OpenStreetMap, TopPlus farbig und grau. Die Wahl bleibt im Browser gespeichert. Ohne eigene Wahl wird nach der Ortssuche automatisch das amtliche Luftbild gezeigt.
+- Schalter **„aller Bundesländer automatisch“** (Standard: an): Luftbilder und Flurstücke aller Länder ohne Bundesland-Auswahl. Geladen werden nur die Landesdienste, deren Gebiet im Kartenausschnitt liegt (Luftbild ab Zoomstufe 10, Flurstücke ab 14), darunter das Esri-Luftbild als Lückenfüller. Die Quellenangabe zeigt die Länder im Ausschnitt. Das Bundesland bestimmt dann nur noch das Koordinatensystem.
 - Über jeder Grundkarte einzeln schaltbar: Straßen und Ortsnamen (Esri), Bahnstrecken (OpenRailwayMap, Darstellung wählbar), Bahnkilometer, Flurstücke (ALKIS, wo verfügbar).
 
 Für jedes Bundesland ist das amtliche Luftbild (DOP) hinterlegt, für einige Länder zusätzlich die Flurstücksgrenzen (ALKIS). Die Dienste stehen am Anfang des Skripts in der Tabelle `LAENDER` und lassen sich dort anpassen. Mit dem Knopf „Kartendienste aller Länder testen“ prüft man, welche Dienste erreichbar sind.
