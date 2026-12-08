@@ -6,9 +6,10 @@ Prüft die Entwicklungsregeln aus docs/entscheidungen/technik.md:
   2. Startgröße: alles, was index.html beim Öffnen lädt, gepackt höchstens 250 KB (oder Deckel)
   3. Syntax: alle eigenen Skripte und die Skriptblöcke in index.html (node --check)
   4. dienste/*.js enthält gültiges JSON, dienste/status.json ist gültiges JSON
-  5. Kein ungenutzter Code: jede Funktion in index.html wird irgendwo aufgerufen
-  6. Versionsangabe in index.html hochgezählt, wenn index.html geändert wurde (nur mit --basis)
-  7. Tests: node --test tests/ (wenn vorhanden)
+  5. Kein ungenutzter Code: jede Funktion in eigenen Skripten wird irgendwo aufgerufen
+  6. Versionsangabe: alle ?v= in index.html gleich der Version im Kopf; hochgezählt, wenn sich ein Teil der App
+     geändert hat (nur mit --basis)
+  7. Tests: node --test tests/*.test.js (wenn vorhanden)
 Deckel dürfen nur sinken. Ein Deckel, der nicht mehr gebraucht wird, muss ausgetragen werden.
 
 Nur Python-Standardbibliothek und Node.
@@ -22,6 +23,8 @@ MAX_ZEILEN = 300
 MAX_START_KB = 250
 ENDUNGEN = (".js", ".mjs", ".html", ".css", ".py")
 # Reine Daten, fremder Code und Ordner der Actions zählen nicht
+# Teile der App: Änderungen daran verlangen eine neue Version (?v= gegen den Browser-Zwischenspeicher)
+APP_ORDNER = ("kern/", "modi/", "lib/", "css/")
 AUSGENOMMEN = ("vendor/", "bahnkm/", "bahngleise/", "grenzen/", "node_modules/", ".git/", "dienste/laender.js")
 
 fehler, hinweise = [], []
@@ -84,14 +87,16 @@ def pruefe_start(deckel):
     teile = [("index.html", summe)]
     for q in quellen:
         try:
-            daten = hole_fremd(q) if re.match(r"https?://", q) else open(pfad(q), "rb").read()
+            daten = hole_fremd(q) if re.match(r"https?://", q) else open(pfad(q.split("?")[0]), "rb").read()
         except Exception as e:
             fehler.append(f"Startgröße: {q} nicht ladbar ({e}).")
             continue
-        g = len(gzip.compress(daten, 9)); summe += g; teile.append((q.rsplit("/", 1)[-1], g))
+        g = len(gzip.compress(daten, 9)); summe += g; teile.append((q.split("?")[0].rsplit("/", 1)[-1], g))
     kb = summe / 1024
     grenze = deckel.get("startgroesse_kb", MAX_START_KB)
-    print(f"Startgröße: {kb:.0f} KB gepackt (" + ", ".join(f"{n} {g / 1024:.0f}" for n, g in teile) + ")")
+    teile.sort(key=lambda t: -t[1])
+    print(f"Startgröße: {kb:.0f} KB gepackt in {len(teile)} Dateien (größte: " +
+          ", ".join(f"{n} {g / 1024:.0f}" for n, g in teile[:6]) + ")")
     if kb > grenze:
         fehler.append(f"Startgröße: {kb:.0f} KB gepackt, erlaubt {grenze} KB. Selten Gebrauchtes erst bei Bedarf laden.")
     elif grenze > MAX_START_KB and kb <= MAX_START_KB:
@@ -150,11 +155,13 @@ def pruefe_dienste():
 
 def pruefe_ungenutzt(deckel):
     html = open(pfad("index.html"), encoding="utf-8").read()
-    code = "\n".join(inline_skripte())
+    skripte = [r for r in eigene_dateien() if r.endswith((".js", ".mjs")) and r.startswith(APP_ORDNER)]
+    code = "\n".join(inline_skripte()) + "".join(open(pfad(r), encoding="utf-8").read() for r in skripte)
     namen = set(re.findall(r"\bfunction\s+([A-Za-z_$][\w$]*)\s*\(", code))
     namen |= set(re.findall(r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?"
                             r"(?:function\b|\([^)]*\)\s*=>|[A-Za-z_$][\w$]*\s*=>)", code))
-    alles = html + "".join(open(pfad(r), encoding="utf-8").read() for r in eigene_dateien() if r.endswith((".js", ".mjs")))
+    alles = html + "".join(open(pfad(r), encoding="utf-8").read() for r in eigene_dateien()
+                           if r.endswith((".js", ".mjs")) and not r.startswith("tests/"))
     bekannt = set(deckel.get("ungenutzt", []))
     for n in sorted(namen):
         if len(re.findall(r"(?<![\w$.])" + re.escape(n) + r"(?![\w$])", alles)) < 2:
@@ -171,29 +178,44 @@ def version(text):
 
 
 def pruefe_version(basis):
+    neu = open(pfad("index.html"), encoding="utf-8").read()
+    stellen = set(re.findall(r"Version (\d{4}-\d{2}-\d{2} ?[a-z]*)", neu))
+    if len(stellen) != 1:
+        fehler.append(f"Version: Die Versionsangaben in index.html stimmen nicht überein ({', '.join(sorted(stellen)) or 'keine'}).")
+        return
+    v = stellen.pop().replace(" ", "")
+    falsch = sorted(set(x for x in re.findall(r"\?v=([\w-]+)", neu) if x != v))
+    if falsch:
+        fehler.append(f"Version: ?v= in index.html passt nicht zur Version {v}: {', '.join(falsch)}.")
+    if not basis:
+        return
     try:
         alt = subprocess.run(["git", "show", f"{basis}:index.html"], cwd=WURZEL, capture_output=True,
                              text=True, check=True).stdout
+        geaendert = subprocess.run(["git", "diff", "--name-only", basis, "--", "index.html", *APP_ORDNER],
+                                   cwd=WURZEL, capture_output=True, text=True, check=True).stdout.split()
+        geaendert += subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", *APP_ORDNER],
+                                    cwd=WURZEL, capture_output=True, text=True, check=True).stdout.split()
     except subprocess.CalledProcessError:
-        hinweise.append(f"Version: {basis}:index.html nicht gefunden, Prüfung übersprungen.")
+        hinweise.append(f"Version: Vergleich mit {basis} nicht möglich, Prüfung übersprungen.")
         return
-    neu = open(pfad("index.html"), encoding="utf-8").read()
-    if alt == neu:
-        return
-    stellen = set(re.findall(r"Version (\d{4}-\d{2}-\d{2} ?[a-z]*)", neu))
-    if len(stellen) != 1:
-        fehler.append(f"Version: Die Versionsangaben in index.html stimmen nicht überein ({', '.join(sorted(stellen))}).")
-    if version(alt) == version(neu):
-        fehler.append(f"Version: index.html wurde geändert, die Version ({version(neu)}) aber nicht hochgezählt.")
+    if geaendert and version(alt) == version(neu):
+        fehler.append(f"Version: {', '.join(geaendert[:5])} geändert, die Version ({version(neu)}) aber nicht hochgezählt.")
 
 
 def pruefe_tests():
     if not os.path.isdir(pfad("tests")):
         hinweise.append("Tests: noch kein Ordner tests/.")
         return
-    r = subprocess.run(["node", "--test", "tests/"], cwd=WURZEL, capture_output=True, text=True)
-    print(r.stdout[-3000:])
+    dateien = sorted("tests/" + d for d in os.listdir(pfad("tests")) if d.endswith(".test.js"))
+    if not dateien:
+        hinweise.append("Tests: keine Dateien *.test.js in tests/.")
+        return
+    r = subprocess.run(["node", "--test", *dateien], cwd=WURZEL, capture_output=True, text=True)
+    zusammen = [z for z in r.stdout.splitlines() if re.match(r"# (tests|pass|fail) ", z)]
+    print("Tests: " + ", ".join(z[2:] for z in zusammen))
     if r.returncode:
+        print(r.stdout[-4000:], r.stderr[-2000:])
         fehler.append("Tests: mindestens ein Test schlägt fehl (siehe Ausgabe oben).")
 
 
@@ -205,8 +227,7 @@ def main():
     pruefe_syntax()
     pruefe_dienste()
     pruefe_ungenutzt(deckel)
-    if basis:
-        pruefe_version(basis)
+    pruefe_version(basis)
     pruefe_tests()
     for h in hinweise:
         print("Hinweis:", h)

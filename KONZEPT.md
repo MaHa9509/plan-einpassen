@@ -38,7 +38,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 ## Vorgehen
 
 1. **Konzept festlegen.** Diese Datei abstimmen und ins Repo übernehmen.
-2. **Gerüst bauen.** Dazu gehören die Reiterleiste, die Modus-Schnittstelle, das Laden von `modi/*.js` und Leaflet unter `vendor/`.
+2. **Gerüst bauen** (erledigt mit Version 2026-12-09 a: Aufteilung, `vendor/`, Modus-Schnittstelle; Reiter folgen mit dem zweiten Modus). Dazu gehören die Reiterleiste, die Modus-Schnittstelle, das Laden von `modi/*.js` und Leaflet unter `vendor/`.
    „Plan einpassen“ wird als Modus **Georeferenzierung** herausgelöst und behält seine nummerierten Schritte.
 3. **Lärmmessung übernehmen** als `modi/laerm.js`:
    - Datenformat v2 einschließlich `migrate()` übernehmen
