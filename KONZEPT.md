@@ -11,7 +11,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 | Repository | `plan-einpassen` wird ausgebaut (Actions, Bahndaten, Landesdienste, Grenzen bleiben) und später in `ubue-maps` umbenannt |
 | Bibliotheken | Leaflet, proj4 und pdf.js lokal unter `vendor/` statt von cdnjs |
 | Umschalter | Reiter unter dem Titel; am Handy als Knopf oben in der Karte |
-| Modi | Georeferenzierung (bisher „Plan einpassen“), Lärmmessung, Karten (alle Grundkarten und Ebenen, Schutzgebiete) |
+| Modi | Georeferenzierung (bisher „Plan einpassen“), Lärmmessung, Karten (alle Grundkarten und Ebenen, Schutzgebiete und Restriktionen) |
 | Karten je Modus | Georeferenzierung nur Luftbild (amtlich, Esri), Flurstücke, Bahn; Lärmmessung nur basemap.de farbig/grau; alles andere im Modus Karten |
 | Screenshots für Abgaben | kommt später als eigenes Tool |
 | Alte Tools | Das Lärm-Tool wurde nie genutzt: abschalten ohne Datenübernahme (Pages aus, Repo archivieren) |
@@ -46,7 +46,9 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
    - Das Lärm-Tool: GitHub Pages ausschalten, Repo archivieren (nicht löschen). Eine Weiterleitung ist nicht nötig, es wurde nie genutzt.
    - Das Repo wird in `ubue-maps` umbenannt. Dann ändert sich die Pages-Adresse, also Lesezeichen erneuern.
 6. **Modus Karten** (erledigt mit Version 2026-12-09 d): alle Grundkarten und Ebenen; die anderen Modi zeigen nur, was sie brauchen.
-7. **Schutzgebiete im Modus Karten:** zuerst BfN bundesweit (erledigt mit Version 2026-12-09 e: acht Kategorien, Start mit Natura 2000 und NSG), danach die Länderdienste.
+7. **Schutzgebiete im Modus Karten:** zuerst bundesweit, danach die Länderdienste.
+   - BfN (erledigt mit Version 2026-12-09 e): acht Kategorien, Start mit Natura 2000 und NSG.
+   - Wasser, Boden, Denkmal (erledigt mit Version 2026-12-09 f): aufklappbare Gruppen; Hochwasser-Gefahrenkarten der BfG, BÜK 200 der BGR, feste Hinweise zu Überschwemmungsgebieten, Gewässerrandstreifen, Altlasten, Kampfmitteln und Denkmalen.
 
 ## Schutzgebiete im Modus Karten (Planung, nur Anzeige)
 
@@ -66,7 +68,9 @@ Diese Landesdienste stehen wie die Luftbilder in `dienste/` und werden monatlich
 | Wasserschutzgebiete, Heilquellenschutzgebiete | §§ 51, 53 WHG | Länder |
 | Überschwemmungsgebiete (festgesetzt/vorläufig) | §§ 76, 78 WHG | Länder |
 | Schutz- und Bannwald | Landeswaldgesetze (z. B. § 12 BayWaldG) | Länder (soweit veröffentlicht) |
-| Bodendenkmale | Denkmalschutzgesetze der Länder | Länder (oft nicht öffentlich) |
+| Hochwasser-Gefahrenkarten (HQ häufig, 100, extrem) | §§ 73, 74, 78b WHG | BfG (bundesweit) |
+| Bodenübersichtskarte BÜK 200 | § 2 Abs. 2 BBodSchG | BGR (bundesweit) |
+| Bau- und Bodendenkmale | Denkmalschutzgesetze der Länder | Länder (Bodendenkmale oft nicht öffentlich) |
 
 Hinweis: Altlasten-/Bodenschutzkataster (§ 11 BBodSchG i. V. m. Landesrecht) sind meist nicht öffentlich und deshalb nicht vorgesehen.
 Die Gebiete werden nur angezeigt, jede Kategorie lässt sich ein- und ausschalten. Ein Klick zeigt Name, Kategorie und Quelle des Gebiets.
@@ -80,5 +84,5 @@ Beschlossen am 2026-12-08, nach Vorbild der Kochhelfer-App. Sie stehen in:
 
 ## Offene Punkte
 
-- BfN-Dienst: Ebenennamen und ob er die Klick-Abfrage an den Browser herausgibt (CORS), zeigt der erste Lauf von „Kartendienste prüfen“.
+- BfN-, BfG- und BGR-Dienst: Ebenennamen und ob sie die Klick-Abfrage an den Browser herausgeben (CORS), zeigt der erste Lauf von „Kartendienste prüfen“.
 - Nächster Schritt: Schutzgebiete der Länder (Vorgehen, Schritt 7).
