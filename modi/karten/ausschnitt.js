@@ -83,5 +83,5 @@ async function kaPngBlob(){
 }
 const kaName=()=>"Kartenausschnitt_"+($("kaTitel").value.trim().replace(/[äöüÄÖÜß]/g,u=>({ä:"ae",ö:"oe",ü:"ue",Ä:"Ae",Ö:"Oe",Ü:"Ue",ß:"ss"}[u]))
   .replace(/[^\w-]+/g,"_").slice(0,40)||"UBUE")+"_"+new Date().toISOString().slice(0,10)+".png";   // Dateiname ohne Umlaute
-$("kaPng").onclick=async()=>{ try{ download(await kaPngBlob(),kaName()); }catch(e){ console.error(e); status("Bild konnte nicht erstellt werden.","err",6000); } };
-$("kaDruck").onclick=async()=>{ try{ await bildDrucken(await kaPngBlob(),"kaDruckBild"); }catch(e){ console.error(e); status("Drucken nicht möglich.","err",6000); } };
+$("kaPng").onclick=async()=>{ try{ download(await kaPngBlob(),kaName()); }catch(e){ console.error(e); status("Bild erstellen nicht möglich. Kurz warten und noch einmal versuchen.","err",6000); } };
+$("kaDruck").onclick=async()=>{ try{ await bildDrucken(await kaPngBlob(),"kaDruckBild"); }catch(e){ console.error(e); status("Drucken nicht möglich. „Bild speichern (PNG)“ nutzen und das Bild drucken.","err",6000); } };

@@ -25,7 +25,7 @@ function setPinMode(on){
   updatePinUi(); planGrabbable();
 }
 $("pinBtn").onclick=()=>{
-  if(!src){ status("Bitte zuerst einen Plan laden.","warn",3000); return; }
+  if(!src){ status("Zuerst einen Plan laden.","warn",3000); return; }
   if(pinMode) return setPinMode(false);
   if(pin){ pushHist(); pin=null; redraw(); updatePinUi(); status("Fixpunkt entfernt. Drehen und Größe gehen wieder von der Mitte aus.","info",4000); return; }
   setPinMode(true);
@@ -33,7 +33,7 @@ $("pinBtn").onclick=()=>{
 map.on("click",e=>{
   if(!pinMode||!src) return;
   const ip=worldToImgFn()(W(e.latlng));
-  if(!(ip[0]>=0&&ip[1]>=0&&ip[0]<=src.w&&ip[1]<=src.h)){ status("Bitte auf den Plan tippen.","warn",3000); return; }
+  if(!(ip[0]>=0&&ip[1]>=0&&ip[0]<=src.w&&ip[1]<=src.h)){ status("Auf den Plan tippen.","warn",3000); return; }
   pushHist(); pin=ip; setPinMode(false); redraw();
   status("Fixpunkt gesetzt. Drehen und Größe ändern gehen jetzt von hier aus.","ok",5000);
 });
@@ -51,9 +51,9 @@ function rotateTo(target){
 $("rot").addEventListener("change",()=>rotateTo(parseFloat(String($("rot").value).replace(",","."))));
 $("northBtn").onclick=()=>{ rotateTo(0); status("Plan nach Gitternord ausgerichtet.","ok",3000); };
 $("scaleBtn").onclick=()=>{
-  if(!src){ status("Bitte zuerst einen Plan laden.","warn",4000); return; }
+  if(!src){ status("Zuerst einen Plan laden.","warn",4000); return; }
   const sc=+$("scale").value, dpi=+$("dpi").value;
-  if(!(sc>0&&dpi>0)){ status("Bitte Maßstab (z. B. 1000) und DPI eintragen.","warn",5000); return; }
+  if(!(sc>0&&dpi>0)){ status("Maßstab (z. B. 1000) und DPI eintragen.","warn",5000); return; }
   pushHist();
   const pBefore=pinLatLng(), ps=0.0254/dpi*sc, U=corners.map(utm);
   const cx=U.reduce((s,p)=>s+p[0],0)/4, cy=U.reduce((s,p)=>s+p[1],0)/4;

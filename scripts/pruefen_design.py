@@ -1,4 +1,4 @@
-"""Designregeln (docs/entscheidungen/design.md) für scripts/pruefen.py: Farben, Schrift, Ecken und Abstände, Variablen, Symbole."""
+"""Designregeln (docs/entscheidungen/design.md) für scripts/pruefen.py: Farben, Schrift, Ecken und Abstände, Variablen, Symbole, Texte."""
 import re
 
 DATEIEN, LESEN, fehler, APP_ORDNER = [], None, [], ()
@@ -12,6 +12,7 @@ def pruefe_design(dateien, lesen, fehlerliste, app_ordner):
     pruefe_masse()
     pruefe_variablen()
     pruefe_symbole()
+    pruefe_texte()
 
 
 def pruefe_farben():
@@ -86,3 +87,19 @@ def pruefe_symbole():
             fehler.append(f"Symbole: {r}:{t[:m.start()].count(chr(10)) + 1} {m.group(0)} – keine Emoji, Symbole über sym(\"…\") aus vendor/lucide-1.89.0/symbole.js.")
         for n in sorted(set(re.findall(r'(?:sym\(|data-sym=|symbol:)"([\w-]+)"', t)) - da):
             fehler.append(f"Symbole: {r} nutzt „{n}“, das in vendor/lucide-1.89.0/symbole.js fehlt.")
+
+
+def pruefe_texte():
+    """Texte neutral im Infinitiv, ohne „Bitte“ und ohne Anrede (du/Sie); Abkürzungen mit Leerzeichen („z. B.“)."""
+    regeln = [(re.compile(r"\b(?:z|d|u)\.(?:B|h|a)\."), "Abkürzung mit Leerzeichen schreiben („z. B.“, „d. h.“, „u. a.“)"),
+              (re.compile(r"\b(?:Sie|Ihr|Ihre[nmrs]?|Ihnen|du|dich|dir|dein\w*)\b"), "keine Anrede, neutral im Infinitiv („Plan laden.“)"),
+              (re.compile(r"[\"'`>]\s*Bitte\b|\.\s+Bitte\b"), "Anweisungen ohne „Bitte“ („Zuerst einen Plan laden.“)")]
+    for r in DATEIEN:
+        if not (r == "index.html" or (r.startswith(APP_ORDNER) and r.endswith(".js"))):
+            continue
+        t = LESEN(r)
+        teile = [(0, t)] if r == "index.html" else [(m.start(), m.group(0)) for m in re.finditer(r'"[^"\n]*"|`[^`]*`', t)]   # in JS nur Zeichenketten
+        for start, text in teile:
+            for muster, regel in regeln:
+                for m in muster.finditer(text):
+                    fehler.append(f"Texte: {r}:{t[:start + m.start()].count(chr(10)) + 1} „{m.group(0).strip()}“ – {regel}.")

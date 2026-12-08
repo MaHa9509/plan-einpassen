@@ -5,7 +5,7 @@ async function loadProject(f){
   try{ const j=JSON.parse(await f.text());
     if(Array.isArray(j.pts)&&!j.app){ await modusWechseln("laerm"); MODI.laerm.laden(j); return; }   // Lageplan der Lärmmessung
     await openProject(j); status("Projekt geöffnet.","ok",4000); }
-  catch(e){ console.error(e); status("Projektdatei konnte nicht geöffnet werden.","err",6000); }
+  catch(e){ console.error(e); status("Projektdatei öffnen nicht möglich. Datei aus „Projekt speichern“ wählen.","err",6000); }
 }
 async function openProject(j){
   {
@@ -70,7 +70,7 @@ function datePart(){ const d=new Date(); return String(d.getFullYear()).slice(2)
 function cleanOrt(s){ return s.trim().replace(/\s+/g,"-").replace(/[^\p{L}\p{N}_-]/gu,"").replace(/-+/g,"-"); }
 function updateFn(){ const o=cleanOrt($("ort").value); $("fnPreview").textContent=datePart()+"_"+(o||"ort"); updateSums(); }
 function fileBase(){ const o=cleanOrt($("ort").value);
-  if(!o){ status("Bitte unter „Ort finden“ den Ort eintragen.","warn",6000);
+  if(!o){ status("Unter „Ort finden“ den Ort eintragen.","warn",6000);
     if(isMob()) openSheet("ort"); else openStep(0); setTimeout(()=>$("ort").focus(),60); return null; }
   return datePart()+"_"+o; }
 updateFn();

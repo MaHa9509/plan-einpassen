@@ -69,7 +69,7 @@ function redraw(){
   if(rotHandle&&!rotating) rotHandle.setLatLng(rotHandlePos());
   ["exportBtn","kmzBtn"].forEach(id=>$(id).disabled=!ok);
   $("projBtn").disabled=false;
-  if(!ok) status("Die Ecken überkreuzen sich. Bitte eine Ecke zurückziehen oder Strg+Z drücken.","warn");
+  if(!ok) status("Die Ecken überkreuzen sich. Eine Ecke zurückziehen oder Strg+Z drücken.","warn");
   else if($("status").className==="err"&&$("status").textContent.startsWith("Die Ecken")) status("");
   if(document.activeElement!==$("rot")) $("rot").value=(Math.round(rotationDeg()*10)/10).toFixed(1);
   if(ok&&warpOn()){ img.style.display="none"; scheduleWarpPreview(); } else hideWarpPreview();
