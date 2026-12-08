@@ -4,7 +4,8 @@
           katalog = Suchbegriff für den GDI-DE-Geodatenkatalog, wenn ein Land noch keinen Dienst hat;
           zonen = die Action wählt die Ebenen der Schutzzonen (Sammelebene oder alle Zonen-Ebenen).
    bund: bundesweiter Ersatz der BfG für Länder ohne eigenen oder mit gestörtem Dienst (an der Landesgrenze zugeschnitten).
-   laender: je Land und Art ein WMS (layers leer = die Action sucht die Ebene), null = noch kein Dienst bekannt.
+   laender: je Land und Art ein WMS (layers leer = die Action sucht die Ebene), null = noch kein Dienst bekannt;
+            nur_bericht = die Action prüft und listet die Ebenen, das Tool zeigt den Dienst noch nicht (Ebene ungeklärt).
    Das Tool zeigt ein Land erst, wenn die Ebene bekannt ist (hier eingetragen oder von der Action gefunden). */
 const SCHUTZ_LAENDER={
  "arten": {
@@ -24,8 +25,8 @@ const SCHUTZ_LAENDER={
   "HB": {"wsg": {"url": "https://geodienste.bremen.de/wms_wasserschutzgebiete", "layers": "", "version": "1.3.0"}, "uesg": {"url": "https://geodienste.bremen.de/wms_ueberschwemmungsgebiete", "layers": "", "version": "1.3.0"}, "biotope": {"url": "https://geodienste.bremen.de/wms_geschuetzte_biotope", "layers": "", "version": "1.3.0"}},
   "HH": {"wsg": null, "uesg": {"url": "https://geodienste.hamburg.de/HH_WMS_UESG", "layers": "", "version": "1.3.0"}, "biotope": {"url": "https://geodienste.hamburg.de/HH_WMS_Biotopkataster", "layers": "", "version": "1.3.0"}},
   "HE": {"wsg": null, "uesg": null, "biotope": null},
-  "MV": {"wsg": {"url": "https://umweltkarten.lung-mv.de/dienste/wg_schutzgebiete", "layers": "", "version": "1.3.0"}, "uesg": {"url": "https://umweltkarten.lung-mv.de/dienste/wg_schutzgebiete", "layers": "", "version": "1.3.0"}, "biotope": {"url": "https://www.umweltkarten.mv-regierung.de/script/mv_a2_biotope_wms.php", "layers": "", "version": "1.3.0"}},
-  "NI": {"wsg": {"url": "https://www.umweltkarten-niedersachsen.de/arcgis/services/Hydro_wms/MapServer/WMSServer", "layers": "Trinkwasserschutzgebiete_(WSG)_nach_Schutzzone39147,Heilquellenschutzgebiete_(HQSG)_nach_Schutzzone19380", "version": "1.3.0"}, "uesg": {"url": "https://www.umweltkarten-niedersachsen.de/arcgis/services/HWSchutz_wms/MapServer/WMSServer", "layers": "", "version": "1.3.0"}, "biotope": {"url": "https://www.umweltkarten-niedersachsen.de/arcgis/services/Natur_wms/MapServer/WMSServer", "layers": "", "version": "1.3.0"}},
+  "MV": {"wsg": {"url": "https://umweltkarten.lung-mv.de/dienste/wg_schutzgebiete", "layers": "", "version": "1.3.0"}, "uesg": {"url": "https://umweltkarten.lung-mv.de/dienste/wg_schutzgebiete", "layers": "", "version": "1.3.0"}, "biotope": null},
+  "NI": {"wsg": {"url": "https://www.umweltkarten-niedersachsen.de/arcgis/services/Hydro_wms/MapServer/WMSServer", "layers": "Trinkwasserschutzgebiete_(WSG)_nach_Schutzzone39147,Heilquellenschutzgebiete_(HQSG)_nach_Schutzzone19380", "version": "1.3.0"}, "uesg": {"url": "https://www.umweltkarten-niedersachsen.de/arcgis/services/HWSchutz_wms/MapServer/WMSServer", "layers": "", "version": "1.3.0"}, "biotope": {"url": "https://www.umweltkarten-niedersachsen.de/arcgis/services/Natur_wms/MapServer/WMSServer", "layers": "", "version": "1.3.0", "nur_bericht": true}},
   "NW": {"wsg": {"url": "https://www.wms.nrw.de/umwelt/wasser/wsg", "layers": "4,2", "version": "1.3.0"}, "uesg": {"url": "https://www.wms.nrw.de/umwelt/wasser/uesg", "layers": "", "version": "1.3.0"}, "biotope": {"url": "https://www.wms.nrw.de/umwelt/linfos", "layers": "", "version": "1.3.0"}},
   "RP": {"wsg": null, "uesg": null, "biotope": null},
   "SL": {"wsg": null, "uesg": null, "biotope": null},

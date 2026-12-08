@@ -54,6 +54,13 @@ def pruefe_schutz(sd):
             except Exception as e:
                 namen = f"nicht lesbar ({e})"
             zeilen.append(f"| Kandidat ({d.upper()}) | `{u}` | 🔎 | Angeboten: {namen} |")
+        if c.get("katalog"):   # weitere Dienste des Anbieters aus dem GDI-DE-Katalog
+            try:
+                kand = katalog_kandidaten(c["katalog"], c.get("quelle", d).split("(")[0].strip(), n=8)
+                namen = "; ".join(f"`{u}` ({t})" for u, t in kand) or "kein Treffer"
+            except Exception as e:
+                namen = f"Katalog nicht erreichbar ({e})"
+            zeilen.append(f"| Katalog ({d.upper()}) | {c['katalog']} | 🔎 | {namen} |")
     return erg, zeilen, probleme
 
 
@@ -118,7 +125,8 @@ def pruefe_schutz_laender(sl, laender):
                 except Exception as e:
                     offen.append(f"- **{land.get('name', k)}**, {a['name']}: Katalog nicht erreichbar ({e})")
                 continue
-            c = dict(cfg, suche=a["suche"], waehle=zonen_ebenen if a.get("zonen") else None, mit_info=True)
+            c = dict(cfg, suche=a["suche"], waehle=zonen_ebenen if a.get("zonen") else None, mit_info=True,
+                     fremde=[v.get("name", kk) for kk, v in laender.items() if kk != k])
             r = pruefe(c, land.get("test") or [51.16, 10.45])
             angeboten = r.pop("angeboten", "")
             erg.setdefault(k, {})[art] = r

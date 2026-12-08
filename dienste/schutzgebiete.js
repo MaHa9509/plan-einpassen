@@ -1,7 +1,7 @@
 /* Schutzgebiete und Restriktionen (bundesweite Dienste) für den Modus Karten. Der Inhalt zwischen den äußeren Klammern muss
    gültiges JSON bleiben, scripts/pruefen.py und die Action „Kartendienste prüfen“ lesen ihn.
    gruppen: aufklappbare Abschnitte im Seitenfeld (hinweis = fester Text, auch ohne Karte).
-   dienste: WMS je Anbieter; alternativen = Ausweich-Adressen, die Action nimmt die erste, die antwortet; kandidaten = weitere Dienste, deren Ebenen die Action nur im Bericht auflistet; z = Lage übereinander (größer = weiter oben), test = Prüfpunkt der Action [Breite, Länge].
+   dienste: WMS je Anbieter; alternativen = Ausweich-Adressen, die Action nimmt die erste, die antwortet; kandidaten = weitere Dienste, deren Ebenen die Action nur im Bericht auflistet; katalog = Suchwort für weitere Dienste des Anbieters im GDI-DE-Katalog (nur Bericht); z = Lage übereinander (größer = weiter oben), test = Prüfpunkt der Action [Breite, Länge].
    kategorien: layers = Ebene im WMS; suche = Wörter in Name oder Titel, mit denen die Action eine umbenannte Ebene wiederfindet;
    Reihenfolge = Zeichenreihenfolge innerhalb eines Dienstes (oben in der Liste = unten in der Karte); start = beim ersten Öffnen an. */
 const SCHUTZ_DIENST={
@@ -19,7 +19,7 @@ const SCHUTZ_DIENST={
    "test": [53.17, 9.93], "quelle": "Bundesamt für Naturschutz (BfN), Schutzgebiete in Deutschland", "attribution": "Schutzgebiete © BfN"},
   "bfg": {"url": "https://geoportal.bafg.de/arcgis1/services/INSPIRE/NZ/MapServer/WMSServer",
    "alternativen": ["https://geoportal.bafg.de/arcgis/services/INSPIRE/NZ/MapServer/WMSServer"],
-   "kandidaten": ["https://geoportal.bafg.de/arcgis3/services/nHWGK_HWRK_2027/RWMe/MapServer/WMSServer"],
+   "katalog": "Hochwassergefahrenkarte",
    "version": "1.3.0", "info": "text/xml", "z": 2, "opacity": 0.6,
    "test": [50.94, 6.97], "quelle": "Bundesanstalt für Gewässerkunde (BfG), Hochwassergefahrenkarten nach HWRM-RL (Daten der Länder)", "attribution": "Hochwasser © BfG / Länder"},
   "bgr": {"url": "https://services.bgr.de/wms/boden/buek200/", "version": "1.3.0", "info": "text/xml", "z": 1, "opacity": 0.5,

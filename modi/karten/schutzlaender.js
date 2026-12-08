@@ -9,7 +9,7 @@ Object.entries(SL.arten).forEach(([art,a])=>SCHUTZ_DIENST.kategorien.push({id:"l
 
 /* Dienst mit Prüfergebnis; null, solange keine Ebene bekannt oder der Dienst gestört ist */
 function schutzLaenderMit(c,st,quelle){
-  if(!c||(st&&!st.ok)) return null;
+  if(!c||c.nur_bericht||(st&&!st.ok)) return null;   // nur_bericht: Ebene noch ungeklärt
   const layers=(st&&st.layers)||c.layers;
   return layers?{...c,layers,info:(st&&st.info)||"text/xml",version:c.version||"1.3.0",quelle:c.quelle||quelle}:null;
 }
