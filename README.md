@@ -57,7 +57,8 @@ Die Luftbild- und Flurstücksdienste stehen in `dienste/laender.js` und lassen s
 
 Die GitHub Action **„Kartendienste prüfen“** (`.github/workflows/kartendienste.yml`, Skript `scripts/dienste_pruefen.py`) ruft am 5. jedes Monats alle Dienste ab:
 - Sind die eingetragenen Ebenen noch vorhanden? Ebenen mit Jahreszahl im Namen (z. B. Bremen `dop10_2025_HB`) werden automatisch durch die neueste gleich aufgebaute Ebene ersetzt.
-- Liefert der Dienst an der Landeshauptstadt ein Bild?
+- Wurde eine Ebene ohne Jahreszahl umbenannt (z. B. `sn_dop_020` → `sn_dop_020_rgb`), wird die neue Ebene genommen.
+- Liefert der Dienst an der Landeshauptstadt ein Bild? Wenn nicht, probiert die Action ohne Stil, als JPEG und mit der anderen WMS-Version. Die Variante, die funktioniert, übernimmt das Tool automatisch.
 
 Das Ergebnis steht in `dienste/status.json`. Das Tool verwendet ersetzte Ebenen automatisch und überspringt gestörte Dienste (dort erscheint das Esri-Luftbild). Bei Auffälligkeiten legt die Action ein GitHub-Issue mit dem Label `kartendienste` an. Sind alle Dienste wieder in Ordnung, schließt sie es. Von Hand: **Actions** → **Kartendienste prüfen** → **Run workflow**.
 
