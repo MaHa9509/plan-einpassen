@@ -20,7 +20,12 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 ## Modi
 - Nummerierte Schritte gibt es nur in der **Georeferenzierung**.
 - Das A4-Blatt (Legende, Nordpfeil, Maßstab, Bildexport) gibt es nur in der **Lärmmessung**.
+- Der Modus **Karten** hat kein eigenes Werkzeug: nur Ortssuche und das Feld „🗂 Karte“ mit allen Grundkarten und Ebenen (am PC gleich offen). Später zeigt er die Schutzgebiete.
 - Andere Modi zeigen nur ihre Werkzeuge.
-- Umschalten: am PC Reiter unter dem Titel, am Handy ein Knopf oben mittig in der Karte. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`).
-- Ein Modus darf die Grundkarte festlegen (`grundkarteFestlegen()`): Die **Lärmmessung** nutzt nur basemap.de farbig oder grau (Wahl im Seitenfeld), der Knopf „🗂 Karte“ und die Zusatzebenen sind dort ausgeblendet. Beim Verlassen kommt der vorherige Stand zurück.
+- Umschalten: am PC Reiter unter dem Titel, am Handy ein Knopf oben mittig in der Karte. Am PC steht das Symbol über dem Namen, damit mehrere Reiter in die Seitenleiste passen. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`, `#karten`).
+- Jeder Modus bietet nur die Karten an, die seine Aufgabe braucht (`karten` in `modusAnmelden`, `kern/kartenwahl.js`):
+  - **Georeferenzierung:** amtliches Luftbild und Esri-Luftbild, Bahnstrecken, Bahnkilometer, Flurstücke. Straßen und Kartenbilder (basemap.de, OSM, TopPlus) taugen nicht für Passpunkte.
+  - **Lärmmessung:** nur basemap.de farbig oder grau (Wahl im Seitenfeld), kein Knopf „🗂 Karte“, keine Ebenen.
+  - **Karten:** alles.
+  - Die Wahl des Nutzers geht dabei nicht verloren: Was ein Modus nicht anbietet, wird nur ausgeblendet und kommt im nächsten passenden Modus wieder.
 - Das A4-Blatt hat eine feste Größe und wird aufs Fenster verkleinert, damit Bild und Ausdruck auf jedem Gerät gleich aussehen. Am Handy arbeitet man in der ganzen Karte und schaltet das Blatt mit „📄 Blatt“ ein.

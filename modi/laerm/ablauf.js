@@ -20,20 +20,15 @@ lmLeiste.onclick=e=>{
   closeSheet(); lmBlattUmschalten(!document.body.classList.contains("lm-blatt"));
 };
 
-/* Die Ortssuche ist gemeinsam: Im Lärm-Modus steht sie im Abschnitt „Kopf und Ort“ */
-const lmSuchZeile=$("q").parentNode, lmSuchOrt={eltern:lmSuchZeile.parentNode,vor:lmSuchZeile.nextSibling};
-let lmErsterStart=true;
 
-modusAnmelden({id:"laerm",
+modusAnmelden({id:"laerm", karten:lmKarten,
   start(){
-    lmBlattEin(); $("lmSuche").appendChild(lmSuchZeile);
-    if(lmErsterStart){ lmErsterStart=false; lmStandLaden(); }
-    grundkarteFestlegen(lmBasis()); lmLayer.addTo(map); lmAlles();
+    lmBlattEin(); sucheNach($("lmSuche"));
+    kartenWaehlen(lmKarten()); lmLayer.addTo(map); lmAlles();
   },
   ende(){
     if(lmSetzen) lmSetzenUm(lmSetzen);
-    closeSheet(); map.removeLayer(lmLayer); lmBlattAus(); grundkarteFreigeben();
-    lmSuchOrt.eltern.insertBefore(lmSuchZeile,lmSuchOrt.vor);
+    closeSheet(); map.removeLayer(lmLayer); lmBlattAus();
   },
   speichern(){ return LS; },
   laden:lmProjektOeffnen,

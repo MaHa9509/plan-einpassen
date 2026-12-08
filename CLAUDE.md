@@ -21,6 +21,7 @@
   - `kern/`: Karte, Ebenen, Länderdienste und Grenzen, Bahn, Gleis-Info, Suche, Modus-Verwaltung (`kern/modi.js`), Start (`kern/start.js`)
   - `modi/georef/`: Georeferenzierung (Schritte, Plan, Passpunkte, Entzerrung, Laden, Projekt, Export); meldet sich in `modus.js` an
   - `modi/laerm/`: Lärmmessung (Daten, Karte, Seitenfeld, A4-Blatt, Export, Ablauf), Rechnung in `lib/laerm.js`; nur `modus.js` lädt beim Start, der Rest beim ersten Öffnen
+  - `modi/karten/`: Karten (alle Grundkarten und Ebenen, später Schutzgebiete); welche Karten ein Modus anbietet, regelt `kern/kartenwahl.js`
   - `lib/`: Rechenteil ohne Karte, mit Tests in `tests/`
   - `css/`, `vendor/` (Leaflet, proj4, pdf.js lokal; pdf.js wird erst beim Öffnen eines PDF geladen)
   - Landesdienste in `dienste/laender.js` (Inhalt muss gültiges JSON bleiben)

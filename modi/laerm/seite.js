@@ -30,7 +30,7 @@ lmSeite.innerHTML=`
   <div class="row"><button class="sec" id="lmTabKopie">Tabelle kopieren</button></div>
   <div class="row"><button class="sec" id="lmSpeichern">Projekt speichern</button><button class="sec" id="lmLaden">Projekt laden</button></div>
   <input type="file" id="lmDatei" accept=".json" hidden>
-  <div class="hint">Der Stand wird zusätzlich automatisch im Browser gespeichert. Projekte aus dem alten Lärm-Tool lassen sich hier laden. <a href="#" id="lmReset">Alles zurücksetzen</a></div>
+  <div class="hint">Der Stand wird zusätzlich automatisch im Browser gespeichert. <a href="#" id="lmReset">Alles zurücksetzen</a></div>
 </section>`;
 $("side").appendChild(lmSeite);
 
@@ -95,12 +95,12 @@ lmSeite.addEventListener("click",e=>{
 $("lmTitel").addEventListener("input",()=>{ LS.title=$("lmTitel").value; lmLegende(); lmSpeichern(); });
 $("lmK").onchange=()=>{ LS.k=+$("lmK").value; lmAlles(); };
 $("lmLinien").onchange=()=>{ LS.lines=$("lmLinien").value; lmAlles(); };
-$("lmBasisWahl").onchange=()=>{ LS.base=$("lmBasisWahl").value; grundkarteFestlegen(lmBasis()); lmAlles(); };
+$("lmBasisWahl").onchange=()=>{ LS.base=$("lmBasisWahl").value; kartenWaehlen(lmKarten()); lmAlles(); };
 $("lmSpeichern").onclick=lmProjektSpeichern;
 $("lmLaden").onclick=()=>$("lmDatei").click();
 $("lmDatei").onchange=e=>{ const f=e.target.files[0]; if(f) lmDateiLaden(f); e.target.value=""; };
 $("lmReset").onclick=e=>{
   e.preventDefault(); if(!confirm("Alle Punkte, Messwerte und den Titel löschen?")) return;
   if(lmSetzen) lmSetzenUm(lmSetzen);
-  LS=lmNeu(); grundkarteFestlegen(lmBasis()); lmAlles(); status("Lageplan zurückgesetzt.","ok",4000);
+  LS=lmNeu(); kartenWaehlen(lmKarten()); lmAlles(); status("Lageplan zurückgesetzt.","ok",4000);
 };

@@ -86,5 +86,5 @@ function setKm(){
   if(on) kmLoad(true);
 }
 $("kmChk").onchange=e=>{ setKm(); e.target.blur(); };
-map.on("moveend zoomend",()=>{ if(!$("kmChk").checked||grundkarteFest) return; kmDraw(); clearTimeout(KM.timer); KM.timer=setTimeout(kmLoad,600); });
+map.on("moveend zoomend",()=>{ if(!$("kmChk").checked||!ebeneErlaubt("km")) return; kmDraw(); clearTimeout(KM.timer); KM.timer=setTimeout(kmLoad,600); });
 try{ if(localStorage.getItem("pe_railkm")){ $("kmChk").checked=true; setKm(); } }catch(e){}

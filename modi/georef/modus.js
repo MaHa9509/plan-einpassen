@@ -4,6 +4,7 @@
    Tastatur, Klicks in der Karte) noch direkt auf sie zugreifen. In anderen Modi bleibt der Plan erhalten,
    ist aber ausgeblendet (css/basis.css) und reagiert nicht auf Klicks und Tasten. */
 modusAnmelden({id:"georef", titel:"Georeferenzierung", symbol:"📐",
+  karten:{grund:["amtlich","esri"], ebenen:["bahn","km","flurstuecke"]},   // Luftbild für Passpunkte, Flurstücke, Bahn zum Abgleich der km
   start(){ redraw(); },
   ende(){ if(gcpMode) setGcpMode(false); if(pinMode) setPinMode(false); closeSheet(); }
 });

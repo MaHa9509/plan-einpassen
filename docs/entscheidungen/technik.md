@@ -28,8 +28,8 @@ Es gibt keine Aufräum-Runden. Eine Datei über dem Deckel wird aufgeteilt, wenn
 3. **Selten Gebrauchtes wird erst bei Bedarf geladen.** Dazu gehören pdf.js (erst beim Öffnen eines PDF) und jeder Modus (erst beim ersten Wechsel in den Modus).
 4. **Aufbau der Dateien:**
    - `index.html`: nur das Gerüst. Es lädt die Skripte der Reihe nach als einfache Skripte (keine Module), die sich globale Namen teilen. Was beim Laden sofort läuft, darf nur Namen aus früher geladenen Dateien nutzen.
-   - `kern/`: Karte, Grundkarte festlegen (`grundkarte.js`), Ebenen, Länderdienste, Ortssuche, Modus-Verwaltung (`modi.js`), Start (`start.js`, immer zuletzt)
-   - `modi/<name>/`: ein Ordner je Modus, angemeldet mit `modusAnmelden()`. Weitere Modi werden erst beim ersten Öffnen geladen (`dateien`, auch Stildateien wie `css/laerm.css`); die Lärmmessung meldet sich dafür in `modi/laerm/modus.js` vorab an. Die Georeferenzierung wird vorerst immer geladen, weil der Kern noch an einigen Stellen auf sie zugreift.
+   - `kern/`: Karte, Karten je Modus (`kartenwahl.js`), Ebenen, Länderdienste, Ortssuche, Modus-Verwaltung (`modi.js`), Start (`start.js`, immer zuletzt)
+   - `modi/<name>/`: ein Ordner je Modus, angemeldet mit `modusAnmelden()`. Weitere Modi werden erst beim ersten Öffnen geladen (`dateien`, auch Stildateien wie `css/laerm.css`); Lärmmessung und Karten melden sich dafür in `modi/<name>/modus.js` vorab an. Die Georeferenzierung wird vorerst immer geladen, weil der Kern noch an einigen Stellen auf sie zugreift.
    - `lib/`: Rechenlogik ohne Oberfläche, auch in Node ladbar (`module.exports`)
    - `css/`: `basis.css`, `handy.css` (Reihenfolge beibehalten), je Modus eine eigene Datei, die mit dem Modus geladen wird
    - `vendor/`: fremde Bibliotheken
