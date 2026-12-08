@@ -32,7 +32,7 @@ jobs:
       - name: Dienste prüfen
         id: pruefung
         run: |
-          python3 scripts/dienste_pruefen.py dienste/laender.js dienste/status.json "$RUNNER_TEMP/bericht.md" dienste/schutzgebiete.js | tee "$RUNNER_TEMP/log.txt"
+          python3 scripts/dienste_pruefen.py dienste/laender.js dienste/status.json "$RUNNER_TEMP/bericht.md" dienste/schutzgebiete.js dienste/schutz_laender.js | tee "$RUNNER_TEMP/log.txt"
           echo "probleme=$(grep -oP '^PROBLEME=\K\d+' "$RUNNER_TEMP/log.txt")" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/bericht.md" >> "$GITHUB_STEP_SUMMARY"
 

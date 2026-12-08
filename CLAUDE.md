@@ -24,7 +24,7 @@
   - `modi/karten/`: Karten (alle Grundkarten und Ebenen, Schutzgebiete und Restriktionen in `schutz.js` mit `dienste/schutzgebiete.js` und `lib/schutz.js`); welche Karten ein Modus anbietet, regelt `kern/kartenwahl.js`
   - `lib/`: Rechenteil ohne Karte, mit Tests in `tests/`
   - `css/`, `vendor/` (Leaflet, proj4, pdf.js lokal; pdf.js wird erst beim Öffnen eines PDF geladen)
-  - Landesdienste in `dienste/laender.js`, Schutzgebiete und Restriktionen (BfN, BfG, BGR) in `dienste/schutzgebiete.js` (Inhalt muss gültiges JSON bleiben)
+  - Landesdienste in `dienste/laender.js`, Schutzgebiete und Restriktionen (BfN, BfG, BGR) in `dienste/schutzgebiete.js`, die der Länder in `dienste/schutz_laender.js` (Inhalt muss gültiges JSON bleiben)
 - Die Handy-Ansicht (`css/handy.css`, untere Leiste `#mobbar`) und die PC-Ansicht (klappbare Schritte, Werkzeugleiste `#toolbar`) bei Änderungen beide prüfen.
 - `bahnkm/`, `bahngleise/` und `grenzen/` werden von der GitHub Action „Bahnkilometer aktualisieren“, `dienste/status.json` von „Kartendienste prüfen“ erzeugt und direkt nach `main` committet: nicht von Hand ändern. Vor eigenen Änderungen deshalb immer erst `main` nachziehen.
 - Ziel ist **UBÜ Maps** mit umschaltbaren Modi (Georeferenzierung, Lärmmessung, Schutzgebiete): Konzept in `KONZEPT.md`.

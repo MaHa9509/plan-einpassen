@@ -14,7 +14,7 @@ Ergebnis: dienste/status.json (vom Tool gelesen) und ein Bericht in Markdown (f�
 status.json wird nur neu geschrieben, wenn sich am Ergebnis etwas geändert hat.
 
 Nur Python-Standardbibliothek.
-Aufruf: python3 dienste_pruefen.py dienste/laender.js dienste/status.json bericht.md [dienste/schutzgebiete.js]
+Aufruf: python3 dienste_pruefen.py dienste/laender.js dienste/status.json bericht.md [dienste/schutzgebiete.js [dienste/schutz_laender.js]]
 Ausgabe auf stdout am Ende: PROBLEME=<Anzahl>
 """
 import json, math, re, sys, time, datetime, urllib.request, urllib.parse
@@ -155,12 +155,22 @@ def pruefe(cfg, ll):
     erg = {"ok": False, "layers": cfg["layers"], "meldung": ""}
     hinweise = []
     try:
-        vorhanden, hat3857, _ = capabilities(cfg)
+        vorhanden, hat3857, info = capabilities(cfg)
+        if cfg.get("mit_info"):
+            erg["info"] = next((f for f in INFO_FORMATE if f in info), None)
     except Exception as e:
         vorhanden, hat3857 = None, True
         hinweise.append(f"GetCapabilities fehlerhaft ({e})")
     neu, fehlt, ersetzt = [], [], []
-    for name in [n.strip() for n in cfg["layers"].split(",") if n.strip()]:
+    namen = [n.strip() for n in cfg["layers"].split(",") if n.strip()]
+    if not namen:   # Ebene nicht eingetragen: über die Suchwörter finden
+        e = per_suchwort(cfg.get("suche"), vorhanden) if vorhanden else None
+        if not e:
+            erg["meldung"] = ("Keine Ebene zu „" + "“, „".join(cfg.get("suche") or []) + "“. Angeboten werden: " +
+                              (", ".join(f"{n} ({t})" for n, t in sorted(vorhanden.items())[:40]) if vorhanden else "–"))
+            return erg
+        neu.append(e)
+    for name in namen:
         if vorhanden is None or name in vorhanden:
             neu.append(name)
             continue
@@ -206,29 +216,6 @@ def pruefe(cfg, ll):
     return erg
 
 
-def pruefe_schutz(sd):
-    """Schutzgebiete und Restriktionen: je Dienst das Format der Klick-Abfrage, jede Kategorie am Testpunkt ihres Dienstes."""
-    erg, zeilen, probleme = {"dienste": {}, "kategorien": {}}, [], 0
-    for d, c in sd["dienste"].items():
-        erg["dienste"][d] = {"info": c.get("info")}
-        try:
-            _, _, info = capabilities(c)
-            erg["dienste"][d]["info"] = next((f for f in INFO_FORMATE if f in info), c.get("info"))
-        except Exception as e:
-            print(f"Schutzgebiete {d}: Capabilities nicht lesbar ({e})", flush=True)
-    for k in sd["kategorien"]:
-        c = sd["dienste"][k["dienst"]]
-        cfg = {"url": c["url"], "version": c.get("version", "1.3.0"), "layers": k["layers"], "suche": k.get("suche")}
-        r = pruefe(cfg, c.get("test") or [51.16, 10.45])
-        erg["kategorien"][k["id"]] = r
-        zeichen = "✅" if r["ok"] and not r["meldung"] else ("🔁" if r["ok"] else "❌")
-        if zeichen != "✅":
-            probleme += 1
-        zeilen.append(f"| Schutzgebiete ({k['dienst'].upper()}) | {k['name']} | {zeichen} | {r['meldung'] or 'in Ordnung'} |")
-        print(f"schutz {k['id']}: {zeichen} {r['meldung']}", flush=True)
-    return erg, zeilen, probleme
-
-
 def main():
     if len(sys.argv) < 4:
         sys.exit(__doc__)
@@ -249,10 +236,14 @@ def main():
             zeilen.append(f"| {c['name']} | {titel} | {zeichen} | {r['meldung'] or 'in Ordnung'} |")
             print(f"{k} {art}: {zeichen} {r['meldung']}", flush=True)
 
-    schutz = None
-    if len(sys.argv) > 4:
+    schutz, offen = None, []
+    if len(sys.argv) > 4:   # Schutzgebiete: scripts/schutz_pruefen.py
+        from schutz_pruefen import pruefe_schutz, pruefe_schutz_laender
         schutz, z, p = pruefe_schutz(lade_konfig(sys.argv[4], "SCHUTZ_DIENST"))
         zeilen += z; probleme += p
+        if len(sys.argv) > 5:
+            schutz["laender"], z, p, offen = pruefe_schutz_laender(lade_konfig(sys.argv[5], "SCHUTZ_LAENDER"), laender)
+            zeilen += z; probleme += p
 
     jetzt = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     alt = None
@@ -275,7 +266,10 @@ def main():
                 "✅ in Ordnung · 🔁 läuft mit automatischer Anpassung (Ebene, Version, Stil oder Format; bitte in `dienste/laender.js` nachtragen) · ❌ gestört\n\n"
                 "| Land | Dienst | Status | Meldung |\n|---|---|---|---|\n" + "\n".join(zeilen) + "\n\n"
                 "Gestörte Dienste überspringt das Tool und zeigt dort das Esri-Luftbild. "
-                "Gestörte Schutzgebiets-Kategorien lassen sich im Modus Karten nicht einschalten. Dauerhafte Änderungen bitte in `dienste/laender.js` bzw. `dienste/schutzgebiete.js` eintragen.\n")
+                "Gestörte Schutzgebiets-Kategorien lassen sich im Modus Karten nicht einschalten. Dauerhafte Änderungen bitte in "
+                "`dienste/laender.js`, `dienste/schutzgebiete.js` bzw. `dienste/schutz_laender.js` eintragen.\n" +
+                ("\n### Schutzgebiete der Länder ohne Dienst\n\nKandidaten aus dem GDI-DE-Geodatenkatalog (ungeprüft, zum Eintragen in "
+                 "`dienste/schutz_laender.js`):\n\n" + "\n".join(offen) + "\n" if offen else ""))
     print(f"PROBLEME={probleme}")
 
 
