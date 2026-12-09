@@ -77,6 +77,8 @@ Bei den Länderkategorien zeigt die Zeile die Legende des Landes in der Kartenmi
 
 Die Länder-Kategorien zeigen die Dienste der Länder im Kartenausschnitt ab Zoomstufe 8, an der Landesgrenze abgeschnitten. Unter dem Schalter steht, für wie viele Länder ein Dienst da ist. Klickt man in einem Land ohne Dienst, sagt das Tool das.
 
+**Was geht in welchem Bundesland:** Der Link unter den Gruppen (am Handy unter „Gebiete“) öffnet eine Übersicht. Oben stehen die bundesweiten Dienste (BfN, BfG-Hochwasser, BGR, Bahnkilometer und Gleise). Darunter folgt eine Tabelle mit einer Zeile je Land und den Spalten Luftbild, Flurstücke, WSG, ÜSG und Biotope. Die Zeichen bedeuten: ✓ Landesdienst geht, „Ersatz“ (Esri-Luftbild bzw. bundesweite Daten der BfG), ✗ gestört, – kein Dienst bekannt. Das Land in der Kartenmitte ist hervorgehoben. Ein Tipp auf eine Zelle zeigt Dienst, Quelle bzw. Rechtsgrundlage und die Meldung der Prüfung. Grundlage ist der letzte Lauf von „Kartendienste prüfen“ (Datum steht oben), die Übersicht fragt selbst keine Dienste ab. „Luftbild und Flurstücke live testen“ ruft je Land ein kleines Kartenbild an der Landeshauptstadt ab und trägt das Ergebnis ein. „Kopieren“ übernimmt die Übersicht als Text.
+
 Feste Hinweise ohne Karte:
 - **Wasser:** Die Gefahrenkarten sind keine festgesetzten Überschwemmungsgebiete (§ 76 WHG). Gewässerrandstreifen nach § 38 WHG, Breite nach Landesrecht.
 - **Boden:** Altlasten (§ 11 BBodSchG) und Kampfmittel sind nicht öffentlich, Auskunft bei der Behörde.
@@ -99,7 +101,7 @@ Die eigene Wahl bleibt erhalten: Was ein Modus nicht anbietet, wird dort nur aus
 - **Luftbilder und Flurstücke aller Länder** automatisch, ohne Bundesland-Auswahl. Geladen werden nur die Landesdienste, deren Gebiet im Kartenausschnitt liegt (Luftbild ab Zoomstufe 10, Flurstücke ab 14), an der Landesgrenze zugeschnitten, darunter das Esri-Luftbild als Lückenfüller. Die Quellenangabe zeigt die Länder im Ausschnitt, sobald ihre Ebene sichtbar ist. Am Handy ist sie zu einem ©-Knopf unten rechts zugeklappt, ein Tipp öffnet sie. Das Bundesland bestimmt nur das Koordinatensystem.
 - Über jeder Grundkarte einzeln schaltbar: Straßen und Ortsnamen (Esri), Bahnstrecken (OpenRailwayMap, Darstellung wählbar), Bahnkilometer, Flurstücke (ALKIS, wo verfügbar).
 
-Für jedes Bundesland ist das amtliche Luftbild (DOP) hinterlegt, für einige Länder zusätzlich die Flurstücksgrenzen (ALKIS). Die Dienste stehen am Anfang des Skripts in der Tabelle `LAENDER` und lassen sich dort anpassen. Mit dem Knopf „Kartendienste aller Länder testen“ prüft man, welche Dienste erreichbar sind.
+Für jedes Bundesland ist das amtliche Luftbild (DOP) hinterlegt, für einige Länder zusätzlich die Flurstücksgrenzen (ALKIS). Die Dienste stehen in `dienste/laender.js` und lassen sich dort anpassen. Welche Dienste in welchem Land gehen, zeigt im Modus Karten die Übersicht „Was geht in welchem Bundesland“ (siehe unten); dort lassen sich Luftbild und Flurstücke auch live testen.
 
 Wenn ein amtliches Luftbild nicht lädt, schaltet das Tool automatisch auf das Esri-Luftbild um.
 

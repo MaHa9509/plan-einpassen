@@ -23,6 +23,7 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 - Der Modus **Karten** hat kein eigenes Werkzeug: Ortssuche, Schutzgebiete und das Feld „Karte“ mit allen Grundkarten und Ebenen (am PC gleich offen).
   - Schutzgebiete und Restriktionen stehen im Seitenfeld unter der Suche (Handy: „Gebiete“ in der unteren Leiste, Reihenfolge Ort, Gebiete, Karte, Sichern), nicht im Feld „🗂 Karte“: das bleibt für alle Modi gleich.
   - Länder-Kategorien (WSG, ÜSG, § 30-Biotope) stehen in derselben Gruppe wie die Bundesdaten, mit „x von 16 Ländern“; ohne Dienst nicht schaltbar.
+  - „Was geht in welchem Bundesland“: Link unter den Gruppen der Schutzgebiete, nur im Modus Karten. Das Fenster zeigt den Stand der letzten Prüfung (Land × Luftbild, Flurstücke, WSG, ÜSG, Biotope, darüber die bundesweiten Dienste) und hat den Live-Test von Luftbild und Flurstücken übernommen. Der frühere Link „Kartendienste aller Länder testen“ in Schritt 1 der Georeferenzierung ist entfallen.
   - „Ausschnitt speichern“ am Ende des Seitenfelds (Handy: „Sichern“): Bild wie am Bildschirm, kein eigenes Blatt mit festem Maßstab.
   - Aufklappbare Gruppen Natur, Wasser, Boden, Denkmal (Natur offen, Zahl der eingeschalteten an der Gruppe). Was es nicht als Karte gibt (Altlasten, Kampfmittel, Denkmale, Gewässerrandstreifen), steht als fester Hinweis in der Gruppe.
   - Je Kategorie ein Schalter mit Legendenbild und Rechtsgrundlage; Start mit FFH, Vogelschutz und NSG. Klick zeigt die Gebiete an der Stelle (bei Wasserschutzgebieten mit Zone), die Gleis-Info hat Vorrang.

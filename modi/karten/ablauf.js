@@ -6,6 +6,12 @@ kaSeite.innerHTML=`<section class="lsek" data-k="ort"><h2>Ort finden</h2><div id
   <div class="hint">Grundkarte und Ebenen über „${sym("layers")} Karte“. Mit Bahnstrecken zeigt ein Klick auf ein Gleis Strecke und Bahn-km.</div></section>`;
 const kaGebiete=document.createElement("section"); kaGebiete.className="lsek"; kaGebiete.dataset.k="gebiete"; kaGebiete.appendChild(schutzAbschnitt);
 kaSeite.appendChild(kaGebiete); schutzListe();
+/* Übersicht „Was geht in welchem Bundesland“ (modi/karten/uebersicht.js), erst beim ersten Öffnen geladen */
+const kaStand=document.createElement("a"); kaStand.href="#"; kaStand.className="link"; kaStand.textContent="Was geht in welchem Bundesland";
+kaStand.onclick=async e=>{ e.preventDefault();
+  try{ for(const d of ["css/uebersicht.css","lib/laenderstand.js","modi/karten/uebersicht.js"]) await skriptLaden(d+"?v="+VERSION); uebersichtZeigen(); }
+  catch(x){ status("Übersicht nicht ladbar. Seite neu laden.","err",5000); } };
+kaGebiete.appendChild(kaStand);
 $("side").appendChild(kaSeite);
 
 const kaLeiste=document.createElement("nav");

@@ -76,6 +76,8 @@ Diese Landesdienste stehen wie die Luftbilder in `dienste/` und werden monatlich
 Hinweis: Altlasten-/Bodenschutzkataster (§ 11 BBodSchG i. V. m. Landesrecht) sind meist nicht öffentlich und deshalb nicht vorgesehen.
 Die Gebiete werden nur angezeigt, jede Kategorie lässt sich ein- und ausschalten. Ein Klick zeigt Name, Kategorie und Quelle des Gebiets, aufklappbar alle Angaben des Dienstes (seit Version 2026-12-09 v).
 
+Welcher Dienst in welchem Land geht, zeigt im Modus Karten die Übersicht „Was geht in welchem Bundesland“ (seit Version 2026-12-09 y, Rechenteil `lib/laenderstand.js`).
+
 ## Entwicklungsregeln
 
 Beschlossen am 2026-12-08, nach Vorbild der Kochhelfer-App. Sie stehen in:
