@@ -65,3 +65,12 @@ test("Wasserschutzgebiet: Stand, Verordnung, Datum, Link, Behörde aus den Felde
   assert.deepStrictEqual(S.schutzWsg({NAME:"X",ART:"geplant"}),{stand:"geplant"});
   assert.deepStrictEqual(S.schutzWsg({NAME:"X",ZONE:"II"}),{});
 });
+test("Wasserschutzgebiet: echte Felder aus BW und NW (Prüfbericht 2026-12-09)",()=>{
+  const bw={WSG_ZONE_NR:"4150044300",WSG_NR_AMT:"415203",WSG_NR:"4150000000044",KLASSE:"4",STATUS:"festgesetzt",RVO:"2003-05-05",DST:"Landratsamt Reutlingen",WSG:"Gutsbezirk",ZONE:"Zone III und IIIA"};
+  assert.deepStrictEqual(S.schutzName(bw),{name:"Gutsbezirk",kennung:"4150000000044",zone:"Zone III und IIIA"});
+  assert.strictEqual(S.schutzZoneBedeutung("Zone III und IIIA"),"weitere Schutzzone");
+  assert.deepStrictEqual(S.schutzWsg(bw),{stand:"festgesetzt",datum:"05.05.2003",behoerde:"Landratsamt Reutlingen"});
+  const nw={zone:"3A",zone_roemisch:"III A",gebiet:"411603",name:"Bielefeld-Ummeln",status:"F",typ:"G",datum_verordnung:"29.7.1976",gueltig_seit:"29.7.1976",gueltig_bis:"31.12.9999",zustaendig:"BR7",datenpflege:"BR7",aktual_dat:"11.12.2018"};
+  assert.strictEqual(S.schutzName(nw).zone,"Zone IIIA");
+  assert.deepStrictEqual(S.schutzWsg(nw),{stand:"festgesetzt",datum:"29.7.1976",behoerde:"BR7"});
+});
