@@ -54,3 +54,14 @@ test("Lesen: leeres GML (gml:null) und HTML-Seite ergeben kein Gebiet",()=>{
   assert.deepStrictEqual(S.schutzInfoLesen('<!DOCTYPE html><html><head><title>Info</title></head><body><p>Keine Daten</p></body></html>'),[]);
   assert.deepStrictEqual(S.schutzInfoLesen('<html><title>x</title></html>'),[]);
 });
+test("Wasserschutzzone: Bedeutung nach DVGW W 101",()=>{
+  for(const [z,b] of [["Zone I","Fassungsbereich"],["Zone II","engere Schutzzone"],["Zone III","weitere Schutzzone"],["Zone IIIA","weitere Schutzzone"],["Zone IIIB","weitere Schutzzone"],["Fassungsbereich",""],["",""]])
+    assert.strictEqual(S.schutzZoneBedeutung(z),b,z);
+});
+test("Wasserschutzgebiet: Stand, Verordnung, Datum, Link, Behörde aus den Feldern",()=>{
+  assert.deepStrictEqual(S.schutzWsg({WSG_NAME:"Donauried",ZONE:"IIIA",STATUS:"festgesetzt",VO_DATUM:"1997-06-12",VO_LINK:"https://x.de/vo.pdf",INFO:"https://x.de/",BEHOERDE:"LRA Alb-Donau-Kreis"}),
+    {stand:"festgesetzt",datum:"12.06.1997",link:"https://x.de/vo.pdf",behoerde:"LRA Alb-Donau-Kreis"});
+  assert.deepStrictEqual(S.schutzWsg({NAME:"X",RECHTSGRUNDLAGE:"VO vom 3.5.2001, StAnz 12",ZUSTAENDIGE_BEHOERDE:"Kreis Y"}),{verordnung:"VO vom 3.5.2001, StAnz 12",behoerde:"Kreis Y"});
+  assert.deepStrictEqual(S.schutzWsg({NAME:"X",ART:"geplant"}),{stand:"geplant"});
+  assert.deepStrictEqual(S.schutzWsg({NAME:"X",ZONE:"II"}),{});
+});

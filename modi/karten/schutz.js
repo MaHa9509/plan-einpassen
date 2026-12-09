@@ -66,6 +66,13 @@ function schutzZeigen(an){
   }
 }
 
+/* Wasserschutzgebiet: Stand, Verordnung mit Datum und Link, Behörde (lib/schutz.js); ohne Behörde der Hinweis auf die untere Wasserbehörde */
+function schutzWsgZeilen(f){
+  const w=schutzWsg(f), z=[w.stand,w.verordnung,w.datum&&"Verordnung vom "+w.datum].filter(Boolean).map(esc);
+  if(w.link) z.push(`<a href="${esc(w.link)}" target="_blank" rel="noopener">Verordnung öffnen</a>`);
+  return (z.length?"<br>"+z.join(" · "):"")+"<br>"+(w.behoerde?"Behörde: "+esc(w.behoerde):"Befreiung, Genehmigung: untere Wasserbehörde (§ 52 WHG)");
+}
+
 /* Alle Angaben eines Gebiets, aufklappbar */
 function schutzTabelle(f){
   const z=schutzFelder(f); if(!z.length) return "";
@@ -92,8 +99,8 @@ map.on("click",async e=>{
   if(fehler&&!schutzKlickGemeldet){ schutzKlickGemeldet=true;
     status("Angaben zu Gebieten in diesem Browser nicht abrufbar. Welche Gebiete hier liegen, zeigen die Farben und die Legende.","info",6000); }
   if(!treffer.length) return;
-  const zeilen=treffer.reverse().map(t=>`<div class="schutzTreffer"><b>${esc(t.name||t.k.name)}</b>${t.zone?` · <b>${esc(t.zone)}</b>`:""}${t.kennung?` <span class="hint">${esc(t.kennung)}</span>`:""}
-    <br>${t.name?esc(t.k.name)+" · ":""}${esc(t.k.recht)}${schutzTabelle(t.f)}</div>`).join("");
+  const zeilen=treffer.reverse().map(t=>`<div class="schutzTreffer"><b>${esc(t.name||t.k.name)}</b>${t.zone?` · <b>${esc(t.zone)}</b>`:""}${t.k.art==="wsg"&&schutzZoneBedeutung(t.zone)?` (${schutzZoneBedeutung(t.zone)})`:""}${t.kennung?` <span class="hint">${esc(t.kennung)}</span>`:""}
+    <br>${t.name?esc(t.k.name)+" · ":""}${esc(t.k.recht)}${t.k.art==="wsg"?schutzWsgZeilen(t.f):""}${schutzTabelle(t.f)}</div>`).join("");
   const quellen=[...new Set(treffer.map(t=>t.q||SD.dienste[t.k.dienst].quelle))].map(esc).join("; ");
   const html=`<div class="gih">Gebiete hier</div>${zeilen}`+
     (fehler?`<div class="hint">Einige Kategorien konnten nicht abgefragt werden.</div>`:"")+

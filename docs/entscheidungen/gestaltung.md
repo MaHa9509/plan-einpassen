@@ -18,7 +18,7 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 10. **Platz-Check in jedem Vorschlag:** Wo erscheint es? Was steht dort schon? Was weicht?
 
 ## Modi
-- Nummerierte Schritte gibt es nur in der **Georeferenzierung**.
+- Nummerierte Schritte gibt es nur in der **Georeferenzierung**, ebenso Plan, entzerrtes Bild, Passpunkte und den Dialog „Kartenausschnitt wählen“ (beim Wechsel ausgeblendet, nicht verworfen).
 - Das A4-Blatt (Legende, Nordpfeil, Maßstab, Bildexport) gibt es nur in der **Lärmmessung**.
 - Der Modus **Karten** hat keine Schritte: Ortssuche, Schutzgebiete, Messen und Standpunkte und das Feld „Karte“ mit allen Grundkarten und Ebenen (am PC gleich offen).
   - GPS-Standort als Knopf unter +/− (nur im Modus Karten); Messen und Standpunkte im Seitenfeld unter den Schutzgebieten (Handy: „Messen“ in der unteren Leiste). Das laufende Werkzeug zeigt seine Leiste über der Karte (PC oben, Handy unten über der Leiste) mit Ergebnis, „Zurück“ und „Fertig“; solange es läuft, ruhen Gleis-Info und Schutzgebiets-Klick.

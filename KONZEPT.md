@@ -51,7 +51,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
    - Länder (begonnen mit Version 2026-12-09 g): Wasserschutzgebiete, festgesetzte Überschwemmungsgebiete, § 30-Biotope; Dienste in `dienste/schutz_laender.js`, Lücken füllt die Katalogsuche der Action. Wasserschutzzonen, Legende je Land und BfG-Ersatz für fehlende Länder mit Version 2026-12-09 i.
    - Wasser, Boden, Denkmal (erledigt mit Version 2026-12-09 f): aufklappbare Gruppen; Hochwasser-Gefahrenkarten der BfG, BÜK 200 der BGR, feste Hinweise zu Überschwemmungsgebieten, Gewässerrandstreifen, Altlasten, Kampfmitteln und Denkmalen.
 8. **Feldwerkzeuge im Modus Karten** (erledigt mit Version 2026-12-09 zb): GPS-Standort, Messen von Strecke und Fläche (UTM), Standpunkte mit Export als GPX, KML und CSV (Rechenteil `lib/messen.js`).
-9. **Wasserschutzzonen genauer** (geplant): Klick mit Bedeutung der Zone, Verordnung und Behörde; Zonen I, II, III einzeln schaltbar in einheitlichen Farben; auch beim BfG-Ersatz.
+9. **Wasserschutzzonen genauer** (erledigt mit Version 2026-12-09 zc): Klick mit Bedeutung der Zone, Stand, Verordnung mit Datum und Link und Behörde, auch beim BfG-Ersatz (`schutzWsg` in `lib/schutz.js`). Zonen einzeln schalten geht nicht, die Landesdienste liefern alle Zonen in einer Ebene (Idee „Wasserschutzzonen als eigene Ebenen“ in `IDEEN.md`). Die Action klickt je Land an einem selbst gefundenen Punkt in einem WSG (`scripts/gebiet_finden.py`) und zeigt die Felder im Bericht.
 
 ## Schutzgebiete im Modus Karten (Planung, nur Anzeige)
 
