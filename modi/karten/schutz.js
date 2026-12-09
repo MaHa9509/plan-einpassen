@@ -77,7 +77,7 @@ function schutzTabelle(f){
    Antwortet ein Dienst nicht, einmal je Sitzung eine Meldung (ob dort ein Gebiet liegt, bleibt dann offen) */
 let schutzKlickGemeldet=false;
 map.on("click",async e=>{
-  if(modusAktiv!=="karten"||!schutzAktiv().length) return;
+  if(modusAktiv!=="karten"||klickWerkzeug||!schutzAktiv().length) return;
   if(giActive()&&await GI.klick) return;
   const ks=schutzAktiv(), p=map.options.crs.project(e.latlng), res=2*Math.PI*6378137/(256*2**map.getZoom());
   let fehler=0;

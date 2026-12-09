@@ -7,6 +7,7 @@ L.GridLayer.mergeOptions({updateWhenZooming:false,keepBuffer:4});
 L.TileLayer.WMS.mergeOptions({tileSize:512});
 const map=L.map("map",{zoomAnimation:false,scrollWheelZoom:false,zoomSnap:1,maxZoom:22}).setView([51.16,10.45],6);
 L.control.scale({imperial:false,position:"bottomright"}).addTo(map);
+let klickWerkzeug="";   // Werkzeug, das Klicks in die Karte für sich nimmt (z. B. Messen im Modus Karten); Gleis-Info und Schutzgebiets-Abfrage ruhen dann
 /* Quellenangaben: am Handy zu einem ©-Knopf zugeklappt (css/handy.css), Tipp öffnet, Tipp neben einen Link oder Kartenbewegung schließt */
 { const ac=map.attributionControl.getContainer(); ac.classList.add("zu");
   ac.addEventListener("click",e=>{ if(!matchMedia("(max-width:820px)").matches) return; if(ac.classList.contains("zu")){ ac.classList.remove("zu"); e.preventDefault(); } else if(!e.target.closest("a")) ac.classList.add("zu"); });

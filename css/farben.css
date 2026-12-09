@@ -15,6 +15,8 @@
   --marke-karte:#1a5fb4;     /* Passpunkt in der Karte, Speicherbereich */
   --marke-km:#ffd400;        /* volle Bahnkilometer */
   --marke-gleis:#ff7a00;     /* gewähltes Gleis, Bahn-km-Punkt */
+  --marke-gps:#1a73e8;       /* eigener Standort (GPS) mit Genauigkeitskreis */
+  --marke-mess:#d81b60;      /* Messlinie, Messfläche, Standpunkte */
   /* Grau und Flächen */
   --text:#222; --text-hinweis:#5b6670; --rand-feld:#bbb; --linie:#ddd; --flaeche:#f6f6f3; --weiss:#fff;
 }
