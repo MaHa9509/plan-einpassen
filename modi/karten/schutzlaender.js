@@ -50,6 +50,11 @@ function schutzLaenderLegende(art){
   const u=c.url+(c.url.includes("?")?"&":"?")+`SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=${c.version}&FORMAT=image/png&SLD_VERSION=1.1.0&LAYER=${encodeURIComponent(c.layers.split(",")[0])}`;
   return {url:u,land:(LAENDER[k]?LAENDER[k].name:k)+(c.bund?" ("+c.quelle.split(",")[0]+")":"")};
 }
+/* Link zur amtlichen Denkmalliste des Landes in der Kartenmitte (SL.denkmallisten), sonst nichts */
+function schutzDenkmalliste(){
+  const k=landAt(map.getCenter()), u=k&&(SL.denkmallisten||{})[k];
+  return u?`<div class="hint">Denkmalliste ${esc(LAENDER[k]?LAENDER[k].name:k)}: <a href="${esc(u)}" target="_blank" rel="noopener">öffnen</a></div>`:"";
+}
 let schutzLand=null;
 map.on("moveend",()=>{ if(modusAktiv!=="karten") return; const k=landAt(map.getCenter()); if(k&&k!==schutzLand){ schutzLand=k; schutzListe(); } });
 

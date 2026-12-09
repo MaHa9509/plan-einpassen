@@ -6,7 +6,8 @@ const LAENDER={
   BY:{name:"Bayern",q:"© BVV",dop:{url:"https://geoservices.bayern.de/dop",layers:"a"},alkis:{url:"https://geoservices.bayern.de/alkis",layers:"b"}},
   BW:{name:"Baden-Württemberg",q:"© LGL",dop:{url:"https://owsproxy.lgl-bw.de/x",layers:"c"},alkis:null}
 };
-const SL={arten:{wsg:{recht:"§§ 51–53 WHG"},uesg:{recht:"§ 76 WHG"},biotope:{recht:"§ 30 BNatSchG"}},
+const SL={arten:{wsg:{name:"Wasserschutzgebiete (Länder)",kurz:"WSG",recht:"§§ 51–53 WHG"},uesg:{name:"Überschwemmungsgebiete (Länder)",kurz:"ÜSG",recht:"§ 76 WHG"},
+    biotope:{name:"Geschützte Biotope (Länder)",kurz:"Biotope",recht:"§ 30 BNatSchG"},bodendenkmal:{name:"Bodendenkmale (Länder)",kurz:"Bodendenkm.",recht:"DSchG"}},
   bund:{wsg:{url:"https://bafg/wsg",layers:"1",quelle:"BfG, WSG"},uesg:{url:"https://bafg/am",layers:"",quelle:"BfG, ÜSG"}},
   laender:{BY:{wsg:{url:"https://lfu.bayern.de/wsg",layers:""},uesg:{url:"https://lfu.bayern.de/uesg",layers:"f"},biotope:{url:"https://lfu/b",layers:"",nur_bericht:true}},
            BW:{wsg:null,uesg:{url:"https://lubw/uesg",layers:"x"},biotope:null}}};
@@ -42,7 +43,13 @@ test("Bundesweit: teils gestört, Bahn-km immer dabei, Text zum Kopieren",()=>{
   const b=S.bundStand(sd,STATUS);
   assert.strictEqual(b.length,2); assert.strictEqual(b[0].name,"BfN – Schutzgebiete"); assert.strictEqual(b[0].s,"teils");
   assert.strictEqual(b[0].meldung,"Wartung"); assert.match(b[1].name,/Bahnkilometer/);
-  const t=S.standText(S.laenderStand(LAENDER,SL,STATUS),b,"08.12.2026");
+  const t=S.standText(S.laenderStand(LAENDER,SL,STATUS),b,"08.12.2026",S.lsSpalten(SL));
   assert.match(t,/Baden-Württemberg: Luftbild Ersatz, Flurst\. –, WSG Ersatz/);
   assert.match(t,/Bundesweit – BfN – Schutzgebiete: teils gestört/);
+});
+test("Spalten aus den Arten, neue Art ohne Dienst und ohne Bundes-Ersatz = keins",()=>{
+  assert.deepStrictEqual(S.lsSpalten(SL).map(s=>s[1]),["Luftbild","Flurst.","WSG","ÜSG","Biotope","Bodendenkm."]);
+  assert.strictEqual(S.lsSpalten(SL)[5][2],"Bodendenkmale");
+  const z=S.laenderStand(LAENDER,SL,STATUS)[1].zellen.bodendenkmal;
+  assert.strictEqual(z.s,"keins"); assert.match(z.text,/Kein Landesdienst/);
 });
