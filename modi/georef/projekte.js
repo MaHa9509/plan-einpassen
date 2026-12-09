@@ -36,7 +36,13 @@ async function prjZeigen(){
     <button class="sec fix" data-weg="${p.id}" aria-label="Plan ${esc(p.name)} löschen">✕</button></div>`).join("")||
     `<div class="hint">${PRJ.aktiv?"Noch kein Plan in diesem Projekt. Plan einpassen, dann unter „Speichern“ im Projekt ablegen.":"Pläne eines Bauvorhabens lassen sich in einem Projekt sammeln."}</div>`;
   $("prjMehr").style.display=PRJ.aktiv?"":"none";
+  const st=sicherungsStand(alle.find(p=>p.id===PRJ.aktiv),pl), e=$("prjSicherung");
+  e.textContent=st.text; e.classList.toggle("prjWarnen",st.warnen);
 }
+
+/* Dauerhaften Speicher anfordern: Chrome, Edge und Firefox löschen die Projekte dann auch bei Platzmangel nicht (Firefox fragt einmal nach).
+   Die 7-Tage-Regel von Safari bleibt davon unberührt, deshalb der Hinweis auf die Sicherung als Datei. */
+async function prjDauerhaft(){ try{ if(navigator.storage&&navigator.storage.persist&&!await navigator.storage.persisted()) await navigator.storage.persist(); }catch(e){} }
 
 /* Entzerrtes Bild des aktuellen Plans für den Modus Karten (wie die Vorschau, mit Grenzen in Grad) */
 async function prjKartenBild(){
@@ -61,7 +67,7 @@ $("projBtn").onclick=async()=>{
     status("Plan wird abgelegt …","info");
     const p={id:alt?alt.id:prjId(),projekt:PRJ.aktiv,name,gespeichert:prjJetzt(),state:projectState(),
       bild:await new Promise(r=>src.base.toBlob(r,"image/png")),karte:await prjKartenBild(),inKarte:alt?alt.inKarte:false};
-    await prjPlanPut(p); src.planId=p.id; prjZeigen(); document.dispatchEvent(new Event("projekt"));
+    await prjPlanPut(p); src.planId=p.id; prjZeigen(); document.dispatchEvent(new Event("projekt")); prjDauerhaft();
     status(`Plan „${name}“ im Projekt ${alt?"aktualisiert":"abgelegt"}. Im Modus Karten unter „Karte“ zuschaltbar.`,"ok",6000);
   }catch(e){ console.error(e); status("Ablegen nicht möglich ("+e.message+").","err",6000); }
 };
@@ -81,11 +87,12 @@ async function prjExport(){
   const daten=b=>new Promise(r=>{ const f=new FileReader(); f.onload=()=>r(f.result); f.readAsDataURL(b); });
   const plaene=await Promise.all(pl.map(async p=>({...p,bild:await daten(p.bild),karte:p.karte&&{bild:await daten(p.karte.bild),grenze:p.karte.grenze}})));
   download(new Blob([JSON.stringify(projektDatei(prj,plaene))],{type:"application/json"}),datePart()+"_"+(cleanOrt(prj.name)||"projekt")+"_projekt.json");
+  prj.gesichert=prjJetzt(); await prjTx("projekte","readwrite",s=>s.put(prj)); prjZeigen();
   status(`Projekt „${prj.name}“ mit ${pl.length} ${pl.length===1?"Plan":"Plänen"} gesichert.`,"ok",5000);
 }
 async function prjImport(j){
   const d=projektDateiLesen(j), blob=u=>fetch(u).then(r=>r.blob());
-  const prj={id:prjId(),name:projektName(d.name,(await prjAlle()).map(p=>p.name)),erstellt:d.erstellt||prjJetzt()};
+  const prj={id:prjId(),name:projektName(d.name,(await prjAlle()).map(p=>p.name)),erstellt:d.erstellt||prjJetzt(),gesichert:prjJetzt()};   // kommt aus einer Datei, ist also gesichert
   await prjTx("projekte","readwrite",s=>s.put(prj));
   for(const p of d.plaene) await prjPlanPut({id:prjId(),projekt:prj.id,name:p.name,gespeichert:p.gespeichert,state:p.state,bild:await blob(p.bild),
     karte:p.karte&&{bild:await blob(p.karte.bild),grenze:p.karte.grenze},inKarte:false});

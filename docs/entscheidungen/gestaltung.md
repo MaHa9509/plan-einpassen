@@ -19,6 +19,7 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 
 ## Modi
 - Nummerierte Schritte gibt es nur in der **Georeferenzierung**, ebenso Plan, entzerrtes Bild, Passpunkte und den Dialog „Kartenausschnitt wählen“ (beim Wechsel ausgeblendet, nicht verworfen). Im Modus Karten stehen im Feld „Karte“ unter „Eigene Pläne“ der Plan in Bearbeitung und die Pläne des gewählten Projekts, je einzeln schaltbar, unter den Schutzgebieten, ohne Passpunkte; zu Beginn aus.
+- Projekte liegen im Browser (dauerhafter Speicher wird angefragt). Ein farbiger Hinweis über dem Sichern zeigt, ob das Projekt seit dem letzten Sichern als Datei geändert wurde. „An Passpunkte ausrichten“ steht in „Feinjustieren“ über „Alle Passpunkte löschen“ und erscheint erst ab 2 Punkten.
 - Projekte (Pläne eines Bauvorhabens): Wahl und Liste in Schritt „Plan laden“, „Im Projekt ablegen“ ersetzt in „Speichern“ den früheren Knopf „Projekt speichern“ (einer rein, einer raus). Am Handy öffnet „Plan“ ohne Projekte gleich die Dateiwahl, mit Projekten das Blatt „Plan laden“.
 - Das A4-Blatt (Legende, Nordpfeil, Maßstab, Bildexport) gibt es nur in der **Lärmmessung**.
 - Der Modus **Karten** hat keine Schritte: Ortssuche, Schutzgebiete, Messen und Standpunkte und das Feld „Karte“ mit allen Grundkarten und Ebenen (am PC gleich offen).

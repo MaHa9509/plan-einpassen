@@ -67,6 +67,7 @@ function residuals(){
 }
 function renderGcpList(){
   const r=residuals(), el=$("gcpList");
+  $("gcpAusrichten").style.display=gcps.length>=2?"":"none";
   if(!gcps.length){ el.innerHTML=""; $("gcpClear").style.display="none"; return; }
   $("gcpClear").style.display="";
   const rms=Math.sqrt(r.reduce((s,v)=>s+v*v,0)/r.length);
@@ -90,3 +91,10 @@ function drawGcps(ok){
   if(gcps.length) renderGcpListLight();
 }
 let rlTimer=null; function renderGcpListLight(){ clearTimeout(rlTimer); rlTimer=setTimeout(renderGcpList,150); }
+/* Plan wieder genau auf die Passpunkte rechnen, z. B. nach Verschieben oder Drehen von Hand */
+$("gcpAusrichten").onclick=()=>{
+  if(!src||gcps.length<2) return;
+  pushHist();
+  if(!fitGcps()){ hist.pop(); return status("Ausrichten nicht möglich: Passpunkte liegen ungünstig. Einen Punkt löschen oder genauer setzen.","warn",6000); }
+  renderGcpList(); redraw(); status("Plan an die Passpunkte ausgerichtet.","ok",4000);
+};

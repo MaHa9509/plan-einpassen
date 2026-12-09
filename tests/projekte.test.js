@@ -28,3 +28,9 @@ test("Projektdatei: Fremdes und Kaputtes wird abgewiesen oder übergangen",()=>{
   const l=P.projektDateiLesen({app:"ubue-projekt",plaene:[plan("gut",""),{...plan("kein Bild",""),bild:"http://x"},{...plan("Karte kaputt",""),karte:{bild:"x",grenze:1}}]});
   assert.deepStrictEqual(l.plaene.map(p=>[p.name,!!p.karte]),[["gut",true],["Karte kaputt",false]]);
 });
+test("Sicherung: nie, aktuell, seitdem geändert; ohne Pläne kein Hinweis",()=>{
+  assert.deepStrictEqual(P.sicherungsStand({name:"x"},[]),{text:"",warnen:false});
+  assert.deepStrictEqual(P.sicherungsStand({name:"x"},[plan("a","2026-12-09T10:00")]),{text:"Noch nicht als Datei gesichert.",warnen:true});
+  assert.deepStrictEqual(P.sicherungsStand({gesichert:"2026-12-09T11:00"},[plan("a","2026-12-09T10:00")]),{text:"Zuletzt am 09.12.26 als Datei gesichert.",warnen:false});
+  assert.deepStrictEqual(P.sicherungsStand({gesichert:"2026-12-09T11:00"},[plan("a","2026-12-09T11:05")]),{text:"Zuletzt am 09.12.26 als Datei gesichert, seitdem geändert.",warnen:true});
+});
