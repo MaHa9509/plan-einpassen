@@ -136,7 +136,7 @@ function scheduleWarpPreview(){
     toCanvas(Wd,Ht,out).toBlob(b=>{
       const url=URL.createObjectURL(b), bounds=L.latLngBounds(unW([x0,y0+Ht*px]),unW([x0+Wd*px,y0]));
       if(warpOverlay){ URL.revokeObjectURL(warpOverlay._url); warpOverlay.setUrl(url); warpOverlay.setBounds(bounds); }
-      else warpOverlay=L.imageOverlay(url,bounds,{opacity:+$("opacity").value,interactive:false}).addTo(map);
+      else warpOverlay=L.imageOverlay(url,bounds,{opacity:+$("opacity").value,interactive:false,className:"planWarp"}).addTo(map);
       warpOverlay.getElement().style.visibility=planVisible?"visible":"hidden";
       warpPrevKey=key;
     },"image/png");

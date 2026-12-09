@@ -30,8 +30,17 @@ kaLeiste.onclick=e=>{
   b.classList.add("sel"); if(a==="ort") setTimeout(()=>$("q").focus(),60);
 };
 
+/* Eigener Plan aus der Georeferenzierung, zuschaltbar (Feld „Karte“); zu Beginn aus, die Wahl bleibt gespeichert (css/basis.css) */
+const PLAN_KARTE="ubue_plan_karte";
+function planKarteZeigen(){
+  document.body.classList.toggle("plan-da",!!src);
+  $("planChk").checked=localStorage.getItem(PLAN_KARTE)==="1";
+  document.body.classList.toggle("plan-karte",$("planChk").checked);
+}
+$("planChk").addEventListener("change",e=>{ localStorage.setItem(PLAN_KARTE,e.target.checked?"1":"0"); planKarteZeigen(); });
+
 modusAnmelden({id:"karten",
-  start(){ sucheNach($("kaSuche")); schutzListe(); schutzZeigen(true); spEbene.addTo(map); spZeigen(); gpsModus(true);
+  start(){ planKarteZeigen(); sucheNach($("kaSuche")); schutzListe(); schutzZeigen(true); spEbene.addTo(map); spZeigen(); gpsModus(true);
     if(!isMob()) setLayerPanel(true); },   // am PC ist die Kartenwahl gleich offen
   ende(){ closeSheet(); setLayerPanel(false); schutzZeigen(false); msStart(""); map.removeLayer(spEbene); gpsModus(false); }
 });

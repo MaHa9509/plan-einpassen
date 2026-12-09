@@ -6,7 +6,7 @@ Ein einfaches Kartenprogramm im Browser für die Umweltfachliche Bauüberwachung
 - **Lärmmessung:** Lageplan für das Baulärm-Protokoll als A4-Blatt mit Entfernungskorrektur nach AVV Baulärm.
 - **Karten:** alle Grundkarten und Ebenen zum Anschauen (Luftbilder, basemap.de, OpenStreetMap, TopPlus, Straßen, Bahn, Flurstücke), dazu Schutzgebiete und Restriktionen (Natur, Wasser, Boden, Denkmal). Dazu GPS-Standort, Messen von Strecken und Flächen und Standpunkte mit Export. Der Ausschnitt lässt sich als Bild speichern oder drucken.
 
-Am PC stehen die Modi als Reiter unter dem Titel, am Handy im Knopf oben in der Karte. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`, `#karten`). Ohne Zusatz öffnet sich der zuletzt benutzte. Beim Wechsel bleiben Ort, Ausschnitt und die Daten aller Modi erhalten. Ein geladener Plan erscheint nur in der Georeferenzierung.
+Am PC stehen die Modi als Reiter unter dem Titel, am Handy im Knopf oben in der Karte. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`, `#karten`). Ohne Zusatz öffnet sich der zuletzt benutzte. Beim Wechsel bleiben Ort, Ausschnitt und die Daten aller Modi erhalten. Ein geladener Plan erscheint nur in der Georeferenzierung. Im Modus Karten lässt er sich im Feld „Karte“ mit „Eigener Plan“ zuschalten (entzerrt, sobald genug Passpunkte gesetzt sind, ohne Passpunkte und Griffe). Er liegt dann unter den Schutzgebieten, so sieht man, ob das Vorhaben sie berührt; der Klick zeigt weiter die Gebiete. Zu Beginn ist er aus, die Wahl bleibt gespeichert.
 
 Alles läuft im Browser. Pläne und Messwerte werden nirgendwo hochgeladen.
 
