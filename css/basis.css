@@ -112,6 +112,7 @@ body:not(.modus-georef) #side .step,body:not(.modus-georef) #toolbar,body:not(.m
 /* Plan, entzerrtes Bild und Passpunkte nur in der Georeferenzierung; „*“ mit !important, weil Plan und Bild ihre Sichtbarkeit selbst setzen */
 body:not(.modus-georef) .leaflet-overlay-pane,body:not(.modus-georef) .leaflet-marker-pane,
 body:not(.modus-georef) .leaflet-overlay-pane *,body:not(.modus-georef) .leaflet-marker-pane *{visibility:hidden!important}
+body:not(.modus-georef) .gcpNr{display:none!important}
 /* Im Modus Karten lässt sich der Plan (Bild bzw. entzerrtes Bild, ohne Passpunkte) zuschalten: Feld „Karte“, modi/karten/ablauf.js */
 body:not(.modus-karten) #planRow,body:not(.plan-da) #planRow{display:none!important}
 body:not(.modus-karten) #plaeneKarte{display:none!important}
