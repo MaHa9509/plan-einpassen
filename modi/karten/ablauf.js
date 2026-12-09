@@ -40,7 +40,7 @@ function planKarteZeigen(){
 $("planChk").addEventListener("change",e=>{ localStorage.setItem(PLAN_KARTE,e.target.checked?"1":"0"); planKarteZeigen(); });
 
 modusAnmelden({id:"karten",
-  start(){ planKarteZeigen(); sucheNach($("kaSuche")); schutzListe(); schutzZeigen(true); spEbene.addTo(map); spZeigen(); gpsModus(true);
+  start(){ planKarteZeigen(); sucheNach($("kaSuche")); schutzListe(); schutzZeigen(true); spEbene.addTo(map); spZeigen(); gpsModus(true); pkModus(true);
     if(!isMob()) setLayerPanel(true); },   // am PC ist die Kartenwahl gleich offen
-  ende(){ closeSheet(); setLayerPanel(false); schutzZeigen(false); msStart(""); map.removeLayer(spEbene); gpsModus(false); }
+  ende(){ closeSheet(); setLayerPanel(false); schutzZeigen(false); msStart(""); map.removeLayer(spEbene); gpsModus(false); pkModus(false); }
 });

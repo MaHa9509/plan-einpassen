@@ -114,6 +114,14 @@ body:not(.modus-georef) .leaflet-overlay-pane,body:not(.modus-georef) .leaflet-m
 body:not(.modus-georef) .leaflet-overlay-pane *,body:not(.modus-georef) .leaflet-marker-pane *{visibility:hidden!important}
 /* Im Modus Karten lässt sich der Plan (Bild bzw. entzerrtes Bild, ohne Passpunkte) zuschalten: Feld „Karte“, modi/karten/ablauf.js */
 body:not(.modus-karten) #planRow,body:not(.plan-da) #planRow{display:none!important}
+body:not(.modus-karten) #plaeneKarte{display:none!important}
+/* Projekte: Liste der Pläne in Schritt 2 (modi/georef/projekte.js) und im Feld „Karte“ (modi/karten/plaene.js) */
+.prjZeile{display:flex;align-items:center;gap:8px;margin-top:8px}
+.prjZeile a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--aktion)}
+.prjZeile .hint{margin:0;white-space:nowrap}
+.prjZeile button{flex:none;width:auto}
+.pkZeig{margin-left:4px;color:var(--aktion)}
+#prjMehr a{color:var(--aktion)}
 body.modus-karten.plan-karte .leaflet-overlay-pane .planImg,body.modus-karten.plan-karte .leaflet-overlay-pane .planWarp{visibility:visible!important;pointer-events:none!important}
 body.karte-fest #layerBtn,body.karte-fest #layerPanel{display:none!important}
 body.ohne-strassen #roadRow,body.ohne-bahn #railRow,body.ohne-bahn #railStyle,body.ohne-km #kmRow,

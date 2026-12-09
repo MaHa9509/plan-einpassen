@@ -24,7 +24,7 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 ### Gemeinsame Projektdatei
 - Modus: alle
 - Eine Datei je Bauvorhaben mit Plan und Passpunkten, Lärm-Messpunkten und gewählten Schutzgebieten, die alle Modi öffnen (Schritt 4 in `KONZEPT.md`).
-- Stand: offen
+- Stand: begonnen (Projekte mit mehreren Plänen seit Version 2026-12-09 ze; Standpunkte, Lärm und Schutzgebietswahl offen)
 
 ### Luftbilder Baden-Württemberg und Sachsen reparieren
 - Modus: Georeferenzierung, Karten

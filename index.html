@@ -8,17 +8,17 @@
 <!-- Aufbau: kern/ = für alle Modi, modi/<name>/ = je Modus, lib/ = Rechenteil, vendor/ = fremde Bibliotheken.
      ?v= in allen eigenen Adressen = Version im Kopf (gegen veraltete Dateien im Browser-Zwischenspeicher); die Prüfung achtet darauf. -->
 <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
-<link rel="stylesheet" href="css/farben.css?v=2026-12-09zd">
-<link rel="stylesheet" href="css/schrift.css?v=2026-12-09zd">
-<link rel="stylesheet" href="css/masse.css?v=2026-12-09zd">
-<link rel="stylesheet" href="css/basis.css?v=2026-12-09zd">
-<link rel="stylesheet" href="css/handy.css?v=2026-12-09zd">
+<link rel="stylesheet" href="css/farben.css?v=2026-12-09ze">
+<link rel="stylesheet" href="css/schrift.css?v=2026-12-09ze">
+<link rel="stylesheet" href="css/masse.css?v=2026-12-09ze">
+<link rel="stylesheet" href="css/basis.css?v=2026-12-09ze">
+<link rel="stylesheet" href="css/handy.css?v=2026-12-09ze">
 </head>
 <body>
 <div id="app">
   <div id="side">
-    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:var(--schrift-klein);color:var(--text-hinweis);font-weight:400">Version 2026-12-09 zd</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
-    <h1>UBÜ Maps <span style="font-size:var(--schrift-klein);color:var(--text-hinweis);font-weight:400">Version 2026-12-09 zd</span></h1>
+    <div id="sheetHead"><span><span id="sheetTitle"></span> <span style="font-size:var(--schrift-klein);color:var(--text-hinweis);font-weight:400">Version 2026-12-09 ze</span></span><button id="sheetClose" aria-label="Schließen">✕</button></div>
+    <h1>UBÜ Maps <span style="font-size:var(--schrift-klein);color:var(--text-hinweis);font-weight:400">Version 2026-12-09 ze</span></h1>
 
     <div id="toolbar" class="deskonly">
       <button id="undoBtn" class="sec" title="Rückgängig (Strg+Z)"><i data-sym="undo-2"></i> Zurück</button>
@@ -44,6 +44,10 @@
       <div class="title"><span class="num" data-n="2">2</span>Plan laden<span class="sum" id="sum2"></span><span class="chev deskonly">▶</span></div>
       <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,application/pdf,.pdf,.json">
       <div class="hint">JPG, PNG oder PDF. Oder Datei einfach ins Fenster ziehen. Eine gespeicherte Projektdatei (.json) lässt sich hier auch wieder öffnen.</div>
+      <div class="lbl">Projekt (Pläne eines Bauvorhabens)</div>
+      <div class="row" style="margin-top:4px"><select class="prjWahl" id="prjWahl" aria-label="Projekt"></select><button id="prjNeu" class="sec fix">Neu</button></div>
+      <div id="prjListe"></div>
+      <div class="hint" id="prjMehr"><a href="#" id="prjExport">Projekt als Datei sichern</a> · <a href="#" id="prjLoeschen">Projekt löschen</a><br>Projekte liegen nur in diesem Browser. Die Datei sichert sie und bringt sie auf ein anderes Gerät (hier unter „Plan laden“ öffnen).</div>
     </div>
 
     <div class="step">
@@ -113,7 +117,7 @@
       </div>
       <button id="exportBtn" style="margin-top:12px" disabled>GeoTIFF für QGIS speichern</button>
       <button id="kmzBtn" class="sec" style="margin-top:8px" disabled>KMZ für Google Earth speichern</button>
-      <button id="projBtn" class="sec" style="margin-top:8px" disabled>Projekt speichern (zum Weiterarbeiten)</button>
+      <button id="projBtn" class="sec" style="margin-top:8px" disabled>Im Projekt ablegen</button>
       <div class="hint">Dateiname: <b id="fnPreview">jjmmtt_ort</b> (Ort unter <a href="#" id="toOrt">Ort finden</a> ändern). Das GeoTIFF in QGIS einfach ins Kartenfenster ziehen.</div>
       <div class="hint">Der Stand wird automatisch im Browser zwischengespeichert. <a href="#" id="asClear">Zwischenspeicher löschen</a></div>
     </div>
@@ -135,7 +139,11 @@
       </select>
       <label class="chk" id="kmRow"><input type="checkbox" id="kmChk"><span>Bahnkilometer (Kilometersteine)<br><span class="hint" id="kmInfo">Ab Zoomstufe 13 sichtbar. Volle Kilometer gelb, ab Zoomstufe 16 auch die Hektometer.</span></span></label>
       <label class="chk" id="alkisRow"><input type="checkbox" id="alkisChk"><span>Flurstücke (ALKIS, wo das Land sie frei anbietet)</span></label>
-      <label class="chk" id="planRow"><input type="checkbox" id="planChk"><span>Eigener Plan (aus der Georeferenzierung)<br><span class="hint">Liegt unter den Schutzgebieten: zeigt, ob der Plan sie berührt.</span></span></label>
+      <div id="plaeneKarte"><div class="lpSec">Eigene Pläne (unter den Schutzgebieten)</div>
+        <label class="chk" id="planRow"><input type="checkbox" id="planChk"><span>Plan in Bearbeitung (Georeferenzierung)</span></label>
+        <select class="prjWahl" aria-label="Projekt" style="margin-top:8px;width:100%"></select>
+        <div id="pkListe"></div>
+      </div>
       <div class="hint" id="giHint" style="display:none;border-top:1px solid var(--linie);padding-top:8px">Tipp: Auf ein Gleis klicken zeigt Strecke, Bahn-km, Bahnseite, Elektrifizierung und mehr. Für die Bahnseite neben das Gleis auf die gewünschte Seite klicken.</div>
     </div>
   </div>
@@ -166,30 +174,32 @@
 
 <script src="vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="vendor/proj4-2.9.0/proj4.js"></script>
-<script src="vendor/lucide-1.89.0/symbole.js?v=2026-12-09zd"></script>
-<script src="kern/symbole.js?v=2026-12-09zd"></script>
-<script src="dienste/laender.js?v=2026-12-09zd"></script>
-<script src="kern/grund.js?v=2026-12-09zd"></script>
-<script src="kern/karte.js?v=2026-12-09zd"></script>
-<script src="kern/laender.js?v=2026-12-09zd"></script>
-<script src="kern/ebenen.js?v=2026-12-09zd"></script>
-<script src="kern/kartenwahl.js?v=2026-12-09zd"></script>
-<script src="kern/bahnkm.js?v=2026-12-09zd"></script>
-<script src="kern/gleisinfo.js?v=2026-12-09zd"></script>
-<script src="kern/suche.js?v=2026-12-09zd"></script>
-<script src="kern/modi.js?v=2026-12-09zd"></script>
-<script src="lib/mathe.js?v=2026-12-09zd"></script>
-<script src="modi/georef/schritte.js?v=2026-12-09zd"></script>
-<script src="modi/georef/plan.js?v=2026-12-09zd"></script>
-<script src="modi/georef/passpunkte.js?v=2026-12-09zd"></script>
-<script src="modi/georef/entzerrung.js?v=2026-12-09zd"></script>
-<script src="modi/georef/fixpunkt.js?v=2026-12-09zd"></script>
-<script src="modi/georef/laden.js?v=2026-12-09zd"></script>
-<script src="modi/georef/projekt.js?v=2026-12-09zd"></script>
-<script src="modi/georef/export.js?v=2026-12-09zd"></script>
-<script src="modi/georef/modus.js?v=2026-12-09zd"></script>
-<script src="modi/laerm/modus.js?v=2026-12-09zd"></script>
-<script src="modi/karten/modus.js?v=2026-12-09zd"></script>
-<script src="kern/start.js?v=2026-12-09zd"></script>
+<script src="vendor/lucide-1.89.0/symbole.js?v=2026-12-09ze"></script>
+<script src="kern/symbole.js?v=2026-12-09ze"></script>
+<script src="dienste/laender.js?v=2026-12-09ze"></script>
+<script src="kern/grund.js?v=2026-12-09ze"></script>
+<script src="kern/karte.js?v=2026-12-09ze"></script>
+<script src="kern/laender.js?v=2026-12-09ze"></script>
+<script src="kern/ebenen.js?v=2026-12-09ze"></script>
+<script src="kern/kartenwahl.js?v=2026-12-09ze"></script>
+<script src="kern/bahnkm.js?v=2026-12-09ze"></script>
+<script src="kern/gleisinfo.js?v=2026-12-09ze"></script>
+<script src="kern/suche.js?v=2026-12-09ze"></script>
+<script src="kern/modi.js?v=2026-12-09ze"></script>
+<script src="lib/mathe.js?v=2026-12-09ze"></script>
+<script src="modi/georef/schritte.js?v=2026-12-09ze"></script>
+<script src="modi/georef/plan.js?v=2026-12-09ze"></script>
+<script src="modi/georef/passpunkte.js?v=2026-12-09ze"></script>
+<script src="modi/georef/entzerrung.js?v=2026-12-09ze"></script>
+<script src="modi/georef/fixpunkt.js?v=2026-12-09ze"></script>
+<script src="modi/georef/laden.js?v=2026-12-09ze"></script>
+<script src="modi/georef/projekt.js?v=2026-12-09ze"></script>
+<script src="lib/projekte.js?v=2026-12-09ze"></script>
+<script src="modi/georef/projekte.js?v=2026-12-09ze"></script>
+<script src="modi/georef/export.js?v=2026-12-09ze"></script>
+<script src="modi/georef/modus.js?v=2026-12-09ze"></script>
+<script src="modi/laerm/modus.js?v=2026-12-09ze"></script>
+<script src="modi/karten/modus.js?v=2026-12-09ze"></script>
+<script src="kern/start.js?v=2026-12-09ze"></script>
 </body>
 </html>

@@ -18,7 +18,8 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 10. **Platz-Check in jedem Vorschlag:** Wo erscheint es? Was steht dort schon? Was weicht?
 
 ## Modi
-- Nummerierte Schritte gibt es nur in der **Georeferenzierung**, ebenso Plan, entzerrtes Bild, Passpunkte und den Dialog „Kartenausschnitt wählen“ (beim Wechsel ausgeblendet, nicht verworfen). Im Modus Karten lässt sich der Plan als Ebene „Eigener Plan“ im Feld „Karte“ zuschalten, unter den Schutzgebieten, ohne Passpunkte; zu Beginn aus.
+- Nummerierte Schritte gibt es nur in der **Georeferenzierung**, ebenso Plan, entzerrtes Bild, Passpunkte und den Dialog „Kartenausschnitt wählen“ (beim Wechsel ausgeblendet, nicht verworfen). Im Modus Karten stehen im Feld „Karte“ unter „Eigene Pläne“ der Plan in Bearbeitung und die Pläne des gewählten Projekts, je einzeln schaltbar, unter den Schutzgebieten, ohne Passpunkte; zu Beginn aus.
+- Projekte (Pläne eines Bauvorhabens): Wahl und Liste in Schritt „Plan laden“, „Im Projekt ablegen“ ersetzt in „Speichern“ den früheren Knopf „Projekt speichern“ (einer rein, einer raus). Am Handy öffnet „Plan“ ohne Projekte gleich die Dateiwahl, mit Projekten das Blatt „Plan laden“.
 - Das A4-Blatt (Legende, Nordpfeil, Maßstab, Bildexport) gibt es nur in der **Lärmmessung**.
 - Der Modus **Karten** hat keine Schritte: Ortssuche, Schutzgebiete, Messen und Standpunkte und das Feld „Karte“ mit allen Grundkarten und Ebenen (am PC gleich offen).
   - GPS-Standort als Knopf unter +/− (nur im Modus Karten); Messen und Standpunkte im Seitenfeld unter den Schutzgebieten (Handy: „Messen“ in der unteren Leiste). Das laufende Werkzeug zeigt seine Leiste über der Karte (PC oben, Handy unten über der Leiste) mit Ergebnis, „Zurück“ und „Fertig“; solange es läuft, ruhen Gleis-Info und Schutzgebiets-Klick.

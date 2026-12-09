@@ -41,7 +41,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 2. **Gerüst bauen** (erledigt mit Version 2026-12-09 a: Aufteilung, `vendor/`, Modus-Schnittstelle; Reiter folgen mit dem zweiten Modus). Dazu gehören die Reiterleiste, die Modus-Schnittstelle, das Laden von `modi/*.js` und Leaflet unter `vendor/`.
    „Plan einpassen“ wird als Modus **Georeferenzierung** herausgelöst und behält seine nummerierten Schritte.
 3. **Lärmmessung übernehmen** als `modi/laerm/` (erledigt mit Version 2026-12-09 c, mit Reitern; Grundkarte nur basemap.de farbig/grau). Projektdateien im Datenformat v2.
-4. **Gemeinsame Projektdatei** für alle Modi, danach testen (Handy und PC).
+4. **Gemeinsame Projektdatei** für alle Modi, danach testen (Handy und PC). Begonnen mit Version 2026-12-09 ze: Projekte mit mehreren georeferenzierten Plänen im Browser (IndexedDB `ubue-projekte`) und als Datei (`app: "ubue-projekt"`, `lib/projekte.js`), im Modus Karten einzeln zuschaltbar. Standpunkte, Lärm-Messpunkte und Schutzgebietswahl folgen.
 5. **Alte Tools abschalten.**
    - Das Lärm-Tool: GitHub Pages ausschalten, Repo archivieren (nicht löschen). Eine Weiterleitung ist nicht nötig, es wurde nie genutzt.
    - Das Repo wird in `ubue-maps` umbenannt. Dann ändert sich die Pages-Adresse, also Lesezeichen erneuern.
