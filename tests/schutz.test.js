@@ -49,3 +49,8 @@ test("Alle Angaben: technische Felder weg, Namen lesbar, Datum, Link",()=>{
 test("Alle Angaben: Umlaute in bekannten Feldnamen, sonst unverändert",()=>{
   assert.deepStrictEqual(S.schutzFelder({ZUSTAENDIGE_BEHOERDE:"a",QUELLE:"b",Gueltig_ab:"c"}).map(z=>z[0]),["Zuständige behörde","Quelle","Gültig ab"]);
 });
+test("Lesen: leeres GML (gml:null) und HTML-Seite ergeben kein Gebiet",()=>{
+  assert.deepStrictEqual(S.schutzInfoLesen('<wfs:FeatureCollection><gml:boundedBy><gml:null>unknown</gml:null></gml:boundedBy></wfs:FeatureCollection>'),[]);
+  assert.deepStrictEqual(S.schutzInfoLesen('<!DOCTYPE html><html><head><title>Info</title></head><body><p>Keine Daten</p></body></html>'),[]);
+  assert.deepStrictEqual(S.schutzInfoLesen('<html><title>x</title></html>'),[]);
+});
