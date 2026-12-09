@@ -35,7 +35,7 @@ function schutzListe(){
     const quellen=[...new Set(ks.flatMap(k=>[SD.dienste[k.dienst].quelle].concat(k.dienst==="laender"&&/über/.test(k.abdeckung)?[SL.bund[k.art].quelle]:[])))];
     return `<details data-g="${g.id}" ${offen.size?(offen.has(g.id)?"open":""):(g.offen?"open":"")}>
       <summary>${g.name}${n?` <span class="schutzZahl">${n}</span>`:""}</summary>${ks.map(zeile).join("")}
-      ${g.hinweis?`<div class="hint">${g.hinweis}</div>`:""}${quellen.length?`<div class="hint">Quelle: ${quellen.join("; ")}.</div>`:""}</details>`;
+      ${g.hinweis?`<div class="hint">${g.hinweis}</div>`:""}${g.id==="denkmal"?schutzDenkmalliste():""}${quellen.length?`<div class="hint">Quelle: ${quellen.join("; ")}.</div>`:""}</details>`;
   }).join("")+`<div class="hint">Klick in ein Gebiet zeigt Name und Rechtsgrundlage. Nur zur Orientierung, maßgeblich sind die Verordnungen und die Daten der Länder.</div>`;
 }
 schutzAbschnitt.addEventListener("change",e=>{

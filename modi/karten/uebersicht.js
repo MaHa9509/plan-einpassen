@@ -9,13 +9,13 @@ lsFenster.innerHTML=`<div class="lsBox" role="dialog" aria-label="Was geht in we
   <div class="hint" id="lsStand"></div>
   <div class="lpSec">Bundesweit</div><div id="lsBund"></div>
   <div class="lpSec">Je Land</div><div class="lsTabWrap"><table id="lsTab"></table></div>
-  <div class="hint">✓ Landesdienst · Ersatz: Esri-Luftbild bzw. bundesweite Daten der BfG · ✗ gestört · – kein Dienst bekannt. Antippen zeigt Einzelheiten.</div>
+  <div class="hint">✓ Landesdienst · Ersatz: Esri-Luftbild bzw. bundesweite Daten der BfG · ✗ gestört · – kein Dienst bekannt (bei Denkmalen: Auskunft beim Landesamt für Denkmalpflege). Antippen zeigt Einzelheiten.</div>
   <div class="hint" id="lsDetail"></div>
   <div class="row"><button id="lsLive" class="sec">Luftbild und Flurstücke live testen</button><button id="lsKopie" class="sec fix">Kopieren</button></div>
 </div>`;
 document.body.appendChild(lsFenster);
 const LS_ZEICHEN={ok:"✓",ersatz:"Ersatz",gestoert:"✗",keins:"–",teils:"teils"};
-let lsZeilen=[], lsBund=[];
+let lsZeilen=[], lsBund=[], lsSp=[];
 
 const lsGeprueft=()=>{ const g=DIENSTSTATUS&&DIENSTSTATUS.geprueft, d=g&&new Date(g.replace(/Z$/,":00Z"));
   return d&&!isNaN(d)?d.toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"}):""; };
@@ -25,19 +25,19 @@ function lsZeichnen(){
   const g=lsGeprueft(), hier=landAt(map.getCenter())||land;
   $("lsStand").textContent=g?`Stand der letzten Prüfung: ${g} (Action „Kartendienste prüfen“, monatlich).`:"Prüfergebnis nicht geladen, angezeigt sind die eingetragenen Dienste.";
   $("lsBund").innerHTML=lsBund.map((b,i)=>`<div class="lsBundZ">${lsKnopf(b,"b"+i)}<span>${esc(b.name)}</span></div>`).join("");
-  $("lsTab").innerHTML=`<tr><th>Land</th>${LS_SPALTEN.map(([,n,t])=>`<th title="${t}">${n}</th>`).join("")}</tr>`
-    +lsZeilen.map(r=>`<tr class="${r.k===hier?"hier":""}"><td>${esc(r.name)}</td>${LS_SPALTEN.map(([a])=>`<td>${lsKnopf(r.zellen[a],r.k+"|"+a)}</td>`).join("")}</tr>`).join("");
+  $("lsTab").innerHTML=`<tr><th>Land</th>${lsSp.map(([,n,t])=>`<th title="${t}">${n}</th>`).join("")}</tr>`
+    +lsZeilen.map(r=>`<tr class="${r.k===hier?"hier":""}"><td>${esc(r.name)}</td>${lsSp.map(([a])=>`<td>${lsKnopf(r.zellen[a],r.k+"|"+a)}</td>`).join("")}</tr>`).join("");
 }
 function lsDetail(id){
   let titel, z;
   if(id[0]==="b"){ z=lsBund[+id.slice(1)]; titel="Bundesweit · "+z.name; }
-  else { const [k,a]=id.split("|"), r=lsZeilen.find(x=>x.k===k); z=r.zellen[a]; titel=r.name+" · "+LS_SPALTEN.find(s=>s[0]===a)[2]; }
+  else { const [k,a]=id.split("|"), r=lsZeilen.find(x=>x.k===k); z=r.zellen[a]; titel=r.name+" · "+lsSp.find(s=>s[0]===a)[2]; }
   const m=z.meldung?` Meldung: ${z.meldung.length>240?z.meldung.slice(0,240)+" …":z.meldung}`:"";
   $("lsDetail").innerHTML=`<b>${esc(titel)}:</b> ${esc(z.text)}${z.recht?" "+esc(z.recht)+".":""}${esc(m)}`;
   lsFenster.querySelectorAll(".lsZ").forEach(b=>b.classList.toggle("sel",b.dataset.id===id));
 }
 function uebersichtZeigen(){
-  lsZeilen=laenderStand(LAENDER,SCHUTZ_LAENDER,DIENSTSTATUS); lsBund=bundStand(SCHUTZ_DIENST,DIENSTSTATUS);
+  lsZeilen=laenderStand(LAENDER,SCHUTZ_LAENDER,DIENSTSTATUS); lsSp=lsSpalten(SCHUTZ_LAENDER); lsBund=bundStand(SCHUTZ_DIENST,DIENSTSTATUS);
   lsZeichnen(); $("lsDetail").textContent="Zelle antippen für Quelle, Rechtsgrundlage und Meldung der Prüfung.";
   lsFenster.classList.add("open");
 }
@@ -45,7 +45,7 @@ const lsSchliessen=()=>lsFenster.classList.remove("open");
 $("lsZu").onclick=lsSchliessen;
 lsFenster.onclick=e=>{ if(e.target===lsFenster) lsSchliessen(); const b=e.target.closest(".lsZ"); if(b) lsDetail(b.dataset.id); };
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&lsFenster.classList.contains("open")) lsSchliessen(); });
-$("lsKopie").onclick=async()=>{ try{ await navigator.clipboard.writeText(standText(lsZeilen,lsBund,lsGeprueft())); status("Übersicht kopiert.","ok",3000); }
+$("lsKopie").onclick=async()=>{ try{ await navigator.clipboard.writeText(standText(lsZeilen,lsBund,lsGeprueft(),lsSp)); status("Übersicht kopiert.","ok",3000); }
   catch(e){ status("Kopieren nicht möglich.","err",3000); } };
 
 /* Live-Test: ein Kartenbild 256 × 256 px um die Landeshauptstadt (Prüfpunkt test in dienste/laender.js) */

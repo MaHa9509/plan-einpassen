@@ -92,4 +92,4 @@ Ideen ohne Entscheidung stehen in `IDEEN.md`.
 
 - BfN-, BfG- und BGR-Dienst: Ebenennamen und ob sie die Klick-Abfrage an den Browser herausgeben (CORS), zeigt der erste Lauf von „Kartendienste prüfen“.
 - Länderdienste: Für viele Länder fehlt noch die Adresse (`null` in `dienste/schutz_laender.js`). Die Kandidaten aus dem Katalog stehen im Bericht der Action. Bis dahin zeigt der BfG-Ersatz Wasserschutz- und Überschwemmungsgebiete; für § 30-Biotope gibt es keinen.
-- Danach: Denkmale der Länder, wo öffentlich.
+- Denkmale der Länder: Bau- und Bodendenkmale sind als Länderkategorien angelegt (seit Version 2026-12-09 za), noch ohne Dienst. Die Action sucht im GDI-DE-Katalog, eingetragen wird nach Durchsicht des Berichts. Die amtlichen Denkmallisten (PDF, ohne Flächen) kommen als Link je Land unter `denkmallisten`. Bodendenkmale halten manche Länder bewusst zurück, dort bleibt die Auskunft beim Landesamt.
