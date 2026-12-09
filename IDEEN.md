@@ -18,8 +18,8 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 
 ### Denkmale der Länder
 - Modus: Karten (Gruppe Denkmal)
-- Bau- und Bodendenkmale als Kartenebene, wo die Länder sie öffentlich anbieten. Bisher steht dort nur ein fester Hinweis.
-- Stand: offen
+- Bau- und Bodendenkmale als Kartenebene, wo die Länder sie öffentlich anbieten. Die amtlichen Denkmallisten (meist PDF, ohne Flächen) als Link je Land.
+- Stand: besprochen; Kategorien und Link-Liste seit Version 2026-12-09 za angelegt, Dienste und Listen-Adressen noch offen (Katalogsuche der Action)
 
 ### Gemeinsame Projektdatei
 - Modus: alle
@@ -75,3 +75,20 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 - Modus: alle
 - Mausrad und Doppelklick sollen weich gleiten wie bei Google Maps, statt zu springen. Dafür `zoomAnimation` einschalten; Plan, Passpunkte und Lärmpunkte müssen der Animation folgen.
 - Stand: offen (Schritt B aus dem Vorschlag „flüssiger zoomen“; Schritt A ist seit Version 2026-12-09 z umgesetzt)
+
+### TK25-Quadranten und Verwaltungsgrenzen
+- Modus: Karten (neue Gruppe „Raster und Grenzen“)
+- Raster der TK25-Blätter und Quadranten (MTB-Q) mit Nummer beim Klick, für Artabfragen zur saP (§ 44 BNatSchG); Fundortkataster und Artenlisten der Länder sind meist nach MTB bzw. Quadrant geordnet. Wird in der App berechnet, braucht keinen Dienst.
+- Verwaltungsgrenzen (Gemeinde, Landkreis; BKG VG250) mit den zuständigen Behörden beim Klick (UNB, UWB, Bodenschutzbehörde; Zuständigkeit nach Landesrecht, z. B. Art. 43 BayNatSchG).
+- Stand: offen
+
+### Verbreitung der FFH-Arten
+- Modus: Karten (Gruppe Natur)
+- Verbreitungskarten der Anhang-IV-Arten aus dem Nationalen FFH-Bericht (BfN, 10-km-Raster) für die Vorprüfung, welche Arten zu erwarten sind (§§ 44, 45 Abs. 7 BNatSchG). Ob ein freier WMS da ist, prüft die Action.
+- Stand: offen
+
+### Boden und Grundwasser für die Baubegleitung
+- Modus: Karten (Gruppe Boden)
+- Moorböden (Moorbodenkulisse des Thünen-Instituts), Verdichtungsempfindlichkeit und Erosionsgefährdung (Länder) für Bodenschutzkonzept und Baustraßen (§§ 4, 7 BBodSchG, § 202 BauGB, DIN 19639).
+- Hydrogeologische Übersichtskarte HÜK250 (BGR) und Grundwasserflurabstand (Länder) für Wasserhaltung und Grundwasserabsenkung (§§ 8, 9 Abs. 2 Nr. 1 WHG).
+- Stand: offen
