@@ -70,3 +70,8 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 - Modus: Karten, Lärmmessung
 - Lärmkarten nach der Umgebungslärmrichtlinie (§ 47c BImSchG) zeigen die Vorbelastung an Straßen, Schienen und in Ballungsräumen.
 - Stand: offen
+
+### Weiches Zoomen am PC (Zoom-Animation)
+- Modus: alle
+- Mausrad und Doppelklick sollen weich gleiten wie bei Google Maps, statt zu springen. Dafür `zoomAnimation` einschalten; Plan, Passpunkte und Lärmpunkte müssen der Animation folgen.
+- Stand: offen (Schritt B aus dem Vorschlag „flüssiger zoomen“; Schritt A ist seit Version 2026-12-09 z umgesetzt)

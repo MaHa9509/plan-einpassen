@@ -95,9 +95,9 @@ def getmap_url(cfg, layers, ll):
     R = 6378137.0
     x = math.radians(ll[1]) * R
     y = math.log(math.tan(math.pi / 4 + math.radians(ll[0]) / 2)) * R
-    r = 200
+    r = 400   # 512 px wie die Kacheln der App (kern/karte.js), gleiche Auflösung wie zuvor 256 px über 400 m
     p = {"SERVICE": "WMS", "REQUEST": "GetMap", "VERSION": v, "LAYERS": layers, "STYLES": cfg.get("styles", ""),
-         "FORMAT": cfg.get("format", "image/png"), "WIDTH": 256, "HEIGHT": 256,
+         "FORMAT": cfg.get("format", "image/png"), "WIDTH": 512, "HEIGHT": 512,
          ("CRS" if v >= "1.3" else "SRS"): "EPSG:3857", "BBOX": f"{x - r},{y - r},{x + r},{y + r}"}
     return mit_parametern(cfg["url"], p)
 

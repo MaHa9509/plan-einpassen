@@ -1,6 +1,10 @@
 "use strict";
 /* Karte, Zoom (Mausrad, Ein-Finger-Zoom) und Straßen-Ebene */
 /* ======================= Karte & Ebenen ======================= */
+/* Kacheln für alle Ebenen: während eines Zooms keine Zwischenstufen laden (die vorhandenen Kacheln werden vergrößert),
+   mehr Rand vorhalten (Verschieben ohne Lücken); WMS-Dienste mit 512-px-Kacheln (ein Viertel der Anfragen an die Landesserver) */
+L.GridLayer.mergeOptions({updateWhenZooming:false,keepBuffer:4});
+L.TileLayer.WMS.mergeOptions({tileSize:512});
 const map=L.map("map",{zoomAnimation:false,scrollWheelZoom:false,zoomSnap:1,maxZoom:22}).setView([51.16,10.45],6);
 L.control.scale({imperial:false,position:"bottomright"}).addTo(map);
 /* Quellenangaben: am Handy zu einem ©-Knopf zugeklappt (css/handy.css), Tipp öffnet, Tipp neben einen Link oder Kartenbewegung schließt */
@@ -33,7 +37,8 @@ document.addEventListener("wheel",e=>{
 
 /* Ein-Finger-Zoom wie bei Google Maps:
    Doppeltipp und Finger liegen lassen, dann nach unten wischen = hinein, nach oben = heraus.
-   Doppeltipp ohne Wischen = eine Stufe hinein. */
+   Doppeltipp ohne Wischen = eine Stufe hinein.
+   Während des Wischens wie beim Zwei-Finger-Zoom von Leaflet nur vergrößern (map._move mit pinch), geladen wird beim Loslassen. */
 (function(){
   const el=map.getContainer();
   let lastTap={t:0,x:0,y:0}, g=null, tapStart=null;
@@ -58,7 +63,9 @@ document.addEventListener("wheel",e=>{
     if(Math.abs(dy)>6) g.moved=true;
     if(!g.moved) return;
     const z=Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),g.z+dy/90));
-    map.setZoomAround(g.pt,z,{animate:false});
+    if(!g.start){ g.start=true; map._moveStart(true,false); }
+    const s=map.getZoomScale(z), half=map.getSize().divideBy(2);   // Mitte so verschieben, dass der Punkt unter dem Finger bleibt (wie setZoomAround)
+    map._move(map.containerPointToLatLng(half.add(g.pt.subtract(half).multiplyBy(1-1/s))),z,{pinch:true,round:false});
   },{passive:false,capture:true});
   el.addEventListener("touchend",e=>{
     if(g){
