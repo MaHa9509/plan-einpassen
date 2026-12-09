@@ -122,6 +122,7 @@ body:not(.modus-karten) #plaeneKarte{display:none!important}
 .prjZeile button{flex:none;width:auto}
 .pkZeig{margin-left:4px;color:var(--aktion)}
 #prjMehr a{color:var(--aktion)}
+#prjSicherung.prjWarnen{color:var(--achtung);background:var(--achtung-hell);border-radius:var(--ecke);padding:4px 8px;margin-bottom:4px}
 body.modus-karten.plan-karte .leaflet-overlay-pane .planImg,body.modus-karten.plan-karte .leaflet-overlay-pane .planWarp{visibility:visible!important;pointer-events:none!important}
 body.karte-fest #layerBtn,body.karte-fest #layerPanel{display:none!important}
 body.ohne-strassen #roadRow,body.ohne-bahn #railRow,body.ohne-bahn #railStyle,body.ohne-km #kmRow,
