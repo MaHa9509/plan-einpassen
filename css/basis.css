@@ -107,9 +107,11 @@ a.link{font-size:var(--schrift-hinweis);color:var(--aktion);display:inline-block
 #modi button span{display:block;font-size:var(--schrift-gross);line-height:26px}
 #modi button.an{color:var(--aktion);font-weight:600;border-bottom-color:var(--aktion)}
 #modusKnopf{display:none}
-/* Modi: Georeferenzierung (Schritte, Werkzeugleiste, Plan) nur im eigenen Modus; festgelegte Grundkarte ohne Ebenen-Knopf */
-body:not(.modus-georef) #side .step,body:not(.modus-georef) #toolbar,body:not(.modus-georef) #mobbar{display:none!important}
-body:not(.modus-georef) .leaflet-overlay-pane,body:not(.modus-georef) .leaflet-marker-pane{visibility:hidden}
+/* Modi: Georeferenzierung (Schritte, Werkzeugleiste, Zuschneiden, Plan) nur im eigenen Modus; festgelegte Grundkarte ohne Ebenen-Knopf */
+body:not(.modus-georef) #side .step,body:not(.modus-georef) #toolbar,body:not(.modus-georef) #mobbar,body:not(.modus-georef) #cropModal{display:none!important}
+/* Plan, entzerrtes Bild und Passpunkte nur in der Georeferenzierung; „*“ mit !important, weil Plan und Bild ihre Sichtbarkeit selbst setzen */
+body:not(.modus-georef) .leaflet-overlay-pane,body:not(.modus-georef) .leaflet-marker-pane,
+body:not(.modus-georef) .leaflet-overlay-pane *,body:not(.modus-georef) .leaflet-marker-pane *{visibility:hidden!important}
 body.karte-fest #layerBtn,body.karte-fest #layerPanel{display:none!important}
 body.ohne-strassen #roadRow,body.ohne-bahn #railRow,body.ohne-bahn #railStyle,body.ohne-km #kmRow,
 body.ohne-flurstuecke #alkisRow{display:none!important}
