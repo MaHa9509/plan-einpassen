@@ -19,7 +19,7 @@ def node(eingabe):
     return json.loads(r.stdout)
 
 
-def klick(url, layers, info, version, ll, zoom=14, werte=False):
+def klick(url, layers, info, version, ll, zoom=14, werte=False, crs=None):
     """Bericht-Text: „Klick-Angaben im Browser: ja/nein“ und die Feldnamen am Prüfpunkt (mit werte=True: Feld = Wert)."""
     if not info:
         return "Klick-Angaben: Dienst bietet keine Klick-Abfrage an"
@@ -27,7 +27,9 @@ def klick(url, layers, info, version, ll, zoom=14, werte=False):
     y = math.log(math.tan(math.pi / 4 + math.radians(ll[0]) / 2)) * R
     res = 2 * math.pi * R / (256 * 2 ** zoom)
     try:
-        adr = node({"url": [url, layers, x, y, res, info, version or "1.3.0"]})
+        arg = ([url, layers, ll[1], ll[0], res / 111320, info, version or "1.3.0", crs] if crs == "EPSG:4326"   # wie modi/karten/schutz.js
+               else [url, layers, x, y, res, info, version or "1.3.0"])
+        adr = node({"url": arg})
         req = urllib.request.Request(adr, headers={"User-Agent": "Mozilla/5.0", "Origin": HERKUNFT, "Referer": HERKUNFT + "/plan-einpassen/"})
         with urllib.request.urlopen(req, timeout=40) as r:
             frei, text = r.headers.get("Access-Control-Allow-Origin"), r.read().decode("utf-8", "replace")

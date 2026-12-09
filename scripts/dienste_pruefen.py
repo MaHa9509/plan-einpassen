@@ -96,9 +96,13 @@ def getmap_url(cfg, layers, ll):
     x = math.radians(ll[1]) * R
     y = math.log(math.tan(math.pi / 4 + math.radians(ll[0]) / 2)) * R
     r = 400   # 512 px wie die Kacheln der App (kern/karte.js), gleiche Auflösung wie zuvor 256 px über 400 m
+    bbox = f"{x - r},{y - r},{x + r},{y + r}"
+    if cfg.get("crs") == "EPSG:4326":   # Dienst ohne Web Mercator: gleiche Fläche in Grad, bei 1.3.0 Breite zuerst
+        rx = r / 111320; ry = rx * math.cos(math.radians(ll[0]))   # r sind Mercator-Meter wie in der App
+        bbox = (f"{ll[0] - ry},{ll[1] - rx},{ll[0] + ry},{ll[1] + rx}" if v >= "1.3" else f"{ll[1] - rx},{ll[0] - ry},{ll[1] + rx},{ll[0] + ry}")
     p = {"SERVICE": "WMS", "REQUEST": "GetMap", "VERSION": v, "LAYERS": layers, "STYLES": cfg.get("styles", ""),
          "FORMAT": cfg.get("format", "image/png"), "WIDTH": 512, "HEIGHT": 512,
-         ("CRS" if v >= "1.3" else "SRS"): "EPSG:3857", "BBOX": f"{x - r},{y - r},{x + r},{y + r}"}
+         ("CRS" if v >= "1.3" else "SRS"): cfg.get("crs", "EPSG:3857"), "BBOX": bbox}
     return mit_parametern(cfg["url"], p)
 
 
@@ -124,7 +128,7 @@ def _capabilities(cfg, v):
                 m = re.search(r"<(?:\w+:)?GetMap>.*?OnlineResource[^>]*href=\"([^\"]+)\"", txt, re.S)
                 if m and m.group(1).replace("&amp;", "&").rstrip("?&") != cfg["url"].rstrip("?&"):
                     GETMAP[cfg["url"]] = m.group(1).replace("&amp;", "&")
-                return namen, ("EPSG:3857" in txt or "EPSG:900913" in txt), info
+                return namen, set(re.findall(r"EPSG:\d+", txt)), info
             except Exception as e:
                 letzter = e
                 time.sleep(5)
@@ -146,13 +150,13 @@ def pruefe(cfg, ll):
     erg = {"ok": False, "layers": cfg["layers"], "meldung": ""}
     hinweise = []
     try:
-        vorhanden, hat3857, info = capabilities(cfg)
+        vorhanden, systeme, info = capabilities(cfg)
         passt = lambda n: any(w.lower() in (n + " " + vorhanden[n]).lower() for w in cfg.get("suche") or [])
         erg["angeboten"] = [f"{n} ({vorhanden[n]})" for n in sorted(vorhanden, key=lambda n: not passt(n))]   # nur Bericht, passende zuerst
         if cfg.get("mit_info"):
             erg["info"] = next((f for f in INFO_FORMATE if f in info), None)
     except Exception as e:
-        vorhanden, hat3857 = None, True
+        vorhanden, systeme = None, None
         hinweise.append(f"GetCapabilities fehlerhaft ({e})")
     neu, fehlt, ersetzt = [], [], []
     namen = [n.strip() for n in cfg["layers"].split(",") if n.strip()]
@@ -181,8 +185,9 @@ def pruefe(cfg, ll):
         erg["meldung"] = ("Ebene(n) nicht mehr vorhanden: " + ", ".join(fehlt) +
                           ". Angeboten werden: " + ", ".join(sorted(vorhanden)[:40]))
         return erg
-    if not hat3857:
-        hinweise.append("Dienst nennt EPSG:3857 nicht in den Capabilities")
+    soll = cfg.get("crs", "EPSG:3857")
+    if systeme is not None and soll not in systeme and not (soll == "EPSG:3857" and "EPSG:900913" in systeme):
+        hinweise.append(f"Dienst nennt {soll} nicht in den Capabilities (genannt: {', '.join(sorted(systeme)[:12]) or 'keine'})")
     erg["layers"] = ",".join(neu)
     fehler = []
     for version, styles, fmt in getmap_varianten(cfg):

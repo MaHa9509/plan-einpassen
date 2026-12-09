@@ -91,7 +91,8 @@ map.on("click",async e=>{
   const treffer=(await Promise.all(ks.map(async k=>{
     const d=k.dienst==="laender"?schutzLaenderZiel(k.art,e.latlng):{...SD.dienste[k.dienst],url:schutzUrl(k.dienst),layers:k.layers,info:schutzInfoFormat(k.dienst)};
     if(!d) return [];   // Land ohne Dienst
-    try{ const r=await fetch(schutzInfoUrl(d.url,d.layers,p.x,p.y,res,d.info,d.version));
+    try{ const geo=d.crs==="EPSG:4326", r=await fetch(geo?schutzInfoUrl(d.url,d.layers,e.latlng.lng,e.latlng.lat,res/111320,d.info,d.version,d.crs)
+        :schutzInfoUrl(d.url,d.layers,p.x,p.y,res,d.info,d.version));
       if(!r.ok) throw new Error(r.status);
       return schutzInfoLesen(await r.text()).map(f=>({k,q:d.quelle,f,...schutzName(f)})); }
     catch(x){ fehler++; return []; }

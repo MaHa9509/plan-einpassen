@@ -193,7 +193,7 @@ def pruefe_schutz_laender(sl, laender):
         z = zeichen(r)
         angeboten = liste(r.pop("angeboten", []), z != "✅")
         probleme += z != "✅"
-        k_text = "<br>" + klick(r.get("url") or cfg["url"], r["layers"], r.get("info"), cfg.get("version"), [51.16, 10.45]) if r["ok"] else ""
+        k_text = "<br>" + klick(r.get("url") or cfg["url"], r["layers"], r.get("info"), cfg.get("version"), [51.16, 10.45], crs=cfg.get("crs")) if r["ok"] else ""
         zeilen.append(f"| Bund (BfG) | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}{k_text}<br>Angeboten: {angeboten or '–'} |")
         if a.get("zonen") and r["ok"]:
             zeilen.append(zonen_zeile("Bund (BfG)", r, cfg, DE))
@@ -218,7 +218,7 @@ def pruefe_schutz_laender(sl, laender):
             angeboten = liste(r.pop("angeboten", []), z != "✅" or cfg.get("nur_bericht"))
             if z != "✅":
                 probleme += 1
-            k_text = "<br>" + klick(r.get("url") or cfg["url"], r["layers"], r.get("info"), cfg.get("version"), land.get("test") or [51.16, 10.45]) if r["ok"] else ""
+            k_text = "<br>" + klick(r.get("url") or cfg["url"], r["layers"], r.get("info"), cfg.get("version"), land.get("test") or [51.16, 10.45], crs=cfg.get("crs")) if r["ok"] else ""
             zeilen.append(f"| {land.get('name', k)} | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}{k_text}"
                           + (f"<br>Angeboten: {angeboten}" if angeboten else "") + " |")
             if a.get("zonen") and r["ok"] and k in rahmen:

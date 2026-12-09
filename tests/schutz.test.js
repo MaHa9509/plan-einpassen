@@ -12,6 +12,12 @@ test("GetFeatureInfo 1.1.1: SRS und X/Y, vorhandenes ? in der Adresse",()=>{
   const u=S.schutzInfoUrl("https://x.de/wms?map=a","L",0,0,1,"text/plain","1.1.1");
   assert.ok(u.startsWith("https://x.de/wms?map=a&")); assert.ok(u.includes("SRS=EPSG%3A3857")); assert.ok(u.includes("X=50"));
 });
+test("GetFeatureInfo EPSG:4326 (1.3.0): Breite zuerst, Breitenausdehnung mit cos",()=>{
+  const p=Object.fromEntries(new URL(S.schutzInfoUrl("https://x.de/wms","L",13,60,0.001,"text/xml","1.3.0","EPSG:4326")).searchParams);
+  assert.strictEqual(p.CRS,"EPSG:4326");
+  const b=p.BBOX.split(",").map(Number);   // 50 px × 0,001° = 0,05° Länge, × cos 60° = 0,025° Breite
+  [59.975,12.95,60.025,13.05].forEach((w,i)=>assert.ok(Math.abs(b[i]-w)<1e-9,p.BBOX));
+});
 test("Lesen: GeoJSON",()=>{
   const f=S.schutzInfoLesen('{"type":"FeatureCollection","features":[{"properties":{"NAME":"Lüneburger Heide","CODE":"DE 2725-301"}}]}');
   assert.deepStrictEqual(f,[{NAME:"Lüneburger Heide",CODE:"DE 2725-301"}]);
