@@ -36,7 +36,13 @@ Es gibt keine Aufräum-Runden. Eine Datei über dem Deckel wird aufgeteilt, wenn
    - `vendor/`: fremde Bibliotheken (Leaflet, proj4, pdf.js, Auszug der Lucide-Symbole)
    - **Version:** `?v=` an allen eigenen Adressen in `index.html` entspricht der Version im Kopf. So lädt der Browser nach einem Update keine veralteten Dateien aus dem Zwischenspeicher. Nachgeladene Dateien bekommen die Version über `VERSION` (`kern/grund.js`).
    - Wiederkehrende Oberflächenteile werden einmal als Baustein gebaut.
-5. **Datendateien der Actions:** eine Kachel höchstens 1 MB (heute höchstens 0,55 MB). Ein Ordner wird größer als 100 MB → Rückfrage, z. B. stärker vereinfachen.
+5. **Flüssiges Zoomen (seit Version 2026-12-09 z, `kern/karte.js`):**
+   - Alle Kachel-Ebenen laden während eines Zooms keine Zwischenstufen. Die vorhandenen Kacheln werden vergrößert, nachgeladen wird am Ende (`updateWhenZooming:false`). Außerdem halten sie mehr Rand vor (`keepBuffer:4`).
+   - WMS-Ebenen (Luftbild und Flurstücke der Länder, Schutzgebiete) nutzen 512-px-Kacheln, das ist ein Viertel der Anfragen an die Landesserver.
+   - Der Ein-Finger-Zoom am Handy bewegt die Karte wie Leaflets Zwei-Finger-Zoom (`map._move` mit `pinch`). Ein `moveend` kommt erst beim Loslassen.
+   - Gemessen bei 3 Stufen: Handy 1 statt 31 `moveend` und 14 statt 78 Kacheln, PC 27 statt 68 WMS-Anfragen.
+   - Die Zoom-Animation bleibt aus, weil der Plan der Georeferenzierung ihr nicht folgt (möglicher späterer Schritt).
+6. **Datendateien der Actions:** eine Kachel höchstens 1 MB (heute höchstens 0,55 MB). Ein Ordner wird größer als 100 MB → Rückfrage, z. B. stärker vereinfachen.
 
 ## Abhängigkeiten und Sicherheit
 6. **Fremde Bibliotheken nur lokal unter `vendor/`.** Mit Versionsnummer im Ordnernamen und Lizenzdatei, ohne CDN. Neue Bibliotheken nur nach Rückfrage.
