@@ -85,7 +85,7 @@ function drawGcps(ok){
     L.polyline([a,b],{color:farbe("marke-plan"),weight:2,interactive:false}).addTo(gcpLayer);
     L.circleMarker(a,{radius:5,color:farbe("marke-karte"),fillColor:farbe("marke-karte"),fillOpacity:1,weight:2,interactive:false}).addTo(gcpLayer);
     L.circleMarker(b,{radius:6,color:farbe("marke-plan"),fill:false,weight:2,interactive:false}).addTo(gcpLayer)
-      .bindTooltip(String(i+1),{permanent:true,direction:"right",offset:[6,0]});
+      .bindTooltip(String(i+1),{permanent:true,direction:"right",offset:[6,0],className:"gcpNr"});
   });
   if(pending) L.circleMarker(unW(cur(pending.img)),{radius:7,color:farbe("marke-karte"),weight:3,fill:false,interactive:false}).addTo(gcpLayer);
   if(gcps.length) renderGcpListLight();
