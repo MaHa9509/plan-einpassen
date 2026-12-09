@@ -20,8 +20,9 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
 ## Modi
 - Nummerierte Schritte gibt es nur in der **Georeferenzierung**.
 - Das A4-Blatt (Legende, Nordpfeil, Maßstab, Bildexport) gibt es nur in der **Lärmmessung**.
-- Der Modus **Karten** hat kein eigenes Werkzeug: Ortssuche, Schutzgebiete und das Feld „Karte“ mit allen Grundkarten und Ebenen (am PC gleich offen).
-  - Schutzgebiete und Restriktionen stehen im Seitenfeld unter der Suche (Handy: „Gebiete“ in der unteren Leiste, Reihenfolge Ort, Gebiete, Karte, Sichern), nicht im Feld „🗂 Karte“: das bleibt für alle Modi gleich.
+- Der Modus **Karten** hat keine Schritte: Ortssuche, Schutzgebiete, Messen und Standpunkte und das Feld „Karte“ mit allen Grundkarten und Ebenen (am PC gleich offen).
+  - GPS-Standort als Knopf unter +/− (nur im Modus Karten); Messen und Standpunkte im Seitenfeld unter den Schutzgebieten (Handy: „Messen“ in der unteren Leiste). Das laufende Werkzeug zeigt seine Leiste über der Karte (PC oben, Handy unten über der Leiste) mit Ergebnis, „Zurück“ und „Fertig“; solange es läuft, ruhen Gleis-Info und Schutzgebiets-Klick.
+  - Schutzgebiete und Restriktionen stehen im Seitenfeld unter der Suche (Handy: „Gebiete“ in der unteren Leiste, Reihenfolge Ort, Gebiete, Messen, Karte, Sichern), nicht im Feld „🗂 Karte“: das bleibt für alle Modi gleich.
   - Länder-Kategorien (WSG, ÜSG, § 30-Biotope; Bau- und Bodendenkmale in der Gruppe Denkmal, dazu ein Link zur Denkmalliste des Landes in der Kartenmitte, wo eingetragen) stehen in derselben Gruppe wie die Bundesdaten, mit „x von 16 Ländern“; ohne Dienst nicht schaltbar.
   - „Was geht in welchem Bundesland“: Link unter den Gruppen der Schutzgebiete, nur im Modus Karten. Das Fenster zeigt den Stand der letzten Prüfung (Land × Luftbild, Flurstücke und je eine Spalte für jede Länderkategorie aus `dienste/schutz_laender.js`, darüber die bundesweiten Dienste; am Handy waagerecht scrollbar) und hat den Live-Test von Luftbild und Flurstücken übernommen. Der frühere Link „Kartendienste aller Länder testen“ in Schritt 1 der Georeferenzierung ist entfallen.
   - „Ausschnitt speichern“ am Ende des Seitenfelds (Handy: „Sichern“): Bild wie am Bildschirm, kein eigenes Blatt mit festem Maßstab.

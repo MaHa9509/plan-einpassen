@@ -1,5 +1,5 @@
 "use strict";
-/* Karten: Seitenfeld (Ortssuche, Schutzgebiete aus modi/karten/schutz.js, Speichern aus modi/karten/ausschnitt.js), Handy-Leiste, Anmeldung. Grundkarte und Ebenen liegen im gemeinsamen Feld „Karte“. */
+/* Karten: Seitenfeld (Ortssuche, Schutzgebiete aus modi/karten/schutz.js, Messen und Standpunkte aus messen.js und standpunkte.js, Speichern aus modi/karten/ausschnitt.js), Handy-Leiste, Anmeldung. Grundkarte und Ebenen liegen im gemeinsamen Feld „Karte“. */
 const kaSeite=document.createElement("div");
 kaSeite.id="kaSeite";
 kaSeite.innerHTML=`<section class="lsek" data-k="ort"><h2>Ort finden</h2><div id="kaSuche"></div>
@@ -12,13 +12,14 @@ kaStand.onclick=async e=>{ e.preventDefault();
   try{ for(const d of ["css/uebersicht.css","lib/laenderstand.js","modi/karten/uebersicht.js"]) await skriptLaden(d+"?v="+VERSION); uebersichtZeigen(); }
   catch(x){ status("Übersicht nicht ladbar. Seite neu laden.","err",5000); } };
 kaGebiete.appendChild(kaStand);
+kaSeite.appendChild(spAbschnitt);
 $("side").appendChild(kaSeite);
 
 const kaLeiste=document.createElement("nav");
 kaLeiste.id="kaLeiste"; kaLeiste.className="mobbar";
-kaLeiste.innerHTML=[["ort",sym("search"),"Ort"],["gebiete",sym("leaf"),"Gebiete"],["karte",sym("layers"),"Karte"],["sichern",sym("download"),"Sichern"]]
+kaLeiste.innerHTML=[["ort",sym("search"),"Ort"],["gebiete",sym("leaf"),"Gebiete"],["messen",sym("ruler"),"Messen"],["karte",sym("layers"),"Karte"],["sichern",sym("download"),"Sichern"]]
   .map(([a,s,t])=>`<button data-a="${a}"><span>${s}</span>${t}</button>`).join("");
-const KA_SHEETS={ort:"Ort finden",gebiete:"Gebiete und Restriktionen",sichern:"Ausschnitt speichern"};
+const KA_SHEETS={ort:"Ort finden",gebiete:"Gebiete und Restriktionen",messen:"Messen und Standpunkte",sichern:"Ausschnitt speichern"};
 document.body.appendChild(kaLeiste);
 kaLeiste.onclick=e=>{
   const b=e.target.closest("button"); if(!b) return;
@@ -30,6 +31,7 @@ kaLeiste.onclick=e=>{
 };
 
 modusAnmelden({id:"karten",
-  start(){ sucheNach($("kaSuche")); schutzListe(); schutzZeigen(true); if(!isMob()) setLayerPanel(true); },   // am PC ist die Kartenwahl gleich offen
-  ende(){ closeSheet(); setLayerPanel(false); schutzZeigen(false); }
+  start(){ sucheNach($("kaSuche")); schutzListe(); schutzZeigen(true); spEbene.addTo(map); spZeigen(); gpsModus(true);
+    if(!isMob()) setLayerPanel(true); },   // am PC ist die Kartenwahl gleich offen
+  ende(){ closeSheet(); setLayerPanel(false); schutzZeigen(false); msStart(""); map.removeLayer(spEbene); gpsModus(false); }
 });

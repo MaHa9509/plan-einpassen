@@ -8,7 +8,7 @@ Stand: alle fünf Themen beschlossen (2026-12-08): Farben, Schrift, Abstände un
 ## 1. Farben (beschlossen 2026-12-08, Version 2026-12-09 k)
 Jede Farbe hat genau eine Bedeutung. Alle Werte stehen nur in `css/farben.css` als CSS-Variablen; CSS nutzt `var(--…)`,
 JS für Leaflet-Linien und Bilder `farbe("…")` (`kern/karte.js`). `scripts/pruefen.py` meldet Farbwerte an anderer Stelle.
-Vorher waren es 39 verschiedene Werte, jetzt 20.
+Vorher waren es 39 verschiedene Werte, jetzt 22 (mit GPS-Standort und Messen seit Version 2026-12-09 zb).
 
 | Variable | Wert | Bedeutung |
 |---|---|---|
@@ -23,6 +23,8 @@ Vorher waren es 39 verschiedene Werte, jetzt 20.
 | `--marke-karte` | `#1a5fb4` | Passpunkt in der Karte, Speicherbereich |
 | `--marke-km` | `#ffd400` | volle Bahnkilometer |
 | `--marke-gleis` | `#ff7a00` | gewähltes Gleis, Punkt der Bahn-km |
+| `--marke-gps` | `#1a73e8` | eigener Standort (GPS) mit Genauigkeitskreis |
+| `--marke-mess` | `#d81b60` | Messlinie, Messfläche, Standpunkte (Modus Karten) |
 | `--text` | `#222` | Text, auch auf Blatt und Bild |
 | `--text-hinweis` | `#5b6670` | Hinweise, Lärm-Entfernungslinien, Kartenrahmen im Bild |
 | `--rand-feld` | `#bbb` | Rand von Eingabefeldern |
@@ -112,6 +114,10 @@ Einfarbige Linien-Symbole aus **Lucide** (Lizenz ISC) statt Emoji. Emoji sehen a
 | Schutzgebiete | `leaf` |
 | Karte und Ebenen | `layers` |
 | Bahnstrecken | `train-front` |
+| GPS-Standort aus / an, Karte folgt | `locate` / `locate-fixed` |
+| Messen | `ruler` |
+| Strecke messen / Fläche messen | `spline` / `pentagon` |
+| Standpunkt | `map-pin` |
 
 `scripts/pruefen.py` meldet Emoji in der Oberfläche und Symbolnamen, die im Auszug fehlen.
 

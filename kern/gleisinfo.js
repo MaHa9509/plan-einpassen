@@ -133,7 +133,7 @@ async function giClick(ll){
   return true;
 }
 map.on("popupclose",e=>{ if(e.popup===GI.popup&&GI.sel){ map.removeLayer(GI.sel); GI.sel=null; } });
-map.on("click",e=>{ GI.klick=giActive()?giClick(e.latlng):Promise.resolve(false); });   // GI.klick: true, wenn ein Gleis gezeigt wird
+map.on("click",e=>{ GI.klick=giActive()&&!klickWerkzeug?giClick(e.latlng):Promise.resolve(false); });   // GI.klick: true, wenn ein Gleis gezeigt wird
 $("railChk").addEventListener("change",giUpdateHint); $("kmChk").addEventListener("change",giUpdateHint);
 $("railBtn").addEventListener("click",giUpdateHint); giUpdateHint();
 $("alkisChk").onchange=e=>{ alkisAn=e.target.checked; if(!alkisLayer) return; if(e.target.checked) alkisLayer.addTo(map); else map.removeLayer(alkisLayer); };

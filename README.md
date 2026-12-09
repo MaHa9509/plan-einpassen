@@ -4,7 +4,7 @@ Ein einfaches Kartenprogramm im Browser für die Umweltfachliche Bauüberwachung
 
 - **Georeferenzierung** (bisher „Plan einpassen“): Pläne, Kartenauszüge und Orthofotos einpassen. Ergebnis ist ein GeoTIFF, das man in QGIS einfach ins Kartenfenster zieht.
 - **Lärmmessung:** Lageplan für das Baulärm-Protokoll als A4-Blatt mit Entfernungskorrektur nach AVV Baulärm.
-- **Karten:** alle Grundkarten und Ebenen zum Anschauen (Luftbilder, basemap.de, OpenStreetMap, TopPlus, Straßen, Bahn, Flurstücke), dazu Schutzgebiete und Restriktionen (Natur, Wasser, Boden, Denkmal). Der Ausschnitt lässt sich als Bild speichern oder drucken.
+- **Karten:** alle Grundkarten und Ebenen zum Anschauen (Luftbilder, basemap.de, OpenStreetMap, TopPlus, Straßen, Bahn, Flurstücke), dazu Schutzgebiete und Restriktionen (Natur, Wasser, Boden, Denkmal). Dazu GPS-Standort, Messen von Strecken und Flächen und Standpunkte mit Export. Der Ausschnitt lässt sich als Bild speichern oder drucken.
 
 Am PC stehen die Modi als Reiter unter dem Titel, am Handy im Knopf oben in der Karte. Jeder Modus hat eine eigene Adresse (`#georef`, `#laerm`, `#karten`). Ohne Zusatz öffnet sich der zuletzt benutzte. Beim Wechsel bleiben Ort, Ausschnitt und die Daten aller Modi erhalten.
 
@@ -48,6 +48,14 @@ Dateiname: `jjmmtt_ort`, z. B. `261206_Ludwigsfelde.tif`
 
 Am PC ist die Karte immer das A4-Blatt (quer) mit Legende, Nordpfeil und Maßstab: Was man sieht, kommt aufs Blatt. Am Handy arbeitet man in der ganzen Karte, „📄 Blatt“ zeigt den Ausschnitt auf dem Blatt.
 Der Stand wird automatisch im Browser gespeichert. Eine Lärm-Projektdatei lässt sich auch in der Georeferenzierung öffnen oder ins Fenster ziehen, UBÜ Maps wechselt dann in die Lärmmessung.
+
+## Standort, Messen und Standpunkte (Modus Karten)
+
+- **GPS-Standort:** Knopf mit dem Zielsymbol unter +/− in der Karte. Der erste Tipp zeigt den eigenen Standort als blauen Punkt mit Genauigkeitskreis, die Karte folgt. Verschiebt man die Karte, hört sie auf zu folgen; ein Tipp holt den Standort zurück, ein weiterer schaltet GPS aus. Der Browser fragt beim ersten Mal nach der Freigabe. Das geht nur über die Pages-Adresse (https), nicht beim lokal geöffneten `index.html`.
+- **Messen:** im Seitenfeld unter „Messen und Standpunkte“ (am Handy „Messen“ in der unteren Leiste) **Strecke** oder **Fläche** wählen und Punkte in die Karte tippen. Die Leiste über der Karte zeigt Länge (mit letzter Teilstrecke) bzw. Fläche in m² und ha mit Umfang. Gerechnet wird in UTM (ETRS89, Zone nach Bundesland) wie im GIS. „Zurück“ nimmt den letzten Punkt weg, „Fertig“ lässt das Ergebnis stehen, „Schließen“ oder Esc räumt es weg.
+- **Standpunkte:** „Punkte“ wählen und in die Karte tippen, oder **Standpunkt hier (GPS)** setzt einen Punkt an den aktuellen Standort (mit Genauigkeit). Jeder Punkt bekommt eine Nummer, Name und Notiz lassen sich in der Liste eintragen; ein Tipp auf die Koordinaten zeigt den Punkt. Die Punkte bleiben im Browser gespeichert. Export als **GPX** (GPS-Geräte, Apps), **KML** (Google Earth) oder **CSV** (Excel, mit Breite/Länge und UTM-Koordinaten, Semikolon und Dezimalkomma).
+
+Solange ein Mess-Werkzeug an ist, zeigt ein Klick in die Karte weder Gleis-Info noch Schutzgebiete.
 
 ## Ausschnitt speichern (Modus Karten)
 

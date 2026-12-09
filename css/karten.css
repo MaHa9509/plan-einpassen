@@ -33,3 +33,28 @@ span.schutzLeg{display:inline-block;box-sizing:border-box;background:repeating-l
 }
 .schutzLegVoll{display:block;max-width:100%;max-height:220px;margin:4px 0 2px;border:1px solid var(--linie);background:var(--weiss)}
 #schutzAbschnitt a{color:var(--aktion)}
+/* GPS-Knopf unter +/− (modi/karten/gps.js) */
+.gpsBar a{display:flex;align-items:center;justify-content:center;color:var(--text)}
+.gpsBar a.an{color:var(--marke-gps)}
+/* Messen (modi/karten/messen.js): Leiste über der Karte, Fadenkreuz solange ein Werkzeug Klicks nimmt */
+#msLeiste{display:none;position:absolute;left:50%;transform:translateX(-50%);top:12px;z-index:1001;background:var(--weiss);border-radius:var(--ecke-gross);
+  box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px 12px;gap:8px;align-items:center;max-width:calc(100% - 120px);font-size:var(--schrift)}
+#msLeiste.an{display:flex}
+#msLeiste button{width:auto;padding:4px 12px;white-space:nowrap}
+#msText{flex:1;min-width:0}
+.msKreuz,.msKreuz .leaflet-interactive{cursor:crosshair!important}
+.msWahl{flex-wrap:wrap}
+.msWahl button{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 4px;flex:1 1 0;min-width:6em}
+#spHier{display:flex;align-items:center;justify-content:center;gap:4px}
+/* Standpunkte (modi/karten/standpunkte.js) */
+.spZeile{border-top:1px solid var(--linie);padding:8px 0 4px;margin-top:8px}
+.spZeile .row{margin-top:0}
+.spZeile input{width:100%;box-sizing:border-box;margin-top:4px}
+.spZeile .row input{margin-top:0}
+.spNrL{flex:none;min-width:24px;color:var(--marke-mess)}
+.spHin{display:inline-block;color:var(--text-hinweis)}
+.spNr{background:var(--weiss);border:1px solid var(--marke-mess);color:var(--text);font-weight:600;padding:0 4px;box-shadow:none}
+.spNr::before{display:none}
+@media (max-width:820px){
+  #msLeiste{top:auto;bottom:12px;left:8px;right:8px;transform:none;max-width:none;flex-wrap:wrap}
+}
