@@ -1,5 +1,5 @@
 {
- "geprueft": "2026-12-09T09:47Z",
+ "geprueft": "2026-12-09T10:46Z",
  "laender": {
   "BW": {
    "dop": {
@@ -339,14 +339,13 @@
     "uesg": {
      "ok": true,
      "layers": "Überschwemmungsgebiete_Verordnungsfläechen_Niedersachsen11182,vorläufig_gesicherte_Überschwemmungsgebiete_Niedersachsen45895",
-     "meldung": "Funktioniert mit version=1.3.0",
-     "info": "application/geo+json",
-     "version": "1.3.0"
+     "meldung": "",
+     "info": "application/geo+json"
     },
     "biotope": {
-     "ok": false,
+     "ok": true,
      "layers": "Gesetzlich_geschützte_Biotope_mit_Moor-_und_Torfanteil_(klimaschutzrelevant)48448",
-     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. || 1.1.1/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. || 1.1.1/image/jpeg/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names.",
+     "meldung": "",
      "info": "application/geo+json"
     }
    },
