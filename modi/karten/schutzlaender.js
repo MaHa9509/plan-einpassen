@@ -38,6 +38,7 @@ function schutzLaenderZeigen(arten){
       const id=c.url+"|"+c.layers; if(!by.has(id)) by.set(id,{c,keys:[]}); by.get(id).keys.push(k); }
     by.forEach(({c,keys})=>{ const opt={layers:c.layers,format:"image/png",transparent:true,version:c.version,pane:"schutz",zIndex:d.z,opacity:d.opacity,
         maxZoom:22,minZoom:8,bounds:keys.map(boxOf).reduce((a,b)=>a.extend(b),L.latLngBounds([])),clipKeys:keys,attribution:c.bund?"Schutzgebiete © "+c.quelle.split(",")[0]:d.attribution};
+      if(c.crs==="EPSG:4326") opt.crs=L.CRS.EPSG4326;   // Dienst ohne Web Mercator
       g.addLayer(GRENZEN&&keys.every(k=>GRENZEN[k])?new ClipWMS(c.url,opt):L.tileLayer.wms(c.url,opt)); });
     schutzLaenderEbenen[art]=g.addTo(map);
   }
