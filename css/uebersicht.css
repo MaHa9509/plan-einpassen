@@ -1,0 +1,26 @@
+/* Karten: Fenster „Was geht in welchem Bundesland“ (modi/karten/uebersicht.js, wird beim ersten Öffnen geladen) */
+#lsFenster{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5000;display:none;align-items:center;justify-content:center}
+#lsFenster.open{display:flex}
+.lsBox{background:var(--weiss);border-radius:var(--ecke-gross);padding:0 16px 16px;max-height:88vh;overflow:auto;width:min(640px,94vw);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.lsBox .lpHead{top:0;padding-top:12px}
+#lsStand{margin-top:4px}
+#lsBund{display:flex;flex-direction:column;gap:4px}
+.lsBundZ{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:var(--schrift-hinweis);line-height:1.35}
+.lsTabWrap{overflow-x:auto}
+#lsTab{border-collapse:collapse;width:100%;font-size:var(--schrift-klein)}
+#lsTab th{font-weight:600;color:var(--text-hinweis);padding:4px;text-align:center;white-space:nowrap}
+#lsTab td{border-top:1px solid var(--linie);padding:0 2px;text-align:center}
+#lsTab th:first-child,#lsTab td:first-child{text-align:left;position:sticky;left:0;background:var(--weiss);padding-left:4px;white-space:nowrap}
+#lsTab tr.hier td{background:var(--aktion-hell);font-weight:600}
+button.lsZ{width:auto;min-width:40px;background:none;border:1px solid transparent;color:var(--text);padding:4px;font-size:var(--schrift-klein)}
+button.lsZ.sel{border-color:var(--aktion)}
+.lsBundZ button.lsZ{flex:none;min-width:48px}
+.ls-ok{color:var(--aktion)!important;font-weight:600}
+.ls-ersatz,.ls-teils{color:var(--achtung)!important}
+.ls-gestoert{color:var(--fehler)!important;font-weight:600}
+.ls-keins{color:var(--text-hinweis)!important}
+#lsDetail{min-height:2.8em;background:var(--flaeche);border-radius:var(--ecke);padding:8px;overflow-wrap:anywhere}
+@media (max-width:820px){
+  #lsTab th:first-child,#lsTab td:first-child{white-space:normal;min-width:6em}   /* lange Ländernamen umbrechen, damit alle Spalten passen */
+  button.lsZ{min-width:32px}
+}
