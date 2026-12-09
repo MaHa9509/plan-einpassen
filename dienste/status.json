@@ -1,5 +1,5 @@
 {
- "geprueft": "2026-12-09T11:09Z",
+ "geprueft": "2026-12-09T12:05Z",
  "laender": {
   "BW": {
    "dop": {
@@ -285,15 +285,15 @@
      "info": "text/xml"
     },
     "baudenkmal": {
-     "ok": false,
+     "ok": true,
      "layers": "Baudenkmale",
-     "meldung": "GetMap-Adresse laut Capabilities: https://gis-bldam-brandenburg.de/ows/baudenkmale?language=ger&; Dienst nennt EPSG:3857 nicht in den Capabilities; GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException code=\"InvalidSRS\"> msWMSLoadGetMapParams(): WMS server error. Invalid CRS given : CRS must be valid for all requested layers. || 1.1.1/image/png/Stil „“: <ServiceException code=\"InvalidSRS\"> msWMSLoadGetMapParams(): WMS server error. Invalid SRS given : SRS must be valid for all requested layers. || 1.1.1/image/jpeg/Stil „“: <ServiceException code=\"InvalidSRS\"> msWMSLoadGetMapParams(): WMS server error. Invalid SRS given : SRS must be valid for all requested layers.",
+     "meldung": "",
      "info": "application/vnd.ogc.gml"
     },
     "bodendenkmal": {
-     "ok": false,
+     "ok": true,
      "layers": "Bodendenkmal-Flaechen",
-     "meldung": "GetMap-Adresse laut Capabilities: https://gis-bldam-brandenburg.de/ows/bodendenkmale?language=ger&; Dienst nennt EPSG:3857 nicht in den Capabilities; GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException code=\"InvalidSRS\"> msWMSLoadGetMapParams(): WMS server error. Invalid CRS given : CRS must be valid for all requested layers. || 1.1.1/image/png/Stil „“: <ServiceException code=\"InvalidSRS\"> msWMSLoadGetMapParams(): WMS server error. Invalid SRS given : SRS must be valid for all requested layers. || 1.1.1/image/jpeg/Stil „“: <ServiceException code=\"InvalidSRS\"> msWMSLoadGetMapParams(): WMS server error. Invalid SRS given : SRS must be valid for all requested layers.",
+     "meldung": "",
      "info": "application/vnd.ogc.gml"
     }
    },
@@ -366,29 +366,27 @@
     "uesg": {
      "ok": false,
      "layers": "uesg",
-     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <urlopen error timed out> || 1.1.1/image/png/Stil „“: <urlopen error timed out> || 1.1.1/image/jpeg/Stil „“: <urlopen error timed out>",
+     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <urlopen error [Errno 111] Connection refused> || 1.1.1/image/png/Stil „“: <urlopen error [Errno 111] Connection refused> || 1.1.1/image/jpeg/Stil „“: <urlopen error [Errno 111] Connection refused>",
      "info": "application/json"
     }
    },
    "NI": {
     "wsg": {
-     "ok": true,
+     "ok": false,
      "layers": "Trinkwasserschutzgebiete_(WSG)_nach_Schutzzone39147,Heilquellenschutzgebiete_(HQSG)_nach_Schutzzone19380",
-     "meldung": "",
+     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names. || 1.1.1/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names. || 1.1.1/image/jpeg/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names.",
      "info": "application/geo+json"
     },
     "uesg": {
      "ok": false,
      "layers": "Überschwemmungsgebiete_Verordnungsfläechen_Niedersachsen11182,vorläufig_gesicherte_Überschwemmungsgebiete_Niedersachsen45895",
-     "meldung": "Ebene(n) nicht mehr vorhanden: Überschwemmungsgebiete_Verordnungsfläechen_Niedersachsen11182, vorläufig_gesicherte_Überschwemmungsgebiete_Niedersachsen45895. Angeboten werden: Wassertiefen_Binnenland_HQ10035990, Wassertiefen_Binnenland_HQextrem23372, Wassertiefen_Binnenland_HQhäufig26814, Wassertiefen_Küste_HWextrem61160",
-     "info": "application/geo+json"
+     "meldung": "GetCapabilities fehlerhaft (keine Ebenen in den Capabilities); GetMap liefert kein Bild – 1.1.1/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names. || 1.3.0/image/png/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names. || 1.3.0/image/jpeg/Stil „“: <ServiceException code=\"LayerNotDefined\"> Parameter 'layers' contains unacceptable layer names. | Parameter 'layers' contains unacceptable layer names."
     },
     "biotope": {
      "ok": true,
      "layers": "Gesetzlich_geschützte_Biotope_mit_Moor-_und_Torfanteil_(klimaschutzrelevant)48448",
-     "meldung": "Funktioniert mit version=1.1.1",
-     "info": "application/geo+json",
-     "version": "1.1.1"
+     "meldung": "",
+     "info": "application/geo+json"
     },
     "baudenkmal": {
      "ok": true,
@@ -425,16 +423,16 @@
    },
    "SL": {
     "baudenkmal": {
-     "ok": false,
+     "ok": true,
      "layers": "Baudenkmale",
-     "meldung": "GetMap-Adresse laut Capabilities: https://geoportal.saarland.de/arcgis/services/Internet/Denkmalschutz/MapServer/WmsServer?; GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/jpeg/Stil „“: <ServiceException>Parameter REQUEST invalid",
-     "info": "text/xml"
+     "meldung": "",
+     "info": "application/geo+json"
     },
     "bodendenkmal": {
-     "ok": false,
+     "ok": true,
      "layers": "Bodendenkmal",
-     "meldung": "GetMap-Adresse laut Capabilities: https://geoportal.saarland.de/arcgis/services/Internet/Denkmalschutz/MapServer/WmsServer?; GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/png/Stil „“: <ServiceException>Parameter REQUEST invalid || 1.1.1/image/jpeg/Stil „“: <ServiceException>Parameter REQUEST invalid",
-     "info": "text/xml"
+     "meldung": "",
+     "info": "application/geo+json"
     }
    },
    "SN": {
@@ -446,18 +444,16 @@
     }
    },
    "SH": {
-    "bodendenkmal": {
-     "ok": false,
-     "layers": "",
-     "meldung": "Keine Ebene zu „bodendenkmal“, „bodendenkmäler“, „archäologisch“",
+    "baudenkmal": {
+     "ok": true,
+     "layers": "PS.ProtectedSitesBaudenkmal",
+     "meldung": "",
      "info": "application/vnd.ogc.gml"
-    }
-   },
-   "TH": {
+    },
     "bodendenkmal": {
-     "ok": false,
-     "layers": "",
-     "meldung": "Keine Ebene zu „bodendenkmal“, „bodendenkmäler“, „archäologisch“",
+     "ok": true,
+     "layers": "PS.ProtectedSitesAKD",
+     "meldung": "",
      "info": "application/vnd.ogc.gml"
     }
    }
