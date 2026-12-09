@@ -24,7 +24,7 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 ### Gemeinsame Projektdatei
 - Modus: alle
 - Eine Datei je Bauvorhaben mit Plan und Passpunkten, Lärm-Messpunkten und gewählten Schutzgebieten, die alle Modi öffnen (Schritt 4 in `KONZEPT.md`).
-- Stand: offen
+- Stand: begonnen (Projekte mit mehreren Plänen seit Version 2026-12-09 ze; Standpunkte, Lärm und Schutzgebietswahl offen)
 
 ### Luftbilder Baden-Württemberg und Sachsen reparieren
 - Modus: Georeferenzierung, Karten
@@ -60,6 +60,11 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 - Modus: Karten (Gruppe Wasser)
 - Oberflächen- und Grundwasserkörper für das Verschlechterungsverbot (§ 27 WHG); die BfG bietet sie bundesweit an (AM.WaterBodyForWFD).
 - Stand: offen
+
+### Wasserschutzzonen als eigene Ebenen
+- Modus: Karten (Gruppe Wasser)
+- Zone I, II und III einzeln schaltbar und in einheitlichen Farben. Die WMS der Länder liefern alle Zonen in einer Ebene (Stand 2026-12-09), deshalb nur über WFS mit Freigabe für den Browser und selbst gezeichnet; geht nur für einzelne Länder und lädt deutlich mehr Daten.
+- Stand: offen (Klick mit Zone, Verordnung und Behörde seit Version 2026-12-09 zc)
 
 ### Biotopverbund
 - Modus: Karten (Gruppe Natur)

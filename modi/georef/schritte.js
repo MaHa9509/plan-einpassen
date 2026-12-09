@@ -24,7 +24,7 @@ $("toOrt").onclick=e=>{ e.preventDefault(); openStep(0); setTimeout(()=>$("ort")
 
 /* ======================= Handy-Leiste ======================= */
 const isMob=()=>matchMedia("(max-width:820px)").matches;
-const SHEETS={ort:{t:"Ort finden",s:[0]},mehr:{t:"Einstellungen",s:[2,3]},speichern:{t:"Speichern",s:[4]}};
+const SHEETS={ort:{t:"Ort finden",s:[0]},plan:{t:"Plan laden",s:[1]},mehr:{t:"Einstellungen",s:[2,3]},speichern:{t:"Speichern",s:[4]}};
 function openSheet(k){
   const side=$("side");
   if(side.dataset.open===k){ closeSheet(); return; }
@@ -46,10 +46,10 @@ function updateMobBar(){
 $("eyeBtn").onclick=e=>{ e.currentTarget.blur(); if(!src) return status("Zuerst einen Plan laden.","warn",3000); planVisible=!planVisible; redraw(); };
 document.querySelectorAll("#mobbar button").forEach(b=>b.onclick=()=>{
   const a=b.dataset.a;
+  if(a==="plan"&&$("prjWahl").options.length<2){ closeSheet(); $("fileMob").click(); return; }   // ohne Projekte gleich die Dateiwahl, sonst das Blatt mit Projekten
   if(SHEETS[a]) return openSheet(a);
   closeSheet();
-  if(a==="plan") $("fileMob").click();
-  else if(a==="punkte") $("gcpBtn").click();
+  if(a==="punkte") $("gcpBtn").click();
   else if(a==="eye"){ if(!src) return status("Zuerst einen Plan laden.","warn",3000); planVisible=!planVisible; redraw(); }
   else if(a==="pin") $("pinBtn").click();
   else if(a==="undo") undo();

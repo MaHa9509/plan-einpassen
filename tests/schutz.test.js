@@ -54,3 +54,23 @@ test("Lesen: leeres GML (gml:null) und HTML-Seite ergeben kein Gebiet",()=>{
   assert.deepStrictEqual(S.schutzInfoLesen('<!DOCTYPE html><html><head><title>Info</title></head><body><p>Keine Daten</p></body></html>'),[]);
   assert.deepStrictEqual(S.schutzInfoLesen('<html><title>x</title></html>'),[]);
 });
+test("Wasserschutzzone: Bedeutung nach DVGW W 101",()=>{
+  for(const [z,b] of [["Zone I","Fassungsbereich"],["Zone II","engere Schutzzone"],["Zone III","weitere Schutzzone"],["Zone IIIA","weitere Schutzzone"],["Zone IIIB","weitere Schutzzone"],["Fassungsbereich",""],["",""]])
+    assert.strictEqual(S.schutzZoneBedeutung(z),b,z);
+});
+test("Wasserschutzgebiet: Stand, Verordnung, Datum, Link, Behörde aus den Feldern",()=>{
+  assert.deepStrictEqual(S.schutzWsg({WSG_NAME:"Donauried",ZONE:"IIIA",STATUS:"festgesetzt",VO_DATUM:"1997-06-12",VO_LINK:"https://x.de/vo.pdf",INFO:"https://x.de/",BEHOERDE:"LRA Alb-Donau-Kreis"}),
+    {stand:"festgesetzt",datum:"12.06.1997",link:"https://x.de/vo.pdf",behoerde:"LRA Alb-Donau-Kreis"});
+  assert.deepStrictEqual(S.schutzWsg({NAME:"X",RECHTSGRUNDLAGE:"VO vom 3.5.2001, StAnz 12",ZUSTAENDIGE_BEHOERDE:"Kreis Y"}),{verordnung:"VO vom 3.5.2001, StAnz 12",behoerde:"Kreis Y"});
+  assert.deepStrictEqual(S.schutzWsg({NAME:"X",ART:"geplant"}),{stand:"geplant"});
+  assert.deepStrictEqual(S.schutzWsg({NAME:"X",ZONE:"II"}),{});
+});
+test("Wasserschutzgebiet: echte Felder aus BW und NW (Prüfbericht 2026-12-09)",()=>{
+  const bw={WSG_ZONE_NR:"4150044300",WSG_NR_AMT:"415203",WSG_NR:"4150000000044",KLASSE:"4",STATUS:"festgesetzt",RVO:"2003-05-05",DST:"Landratsamt Reutlingen",WSG:"Gutsbezirk",ZONE:"Zone III und IIIA"};
+  assert.deepStrictEqual(S.schutzName(bw),{name:"Gutsbezirk",kennung:"4150000000044",zone:"Zone III und IIIA"});
+  assert.strictEqual(S.schutzZoneBedeutung("Zone III und IIIA"),"weitere Schutzzone");
+  assert.deepStrictEqual(S.schutzWsg(bw),{stand:"festgesetzt",datum:"05.05.2003",behoerde:"Landratsamt Reutlingen"});
+  const nw={zone:"3A",zone_roemisch:"III A",gebiet:"411603",name:"Bielefeld-Ummeln",status:"F",typ:"G",datum_verordnung:"29.7.1976",gueltig_seit:"29.7.1976",gueltig_bis:"31.12.9999",zustaendig:"BR7",datenpflege:"BR7",aktual_dat:"11.12.2018"};
+  assert.strictEqual(S.schutzName(nw).zone,"Zone IIIA");
+  assert.deepStrictEqual(S.schutzWsg(nw),{stand:"festgesetzt",datum:"29.7.1976",behoerde:"BR7"});
+});

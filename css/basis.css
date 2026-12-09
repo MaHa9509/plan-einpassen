@@ -107,9 +107,22 @@ a.link{font-size:var(--schrift-hinweis);color:var(--aktion);display:inline-block
 #modi button span{display:block;font-size:var(--schrift-gross);line-height:26px}
 #modi button.an{color:var(--aktion);font-weight:600;border-bottom-color:var(--aktion)}
 #modusKnopf{display:none}
-/* Modi: Georeferenzierung (Schritte, Werkzeugleiste, Plan) nur im eigenen Modus; festgelegte Grundkarte ohne Ebenen-Knopf */
-body:not(.modus-georef) #side .step,body:not(.modus-georef) #toolbar,body:not(.modus-georef) #mobbar{display:none!important}
-body:not(.modus-georef) .leaflet-overlay-pane,body:not(.modus-georef) .leaflet-marker-pane{visibility:hidden}
+/* Modi: Georeferenzierung (Schritte, Werkzeugleiste, Zuschneiden, Plan) nur im eigenen Modus; festgelegte Grundkarte ohne Ebenen-Knopf */
+body:not(.modus-georef) #side .step,body:not(.modus-georef) #toolbar,body:not(.modus-georef) #mobbar,body:not(.modus-georef) #cropModal{display:none!important}
+/* Plan, entzerrtes Bild und Passpunkte nur in der Georeferenzierung; „*“ mit !important, weil Plan und Bild ihre Sichtbarkeit selbst setzen */
+body:not(.modus-georef) .leaflet-overlay-pane,body:not(.modus-georef) .leaflet-marker-pane,
+body:not(.modus-georef) .leaflet-overlay-pane *,body:not(.modus-georef) .leaflet-marker-pane *{visibility:hidden!important}
+/* Im Modus Karten lässt sich der Plan (Bild bzw. entzerrtes Bild, ohne Passpunkte) zuschalten: Feld „Karte“, modi/karten/ablauf.js */
+body:not(.modus-karten) #planRow,body:not(.plan-da) #planRow{display:none!important}
+body:not(.modus-karten) #plaeneKarte{display:none!important}
+/* Projekte: Liste der Pläne in Schritt 2 (modi/georef/projekte.js) und im Feld „Karte“ (modi/karten/plaene.js) */
+.prjZeile{display:flex;align-items:center;gap:8px;margin-top:8px}
+.prjZeile a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--aktion)}
+.prjZeile .hint{margin:0;white-space:nowrap}
+.prjZeile button{flex:none;width:auto}
+.pkZeig{margin-left:4px;color:var(--aktion)}
+#prjMehr a{color:var(--aktion)}
+body.modus-karten.plan-karte .leaflet-overlay-pane .planImg,body.modus-karten.plan-karte .leaflet-overlay-pane .planWarp{visibility:visible!important;pointer-events:none!important}
 body.karte-fest #layerBtn,body.karte-fest #layerPanel{display:none!important}
 body.ohne-strassen #roadRow,body.ohne-bahn #railRow,body.ohne-bahn #railStyle,body.ohne-km #kmRow,
 body.ohne-flurstuecke #alkisRow{display:none!important}

@@ -9,7 +9,7 @@ R = 6378137.0
 LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib", "schutz.js")
 HERKUNFT = "https://maha9509.github.io"
 JS = """const S=require(process.argv[1]); let t="";process.stdin.on("data",d=>t+=d).on("end",()=>{const a=JSON.parse(t);
-console.log(JSON.stringify(a.text===undefined?S.schutzInfoUrl(...a.url):S.schutzInfoLesen(a.text).map(f=>S.schutzFelder(f).map(z=>z[0]))));});"""
+console.log(JSON.stringify(a.text===undefined?S.schutzInfoUrl(...a.url):S.schutzInfoLesen(a.text).map(f=>S.schutzFelder(f).map(z=>[z[0],z[1]]))));});"""
 
 
 def node(eingabe):
@@ -19,8 +19,8 @@ def node(eingabe):
     return json.loads(r.stdout)
 
 
-def klick(url, layers, info, version, ll, zoom=14):
-    """Bericht-Text: „Klick-Angaben im Browser: ja/nein“ und die Feldnamen am Prüfpunkt."""
+def klick(url, layers, info, version, ll, zoom=14, werte=False):
+    """Bericht-Text: „Klick-Angaben im Browser: ja/nein“ und die Feldnamen am Prüfpunkt (mit werte=True: Feld = Wert)."""
     if not info:
         return "Klick-Angaben: Dienst bietet keine Klick-Abfrage an"
     x = math.radians(ll[1]) * R
@@ -41,4 +41,7 @@ def klick(url, layers, info, version, ll, zoom=14):
         return f"Klick-Angaben im Browser: ja, Antwort nicht lesbar ({e})"
     if not gebiete:
         return "Klick-Angaben im Browser: ja; kein Gebiet am Prüfpunkt"
-    return f"Klick-Angaben im Browser: ja; Felder: {', '.join(gebiete[0]) or '–'}"
+    if werte:
+        return f"Klick-Angaben im Browser: ja; {len(gebiete)} Gebiet(e), Felder: " + "; ".join(
+            " · ".join(f"{n} = {str(w)[:60].replace('|', '/')}" for n, w in g) or "–" for g in gebiete[:3])
+    return f"Klick-Angaben im Browser: ja; Felder: {', '.join(n for n, _ in gebiete[0]) or '–'}"

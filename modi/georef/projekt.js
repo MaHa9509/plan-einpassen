@@ -4,8 +4,9 @@
 async function loadProject(f){
   try{ const j=JSON.parse(await f.text());
     if(Array.isArray(j.pts)&&!j.app){ await modusWechseln("laerm"); MODI.laerm.laden(j); return; }   // Lageplan der Lärmmessung
+    if(j.app==="ubue-projekt") return await prjImport(j);   // Projekt mit mehreren Plänen (modi/georef/projekte.js)
     await openProject(j); status("Projekt geöffnet.","ok",4000); }
-  catch(e){ console.error(e); status("Projektdatei öffnen nicht möglich. Datei aus „Projekt speichern“ wählen.","err",6000); }
+  catch(e){ console.error(e); status("Projektdatei öffnen nicht möglich ("+e.message+").","err",6000); }
 }
 async function openProject(j){
   {
@@ -28,12 +29,6 @@ async function openProject(j){
 function projectState(){ return {app:"plan-einpassen",v:1,name:src.name,ort:$("ort").value.trim(),land,epsg:+$("epsg").value,scale:$("scale").value,dpi:src.dpi,
     corners:corners.map(c=>[c.lat,c.lng]),gcps,method:$("gcpMethod").value,saveRect,pin,white:$("whiteOn").checked?+$("whiteThr").value:0}; }
 function download(blob,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),20000); }
-$("projBtn").onclick=()=>{
-  if(!src) return; const base=fileBase(); if(!base) return;
-  const j={...projectState(),image:src.base.toDataURL("image/png")};
-  download(new Blob([JSON.stringify(j)],{type:"application/json"}),base+"_projekt.json");
-  status("Projekt gespeichert. Später einfach wieder in das Tool ziehen.","ok",6000);
-};
 
 /* ======================= Zwischenspeicher (IndexedDB, bleibt nach Neuladen) ======================= */
 const AS={db:null,timer:null,base:null,restoring:false};

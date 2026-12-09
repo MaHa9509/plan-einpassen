@@ -5,13 +5,37 @@ pruefe_schutz_laender: Dienste der Länder aus dienste/schutz_laender.js. Fehlt 
 gefunden. Für Länder ohne Dienst sucht katalog_kandidaten im GDI-DE-Geodatenkatalog (CSW) nach passenden WMS;
 die Treffer stehen nur im Bericht und werden nicht selbst eingetragen.
 """
-import math, re, urllib.parse
+import json, math, os, re, urllib.parse
 R = 6378137.0
 import xml.etree.ElementTree as ET
 from klick_pruefen import klick
+from gebiet_finden import punkt_im_gebiet
 from dienste_pruefen import INFO_FORMATE, BAUM, capabilities, pruefe, hole, mit_parametern, fehlertext
 
 CSW = "https://gdk.gdi-de.org/gdi-de/srv/ger/csw"
+DE = [47.27, 5.87, 55.06, 15.04]   # Rahmen Deutschland [süd, west, nord, ost]
+
+
+def land_rahmen():
+    """bbox je Land aus grenzen/laender.json (von der Action „Bahnkilometer aktualisieren“ erzeugt)."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "grenzen", "laender.json"), encoding="utf-8") as f:
+            return {k: v["bbox"] for k, v in json.load(f)["laender"].items()}
+    except Exception:
+        return {}
+
+
+def zonen_zeile(wer, r, cfg, bbox):
+    """Bericht: Klick an einem Punkt in einem Gebiet (Wasserschutzzonen), damit die echten Felder und Werte sichtbar werden."""
+    url = r.get("url") or cfg["url"]
+    try:
+        ll = punkt_im_gebiet(url, r["layers"], r.get("version") or cfg.get("version"), bbox)
+    except Exception as e:
+        return f"| {wer} | Zonen: Klick in einem Gebiet | 🔎 | Kartenbild nicht lesbar ({str(e)[:120]}) |"
+    if not ll:
+        return f"| {wer} | Zonen: Klick in einem Gebiet | 🔎 | kein eingefärbtes Gebiet im Kartenbild gefunden |"
+    return (f"| {wer} | Zonen: Klick in einem Gebiet | 🔎 | Punkt {ll[0]}, {ll[1]}: "
+            + klick(url, r["layers"], r.get("info"), r.get("version") or cfg.get("version"), ll, werte=True) + " |")
 
 
 def liste(angeboten, alle):
@@ -161,6 +185,7 @@ def zonen_ebenen(vorhanden):
 def pruefe_schutz_laender(sl, laender):
     """Je Land und Art: Dienst prüfen (Ebene notfalls über Suchwörter) oder Kandidaten aus dem Katalog suchen."""
     erg, zeilen, probleme, offen = {"_bund": {}}, [], 0, []
+    rahmen = land_rahmen()
     for art, cfg in sl.get("bund", {}).items():   # bundesweiter Ersatz für Länder ohne eigenen Dienst
         a = sl["arten"][art]
         r = pruefe(dict(cfg, suche=cfg.get("suche") or a["suche"], waehle=zonen_ebenen if a.get("zonen") else None, mit_info=True), [51.16, 10.45])
@@ -170,6 +195,8 @@ def pruefe_schutz_laender(sl, laender):
         probleme += z != "✅"
         k_text = "<br>" + klick(r.get("url") or cfg["url"], r["layers"], r.get("info"), cfg.get("version"), [51.16, 10.45]) if r["ok"] else ""
         zeilen.append(f"| Bund (BfG) | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}{k_text}<br>Angeboten: {angeboten or '–'} |")
+        if a.get("zonen") and r["ok"]:
+            zeilen.append(zonen_zeile("Bund (BfG)", r, cfg, DE))
         print(f"bund {art}: {z} {r['layers']} {r['meldung']}", flush=True)
     for k, arten in sl["laender"].items():
         land = laender.get(k, {})
@@ -194,6 +221,8 @@ def pruefe_schutz_laender(sl, laender):
             k_text = "<br>" + klick(r.get("url") or cfg["url"], r["layers"], r.get("info"), cfg.get("version"), land.get("test") or [51.16, 10.45]) if r["ok"] else ""
             zeilen.append(f"| {land.get('name', k)} | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}{k_text}"
                           + (f"<br>Angeboten: {angeboten}" if angeboten else "") + " |")
+            if a.get("zonen") and r["ok"] and k in rahmen:
+                zeilen.append(zonen_zeile(land.get("name", k), r, cfg, rahmen[k]))
             print(f"{k} {art}: {z} {r['layers']} {r['meldung']}", flush=True)
     print("\n".join(offen), flush=True)
     return erg, zeilen, probleme, offen
