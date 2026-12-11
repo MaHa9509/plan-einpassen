@@ -5,7 +5,7 @@ const SP_KEY="ubue_standpunkte";
 let standpunkte=[];
 try{ const a=JSON.parse(localStorage.getItem(SP_KEY)); if(Array.isArray(a)) standpunkte=a; }catch(e){}
 const spEbene=L.layerGroup();
-const spSpeichern=()=>{ try{ localStorage.setItem(SP_KEY,JSON.stringify(standpunkte)); }catch(e){} };
+const spSpeichern=()=>merken(SP_KEY,standpunkte);
 const spMitUtm=p=>{ const epsg=p.epsg||msEpsg(L.latLng(p.lat,p.lng)), xy=msUtm(L.latLng(p.lat,p.lng),epsg); return {...p,epsg,ost:xy[0],nord:xy[1]}; };
 const spUtmText=p=>{ const u=spMitUtm(p); return `EPSG:${u.epsg} · ${messZahl(u.ost,1)} / ${messZahl(u.nord,1)}`; };
 

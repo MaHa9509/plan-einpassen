@@ -96,7 +96,8 @@ async function prjImport(j){
   await prjTx("projekte","readwrite",s=>s.put(prj));
   for(const p of d.plaene) await prjPlanPut({id:prjId(),projekt:prj.id,name:p.name,gespeichert:p.gespeichert,state:p.state,bild:await blob(p.bild),
     karte:p.karte&&{bild:await blob(p.karte.bild),grenze:p.karte.grenze},inKarte:false});
-  prjWaehlen(prj.id); status(`Projekt „${prj.name}“ mit ${d.plaene.length} ${d.plaene.length===1?"Plan":"Plänen"} übernommen.`,"ok",6000);
+  prjWaehlen(prj.id); if(!isMob()) openStep(1);   // Liste der Pläne zeigen
+  status(`Projekt „${prj.name}“ mit ${d.plaene.length} ${d.plaene.length===1?"Plan":"Plänen"} übernommen.`,"ok",6000);
 }
 async function prjLoeschen(){
   const prj=(await prjAlle()).find(p=>p.id===PRJ.aktiv); if(!prj) return;

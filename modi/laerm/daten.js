@@ -8,7 +8,7 @@ const lmNeu=()=>({title:"Baustelle\nOrt",k:20,view:null,base:"bm",lines:"all",pt
 const lmDist=(a,b)=>map.distance([a.lat,a.lng],[b.lat,b.lng]);
 let LS=lmNeu();
 
-function lmSpeichern(){ try{ localStorage.setItem(LM_KEY,JSON.stringify(LS)); }catch(e){} }
+function lmSpeichern(){ merken(LM_KEY,LS); }
 function lmUebernehmen(s){ LS=Object.assign(lmNeu(),s); }
 
 /* Ausschnitt und Grundkarte aus einem geladenen Stand zeigen */

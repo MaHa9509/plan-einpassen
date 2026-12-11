@@ -49,6 +49,7 @@ function modusLeiste(){
   knopf.querySelector(".zu").onclick=()=>knopf.classList.toggle("offen");
   for(const b of [...reiter.querySelectorAll("button"),...knopf.querySelectorAll(".liste button")])
     b.onclick=()=>{ knopf.classList.remove("offen"); modusWechseln(b.dataset.modus); };
+  menueBauen();   // Einträge des Menüs ⋯ hängen vom Modus ab (kern/menue.js)
 }
 
 /* Start: Modus aus der Adresse (#…), sonst den zuletzt benutzten, sonst den ersten */

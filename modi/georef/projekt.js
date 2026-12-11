@@ -41,7 +41,8 @@ async function autosave(){
   try{
     if(AS.base!==src.base){ const b=src.base, blob=await new Promise(r=>b.toBlob(r,"image/png")); await asPut("image",blob); AS.base=b; }
     await asPut("state",projectState());
-  }catch(e){ console.warn("Zwischenspeichern fehlgeschlagen",e); }
+  }catch(e){ console.warn("Zwischenspeichern fehlgeschlagen",e);
+    if(!AS.gemeldet){ AS.gemeldet=true; status("Zwischenspeichern im Browser nicht möglich (Speicher voll oder privates Fenster). Plan im Projekt ablegen und als Datei sichern.","warn",10000); } }
 }
 async function restoreAutosave(){
   if(typeof indexedDB==="undefined") return;
@@ -52,12 +53,13 @@ async function restoreAutosave(){
     AS.restoring=true; url=URL.createObjectURL(blob);
     await openProject({...j,image:url}); AS.base=src.base;
     status("Letzter Stand wiederhergestellt.","ok",5000);
-  }catch(e){ console.warn("Wiederherstellen fehlgeschlagen",e); }
+  }catch(e){ console.warn("Wiederherstellen fehlgeschlagen",e); status("Letzten Stand wiederherstellen nicht möglich. Plan neu laden.","warn",8000); }
   finally{ AS.restoring=false; if(url) URL.revokeObjectURL(url); }
 }
 $("ort").addEventListener("input",scheduleAutosave);
 $("asClear").onclick=async e=>{ e.preventDefault(); if(!confirm("Zwischengespeicherten Plan löschen? Der Plan bleibt bis zum Neuladen sichtbar.")) return;
-  try{ const db=await asDb(); db.transaction("kv","readwrite").objectStore("kv").clear(); AS.base=null; clearTimeout(AS.timer); AS.off=true; status("Zwischenspeicher gelöscht.","ok",4000); }catch(e){} };
+  try{ const db=await asDb(); db.transaction("kv","readwrite").objectStore("kv").clear(); AS.base=null; clearTimeout(AS.timer); AS.off=true; status("Zwischenspeicher gelöscht.","ok",4000); }
+  catch(e){ console.error(e); status("Zwischenspeicher löschen nicht möglich ("+e.message+").","err",6000); } };
 restoreAutosave();
 
 /* ======================= Dateiname ======================= */

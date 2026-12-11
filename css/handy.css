@@ -44,3 +44,9 @@
   .leaflet-control-attribution.zu::before{content:"©";display:inline-block;margin-top:8px;width:28px;height:28px;line-height:28px;border-radius:50%;background:rgba(255,255,255,.85);color:var(--text);font-size:var(--schrift-titel);box-shadow:0 1px 4px rgba(0,0,0,.3)}
   .leaflet-control-attribution:not(.zu){font-size:var(--schrift-karte)}
 }
+@media (max-width:820px){
+  #fuehrung{position:absolute;left:8px;right:56px;bottom:8px;z-index:1000;margin:0;display:flex;gap:8px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  #fuehrung > div{flex:1}
+  #fuehrung button{margin:0;width:auto;flex:none;min-height:44px}
+  #modusKnopf .liste .menueZeile{margin:0;padding:8px 16px;min-height:44px;box-sizing:border-box;align-items:center;font:400 var(--schrift) system-ui;border-bottom:1px solid var(--linie)}
+}

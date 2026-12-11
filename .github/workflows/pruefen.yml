@@ -38,3 +38,11 @@ jobs:
           status=${PIPESTATUS[0]}
           { echo '```'; cat "$RUNNER_TEMP/ergebnis.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $status
+
+      - name: Ablauftests (Browser)
+        # Hauptabläufe im echten Browser (tests/ablauf/): Plan einpassen bis GeoTIFF, KMZ und Projektdatei, Expertenmodus, Startseite, Lärmmessung, Karten.
+        # Playwright wird nur hier installiert, die App selbst nutzt es nicht.
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node --test tests/ablauf/*.test.js

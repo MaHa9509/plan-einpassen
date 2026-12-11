@@ -14,6 +14,10 @@ Alles läuft im Browser. Pläne und Messwerte werden nirgendwo hochgeladen.
 
 Über GitHub Pages aufrufen, oder das ganze Repo als ZIP herunterladen und `index.html` lokal im Browser öffnen (Chrome, Edge oder Firefox). `index.html` braucht die Ordner `css/`, `kern/`, `modi/`, `lib/`, `vendor/` und `dienste/` daneben. Alle Bibliotheken liegen im Repo, Internet braucht es nur für Karten und Ortssuche.
 
+**Geführt oder als Experte.** Zu Beginn führt die App Schritt für Schritt: Ein Hinweis „Als Nächstes“ nennt den nächsten Schritt und hat genau einen Knopf (am PC unter der Werkzeugleiste, am Handy über der unteren Leiste). Das Verfahren ist automatisch, das Koordinatensystem folgt aus dem Bundesland, „Weitere Werkzeuge“ sind ausgeblendet. Beim Setzen der Passpunkte zählt die Statuszeile mit („Punkt 2 von mindestens 3 …“) und warnt, wenn ein Punkt zu nah an einem anderen liegt. Wer alles sehen will, schaltet im Menü ⋯ (am PC rechts neben dem Titel, am Handy in der Liste des Modus-Knopfs) den **Expertenmodus** ein: keine feste Reihenfolge und keine Nummern, die Gruppen „Ort finden“, „Plan laden“, „Lage und Form“, „Passpunkte“ und „Export“ lassen sich gleichzeitig aufklappen, alle Einstellungen (Verfahren, Maßstab, Koordinatensystem) sind sichtbar. Die Wahl bleibt gespeichert.
+
+**Ampel vor dem Speichern:** Unter „Speichern“ zeigt eine Ampel die mittlere Abweichung der Passpunkte: grün unter 1 m, gelb bis 3 m, rot ab 3 m, dazu den Punkt mit der größten Abweichung. Unter 3 Passpunkten (und bei Thin-Plate-Spline und Dreiecksnetz) ist die Lage nicht prüfbar, die Ampel bleibt gelb. Im geführten Ablauf fragt die App bei Rot vor dem Speichern nach; im Expertenmodus ist die Ampel nur ein Hinweis.
+
 1. **Ort finden:** Adresse suchen. Ort (für den Dateinamen), Bundesland und Koordinatensystem werden automatisch gesetzt.
 2. **Plan laden:** JPG, PNG oder PDF auswählen oder ins Fenster ziehen. Optional einen Ausschnitt wählen.
 3. **Grob einpassen:**
@@ -159,7 +163,7 @@ Kilometersteine (`bahnkm/`) und Gleise mit ihren Merkmalen (`bahngleise/`) liege
 ## Entwicklung
 
 Regeln für die Weiterentwicklung stehen in `docs/entscheidungen/` (`technik.md`, `gestaltung.md`), das Konzept für UBÜ Maps in `KONZEPT.md`.
-Jeder Pull Request wird von der Action **„Prüfen“** geprüft: Dateigröße, Startgröße, Syntax, Dienste-JSON, ungenutzter Code, Versionsangabe und Tests.
-Lokal geht das mit `python3 scripts/pruefen.py --basis origin/main`.
+Jeder Pull Request und jeder Push nach `main` wird von der Action **„Prüfen“** geprüft: Dateigröße, Startgröße, Syntax, Dienste-JSON, ungenutzter Code, Versionsangabe und Tests.
+Lokal geht das mit `python3 scripts/pruefen.py --basis origin/main`. Danach laufen die **Ablauftests** im Browser (`tests/ablauf/`, mit Playwright): Plan einpassen bis GeoTIFF, KMZ und Projektdatei, Expertenmodus, Lärmmessung und Karten, ohne fremde Dienste. Lokal mit `node --test tests/ablauf/*.test.js`.
 
 Aufbau: `index.html` ist nur das Gerüst. Gemeinsame Teile stehen in `kern/`, jeder Modus in `modi/<name>/` (`modi/georef/`, `modi/laerm/`), Rechenlogik mit Tests in `lib/` und `tests/`, fremde Bibliotheken in `vendor/`.

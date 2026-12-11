@@ -8,7 +8,7 @@ function setGcpMode(on){
   $("gcpBtn").className=on?"on":"sec";
   document.body.classList.toggle("gcpmode",on); updateMobBar();
   if(on&&!isMob()) openStep(3);
-  if(on) status("Klicke auf eine markante Stelle im Plan (z. B. Gebäudeecke).","info");
+  if(on) status(passpunktAnleitung(gcps.length,false)||"Für einen weiteren Passpunkt eine markante Stelle im Plan anklicken.","info");
   else { status(""); hideLoupe(); }
   redraw();
 }
@@ -23,14 +23,18 @@ map.on("click",e=>{
     const ip=planInv()(W(e.latlng));
     if(!(ip[0]>=0&&ip[1]>=0&&ip[0]<=src.w&&ip[1]<=src.h)){ status("Dieser Punkt liegt nicht auf dem Plan. Zuerst auf den Plan klicken.","warn",5000); return; }
     pending={img:ip,ll:e.latlng};
-    status("Jetzt auf dieselbe Stelle im Luftbild klicken. Tipp: Leertaste blendet den Plan aus.","info");
+    const nah=passpunktNah(gcps.map(g=>g.img),ip,src.w,src.h);
+    if(nah) status(`Dieser Punkt liegt nah an Punkt ${nah}; weiter verteilte Punkte geben ein genaueres Ergebnis. `+passpunktAnleitung(gcps.length,true),"warn");
+    else status(passpunktAnleitung(gcps.length,true),"info");
     redraw();
   } else {
     pushHist();
     gcps.push({img:pending.img,ll:[e.latlng.lat,e.latlng.lng]}); pending=null;
     if(!fitGcps()){ gcps.pop(); hist.pop(); status("Dieser Punkt passt nicht zu den anderen und wurde verworfen. Genauer setzen.","warn",7000); redraw(); return; }
     renderGcpList(); redraw();
-    status(gcps.length<2?"Gut. Noch mindestens einen weiteren Punkt setzen, am besten weit entfernt.":"Plan neu eingerechnet. Weitere Punkte verbessern das Ergebnis.","ok",6000);
+    const n=gcps.length, a=ampel(residuals(),$("gcpMethod").value);
+    if(n<3) status(`Punkt ${n} gesetzt. `+passpunktAnleitung(n,false),"ok");
+    else status(a.text+" Weitere Punkte sind möglich, sonst „Passpunkte setzen beenden“.",{gruen:"ok",gelb:"warn",rot:"err"}[a.stufe],10000);
   }
 });
 

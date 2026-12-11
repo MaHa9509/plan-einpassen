@@ -33,3 +33,22 @@ const MAXPX=TOUCH?4000:6000;   // Handys begrenzen die Bildgröße im Browser
 let statusTimer=null;
 function status(msg,kind,ms){ const s=$("status"); s.textContent=msg||""; s.className=msg?kind:"";
   clearTimeout(statusTimer); if(msg&&ms) statusTimer=setTimeout(()=>status(""),ms); }
+
+/* Unerwartete Fehler nicht verschlucken: Meldung in der Statuszeile (je Text einmal), Einzelheiten in der Konsole */
+const fehlerGemeldet=new Set();
+function fehlerMelden(e){
+  const g=e&&("reason" in e?e.reason:e.error||e), t=String((g&&g.message)||g||e.message||"unbekannt");
+  if(/ResizeObserver|^Script error/.test(t)||fehlerGemeldet.has(t)) return;
+  fehlerGemeldet.add(t);
+  status(`Unerwarteter Fehler (${t}). Falls etwas nicht reagiert, Seite neu laden; der letzte Stand bleibt im Browser.`,"err",12000);
+}
+window.addEventListener("error",fehlerMelden);
+window.addEventListener("unhandledrejection",fehlerMelden);
+/* Ergebnisse im Browser merken (localStorage). Geht das nicht (Speicher voll, privates Fenster), einmal deutlich melden statt still zu verlieren */
+let merkenGemeldet=false;
+function merken(k,v){
+  try{ localStorage.setItem(k,typeof v==="string"?v:JSON.stringify(v)); return true; }
+  catch(e){ console.warn("Merken nicht möglich",k,e);
+    if(!merkenGemeldet){ merkenGemeldet=true; status("Speichern im Browser nicht möglich (Speicher voll oder privates Fenster). Ergebnisse als Datei sichern.","warn",10000); }
+    return false; }
+}

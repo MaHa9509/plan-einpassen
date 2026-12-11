@@ -2,7 +2,9 @@
 /* Georeferenzierung: Schritte am PC (Akkordeon) und Handy-Leiste */
 /* ======================= Schritte am PC (Akkordeon) ======================= */
 const STEPS=[...document.querySelectorAll("#side .step")];
-function openStep(i){ STEPS.forEach((s,j)=>s.classList.toggle("zu",j!==i)); updateSums(); }
+/* Geführt ist immer nur ein Schritt offen; im Expertenmodus (modi/georef/fuehrung.js) bleiben die anderen, wie sie sind */
+function openStep(i){ const ex=document.body.classList.contains("experte");
+  STEPS.forEach((s,j)=>{ if(j===i) s.classList.remove("zu"); else if(!ex) s.classList.add("zu"); }); updateSums(); }
 STEPS.forEach((s,i)=>s.querySelector(".title").addEventListener("click",()=>{
   if(isMob()) return;
   if(s.classList.contains("zu")) openStep(i); else s.classList.add("zu");
@@ -17,7 +19,9 @@ function updateSums(){ try{   // try: Variablen weiter unten sind beim Start evt
   set(2,src?src.name:"");
   set(3,src&&corners.length?$("rot").value+"°":"");
   set(4,gcps.length?gcps.length+" Punkt"+(gcps.length>1?"e":""):"");
-}catch(e){} }
+}catch(e){}
+  if(typeof fuehrungAktualisieren==="function") fuehrungAktualisieren();   // erst nach modi/georef/fuehrung.js vorhanden
+}
 openStep(0);
 $("toOrt").onclick=e=>{ e.preventDefault(); openStep(0); setTimeout(()=>$("ort").focus(),30); };
 ["exportBtn","kmzBtn","projBtn"].forEach(id=>$(id).addEventListener("click",()=>{ if(src&&$("ort").value.trim()){ savedOnce=true; updateSums(); } }));
