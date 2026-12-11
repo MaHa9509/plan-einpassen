@@ -121,7 +121,7 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 ### GeoPDF-Export für Onsite
 - Modus: Georeferenzierung
 - Das Karten-Menü von Onsite nimmt neben GeoTIFF auch GeoPDF. Ein GeoPDF-Export wäre handlicher (kleiner, druckbar) als das GeoTIFF.
-- Stand: offen
+- Stand: beschlossen, Fahrplan Schritt 16 in `KONZEPT.md`
 
 ### Schutzgebiete als Kacheln aus Download-Diensten
 - Modus: Karten
