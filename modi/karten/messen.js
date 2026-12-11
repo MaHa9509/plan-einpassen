@@ -12,7 +12,9 @@ const msEbene=L.layerGroup();
 
 const msLeiste=document.createElement("div");
 msLeiste.id="msLeiste";
-msLeiste.innerHTML=`<span id="msText"></span><button id="msZurueck" class="sec fix">${sym("undo-2")} Zurück</button><button id="msFertig" class="fix">Fertig</button>`;
+msLeiste.innerHTML=`<span id="msText"></span><button id="msZurueck" class="sec fix">${sym("undo-2")} Zurück</button>
+  <select id="msPuffer" aria-label="Puffer">${[0,50,100,300].map(m=>`<option value="${m}"${m===50?" selected":""}>Puffer ${m} m</option>`).join("")}</select>
+  <button id="msBetroffen" class="sec fix">Betroffenheit</button><button id="msFertig" class="fix">Fertig</button>`;
 $("mapwrap").appendChild(msLeiste);
 L.DomEvent.disableClickPropagation(msLeiste);
 
@@ -36,7 +38,8 @@ function msZeichnen(){
   else t=`Standpunkte: Stelle antippen <span class="hint">(${standpunkte.length} gesetzt)</span>`;
   $("msText").innerHTML=t;
   $("msZurueck").disabled=msWerkzeug==="punkt"?!standpunkte.length:!p.length;
-  $("msZurueck").style.display=msLaeuft?"":"none"; $("msFertig").textContent=msLaeuft?"Fertig":"Schließen";
+  $("msZurueck").style.display=msLaeuft?"":"none";
+  const bt=!msLaeuft&&msWerkzeug==="flaeche"&&p.length>2; $("msPuffer").style.display=$("msBetroffen").style.display=bt?"":"none"; $("msFertig").textContent=msLaeuft?"Fertig":"Schließen";
 }
 /* Werkzeug ein (Name) oder aus (""); ein neues Werkzeug beginnt eine neue Messung */
 function msStart(w){
@@ -58,6 +61,12 @@ $("msFertig").onclick=()=>{
   if(!msLaeuft||msWerkzeug==="punkt"||msPunkte.length<2) return msStart("");
   msLaeuft=false; klickWerkzeug=""; map.getContainer().classList.remove("msKreuz");   // Ergebnis bleibt stehen, bis „Schließen“
   document.querySelectorAll("[data-ms]").forEach(b=>b.classList.remove("on")); msZeichnen();
+};
+/* Betroffenheit der Fläche: Teile erst beim ersten Klick laden (modi/karten/betroffen.js) */
+$("msBetroffen").onclick=async()=>{
+  try{ for(const d of ["lib/betroffen.js","modi/karten/betroffen.js"]) await skriptLaden(d+"?v="+VERSION); }
+  catch(e){ return status("Prüfung nicht verfügbar. Seite neu laden.","err",6000); }
+  betroffenheitPruefen(msPunkte.slice(),+$("msPuffer").value,messFlaecheText(messFlaeche(msPunkte.map(q=>msUtm(q,msEpsgAktiv)))));
 };
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&msWerkzeug) msStart(""); });
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-ms]"); if(b) msStart(b.dataset.ms); });

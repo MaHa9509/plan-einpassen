@@ -71,6 +71,7 @@ Beschlossen am 2026-12-11: Die App soll auch nach langer Pause ohne Einarbeitung
 16. **GeoPDF-Export für Onsite** (geplant): Das Karten-Menü von Onsite nimmt GeoTIFF und GeoPDF; GeoPDF ist kleiner und druckbar.
 17. **Bauzeiten-Check** (erledigt mit Version 2026-12-11 m, ⋯-Menü, `lib/bauzeiten.js`; Landesregeln BY, BB, MV, SH, weitere Länder nach Prüfung der Fundstellen): Datum und Maßnahme (Gehölzrodung, Baufeldfreimachung, Abriss, Gewässerarbeiten) → zulässig oder nicht, mit Paragraf (§ 39 Abs. 5, § 44 BNatSchG) und Abweichungen der Länder. Ohne externe Dienste, Fristen als Tabelle in `lib/` mit Tests.
 18. **Eingriffs-Bilanz nach BKompV** (geplant): Flächen je Biotoptyp, Wertpunkte und Kompensationsbedarf; die Flächen kommen aus dem eingepassten Plan: Pläne kommen meist als Scan oder Bild, deshalb über dem Plan nachzeichnen (Flächenwerkzeug aus „Messen“), später optional „Farbe anklicken“ (gleichfarbige Fläche im Plan suchen). Landesverfahren optional.
+19. **Betroffenheit einer Fläche** (erledigt mit Version 2026-12-11 o, Knopf in der Messleiste nach „Fertig“, `modi/karten/betroffen.js`, `lib/betroffen.js`): Baufeld zeichnen, Puffer wählen → je Kategorie im Baufeld, im Puffer mit Abstand, frei oder nicht geprüft, im Steckbrief-Fenster zum Kopieren. Ausgewertet wird das Kartenbild (WMS GetMap), weil die Dienste keine Umrisse liefern; Namen per Klick-Abfrage an den gefundenen Stellen.
 
 ## Schutzgebiete im Modus Karten (Planung, nur Anzeige)
 

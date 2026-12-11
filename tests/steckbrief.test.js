@@ -31,3 +31,12 @@ test("HTML: Werte maskiert, Stufe als Klasse",()=>{
   assert.match(h,/<tr class="sb-betroffen"><td>Naturschutzgebiete<\/td><td>&lt;b&gt;X&lt;\/b&gt; &amp; Y<\/td>/);
   assert.doesNotMatch(h,/Nicht als Karte/);
 });
+test("Fläche: im Baufeld, im Puffer mit Abstand, frei; Puffer nach Baufeld geordnet; Hinweis im Kopf",()=>{
+  const b=S.steckbriefZeile({...basis,flaeche:true,lage:"baufeld",gebiete:[{name:"Moor"}]});
+  assert.strictEqual(b.stufe,"betroffen"); assert.strictEqual(b.ergebnis,"im Baufeld: Moor");
+  const p=S.steckbriefZeile({...basis,flaeche:true,lage:"puffer",abstand:"ca. 35 m entfernt",gebiete:[]});
+  assert.strictEqual(p.stufe,"puffer"); assert.strictEqual(p.ergebnis,"im Puffer, ca. 35 m entfernt");
+  assert.strictEqual(S.steckbriefZeile({...basis,flaeche:true,lage:"",gebiete:[]}).ergebnis,"kein Gebiet in Baufeld und Puffer");
+  assert.deepStrictEqual(S.steckbriefOrdnen([{kategorie:"o",stufe:"offen"},p,b]).map(z=>z.stufe),["betroffen","puffer","offen"]);
+  assert.match(S.steckbriefText({stelle:"s",datum:"d",hinweis:"Prüfraster ca. 4 m"},[b],[]),/Abfrage: d\nPrüfraster ca\. 4 m\n/);
+});

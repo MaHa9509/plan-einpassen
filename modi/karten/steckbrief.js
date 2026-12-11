@@ -22,12 +22,16 @@ function sbStelle(ll){
 
 async function steckbriefErstellen(ll){
   status("Steckbrief wird erstellt, alle Kategorien werden abgefragt …","info");
-  const gruppe=id=>(SD.gruppen.find(g=>g.id===id)||{}).name||"";
   const erg=await Promise.all(SD.kategorien.map(schutzKat).map(k=>k.gestoert?{k,gestoert:true,gebiete:[]}:schutzAbfrage(k,ll,Math.max(map.getZoom(),16))));
-  const zeilen=steckbriefOrdnen(erg.map(r=>steckbriefZeile({gruppe:gruppe(r.k.gruppe),kategorie:r.k.name,recht:r.k.recht,
-    quelle:r.quelle||(SD.dienste[r.k.dienst]||{}).quelle,gebiete:r.gebiete,fehler:r.fehler,ohneDienst:r.ohneDienst,gestoert:r.gestoert})));
+  sbAnzeigen(sbStelle(ll),erg);
+}
+/* Ergebnis je Kategorie ({k, quelle, gebiete, fehler, …}, auch von modi/karten/betroffen.js) ins Fenster; kopf = {stelle, land, hinweis} */
+function sbAnzeigen(kopf,erg){
+  const gruppe=id=>(SD.gruppen.find(g=>g.id===id)||{}).name||"";
+  const zeilen=steckbriefOrdnen(erg.map(r=>steckbriefZeile({...r,gruppe:gruppe(r.k.gruppe),kategorie:r.k.name,recht:r.k.recht,
+    quelle:r.quelle||(SD.dienste[r.k.dienst]||{}).quelle})));
   const hinweise=SD.gruppen.filter(g=>g.hinweis).map(g=>`${g.name}: ${g.hinweis}`);
-  const kopf=Object.assign(sbStelle(ll),{datum:new Date().toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"})});
+  kopf.datum=new Date().toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"});
   sbDaten={kopf,zeilen,hinweise};
   $("sbInhalt").innerHTML=steckbriefHtml(kopf,zeilen,hinweise);
   sbFenster.classList.add("open"); status("");
