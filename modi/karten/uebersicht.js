@@ -23,7 +23,7 @@ const lsKnopf=(z,id)=>`<button class="lsZ ls-${z.s}" data-id="${id}" title="${es
 
 function lsZeichnen(){
   const g=lsGeprueft(), hier=landAt(map.getCenter())||land;
-  $("lsStand").textContent=g?`Stand der letzten Prüfung: ${g} (Action „Kartendienste prüfen“, monatlich).`:"Prüfergebnis nicht geladen, angezeigt sind die eingetragenen Dienste.";
+  $("lsStand").textContent=g?`Stand der letzten Prüfung: ${g} (Action „Kartendienste prüfen“, wöchentlich).`:"Prüfergebnis nicht geladen, angezeigt sind die eingetragenen Dienste.";
   $("lsBund").innerHTML=lsBund.map((b,i)=>`<div class="lsBundZ">${lsKnopf(b,"b"+i)}<span>${esc(b.name)}</span></div>`).join("");
   $("lsTab").innerHTML=`<tr><th>Land</th>${lsSp.map(([,n,t])=>`<th title="${t}">${n}</th>`).join("")}</tr>`
     +lsZeilen.map(r=>`<tr class="${r.k===hier?"hier":""}"><td>${esc(r.name)}</td>${lsSp.map(([a])=>`<td>${lsKnopf(r.zellen[a],r.k+"|"+a)}</td>`).join("")}</tr>`).join("");

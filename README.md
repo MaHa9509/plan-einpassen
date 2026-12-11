@@ -104,7 +104,7 @@ Feste Hinweise ohne Karte:
 - **Boden:** Altlasten (§ 11 BBodSchG) und Kampfmittel sind nicht öffentlich, Auskunft bei der Behörde.
 - **Denkmal:** Bau- und Bodendenkmale führen die Länder; Fundmeldepflicht nach Landesrecht (z. B. Art. 8 BayDSchG, § 20 DSchG BW, § 14 NDSchG). Dienste sind für Berlin, Brandenburg, Bremen (Bodendenkmale), Hamburg, Niedersachsen, Saarland und Schleswig-Holstein eingetragen. Brandenburg bietet kein Web Mercator an, die Kacheln kommen dort in geografischen Koordinaten (EPSG:4326); Angaben per Klick gibt Brandenburg nicht an den Browser heraus. Für andere Länder sucht die Action im GDI-DE-Katalog. Ist unter `denkmallisten` in `dienste/schutz_laender.js` die amtliche Denkmalliste eines Landes eingetragen (meist PDF je Gemeinde, ohne Flächen), steht in der Gruppe ein Link für das Land in der Kartenmitte.
 
-Quellen: Bundesamt für Naturschutz (BfN), WMS „Schutzgebiete in Deutschland“; Bundesanstalt für Gewässerkunde (BfG), Hochwassergefahrenkarten nach HWRM-RL (Daten der Länder); Bundesanstalt für Geowissenschaften und Rohstoffe (BGR), BÜK 200; Nutzung nach GeoNutzV. Die Dienste stehen in `dienste/schutzgebiete.js` und wird mit den Länderdiensten monatlich geprüft. Nur zur Orientierung: Maßgeblich sind die Schutzgebietsverordnungen und die Daten der Länder, deren Stand teils neuer ist als der des BfN. Die Länderdienste, auch die Denkmale, stehen in `dienste/schutz_laender.js`.
+Quellen: Bundesamt für Naturschutz (BfN), WMS „Schutzgebiete in Deutschland“; Bundesanstalt für Gewässerkunde (BfG), Hochwassergefahrenkarten nach HWRM-RL (Daten der Länder); Bundesanstalt für Geowissenschaften und Rohstoffe (BGR), BÜK 200; Nutzung nach GeoNutzV. Die Dienste stehen in `dienste/schutzgebiete.js` und wird mit den Länderdiensten wöchentlich geprüft. Nur zur Orientierung: Maßgeblich sind die Schutzgebietsverordnungen und die Daten der Länder, deren Stand teils neuer ist als der des BfN. Die Länderdienste, auch die Denkmale, stehen in `dienste/schutz_laender.js`.
 
 ## Kartendienste
 
@@ -137,7 +137,7 @@ Gleis-Info (bei eingeschalteten Bahnstrecken oder Bahnkilometern): Klick auf ein
 
 Die Luftbild- und Flurstücksdienste stehen in `dienste/laender.js` und lassen sich dort anpassen. Der Inhalt muss gültiges JSON bleiben.
 
-Die GitHub Action **„Kartendienste prüfen“** (`.github/workflows/kartendienste.yml`, Skript `scripts/dienste_pruefen.py`) ruft am 5. jedes Monats alle Dienste ab:
+Die GitHub Action **„Kartendienste prüfen“** (`.github/workflows/kartendienste.yml`, Skript `scripts/dienste_pruefen.py`) ruft jeden Montag alle Dienste ab:
 - Sind die eingetragenen Ebenen noch vorhanden? Ebenen mit Jahreszahl im Namen (z. B. Bremen `dop10_2025_HB`) werden automatisch durch die neueste gleich aufgebaute Ebene ersetzt.
 - Wurde eine Ebene ohne Jahreszahl umbenannt (z. B. `sn_dop_020` → `sn_dop_020_rgb`), wird die neue Ebene genommen.
 - Liefert der Dienst an der Landeshauptstadt ein Bild? Wenn nicht, probiert die Action ohne Stil, als JPEG und mit der anderen WMS-Version. Die Variante, die funktioniert, übernimmt das Tool automatisch.

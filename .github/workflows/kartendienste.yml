@@ -1,15 +1,15 @@
 # Kartendienste der Länder prüfen.
-# Ruft monatlich alle Luftbild- und Flurstücksdienste aus dienste/laender.js und die BfN-Schutzgebiete aus
+# Ruft wöchentlich alle Luftbild- und Flurstücksdienste aus dienste/laender.js und die BfN-Schutzgebiete aus
 # dienste/schutzgebiete.js ab, ersetzt veraltete Ebenen mit
 # Jahreszahl automatisch durch die neueste und schreibt das Ergebnis nach dienste/status.json (vom Tool gelesen).
 # Bei Problemen wird ein GitHub-Issue mit dem Label „kartendienste“ angelegt oder ergänzt; sind alle Dienste
 # wieder in Ordnung, wird es geschlossen.
-# Läuft am 5. jedes Monats und lässt sich unter „Actions“ → „Kartendienste prüfen“ → „Run workflow“ von Hand starten.
+# Läuft jeden Montag früh (wöchentlich, damit Störungen und neue Luftbild-Jahrgänge bald ankommen) und lässt sich unter „Actions“ → „Kartendienste prüfen“ → „Run workflow“ von Hand starten.
 name: Kartendienste prüfen
 
 on:
   schedule:
-    - cron: "43 4 5 * *"
+    - cron: "43 4 * * 1"   # montags 4:43 UTC
   workflow_dispatch:
 
 permissions:

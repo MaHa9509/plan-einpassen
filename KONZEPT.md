@@ -69,7 +69,7 @@ Beschlossen am 2026-12-11: Die App soll auch nach langer Pause ohne Einarbeitung
 ## Schutzgebiete im Modus Karten (Planung, nur Anzeige)
 
 Alle Kategorien, die in der ökologischen Baubegleitung vorkommen. Bundesweite Daten über das BfN, sonst über Landesdienste.
-Diese Landesdienste stehen wie die Luftbilder in `dienste/` und werden monatlich von der Action geprüft.
+Diese Landesdienste stehen wie die Luftbilder in `dienste/` und werden wöchentlich von der Action geprüft.
 
 | Kategorie | Rechtsgrundlage | Quelle |
 |---|---|---|
