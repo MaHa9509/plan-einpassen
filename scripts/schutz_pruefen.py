@@ -190,7 +190,7 @@ def _katalog_lesen(q, land, out):
         if rec.tag.split("}")[-1] != "MD_Metadata":
             continue
         titel = next((" ".join((e.text or "").split()) for e in rec.iter() if e.tag.split("}")[-1] == "CharacterString" and e.text), "")
-        if land == "Sachsen" and "Sachsen-Anhalt" in titel:   # „Sachsen“ steckt in „Sachsen-Anhalt“
+        if land == "Sachsen" and re.search(r"Sachsen-Anhalt|Niedersachsen", titel):   # „Sachsen“ steckt in beiden
             continue
         for e in rec.iter():
             u = (e.text or "").strip()
