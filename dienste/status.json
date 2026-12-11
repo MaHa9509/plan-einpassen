@@ -1,5 +1,5 @@
 {
- "geprueft": "2026-12-11T23:13Z",
+ "geprueft": "2026-12-11T23:45Z",
  "laender": {
   "BW": {
    "dop": {
@@ -19,10 +19,15 @@
     "layers": "by_alkis_parzellarkarte_umr_gelb",
     "meldung": ""
    },
+   "dtk": {
+    "ok": true,
+    "layers": "DTK25",
+    "meldung": ""
+   },
    "hist": {
     "ok": true,
     "layers": "DOP_historisch",
-    "meldung": ""
+    "meldung": "Titel nicht gefunden: H, i, s, t, o, r, i, s, c, h, e,  , L, u, f, t, b, i, l, d, e, r,  , (, B, a, y, e, r, n, )"
    }
   },
   "BE": {
@@ -39,7 +44,7 @@
    "hist": {
     "ok": true,
     "layers": "dr25",
-    "meldung": ""
+    "meldung": "Titel nicht gefunden: K, a, r, t, e,  , d, e, s,  , D, e, u, t, s, c, h, e, n,  , R, e, i, c, h, s,  , 1, :, 2, 5,  , 0, 0, 0,  , (, b, i, s,  , e, t, w, a,  , 1, 9, 4, 0, )"
    }
   },
   "BB": {
@@ -53,10 +58,15 @@
     "layers": "adv_alkis_flurstuecke",
     "meldung": ""
    },
+   "dtk": {
+    "ok": true,
+    "layers": "bb_dtk25_info",
+    "meldung": ""
+   },
    "hist": {
     "ok": true,
     "layers": "dr25",
-    "meldung": ""
+    "meldung": "Titel nicht gefunden: K, a, r, t, e,  , d, e, s,  , D, e, u, t, s, c, h, e, n,  , R, e, i, c, h, s,  , 1, :, 2, 5,  , 0, 0, 0,  , (, b, i, s,  , e, t, w, a,  , 1, 9, 4, 0, )"
    }
   },
   "HB": {
@@ -75,7 +85,7 @@
    "hist": {
     "ok": true,
     "layers": "HH_WMS_Historische_Karte_1_5000",
-    "meldung": ""
+    "meldung": "Titel nicht gefunden: H, i, s, t, o, r, i, s, c, h, e,  , K, a, r, t, e,  , 1, :, 5,  , 0, 0, 0,  , (, H, a, m, b, u, r, g, )"
    }
   },
   "HE": {
@@ -133,12 +143,12 @@
    "hist": {
     "ok": true,
     "layers": "nw_neuaufnahme",
-    "meldung": ""
+    "meldung": "Titel nicht gefunden: P, r, e, u, ß, i, s, c, h, e,  , N, e, u, a, u, f, n, a, h, m, e,  , 1, 8, 9, 1, –, 1, 9, 1, 2"
    },
    "hist_alt": {
     "ok": true,
     "layers": "nw_uraufnahme_rw",
-    "meldung": ""
+    "meldung": "Titel nicht gefunden: P, r, e, u, ß, i, s, c, h, e,  , U, r, a, u, f, n, a, h, m, e,  , 1, 8, 3, 6, –, 1, 8, 5, 0"
    }
   },
   "RP": {
@@ -169,7 +179,7 @@
    "hist": {
     "ok": true,
     "layers": "messtischblatt_vor_1945",
-    "meldung": ""
+    "meldung": "Titel nicht gefunden: H, i, s, t, o, r, i, s, c, h, e,  , K, a, r, t, e, n,  , d, e, s,  , G, e, o, S, N"
    }
   },
   "ST": {
@@ -195,6 +205,11 @@
    "dop": {
     "ok": true,
     "layers": "th_dop",
+    "meldung": ""
+   },
+   "dtk": {
+    "ok": true,
+    "layers": "th_dtk25_rot",
     "meldung": ""
    }
   }
@@ -397,9 +412,9 @@
      "info": "application/vnd.ogc.gml"
     },
     "uesg": {
-     "ok": false,
+     "ok": true,
      "layers": "uesg",
-     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: The read operation timed out || 1.1.1/image/png/Stil „“: The read operation timed out || 1.1.1/image/jpeg/Stil „“: HTTP Error 503: Service Unavailable",
+     "meldung": "",
      "info": "application/vnd.ogc.gml"
     },
     "biotope": {
