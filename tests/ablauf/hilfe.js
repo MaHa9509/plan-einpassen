@@ -17,7 +17,7 @@ function server(){ return new Promise(ok=>{
 
 /* Seite öffnen: fremde Adressen (Karten, Suche) werden abgewiesen, Skriptfehler gesammelt */
 async function oeffnen(browser,url,opt={}){
-  const ctx=await browser.newContext({acceptDownloads:true,viewport:{width:1280,height:800},...opt});
+  const ctx=await browser.newContext({acceptDownloads:true,viewport:{width:1280,height:800},serviceWorkers:"block",...opt});   // Service Worker nur im App-Test
   const page=await ctx.newPage(), fehler=[];
   page.on("pageerror",e=>fehler.push(e.message));
   const eigen=new URL(url).origin;

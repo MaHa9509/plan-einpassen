@@ -54,6 +54,7 @@ async function ladeDienststatus(){
       if(st.ok) for(const f of ["url","version","styles","format"]) if(f in st&&st[f]!==cfg[f]){ cfg[f]=st[f]; neu=true; }   // funktionierende Variante oder Ersatzadresse aus der Prüfung
       if(!st.ok&&!cfg.gestoert){ cfg.gestoert=st.meldung||"gestört"; neu=true; } }
     DIENSTSTATUS=j; if(neu) rebuildLayers(true);
+    if(typeof dienstAmpel==="function") dienstAmpel();   // kern/dienstampel.js, kann noch nicht geladen sein
   }catch(e){}
 }
 /* Alle Länder: je Dienst (URL+Ebene) eine transparente WMS-Ebene, begrenzt auf die Rahmen der Länder, die ihn nutzen */

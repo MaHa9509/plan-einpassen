@@ -10,6 +10,8 @@ Am PC stehen die Modi als Reiter unter dem Titel, am Handy im Knopf oben in der 
 
 Alles läuft im Browser. Pläne und Messwerte werden nirgendwo hochgeladen.
 
+**Als App:** UBÜ Maps lässt sich installieren (Menü ⋯ „Als App installieren“; auf dem iPhone in Safari „Teilen“ und „Zum Home-Bildschirm“). Als App startet es im eigenen Fenster, auch ohne Netz mit dem zuletzt geladenen Stand (Karten brauchen weiter Netz), und Safari löscht die Projekte nicht nach 7 Tagen. Ist die Seite lange offen und gibt es inzwischen eine neue Version, erscheint beim Zurückkehren „Neue Version von UBÜ Maps verfügbar“ mit „Jetzt neu laden“. Ist das amtliche Luftbild oder sind die Flurstücke des Landes laut der letzten Prüfung gestört, sagt die App das einmal je Land (beim Luftbild erscheint dann das Esri-Luftbild).
+
 ## Georeferenzierung
 
 Über GitHub Pages aufrufen, oder das ganze Repo als ZIP herunterladen und `index.html` lokal im Browser öffnen (Chrome, Edge oder Firefox). `index.html` braucht die Ordner `css/`, `kern/`, `modi/`, `lib/`, `vendor/` und `dienste/` daneben. Alle Bibliotheken liegen im Repo, Internet braucht es nur für Karten und Ortssuche.

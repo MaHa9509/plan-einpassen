@@ -62,7 +62,7 @@ Beschlossen am 2026-12-11: Die App soll auch nach langer Pause ohne Einarbeitung
 11. **Startseite „Was willst du tun?“:** drei große Karten (Plan einpassen, Lärm messen, Schutzgebiete prüfen) und „Weiterarbeiten“ mit dem zuletzt bearbeiteten Projekt. Mit dem Haken „Beim nächsten Öffnen nicht mehr zeigen“, der im Browser gemerkt wird; dann öffnet die App im zuletzt genutzten Modus. Über das ⋯ ist die Startseite jederzeit wieder erreichbar und der Haken dort abwählbar.
 12. **Steckbrief „Schutzgebiete am Standort“** (erledigt mit Version 2026-12-11 c, nur Punkt; eine Fläche geben die Dienste nicht her): Ein Klick ergibt eine Liste aller betroffenen Kategorien mit Rechtsgrundlage, Quelle und Abfragedatum, als PDF oder zum Kopieren in den UBB-Bericht. Dazu, was nicht als Karte vorliegt (Altlasten, Kampfmittel) und bei welcher Behörde es anzufragen ist.
 13. **Ablauftests** (erledigt mit Version 2026-12-11 a, `tests/ablauf/`) mit Playwright in der Action „Prüfen“, auch bei jedem Push nach `main`: Plan laden, einpassen, Passpunkte, GeoTIFF erzeugen und wieder einlesen, Lärmblatt erstellen.
-14. **App-Installation und Dienst-Ampel:**
+14. **App-Installation und Dienst-Ampel** (erledigt mit Version 2026-12-11 d):
     - App auf dem Home-Bildschirm (PWA), startet ohne Netz. Projekte bleiben auch in Safari erhalten, nach einem Update erscheint der Hinweis „Neue Version, neu laden“.
     - Gestörte Dienste laut `dienste/status.json` meldet die App mit dem Ersatz, statt die Karte leer zu lassen.
 

@@ -28,7 +28,7 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 
 ### Luftbilder Baden-Württemberg und Sachsen reparieren
 - Modus: Georeferenzierung, Karten
-- Die amtlichen Luftbilder (DOP) von BW und SN sind laut „Kartendienste prüfen“ gestört; dort erscheint das Esri-Luftbild.
+- Die amtlichen Luftbilder (DOP) von BW und SN sind laut „Kartendienste prüfen“ gestört; dort erscheint das Esri-Luftbild. Seit Version 2026-12-11 d meldet die App das (Dienst-Ampel).
 - Stand: offen
 
 ### Umbenennung in `ubue-maps`
