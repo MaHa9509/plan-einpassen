@@ -58,3 +58,31 @@ span.schutzLeg{display:inline-block;box-sizing:border-box;background:repeating-l
 @media (max-width:820px){
   #msLeiste{top:auto;bottom:12px;left:8px;right:8px;transform:none;max-width:none;flex-wrap:wrap}
 }
+/* Steckbrief „Schutzgebiete an dieser Stelle“ (modi/karten/steckbrief.js) */
+#sbFenster{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5000;display:none;align-items:center;justify-content:center}
+#sbFenster.open{display:flex}
+.sbBox{background:var(--weiss);border-radius:var(--ecke-gross);padding:0 16px 16px;max-height:88vh;overflow:auto;width:min(760px,94vw);box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:var(--schrift-hinweis)}
+.sbBox .lpHead{top:0;padding-top:12px}
+#sbInhalt h3{font-size:var(--schrift-titel);margin:8px 0 4px}
+#sbInhalt p{margin:8px 0;line-height:1.4}
+#sbInhalt table{border-collapse:collapse;width:100%}
+#sbInhalt th{text-align:left;color:var(--text-hinweis);font-weight:600;padding:4px}
+#sbInhalt td{border-top:1px solid var(--linie);padding:4px;vertical-align:top}
+#sbInhalt tr.sb-betroffen td{background:var(--achtung-hell);color:var(--achtung);font-weight:600}
+#sbInhalt tr.sb-offen td{color:var(--text-hinweis);font-style:italic}
+#sbInhalt ul{margin:4px 0;padding-left:16px;line-height:1.4}
+@media (max-width:820px){   /* Handy: je Kategorie ein Block statt Tabelle, Quelle nur in Kopie und Druck */
+  #sbInhalt table,#sbInhalt tbody,#sbInhalt tr,#sbInhalt td{display:block}
+  #sbInhalt thead,#sbInhalt td:nth-child(4){display:none}
+  #sbInhalt tr{border-top:1px solid var(--linie);padding:4px 0}
+  #sbInhalt td{border:none;padding:0 4px}
+  #sbInhalt td:first-child{font-weight:600}
+  #sbInhalt td:nth-child(3){color:var(--text-hinweis);font-weight:400}
+}
+@media print{
+  body.druck-steckbrief > *:not(#sbFenster){display:none!important}
+  body.druck-steckbrief #sbFenster{position:static;display:block;background:none}
+  body.druck-steckbrief .sbBox{box-shadow:none;max-height:none;width:auto;overflow:visible}
+  body.druck-steckbrief .sbBox .row,body.druck-steckbrief .sbBox .lpHead{display:none}
+  body.druck-steckbrief #sbInhalt table{display:table}
+}

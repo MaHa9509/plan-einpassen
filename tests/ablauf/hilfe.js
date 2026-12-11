@@ -21,7 +21,7 @@ async function oeffnen(browser,url,opt={}){
   const page=await ctx.newPage(), fehler=[];
   page.on("pageerror",e=>fehler.push(e.message));
   const eigen=new URL(url).origin;
-  await page.route(u=>u.origin!==eigen,r=>r.abort());
+  await page.route(u=>u.origin!==eigen,r=>r.abort());   // später angelegte Routen (z. B. nachgestellte Dienste) haben Vorrang
   await page.goto(url);
   await page.waitForFunction(()=>typeof modusAktiv!=="undefined"&&modusAktiv);
   return {ctx,page,fehler};

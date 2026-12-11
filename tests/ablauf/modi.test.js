@@ -58,3 +58,34 @@ test("Startseite: Aufgabe wählen, abwählbar und über das Menü wieder erreich
     }
   } finally { await browser.close(); s.close(); }
 });
+
+test("Steckbrief: alle Kategorien an einer Stelle, betroffen zuerst, kopierbar",async()=>{
+  const {s,url}=await server(), browser=await chromium.launch();
+  try{
+    const {ctx,page,fehler}=await oeffnen(browser,url+"#karten");
+    await ctx.grantPermissions(["clipboard-read","clipboard-write"],{origin:new URL(url).origin});
+    /* Nachgestellter BfN-Dienst: an der Stelle liegt ein Naturschutzgebiet, sonst nichts; andere Dienste antworten nicht */
+    await page.route(/GetFeatureInfo/,r=>{ const q=new URL(r.request().url()).searchParams.get("QUERY_LAYERS")||"";
+      if(!r.request().url().includes("geodienste.bfn.de")) return r.abort();
+      r.fulfill({contentType:"application/vnd.ogc.gml",body:q==="Naturschutzgebiete"
+        ?'<wfs:FeatureCollection><gml:featureMember><NSG><NAME>Testmoor</NAME><CDDA_ID>12345</CDDA_ID></NSG></gml:featureMember></wfs:FeatureCollection>'
+        :'<wfs:FeatureCollection></wfs:FeatureCollection>'}); });
+    await page.waitForFunction(()=>MODI.karten.geladen&&typeof steckbriefErstellen==="function");
+    await page.evaluate(()=>map.setView([52.3,13.25],15,{animate:false}));
+    await page.click('a.link:has-text("Steckbrief")');
+    const r=await page.locator("#map").boundingBox();
+    await page.mouse.click(r.x+r.width/2,r.y+r.height/2);
+    await page.waitForSelector("#sbFenster.open");
+    const zeilen=await page.$$eval("#sbInhalt tbody tr",tr=>tr.map(x=>[x.className,x.cells[0].textContent,x.cells[1].textContent]));
+    assert.deepStrictEqual(zeilen[0],["sb-betroffen","Naturschutzgebiete","Testmoor, 12345"]);
+    assert.ok(zeilen.some(z=>z[0]==="sb-frei"&&z[1]==="FFH-Gebiete"||z[0]==="sb-frei"),"freie Kategorien");
+    assert.ok(zeilen.some(z=>z[0]==="sb-offen"),"nicht erreichbare Dienste als nicht geprüft");
+    assert.match(await page.textContent("#sbInhalt"),/Brandenburg/);
+    await page.click("#sbKopie");
+    await page.waitForFunction(()=>/kopiert|nicht möglich/.test($("status").textContent));
+    assert.match(await page.textContent("#status"),/kopiert/);
+    assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/^Steckbrief Schutzgebiete und Restriktionen\n/);
+    assert.deepStrictEqual(fehler,[]);
+    await ctx.close();
+  } finally { await browser.close(); s.close(); }
+});

@@ -80,23 +80,28 @@ function schutzTabelle(f){
     `<a href="${esc(w)}" target="_blank" rel="noopener">${esc(w.replace(/^https?:\/\/(www\.)?/i,"").split("/")[0])} öffnen</a>`:esc(w)}</td></tr>`).join("")}</table></details>`;
 }
 
-/* Klick: je eingeschalteter Kategorie GetFeatureInfo; Fenster nur bei Treffer. Die Gleis-Info hat Vorrang, wenn sie ein Gleis gefunden hat.
+/* Eine Kategorie an einer Stelle abfragen (WMS GetFeatureInfo, Toleranz nach Zoomstufe).
+   Ergebnis {k, quelle, gebiete:[{f,name,kennung,zone}], fehler, ohneDienst}; auch für den Steckbrief (modi/karten/steckbrief.js) */
+async function schutzAbfrage(k,ll,zoom=map.getZoom()){
+  const p=map.options.crs.project(ll), res=2*Math.PI*6378137/(256*2**zoom);
+  const d=k.dienst==="laender"?schutzLaenderZiel(k.art,ll):{...SD.dienste[k.dienst],url:schutzUrl(k.dienst),layers:k.layers,info:schutzInfoFormat(k.dienst)};
+  if(!d) return {k,ohneDienst:true,gebiete:[]};   // Land ohne Dienst
+  const quelle=d.quelle||SD.dienste[k.dienst].quelle;
+  try{ const geo=d.crs==="EPSG:4326", r=await fetch(geo?schutzInfoUrl(d.url,d.layers,ll.lng,ll.lat,res/111320,d.info,d.version,d.crs)
+      :schutzInfoUrl(d.url,d.layers,p.x,p.y,res,d.info,d.version));
+    if(!r.ok) throw new Error(r.status);
+    return {k,quelle,gebiete:schutzInfoLesen(await r.text()).map(f=>({f,...schutzName(f)}))}; }
+  catch(x){ return {k,quelle,fehler:true,gebiete:[]}; }
+}
+
+/* Klick: je eingeschalteter Kategorie abfragen; Fenster nur bei Treffer. Die Gleis-Info hat Vorrang, wenn sie ein Gleis gefunden hat.
    Antwortet ein Dienst nicht, einmal je Sitzung eine Meldung (ob dort ein Gebiet liegt, bleibt dann offen) */
 let schutzKlickGemeldet=false;
 map.on("click",async e=>{
   if(modusAktiv!=="karten"||klickWerkzeug||!schutzAktiv().length) return;
   if(giActive()&&await GI.klick) return;
-  const ks=schutzAktiv(), p=map.options.crs.project(e.latlng), res=2*Math.PI*6378137/(256*2**map.getZoom());
-  let fehler=0;
-  const treffer=(await Promise.all(ks.map(async k=>{
-    const d=k.dienst==="laender"?schutzLaenderZiel(k.art,e.latlng):{...SD.dienste[k.dienst],url:schutzUrl(k.dienst),layers:k.layers,info:schutzInfoFormat(k.dienst)};
-    if(!d) return [];   // Land ohne Dienst
-    try{ const geo=d.crs==="EPSG:4326", r=await fetch(geo?schutzInfoUrl(d.url,d.layers,e.latlng.lng,e.latlng.lat,res/111320,d.info,d.version,d.crs)
-        :schutzInfoUrl(d.url,d.layers,p.x,p.y,res,d.info,d.version));
-      if(!r.ok) throw new Error(r.status);
-      return schutzInfoLesen(await r.text()).map(f=>({k,q:d.quelle,f,...schutzName(f)})); }
-    catch(x){ fehler++; return []; }
-  }))).flat();
+  const erg=await Promise.all(schutzAktiv().map(k=>schutzAbfrage(k,e.latlng)));
+  const fehler=erg.filter(r=>r.fehler).length, treffer=erg.flatMap(r=>r.gebiete.map(g=>({k:r.k,q:r.quelle,...g})));
   if(fehler&&!schutzKlickGemeldet){ schutzKlickGemeldet=true;
     status("Angaben zu Gebieten in diesem Browser nicht abrufbar. Welche Gebiete hier liegen, zeigen die Farben und die Legende.","info",6000); }
   if(!treffer.length) return;
@@ -105,8 +110,10 @@ map.on("click",async e=>{
   const quellen=[...new Set(treffer.map(t=>t.q||SD.dienste[t.k.dienst].quelle))].map(esc).join("; ");
   const html=`<div class="gih">Gebiete hier</div>${zeilen}`+
     (fehler?`<div class="hint">Einige Kategorien konnten nicht abgefragt werden.</div>`:"")+
-    `<div class="gif">Quelle: ${quellen}. Nur zur Orientierung, maßgeblich sind die Verordnungen.</div>`;
+    `<div class="gif">Quelle: ${quellen}. Nur zur Orientierung, maßgeblich sind die Verordnungen.</div>`+
+    `<button class="sec" data-steckbrief>Steckbrief für diese Stelle</button>`;
   const pop=L.popup({maxWidth:isMob()?270:340,maxHeight:Math.round(map.getSize().y*.6),className:"gipop",
     autoPanPaddingTopLeft:L.point(isMob()?56:20,isMob()?70:20),autoPanPaddingBottomRight:L.point(20,20)}).setLatLng(e.latlng).setContent(html).openOn(map);
+  pop.getElement().querySelector("[data-steckbrief]").onclick=()=>{ map.closePopup(pop); steckbriefErstellen(e.latlng); };
   pop.getElement().addEventListener("toggle",()=>{ pop._updateLayout(); pop._updatePosition(); pop._adjustPan(); },true);   // aufgeklappt: Größe und Lage neu, ohne den Inhalt neu zu setzen
 });
