@@ -1,5 +1,5 @@
 {
- "geprueft": "2026-12-11T20:27Z",
+ "geprueft": "2026-12-11T21:21Z",
  "laender": {
   "BW": {
    "dop": {
@@ -252,9 +252,21 @@
     }
    },
    "BE": {
+    "wsg": {
+     "ok": true,
+     "layers": "b_zemhgw_wsg_sd",
+     "meldung": "",
+     "info": "application/json"
+    },
     "uesg": {
      "ok": true,
      "layers": "c_ueberschwemmungsgebiete",
+     "meldung": "",
+     "info": "application/json"
+    },
+    "biotope": {
+     "ok": true,
+     "layers": "eb_btk_gesetzschutz_2013_li",
      "meldung": "",
      "info": "application/json"
     },
@@ -323,6 +335,12 @@
     }
    },
    "HH": {
+    "wsg": {
+     "ok": true,
+     "layers": "wasserschutzgebiete_3hwrm_2025",
+     "meldung": "",
+     "info": "application/vnd.ogc.gml"
+    },
     "uesg": {
      "ok": true,
      "layers": "uesg",
@@ -349,6 +367,12 @@
     }
    },
    "HE": {
+    "wsg": {
+     "ok": true,
+     "layers": "2e_Wasserschutzgebiete_(Zonen_I_und_II),4l_Wasserschutzgebiete_(Zone_III)",
+     "meldung": "",
+     "info": "application/geo+json"
+    },
     "biotope": {
      "ok": true,
      "layers": "GESCH_BIOTOPE",
@@ -423,6 +447,24 @@
     }
    },
    "SL": {
+    "wsg": {
+     "ok": true,
+     "layers": "WSG_Wasserschutzgebiete_geplant",
+     "meldung": "",
+     "info": "application/geo+json"
+    },
+    "uesg": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „überschwemmungsgebiet“, „ueberschwemmungsgebiet“, „uesg“, „üsg“",
+     "info": "application/geo+json"
+    },
+    "biotope": {
+     "ok": true,
+     "layers": "Geschuetzte_Biotope_f",
+     "meldung": "",
+     "info": "application/geo+json"
+    },
     "baudenkmal": {
      "ok": true,
      "layers": "Baudenkmale",
