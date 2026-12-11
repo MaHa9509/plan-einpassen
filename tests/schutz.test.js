@@ -93,3 +93,8 @@ test("Lesen: ArcGIS-XML mit Paaren FieldName/FieldValue",()=>{
 <esri_wms:FeatureInfo>${f("NAME","Süd")}${f("ZONE","")}</esri_wms:FeatureInfo></esri_wms:FeatureInfoCollection></esri_wms:FeatureInfoResponse>`;
   assert.deepStrictEqual(S.schutzInfoLesen(x),[{NAME:"Nord",ZONE:"I"},{NAME:"Süd"}]);
 });
+test("BÜK 200: Legendentext als Name, Legende als Kennung, Shape-Felder weg",()=>{
+  const f={NRKART:"8","TKLE NR":"552608",BGL:"2.1",LEGENDENTEXT:"Überwiegend Anmoorgleye",LEGENDE:"08 GMn, GGh","Shape Area":"2079","Shape Length":"5105"};
+  const n=S.schutzName(f); assert.strictEqual(n.name,"Überwiegend Anmoorgleye"); assert.strictEqual(n.kennung,"08 GMn, GGh");
+  assert.ok(!S.schutzFelder(f).some(z=>/shape/i.test(z[0])));
+});

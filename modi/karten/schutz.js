@@ -106,7 +106,7 @@ map.on("click",async e=>{
     status("Angaben zu Gebieten in diesem Browser nicht abrufbar. Welche Gebiete hier liegen, zeigen die Farben und die Legende.","info",6000); }
   if(!treffer.length) return;
   const zeilen=treffer.reverse().map(t=>`<div class="schutzTreffer"><b>${esc(t.name||t.k.name)}</b>${t.zone?` · <b>${esc(t.zone)}</b>`:""}${t.k.art==="wsg"&&schutzZoneBedeutung(t.zone)?` (${schutzZoneBedeutung(t.zone)})`:""}${t.kennung?` <span class="hint">${esc(t.kennung)}</span>`:""}
-    <br>${t.name?esc(t.k.name)+" · ":""}${esc(t.k.recht)}${t.k.art==="wsg"?schutzWsgZeilen(t.f):""}${schutzTabelle(t.f)}</div>`).join("");
+    <br>${t.name?esc(t.k.name)+" · ":""}${esc(t.k.recht)}${t.k.hinweis?`<br><span class="hint">${esc(t.k.hinweis)}</span>`:""}${t.k.art==="wsg"?schutzWsgZeilen(t.f):""}${schutzTabelle(t.f)}</div>`).join("");
   const quellen=[...new Set(treffer.map(t=>t.q||SD.dienste[t.k.dienst].quelle))].map(esc).join("; ");
   const html=`<div class="gih">Gebiete hier</div>${zeilen}`+
     (fehler?`<div class="hint">Einige Kategorien konnten nicht abgefragt werden.</div>`:"")+
