@@ -223,6 +223,11 @@ def pruefe_schutz_laender(sl, laender):
                     kand = katalog_kandidaten(a["katalog"], land.get("name", k))
                     offen.append(f"- **{land.get('name', k)}**, {a['name']}: " +
                                  ("; ".join(f"`{u}` ({t})" for u, t in kand) if kand else "kein Treffer"))
+                    for u, _ in kand[:3]:   # die ersten Kandidaten wie einen eingetragenen Dienst prüfen, damit das Eintragen ohne Raten geht
+                        r = pruefe(dict(url=u, layers="", version="1.3.0", suche=a["suche"], waehle=zonen_ebenen if a.get("zonen") else None,
+                                        mit_info=True, fremde=[v.get("name", kk) for kk, v in laender.items() if kk != k]), land.get("test") or [51.16, 10.45])
+                        offen.append(f"  - `{u}`: " + (f"✅ Ebene `{r['layers']}`" + (f" ({r['meldung']})" if r["meldung"] else "")
+                                                      + f", Klick-Format {r.get('info') or '–'}" if r["ok"] else f"❌ {r['meldung'][:200]}"))
                 except Exception as e:
                     offen.append(f"- **{land.get('name', k)}**, {a['name']}: Katalog nicht erreichbar ({e})")
                 continue
