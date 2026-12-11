@@ -29,7 +29,7 @@ def land_rahmen():
     return out
 
 
-def gebiet_zeile(wer, was, r, cfg, rahmen, test=None):
+def gebiet_zeile(wer, was, r, cfg, rahmen, test=None, formate=(), ebenen=""):
     """Bericht: Klick an einem Punkt in einem Gebiet (im Land), damit die echten Felder und Werte sichtbar werden.
     Findet sich keiner, mit test (flächendeckende Karten wie BÜK 200) der Klick am Testpunkt mit Werten."""
     url, v, kopf = r.get("url") or cfg["url"], r.get("version") or cfg.get("version"), f"| {wer} | {was}: Klick in einem Gebiet | 🔎 | "
@@ -39,8 +39,13 @@ def gebiet_zeile(wer, was, r, cfg, rahmen, test=None):
         ll, grund = punkt_im_gebiet(url, r["layers"], v, rahmen["bbox"], rahmen["drin"]), "kein eingefärbtes Gebiet im Kartenbild gefunden"
     except Exception as e:
         ll, grund = None, f"Kartenbild nicht lesbar ({str(e)[:200].replace('|', '/').replace('<', '&lt;')})"
+    if not ll and test:   # flächendeckende Karte: am Testpunkt muss ein Treffer kommen, sonst alle Formate versuchen
+        grund += f"; am Testpunkt {test[0]}, {test[1]}: " + klick(url, r["layers"], r.get("info"), v, test, werte=True)
+        if "kein Gebiet" in grund:
+            grund += "".join(f"<br>mit {f}: " + klick(url, r["layers"], f, v, test, werte=True) for f in formate if f != r.get("info"))
+            grund += f"<br>Ebenen: {ebenen or '–'}"
     if not ll:
-        return kopf + grund + (f"; am Testpunkt {test[0]}, {test[1]}: " + klick(url, r["layers"], r.get("info"), v, test, werte=True) if test else "") + " |"
+        return kopf + grund + " |"
     return kopf + f"Punkt {ll[0]}, {ll[1]}: " + klick(url, r["layers"], r.get("info"), v, ll, werte=True) + " |"
 
 
@@ -58,7 +63,7 @@ def zeichen(r):
 def pruefe_schutz(sd):
     """Je Dienst das Format der Klick-Abfrage, jede Kategorie am Testpunkt ihres Dienstes."""
     erg, zeilen, probleme = {"dienste": {}, "kategorien": {}}, [], 0
-    urls, rahmen = {}, land_rahmen()
+    urls, rahmen, formate = {}, land_rahmen(), {}
     for d, c in sd["dienste"].items():
         erg["dienste"][d] = {"info": c.get("info")}
         urls[d] = c["url"]
@@ -69,6 +74,7 @@ def pruefe_schutz(sd):
                 print(f"Schutzgebiete {d}: {u} nicht lesbar ({e})", flush=True)
                 continue
             erg["dienste"][d]["info"] = next((f for f in INFO_FORMATE if f in info), c.get("info"))
+            formate[d] = [f for f in INFO_FORMATE + ["text/html"] if f in info]
             if u != c["url"]:
                 erg["dienste"][d]["url"] = urls[d] = u
             break
@@ -78,7 +84,8 @@ def pruefe_schutz(sd):
         r = pruefe(cfg, c.get("test") or [51.16, 10.45])
         erg["kategorien"][k["id"]] = r
         z = zeichen(r)
-        angeboten = liste(r.pop("angeboten", []), True)
+        angeboten_alle = r.pop("angeboten", [])
+        angeboten = liste(angeboten_alle, True)
         if z != "✅":
             probleme += 1
         if c["url"] != sd["dienste"][k["dienst"]]["url"] and r["ok"]:
@@ -86,7 +93,8 @@ def pruefe_schutz(sd):
         zeilen.append(f"| Schutzgebiete ({k['dienst'].upper()}) | {k['name']} | {z} | {r['meldung'] or 'in Ordnung'}"
                       + (f"<br>Angeboten: {angeboten}" if z != "✅" and angeboten else "") + " |")
         if r["ok"] and c.get("info"):
-            zeilen.append(gebiet_zeile(f"Schutzgebiete ({k['dienst'].upper()})", k["name"], dict(r, info=erg["dienste"][k["dienst"]]["info"]), cfg, rahmen["DE"], c.get("test")))
+            zeilen.append(gebiet_zeile(f"Schutzgebiete ({k['dienst'].upper()})", k["name"], dict(r, info=erg["dienste"][k["dienst"]]["info"]), cfg, rahmen["DE"],
+                                    c.get("test"), formate.get(k["dienst"], ()), liste(angeboten_alle, True)))
         print(f"schutz {k['id']}: {z} {r['meldung']}", flush=True)
     for d, c in sd["dienste"].items():   # wie die App: alle Kategorien eines Dienstes in einer Kachel
         ks = [erg["kategorien"][k["id"]]["layers"] for k in sd["kategorien"] if k["dienst"] == d and erg["kategorien"][k["id"]]["ok"]]
