@@ -1,5 +1,5 @@
 {
- "geprueft": "2026-12-11T22:05Z",
+ "geprueft": "2026-12-11T23:13Z",
  "laender": {
   "BW": {
    "dop": {
@@ -18,12 +18,27 @@
     "ok": true,
     "layers": "by_alkis_parzellarkarte_umr_gelb",
     "meldung": ""
+   },
+   "hist": {
+    "ok": true,
+    "layers": "DOP_historisch",
+    "meldung": ""
    }
   },
   "BE": {
    "dop": {
     "ok": true,
     "layers": "bebb_dop20c",
+    "meldung": ""
+   },
+   "dtk": {
+    "ok": true,
+    "layers": "dtk25_col",
+    "meldung": ""
+   },
+   "hist": {
+    "ok": true,
+    "layers": "dr25",
     "meldung": ""
    }
   },
@@ -36,6 +51,11 @@
    "alkis": {
     "ok": true,
     "layers": "adv_alkis_flurstuecke",
+    "meldung": ""
+   },
+   "hist": {
+    "ok": true,
+    "layers": "dr25",
     "meldung": ""
    }
   },
@@ -50,6 +70,11 @@
    "dop": {
     "ok": true,
     "layers": "dop_zeitreihe_belaubt",
+    "meldung": ""
+   },
+   "hist": {
+    "ok": true,
+    "layers": "HH_WMS_Historische_Karte_1_5000",
     "meldung": ""
    }
   },
@@ -69,6 +94,11 @@
    "alkis": {
     "ok": true,
     "layers": "adv_alkis_flurstuecke",
+    "meldung": ""
+   },
+   "dtk": {
+    "ok": true,
+    "layers": "mv_dtk25",
     "meldung": ""
    }
   },
@@ -93,6 +123,21 @@
    "alkis": {
     "ok": true,
     "layers": "adv_alkis_flurstuecke",
+    "meldung": ""
+   },
+   "dtk": {
+    "ok": true,
+    "layers": "nw_dtk25_sw",
+    "meldung": ""
+   },
+   "hist": {
+    "ok": true,
+    "layers": "nw_neuaufnahme",
+    "meldung": ""
+   },
+   "hist_alt": {
+    "ok": true,
+    "layers": "nw_uraufnahme_rw",
     "meldung": ""
    }
   },
@@ -120,6 +165,11 @@
     "ok": true,
     "layers": "adv_alkis_flurstuecke",
     "meldung": ""
+   },
+   "hist": {
+    "ok": true,
+    "layers": "messtischblatt_vor_1945",
+    "meldung": ""
    }
   },
   "ST": {
@@ -133,6 +183,11 @@
    "dop": {
     "ok": true,
     "layers": "sh_dop20_rgb",
+    "meldung": ""
+   },
+   "dtk": {
+    "ok": true,
+    "layers": "sh_dtk25_col",
     "meldung": ""
    }
   },
@@ -342,9 +397,9 @@
      "info": "application/vnd.ogc.gml"
     },
     "uesg": {
-     "ok": true,
+     "ok": false,
      "layers": "uesg",
-     "meldung": "",
+     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: The read operation timed out || 1.1.1/image/png/Stil „“: The read operation timed out || 1.1.1/image/jpeg/Stil „“: HTTP Error 503: Service Unavailable",
      "info": "application/vnd.ogc.gml"
     },
     "biotope": {
@@ -404,16 +459,14 @@
     "uesg": {
      "ok": true,
      "layers": "Überschwemmungsgebiete_Verordnungsfläechen_Niedersachsen11182,vorläufig_gesicherte_Überschwemmungsgebiete_Niedersachsen45895",
-     "meldung": "Funktioniert mit version=1.3.0",
-     "info": "application/geo+json",
-     "version": "1.3.0"
+     "meldung": "",
+     "info": "application/geo+json"
     },
     "biotope": {
      "ok": true,
      "layers": "Gesetzlich_geschützte_Biotope_mit_Moor-_und_Torfanteil_(klimaschutzrelevant)48448",
-     "meldung": "Funktioniert mit version=1.1.1",
-     "info": "application/geo+json",
-     "version": "1.1.1"
+     "meldung": "",
+     "info": "application/geo+json"
     },
     "baudenkmal": {
      "ok": true,
