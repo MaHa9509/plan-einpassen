@@ -1,5 +1,5 @@
 "use strict";
-/* Karten: eigener Standort live (GPS des Geräts) als Knopf unter +/−.
+/* Karten: eigener Standort live (GPS des Geräts) als Knopf unter +/− (am Handy unten rechts, ohne +/−).
    1. Tipp: Standort zeigen, Karte folgt. Karte verschieben: folgt nicht mehr (Knopf zeigt das). 2. Tipp: wieder folgen.
    Tipp, während die Karte folgt: aus. GPS läuft nur im Modus Karten und pausiert, solange die Seite im Hintergrund ist.
    gpsPos: letzte Position {lat, lng, genau} für „Standpunkt hier“ (modi/karten/standpunkte.js). */
@@ -57,4 +57,4 @@ document.addEventListener("visibilitychange",()=>{
   else if(gpsWatch===null) gpsWatch=navigator.geolocation.watchPosition(gpsNeu,gpsFehler,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
 });
 /* Start und Ende des Modus Karten (modi/karten/ablauf.js) */
-function gpsModus(an){ if(an) gpsKnopf.addTo(map); else { gpsStopp(true); gpsKnopf.remove(); } }
+function gpsModus(an){ if(an) gpsKnopf.setPosition(isMob()?"bottomright":"topleft").addTo(map); else { gpsStopp(true); gpsKnopf.remove(); } }

@@ -7,7 +7,12 @@ body.modus-karten #kaSeite{display:block}
   body.modus-karten #kaLeiste{display:flex}
   #kaSeite h2{display:none}
 }
-@media (max-width:820px){ body.modus-karten #layerBtn{display:none} }   /* am Handy öffnet „Karte“ in der unteren Leiste das Feld */
+@media (max-width:820px){
+  body.modus-karten #layerBtn{display:none}   /* am Handy öffnet „Karte“ in der unteren Leiste das Feld */
+  body.modus-karten .leaflet-control-zoom{display:none}   /* Zoom mit zwei Fingern, mehr Karte */
+  body.modus-karten #status{top:auto;bottom:8px;left:8px;right:56px}   /* Meldungen unten über der Leiste, frei bleibt rechts GPS und © */
+  body.modus-karten #mapwrap:has(#msLeiste.an) #status{top:62px;bottom:auto}   /* Messleiste unten: Meldung oben unter den Modus-Knopf */
+}
 /* Schutzgebiete */
 #schutzAbschnitt{margin-top:12px}
 #schutzAbschnitt .chk{display:flex;align-items:flex-start;gap:8px;margin:4px 0}
@@ -47,7 +52,7 @@ span.schutzLeg{display:inline-block;box-sizing:border-box;background:repeating-l
 }
 .schutzLegVoll{display:block;max-width:100%;max-height:220px;margin:4px 0 2px;border:1px solid var(--linie);background:var(--weiss)}
 #schutzAbschnitt a{color:var(--aktion)}
-/* GPS-Knopf unter +/− (modi/karten/gps.js) */
+/* GPS-Knopf unter +/−, am Handy unten rechts (modi/karten/gps.js) */
 .gpsBar a{display:flex;align-items:center;justify-content:center;color:var(--text)}
 .gpsBar a.an{color:var(--marke-gps)}
 /* Messen (modi/karten/messen.js): Leiste über der Karte, Fadenkreuz solange ein Werkzeug Klicks nimmt */

@@ -26,11 +26,11 @@ function menueBauen(){
   menueEl.style.display=MENUE.length?"":"none";
   const k=$("modusKnopf"); if(k) menueHandy(k);
 }
-/* Handy: Einträge unter den Modi in der Liste des Modus-Knopfs */
+/* Handy: Einträge unter den Modi in der Liste des Modus-Knopfs, zuletzt die Version (steht am Handy sonst nirgends) */
 function menueHandy(knopf){
   const l=knopf.querySelector(".liste"); if(!l) return;
   l.querySelectorAll(".menueZeile").forEach(e=>e.remove());
-  l.insertAdjacentHTML("beforeend",menueHtml()); menueAnbinden(l,()=>knopf.classList.remove("offen"));
+  l.insertAdjacentHTML("beforeend",menueHtml()+`<div class="menueZeile hint">${document.querySelector("#side h1 span").textContent}</div>`); menueAnbinden(l,()=>knopf.classList.remove("offen"));
 }
 /* Bauzeiten-Check für alle Modi; Fenster und Regeln laden erst beim ersten Öffnen */
 menuePunkt({text:"Bauzeiten-Check",klick:async()=>{
