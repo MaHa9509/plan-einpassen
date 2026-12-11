@@ -110,7 +110,7 @@ map.on("click",async e=>{
   const quellen=[...new Set(treffer.map(t=>t.q||SD.dienste[t.k.dienst].quelle))].map(esc).join("; ");
   const html=`<div class="gih">Gebiete hier</div>${zeilen}`+
     (fehler?`<div class="hint">Einige Kategorien konnten nicht abgefragt werden.</div>`:"")+
-    `<div class="gif">Quelle: ${quellen}. Nur zur Orientierung, maßgeblich sind die Verordnungen.</div>`+
+    `<div class="gif">Quelle: ${quellen}. Nur zur Orientierung${treffer.every(t=>t.k.gruppe==="boden")?"":", maßgeblich sind die Verordnungen"}.</div>`+
     `<button class="sec" data-steckbrief>Steckbrief für diese Stelle</button>`;
   const pop=L.popup({maxWidth:isMob()?270:340,maxHeight:Math.round(map.getSize().y*.6),className:"gipop",
     autoPanPaddingTopLeft:L.point(isMob()?56:20,isMob()?70:20),autoPanPaddingBottomRight:L.point(20,20)}).setLatLng(e.latlng).setContent(html).openOn(map);

@@ -98,3 +98,12 @@ test("BÜK 200: Legendentext als Name, Legende als Kennung, Shape-Felder weg",()
   const n=S.schutzName(f); assert.strictEqual(n.name,"Überwiegend Anmoorgleye"); assert.strictEqual(n.kennung,"08 GMn, GGh");
   assert.ok(!S.schutzFelder(f).some(z=>/shape/i.test(z[0])));
 });
+test("INSPIRE-GML (SH): je featureMember ein Gebiet, doppelte Felder zusammen, Namen lesbar",()=>{
+  const g=(id,t)=>`<gml:featureMember><ps:ProtectedSite><ps:inspireId><base:Identifier><base:localId>${id}</base:localId><base:namespace>DE.SH</base:namespace></base:Identifier></ps:inspireId>
+<ps:legalFoundationDate>2014-12-30</ps:legalFoundationDate><gco:CharacterString>DSchG SH</gco:CharacterString><gco:CharacterString>DSchG SH</gco:CharacterString>
+<gmd:language>ger</gmd:language><gn:text>${t}</gn:text><ps:siteProtectionClassification>archaeological</ps:siteProtectionClassification></ps:ProtectedSite></gml:featureMember>`;
+  const a=S.schutzInfoLesen(`<wfs:FeatureCollection>${g("aKD-1","Burg")}${g("aKD-2","Schanze")}</wfs:FeatureCollection>`);
+  assert.strictEqual(a.length,2); assert.strictEqual(a[0].CharacterString,"DSchG SH");
+  const n=S.schutzName(a[1]); assert.strictEqual(n.name,"Schanze"); assert.strictEqual(n.kennung,"aKD-2");
+  assert.deepStrictEqual(S.schutzFelder(a[0]).map(z=>z[0]+"="+z[1]),["Kennung=aKD-1","Festsetzung=30.12.2014","Rechtsgrundlage=DSchG SH","Bezeichnung=Burg","Schutzart=archäologisches Denkmal"]);
+});
