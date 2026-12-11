@@ -1,10 +1,12 @@
 # Prüft jeden Pull Request gegen die Entwicklungsregeln (docs/entscheidungen/technik.md):
 # Dateigröße, Startgröße, Syntax, gültiges JSON in dienste/, ungenutzter Code, Versionsangabe, Tests.
-# Schlägt eine Prüfung fehl, wird der Pull Request rot. Skript: scripts/pruefen.py, Altlasten: scripts/pruefen_deckel.json.
+# Läuft auch bei jedem Push nach main. Schlägt eine Prüfung fehl, wird der Pull Request bzw. der Commit rot. Skript: scripts/pruefen.py, Altlasten: scripts/pruefen_deckel.json.
 name: Prüfen
 
 on:
   pull_request:
+  push:
+    branches: [main]   # auch direkte Änderungen an main prüfen
   workflow_dispatch:
 
 permissions:
@@ -28,6 +30,8 @@ jobs:
           set +eo pipefail   # Ergebnis auch bei Fehlern in die Zusammenfassung schreiben
           if [ -n "${GITHUB_BASE_REF}" ]; then
             python3 scripts/pruefen.py --basis "origin/${GITHUB_BASE_REF}" | tee "$RUNNER_TEMP/ergebnis.txt"
+          elif [ "${GITHUB_EVENT_NAME}" = "push" ] && git cat-file -e "${{ github.event.before }}" 2>/dev/null; then
+            python3 scripts/pruefen.py --basis "${{ github.event.before }}" | tee "$RUNNER_TEMP/ergebnis.txt"   # Stand vor dem Push
           else
             python3 scripts/pruefen.py | tee "$RUNNER_TEMP/ergebnis.txt"
           fi
