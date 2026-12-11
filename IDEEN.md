@@ -97,3 +97,23 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 - Moorböden (Moorbodenkulisse des Thünen-Instituts), Verdichtungsempfindlichkeit und Erosionsgefährdung (Länder) für Bodenschutzkonzept und Baustraßen (§§ 4, 7 BBodSchG, § 202 BauGB, DIN 19639).
 - Hydrogeologische Übersichtskarte HÜK250 (BGR) und Grundwasserflurabstand (Länder) für Wasserhaltung und Grundwasserabsenkung (§§ 8, 9 Abs. 2 Nr. 1 WHG).
 - Stand: offen
+
+### Ebenen-Paket für QGIS
+- Modus: alle
+- Die Action erzeugt aus `dienste/` Ebenen-Dateien (`.qlr`) für Luftbild, Flurstücke und Schutzgebiete je Gruppe und ein GeoPackage mit Bahnkilometern und Gleisen, zum Hineinziehen in QGIS. Kein Ersatz der App: QGIS ist für die seltene Nutzung zu schwer zu lernen (Grund für UBÜ Maps).
+- Stand: offen
+
+### Übungsplan
+- Modus: Georeferenzierung
+- Kleiner Beispielplan mit Lösung, um nach langer Pause in zwei Minuten zu üben, ohne ein echtes Projekt zu verändern.
+- Stand: offen
+
+### „Was ist neu“ nach einem Update
+- Modus: alle
+- Kurzes Fenster mit höchstens drei Punkten, damit verschobene Funktionen nicht gesucht werden müssen.
+- Stand: offen
+
+### Sicherungs-Erinnerung
+- Modus: alle
+- Deutlicher Hinweis, wenn ein Projekt älter als einige Tage und nie als Datei gesichert ist.
+- Stand: offen
