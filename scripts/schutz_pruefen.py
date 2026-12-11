@@ -9,7 +9,7 @@ import json, math, os, re, urllib.parse
 R = 6378137.0
 import xml.etree.ElementTree as ET
 from klick_pruefen import klick
-from gebiet_finden import punkt_im_gebiet
+from gebiet_finden import punkt_im_gebiet, im_land
 from dienste_pruefen import INFO_FORMATE, BAUM, capabilities, pruefe, hole, mit_parametern, fehlertext
 
 CSW = "https://gdk.gdi-de.org/gdi-de/srv/ger/csw"
@@ -17,25 +17,30 @@ DE = [47.27, 5.87, 55.06, 15.04]   # Rahmen Deutschland [süd, west, nord, ost]
 
 
 def land_rahmen():
-    """bbox je Land aus grenzen/laender.json (von der Action „Bahnkilometer aktualisieren“ erzeugt)."""
+    """Je Land (und „DE“ für ganz Deutschland) bbox und Prüfung „Punkt im Land“ aus grenzen/laender.json
+    (von der Action „Bahnkilometer aktualisieren“ erzeugt)."""
     try:
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "grenzen", "laender.json"), encoding="utf-8") as f:
-            return {k: v["bbox"] for k, v in json.load(f)["laender"].items()}
+            la = json.load(f)["laender"]
     except Exception:
-        return {}
+        return {"DE": {"bbox": DE, "drin": None}}
+    out = {k: {"bbox": v["bbox"], "drin": im_land(v["p"])} for k, v in la.items()}
+    out["DE"] = {"bbox": DE, "drin": im_land([poly for v in la.values() for poly in v["p"]])}
+    return out
 
 
-def zonen_zeile(wer, r, cfg, bbox):
-    """Bericht: Klick an einem Punkt in einem Gebiet (Wasserschutzzonen), damit die echten Felder und Werte sichtbar werden."""
-    url = r.get("url") or cfg["url"]
+def gebiet_zeile(wer, was, r, cfg, rahmen):
+    """Bericht: Klick an einem Punkt in einem Gebiet (im Land), damit die echten Felder und Werte sichtbar werden."""
+    url, v, kopf = r.get("url") or cfg["url"], r.get("version") or cfg.get("version"), f"| {wer} | {was}: Klick in einem Gebiet | 🔎 | "
+    if cfg.get("crs") == "EPSG:4326":
+        return kopf + "nicht geprüft (Dienst ohne Web Mercator) |"
     try:
-        ll = punkt_im_gebiet(url, r["layers"], r.get("version") or cfg.get("version"), bbox)
+        ll = punkt_im_gebiet(url, r["layers"], v, rahmen["bbox"], rahmen["drin"])
     except Exception as e:
-        return f"| {wer} | Zonen: Klick in einem Gebiet | 🔎 | Kartenbild nicht lesbar ({str(e)[:120]}) |"
+        return kopf + f"Kartenbild nicht lesbar ({str(e)[:120]}) |"
     if not ll:
-        return f"| {wer} | Zonen: Klick in einem Gebiet | 🔎 | kein eingefärbtes Gebiet im Kartenbild gefunden |"
-    return (f"| {wer} | Zonen: Klick in einem Gebiet | 🔎 | Punkt {ll[0]}, {ll[1]}: "
-            + klick(url, r["layers"], r.get("info"), r.get("version") or cfg.get("version"), ll, werte=True) + " |")
+        return kopf + "kein eingefärbtes Gebiet im Kartenbild gefunden |"
+    return kopf + f"Punkt {ll[0]}, {ll[1]}: " + klick(url, r["layers"], r.get("info"), v, ll, werte=True) + " |"
 
 
 def liste(angeboten, alle):
@@ -52,7 +57,7 @@ def zeichen(r):
 def pruefe_schutz(sd):
     """Je Dienst das Format der Klick-Abfrage, jede Kategorie am Testpunkt ihres Dienstes."""
     erg, zeilen, probleme = {"dienste": {}, "kategorien": {}}, [], 0
-    urls = {}
+    urls, rahmen = {}, land_rahmen()
     for d, c in sd["dienste"].items():
         erg["dienste"][d] = {"info": c.get("info")}
         urls[d] = c["url"]
@@ -79,6 +84,8 @@ def pruefe_schutz(sd):
             r["meldung"] = ("Ausweich-Adresse " + c["url"] + "; " + r["meldung"]).rstrip("; ")
         zeilen.append(f"| Schutzgebiete ({k['dienst'].upper()}) | {k['name']} | {z} | {r['meldung'] or 'in Ordnung'}"
                       + (f"<br>Angeboten: {angeboten}" if z != "✅" and angeboten else "") + " |")
+        if r["ok"] and c.get("info"):
+            zeilen.append(gebiet_zeile(f"Schutzgebiete ({k['dienst'].upper()})", k["name"], dict(r, info=erg["dienste"][k["dienst"]]["info"]), cfg, rahmen["DE"]))
         print(f"schutz {k['id']}: {z} {r['meldung']}", flush=True)
     for d, c in sd["dienste"].items():   # wie die App: alle Kategorien eines Dienstes in einer Kachel
         ks = [erg["kategorien"][k["id"]]["layers"] for k in sd["kategorien"] if k["dienst"] == d and erg["kategorien"][k["id"]]["ok"]]
@@ -195,8 +202,8 @@ def pruefe_schutz_laender(sl, laender):
         probleme += z != "✅"
         k_text = "<br>" + klick(r.get("url") or cfg["url"], r["layers"], r.get("info"), cfg.get("version"), [51.16, 10.45], crs=cfg.get("crs")) if r["ok"] else ""
         zeilen.append(f"| Bund (BfG) | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}{k_text}<br>Angeboten: {angeboten or '–'} |")
-        if a.get("zonen") and r["ok"]:
-            zeilen.append(zonen_zeile("Bund (BfG)", r, cfg, DE))
+        if r["ok"]:
+            zeilen.append(gebiet_zeile("Bund (BfG)", a["name"], r, cfg, rahmen["DE"]))
         print(f"bund {art}: {z} {r['layers']} {r['meldung']}", flush=True)
     for k, arten in sl["laender"].items():
         land = laender.get(k, {})
@@ -221,8 +228,8 @@ def pruefe_schutz_laender(sl, laender):
             k_text = "<br>" + klick(r.get("url") or cfg["url"], r["layers"], r.get("info"), cfg.get("version"), land.get("test") or [51.16, 10.45], crs=cfg.get("crs")) if r["ok"] else ""
             zeilen.append(f"| {land.get('name', k)} | {a['name']} | {z} | {r['meldung'] or 'in Ordnung, Ebene ' + r['layers']}{k_text}"
                           + (f"<br>Angeboten: {angeboten}" if angeboten else "") + " |")
-            if a.get("zonen") and r["ok"] and k in rahmen:
-                zeilen.append(zonen_zeile(land.get("name", k), r, cfg, rahmen[k]))
+            if r["ok"] and r.get("info") and k in rahmen:
+                zeilen.append(gebiet_zeile(land.get("name", k), a["name"], r, cfg, rahmen[k]))
             print(f"{k} {art}: {z} {r['layers']} {r['meldung']}", flush=True)
     print("\n".join(offen), flush=True)
     return erg, zeilen, probleme, offen

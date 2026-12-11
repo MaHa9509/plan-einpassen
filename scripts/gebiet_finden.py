@@ -3,7 +3,7 @@
 Der Prüfpunkt an der Landeshauptstadt liegt meist in keinem Wasserschutzgebiet, der Bericht zeigt dann keine Felder.
 punkt_im_gebiet holt ein kleines Kartenbild des Dienstes über dem ganzen Land, nimmt das eingefärbte Pixel mit den
 meisten eingefärbten Nachbarn, holt um dieses Pixel ein zweites, feineres Bild und gibt dessen innersten eingefärbten
-Punkt zurück. Dort fragt der Bericht dann die Felder ab (klick). Nur Python-Standardbibliothek: PNG liest png_pixel.
+Punkt zurück. Mit drin (Prüfung lat, lng → im Land) zählen nur Pixel innerhalb der Landesgrenze (sonst z. B. Nordsee). Dort fragt der Bericht dann die Felder ab (klick). Nur Python-Standardbibliothek: PNG liest png_pixel.
 """
 import math, struct, zlib
 from dienste_pruefen import hole, mit_parametern
@@ -59,7 +59,7 @@ def farbig(p):
 
 
 def innerstes(zeilen):
-    """(x, y) des eingefärbten Pixels, das am weitesten von nicht eingefärbten Pixeln und vom Bildrand entfernt ist, sonst None."""
+    """Eingefärbte Pixel (x, y), das am weitesten von nicht eingefärbten Pixeln und vom Bildrand entfernte zuerst."""
     h, w = len(zeilen), len(zeilen[0])
     d = [[10 ** 6 if farbig(p) else 0 for p in z] for z in zeilen]
     for y in range(h):   # Abstandstransformation in zwei Durchgängen (Schachbrett-Abstand), Bildrand zählt als nicht eingefärbt
@@ -67,15 +67,12 @@ def innerstes(zeilen):
             if d[y][x]:
                 d[y][x] = min(d[y][x], 1 + min(d[y - 1][x] if y else 0, d[y][x - 1] if x else 0,
                                                d[y - 1][x - 1] if x and y else 0, d[y - 1][x + 1] if y and x < w - 1 else 0))
-    best, wert = None, 0
     for y in reversed(range(h)):
         for x in reversed(range(w)):
             if d[y][x]:
                 d[y][x] = min(d[y][x], 1 + min(d[y + 1][x] if y < h - 1 else 0, d[y][x + 1] if x < w - 1 else 0,
                                                d[y + 1][x + 1] if x < w - 1 and y < h - 1 else 0, d[y + 1][x - 1] if y < h - 1 and x else 0))
-                if d[y][x] >= wert:
-                    best, wert = (x, y), d[y][x]
-    return best
+    return [(x, y) for _, x, y in sorted(((d[y][x], x, y) for y in range(h) for x in range(w) if d[y][x]), reverse=True)]
 
 
 def _merc(lat, lng):
@@ -90,17 +87,44 @@ def _bild(url, layers, version, x0, y0, x1, y1):
     return png_pixel(body) if ct.startswith("image/png") else None
 
 
-def punkt_im_gebiet(url, layers, version, bbox):
-    """bbox [süd, west, nord, ost] in Grad → [lat, lng] eines Punkts im Gebiet oder None."""
+def _grad(mx, my):
+    return math.degrees(2 * math.atan(math.exp(my / R)) - math.pi / 2), math.degrees(mx / R)
+
+
+def punkt_im_gebiet(url, layers, version, bbox, drin=None):
+    """bbox [süd, west, nord, ost] in Grad → [lat, lng] eines Punkts im Gebiet (mit drin: im Land) oder None."""
     x0, y0 = _merc(bbox[0], bbox[1]); x1, y1 = _merc(bbox[2], bbox[3])
     for stufe in range(2):
         b = _bild(url, layers, version, x0, y0, x1, y1)
-        p = b and innerstes(b[2])
+        sx, sy = (x1 - x0) / N, (y1 - y0) / N
+        mitte = lambda p: (x0 + (p[0] + .5) * sx, y1 - (p[1] + .5) * sy)   # Pixelmitte; Bildzeilen laufen von Norden nach Süden
+        p = next((p for p in (innerstes(b[2]) if b else [])[:400] if not drin or drin(*_grad(*mitte(p)))), None)
         if not p:
             return None
-        sx, sy = (x1 - x0) / N, (y1 - y0) / N
-        mx, my = x0 + (p[0] + .5) * sx, y1 - (p[1] + .5) * sy   # Pixelmitte; Bildzeilen laufen von Norden nach Süden
+        mx, my = mitte(p)
         if stufe == 0:   # zweites Bild: 5 × 5 Pixel um den Treffer
             x0, x1, y0, y1 = mx - 2.5 * sx, mx + 2.5 * sx, my - 2.5 * sy, my + 2.5 * sy
-    lat = math.degrees(2 * math.atan(math.exp(my / R)) - math.pi / 2)
-    return [round(lat, 5), round(math.degrees(mx / R), 5)]
+    lat, lng = _grad(mx, my)
+    return [round(lat, 5), round(lng, 5)]
+
+
+def im_land(polys):
+    """Prüfung lat, lng → liegt im Land; polys wie in grenzen/laender.json (Ringe mit Abständen in 1e-5 Grad)."""
+    ringe = []
+    for poly in polys:
+        for a in poly:
+            la = lo = 0; r = []
+            for i in range(0, len(a), 2):
+                la += a[i]; lo += a[i + 1]; r.append((la / 1e5, lo / 1e5))
+            ringe.append(r)
+
+    def drin(lat, lng):
+        n = 0
+        for r in ringe:
+            j = len(r) - 1
+            for i in range(len(r)):
+                if (r[i][0] > lat) != (r[j][0] > lat) and lng < (r[j][1] - r[i][1]) * (lat - r[i][0]) / (r[j][0] - r[i][0]) + r[i][1]:
+                    n += 1
+                j = i
+        return n % 2 == 1
+    return drin
