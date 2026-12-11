@@ -32,3 +32,7 @@ function menueHandy(knopf){
   l.querySelectorAll(".menueZeile").forEach(e=>e.remove());
   l.insertAdjacentHTML("beforeend",menueHtml()); menueAnbinden(l,()=>knopf.classList.remove("offen"));
 }
+/* Bauzeiten-Check für alle Modi; Fenster und Regeln laden erst beim ersten Öffnen */
+menuePunkt({text:"Bauzeiten-Check",klick:async()=>{
+  try{ for(const d of ["css/bauzeiten.css","lib/bauzeiten.js","kern/bauzeiten.js"]) await skriptLaden(d+"?v="+VERSION); bauzeitenZeigen(); }
+  catch(e){ status("Bauzeiten-Check nicht geladen. Seite neu laden.","err",6000); } }});

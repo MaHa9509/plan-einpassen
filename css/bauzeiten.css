@@ -1,0 +1,11 @@
+/* Fenster „Bauzeiten-Check“ (kern/bauzeiten.js, wird beim ersten Öffnen geladen) */
+#bzFenster{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5000;display:none;align-items:center;justify-content:center}
+#bzFenster.open{display:flex}
+.bzBox{background:var(--weiss);border-radius:var(--ecke-gross);padding:0 16px 16px;max-height:88vh;overflow:auto;width:min(560px,94vw);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.bzBox .lpHead{top:0;padding-top:12px}
+.bzBox label{display:block;margin-top:8px;font-size:var(--schrift-hinweis);color:var(--text-hinweis)}
+.bzBox input[type=date]{width:100%;padding:8px;box-sizing:border-box;border:1px solid var(--rand-feld);border-radius:var(--ecke);background:var(--weiss);font:inherit}
+#bzErg{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.bzT{border-left:4px solid var(--aktion);background:var(--aktion-hell);border-radius:var(--ecke);padding:8px;font-size:var(--schrift-hinweis);line-height:1.4}
+.bzT.rot{border-color:var(--fehler);background:var(--fehler-hell)}
+.bzT.gelb{border-color:var(--achtung);background:var(--achtung-hell)}

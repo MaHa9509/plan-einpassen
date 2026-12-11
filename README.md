@@ -106,6 +106,10 @@ Feste Hinweise ohne Karte:
 
 Quellen: Bundesamt für Naturschutz (BfN), WMS „Schutzgebiete in Deutschland“; Bundesanstalt für Gewässerkunde (BfG), Hochwassergefahrenkarten nach HWRM-RL (Daten der Länder); Bundesanstalt für Geowissenschaften und Rohstoffe (BGR), BÜK 200; Nutzung nach GeoNutzV. Die Dienste stehen in `dienste/schutzgebiete.js` und wird mit den Länderdiensten wöchentlich geprüft. Nur zur Orientierung: Maßgeblich sind die Schutzgebietsverordnungen und die Daten der Länder, deren Stand teils neuer ist als der des BfN. Die Länderdienste, auch die Denkmale, stehen in `dienste/schutz_laender.js`.
 
+## Bauzeiten-Check (⋯-Menü, alle Modi)
+
+Maßnahme (Gehölze fällen, Röhricht, Baufeldfreimachung, Abriss, Fledermaus-Winterquartiere, Grabenfräse), Zeitraum und Bundesland wählen. Das Fenster zeigt, welche Sperrfristen den Zeitraum treffen, mit den betroffenen Tagen, dem Paragrafen und den gesetzlichen Ausnahmen: rot Verbot (§ 39 Abs. 5 und 6 BNatSchG), gelb Hinweis (falls zutreffend, z. B. Allee oder Knick, oder übliche Bauzeitenregelung nach § 44 BNatSchG). Landesregeln sind für Bayern (Art. 16 BayNatSchG), Brandenburg (§ 17 BbgNatSchAG), Mecklenburg-Vorpommern (§ 19 NatSchAG M-V) und Schleswig-Holstein (Knickschutz, § 21 LNatSchG) hinterlegt. „Angaben kopieren“ ergibt eine Zeile für das Protokoll. Baumschutzsatzungen und die Bauzeitenregelung aus LBP, saP und Genehmigung gehen vor. Regeln in `lib/bauzeiten.js`.
+
 ## Kartendienste
 
 **Karte und Ebenen:** Knopf „Karte“ (Ebenen-Symbol) oben rechts in der Karte (im Modus Karten am Handy in der unteren Leiste). Jeder Modus zeigt nur, was er braucht:
