@@ -1,5 +1,5 @@
 {
- "geprueft": "2026-12-11T15:09Z",
+ "geprueft": "2026-12-11T20:27Z",
  "laender": {
   "BW": {
    "dop": {
@@ -227,9 +227,8 @@
     "wsg": {
      "ok": true,
      "layers": "0",
-     "meldung": "Funktioniert mit version=1.1.1",
-     "info": "application/geo+json",
-     "version": "1.1.1"
+     "meldung": "",
+     "info": "application/geo+json"
     }
    },
    "BY": {
