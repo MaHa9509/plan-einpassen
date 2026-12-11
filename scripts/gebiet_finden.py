@@ -84,7 +84,12 @@ def _bild(url, layers, version, x0, y0, x1, y1):
     p = {"SERVICE": "WMS", "REQUEST": "GetMap", "VERSION": v, "LAYERS": layers, "STYLES": "", "FORMAT": "image/png",
          "TRANSPARENT": "TRUE", "WIDTH": N, "HEIGHT": N, ("CRS" if v >= "1.3" else "SRS"): "EPSG:3857", "BBOX": f"{x0},{y0},{x1},{y1}"}
     _, ct, body = hole(mit_parametern(url, p), versuche=2)
-    return png_pixel(body) if ct.startswith("image/png") else None
+    if not ct.startswith("image/png"):
+        raise ValueError(f"Dienst liefert {ct or 'ohne Typ'}, {len(body)} Byte: {body[:120].decode('utf-8', 'replace')}")
+    b = png_pixel(body)
+    if not b:
+        raise ValueError(f"PNG-Art nicht lesbar ({len(body)} Byte)")
+    return b
 
 
 def _grad(mx, my):
@@ -98,7 +103,7 @@ def punkt_im_gebiet(url, layers, version, bbox, drin=None):
         b = _bild(url, layers, version, x0, y0, x1, y1)
         sx, sy = (x1 - x0) / N, (y1 - y0) / N
         mitte = lambda p: (x0 + (p[0] + .5) * sx, y1 - (p[1] + .5) * sy)   # Pixelmitte; Bildzeilen laufen von Norden nach Süden
-        p = next((p for p in (innerstes(b[2]) if b else [])[:400] if not drin or drin(*_grad(*mitte(p)))), None)
+        p = next((p for p in innerstes(b[2])[:400] if not drin or drin(*_grad(*mitte(p)))), None)
         if not p:
             return None
         mx, my = mitte(p)

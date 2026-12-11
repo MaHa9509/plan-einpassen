@@ -4,7 +4,7 @@ Stellt am Prüfpunkt die GetFeatureInfo-Abfrage mit Herkunft GitHub Pages und me
 Browser freigibt (Access-Control-Allow-Origin) und welche Felder „Alle Angaben“ zeigen würde. Adresse und Aufbereitung
 kommen aus lib/schutz.js (über node), damit Bericht und App gleich rechnen.
 """
-import json, math, os, subprocess, urllib.request
+import re, json, math, os, subprocess, urllib.request
 R = 6378137.0
 LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib", "schutz.js")
 HERKUNFT = "https://maha9509.github.io"
@@ -42,7 +42,7 @@ def klick(url, layers, info, version, ll, zoom=14, werte=False, crs=None):
     except Exception as e:
         return f"Klick-Angaben im Browser: ja, Antwort nicht lesbar ({e})"
     if not gebiete:
-        anfang = " ".join(text.split())[:300].replace("|", "/").replace("<", "&lt;")
+        anfang = " ".join(re.sub(r"^\s*(<\?[^>]*\?>\s*)?<[^>]*>", "", text).split())[:300]   # ohne XML-Kopf und Wurzel-Element.replace("|", "/").replace("<", "&lt;")
         return "Klick-Angaben im Browser: ja; kein Gebiet am Prüfpunkt" + (f" (Antwort beginnt: <code>{anfang}</code>)" if werte else "")
     if werte:
         return f"Klick-Angaben im Browser: ja; {len(gebiete)} Gebiet(e), Felder: " + "; ".join(
