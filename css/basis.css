@@ -127,8 +127,9 @@ body:not(.modus-karten) #plaeneKarte{display:none!important}
 body.modus-karten.plan-karte .leaflet-overlay-pane .planImg,body.modus-karten.plan-karte .leaflet-overlay-pane .planWarp{visibility:visible!important;pointer-events:none!important}
 body.karte-fest #layerBtn,body.karte-fest #layerPanel{display:none!important}
 #histStand{margin-top:8px}
+#histHinweis{margin-top:4px}
 body.ohne-strassen #roadRow,body.ohne-bahn #railRow,body.ohne-bahn #railStyle,body.ohne-km #kmRow,
-body.ohne-flurstuecke #alkisRow,body.ohne-wetter .wetterRow{display:none!important}
+body.ohne-flurstuecke #alkisRow,body.ohne-flurstuecke #lpKataster,body.ohne-wetter .wetterRow,body.ohne-strassen.ohne-bahn.ohne-km #lpVerkehr{display:none!important}
 body.setzen .leaflet-container{cursor:crosshair}
 /* Georeferenzierung geführt oder als Experte (modi/georef/fuehrung.js): „Als Nächstes“, Ampel vor dem Speichern */
 body.experte .step .num{display:none}

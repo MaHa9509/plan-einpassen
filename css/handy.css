@@ -15,7 +15,14 @@
   .mobonly{display:block!important}
   .deskonly{display:none!important}
   #status{top:62px;bottom:auto;left:56px;right:10px;font-size:var(--schrift-hinweis)}   /* unter Modus- und Ebenen-Knopf, neben dem Zoom */
-  #layerPanel{top:52px;right:8px;left:8px;width:auto;max-height:calc(100% - 64px)}
+  #layerPanel{top:auto;bottom:0;right:0;left:0;width:auto;max-height:72%;border-radius:var(--ecke-gross) var(--ecke-gross) 0 0;padding:4px 16px 16px}   /* Blatt von unten */
+  #baseGrid{display:flex;overflow-x:auto;gap:8px;margin:0 -16px;padding:0 16px 4px;scroll-snap-type:x mandatory}   /* Grundkarten als waagerechte Reihe */
+  #baseGrid .baseOpt{flex:0 0 88px;scroll-snap-align:start}
+  #side #blattGriff{display:block;width:64px;height:20px;margin:-4px auto 0;padding:0;border:none;background:none}
+  #blattGriff::before{content:"";display:block;width:40px;height:4px;margin:8px auto;border-radius:var(--ecke-rund);background:var(--rand-feld)}
+  #sheetHead{touch-action:none}
+  #side.blatt-klein{max-height:28vh;max-height:28dvh}
+  #side.blatt-ganz{max-height:calc(100vh - 136px);max-height:calc(100dvh - 136px);height:calc(100dvh - 136px)}
   #layerBtn span{display:none}
   input,select,textarea{font-size:var(--schrift-titel)!important}   /* verhindert Auto-Zoom von iOS beim Tippen */
   .mobbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;padding-bottom:env(safe-area-inset-bottom);background:var(--weiss);
@@ -26,6 +33,7 @@
   .mobbar button.sel{color:var(--aktion);background:var(--aktion-hell)}
 }
 .mobhint{display:none}
+#blattGriff{display:none}
 .mobonly{display:none}
 #cropModal .box{background:var(--weiss);border-radius:var(--ecke-gross);padding:16px;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 #cropModal .ctitle{font-weight:600;font-size:var(--schrift-titel)}
