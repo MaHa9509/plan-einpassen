@@ -2,11 +2,12 @@
 /* Karten: Steckbrief „Schutzgebiete an dieser Stelle“ für den UBB-Bericht. Fragt alle Kategorien ab, auch ausgeschaltete,
    und zeigt je Kategorie: betroffen (mit Name, Zone, Kennung), kein Gebiet oder nicht geprüft; dazu Rechtsgrundlage, Quelle,
    Abfragedatum und was es nicht als Karte gibt. Kopieren (Tabelle für Word, sonst Text) und Drucken bzw. PDF.
-   Start über den Link unter den Schutzgebieten (dann Stelle anklicken) oder den Knopf im Fenster „Gebiete hier“. Rechenteil: lib/steckbrief.js */
+   Start über „Stelle prüfen“, „Hier prüfen“ oder langes Drücken (pruefen.js) oder den Knopf im Fenster „Gebiete hier“. Teilen, wo der Browser es kann. Rechenteil: lib/steckbrief.js */
 const sbFenster=document.createElement("div"); sbFenster.id="sbFenster";
 sbFenster.innerHTML=`<div class="sbBox" role="dialog" aria-label="Steckbrief"><div class="lpHead"><span>Steckbrief</span>
   <button id="sbZu" aria-label="Schließen">✕</button></div><div id="sbInhalt"></div>
-  <div class="row"><button id="sbKopie">Kopieren für den Bericht</button><button id="sbDruck" class="sec fix">${sym("printer")} Drucken, PDF</button></div></div>`;
+  <div class="row"><button id="sbKopie">Kopieren für den Bericht</button><button id="sbDruck" class="sec fix">${sym("printer")} Drucken, PDF</button>
+  ${navigator.share?`<button id="sbTeilen" class="sec fix">${sym("share-2")} Teilen</button>`:""}</div></div>`;
 document.body.appendChild(sbFenster);
 let sbDaten=null;
 const sbZu=()=>{ sbFenster.classList.remove("open"); document.body.classList.remove("druck-steckbrief"); };
@@ -48,6 +49,9 @@ $("sbKopie").onclick=async()=>{
     status("Steckbrief kopiert. In Word oder E-Mail einfügen.","ok",4000);
   }catch(e){ console.warn(e); status("Kopieren nicht möglich. Mit „Drucken, PDF“ sichern.","warn",6000); }
 };
+/* Teilen (Handy: Mail, Messenger) als Text, nur wo der Browser es kann */
+if($("sbTeilen")) $("sbTeilen").onclick=async()=>{ if(!sbDaten) return; const {kopf,zeilen,hinweise}=sbDaten;
+  try{ await navigator.share({title:"Steckbrief Schutzgebiete",text:steckbriefText(kopf,zeilen,hinweise)}); }catch(e){ if(e.name!=="AbortError") status("Teilen nicht möglich. Kopieren nutzen.","warn",5000); } };
 $("sbDruck").onclick=()=>{ document.body.classList.add("druck-steckbrief"); print(); };
 addEventListener("afterprint",()=>document.body.classList.remove("druck-steckbrief"));
 

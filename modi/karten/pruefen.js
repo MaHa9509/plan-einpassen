@@ -1,6 +1,6 @@
 "use strict";
 /* Karten: Abschnitt „Prüfen“ (am Handy Blatt „Prüfen“ mit Messen). Baufeld zeichnen und auf Betroffenheit prüfen (messen.js, betroffen.js),
-   Steckbrief für eine angeklickte Stelle oder für den eigenen Standort (steckbrief.js, gps.js). */
+   Steckbrief für eine angeklickte oder lang gedrückte Stelle oder für den eigenen Standort (steckbrief.js, gps.js). */
 const pfAbschnitt=document.createElement("section");
 pfAbschnitt.className="lsek"; pfAbschnitt.dataset.k="pruefen";
 pfAbschnitt.innerHTML=`<h2>Prüfen</h2>
@@ -17,3 +17,5 @@ $("pfHier").onclick=()=>{
   map.once("gps",()=>steckbriefErstellen(L.latLng(gpsPos.lat,gpsPos.lng)));
   if(!gpsAn) gpsStart();
 };
+/* Langes Drücken (Handy) bzw. rechte Maustaste: Steckbrief für diese Stelle, solange kein Werkzeug läuft */
+map.on("contextmenu",e=>{ if(modusAktiv==="karten"&&!klickWerkzeug) steckbriefErstellen(e.latlng); });

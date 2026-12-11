@@ -15,8 +15,10 @@ const msLeiste=document.createElement("div");
 msLeiste.id="msLeiste";
 msLeiste.innerHTML=`<span id="msText"></span><button id="msZurueck" class="sec fix">${sym("undo-2")} Zurück</button>
   <select id="msPuffer" aria-label="Puffer">${[0,50,100,300].map(m=>`<option value="${m}"${m===50?" selected":""}>Puffer ${m} m</option>`).join("")}</select>
-  <button id="msBetroffen" class="sec fix">Betroffenheit</button><button id="msFertig" class="fix">Fertig</button>`;
+  <button id="msSetzen" class="sec fix">${sym("plus")} Punkt setzen</button><button id="msBetroffen" class="sec fix">Betroffenheit</button><button id="msFertig" class="fix">Fertig</button>`;
 $("mapwrap").appendChild(msLeiste);
+/* Touch: Fadenkreuz in der Kartenmitte, „Punkt setzen“ setzt dort genau (der Finger verdeckt sonst die Stelle) */
+const msMitte=document.createElement("div"); msMitte.id="msMitte"; msMitte.innerHTML=sym("plus"); $("mapwrap").appendChild(msMitte);
 L.DomEvent.disableClickPropagation(msLeiste);
 
 const msWerkzeugeHtml=`<div class="row msWahl">
@@ -40,6 +42,7 @@ function msZeichnen(){
   $("msText").innerHTML=t;
   $("msZurueck").disabled=msWerkzeug==="punkt"?!standpunkte.length:!p.length;
   $("msZurueck").style.display=msLaeuft?"":"none";
+  const mitte=msLaeuft&&TOUCH; $("msSetzen").style.display=mitte?"":"none"; msMitte.style.display=mitte?"block":"none";
   const bt=!msLaeuft&&msWerkzeug==="flaeche"&&p.length>2; $("msBetroffen").style.display=bt?"":"none";
   $("msPuffer").style.display=bt||(msPruefen&&msLaeuft)?"":"none"; $("msFertig").textContent=msLaeuft?(msPruefen?"Prüfen":"Fertig"):"Schließen";
 }
@@ -52,12 +55,14 @@ function msStart(w){
   if(w){ msEbene.addTo(map); map.closePopup(); if(isMob()) closeSheet(); msZeichnen(); }
   else msEbene.clearLayers();
 }
-map.on("click",e=>{
+function msPunkt(ll){
   if(modusAktiv!=="karten"||!msLaeuft) return;
-  if(msWerkzeug==="punkt"){ standpunktNeu(e.latlng); msZeichnen(); return; }
-  if(!msPunkte.length) msEpsgAktiv=msEpsg(e.latlng);   // eine Zone je Messung
-  msPunkte.push(e.latlng); msZeichnen();
-});
+  if(msWerkzeug==="punkt"){ standpunktNeu(ll); msZeichnen(); return; }
+  if(!msPunkte.length) msEpsgAktiv=msEpsg(ll);   // eine Zone je Messung
+  msPunkte.push(ll); msZeichnen();
+}
+map.on("click",e=>msPunkt(e.latlng));
+$("msSetzen").onclick=()=>msPunkt(map.getCenter());
 $("msZurueck").onclick=()=>{ if(msWerkzeug==="punkt") standpunktWeg(standpunkte.length-1); else msPunkte.pop(); msZeichnen(); };
 $("msFertig").onclick=()=>{
   if(!msLaeuft||msWerkzeug==="punkt"||msPunkte.length<2) return msStart("");

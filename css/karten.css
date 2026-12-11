@@ -63,6 +63,9 @@ span.schutzLeg{display:inline-block;box-sizing:border-box;background:repeating-l
 #msPuffer{width:auto;padding:4px 8px}
 #msText{flex:1 1 auto;min-width:0}
 .msKreuz,.msKreuz .leaflet-interactive{cursor:crosshair!important}
+#msMitte{display:none;position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;z-index:1000;pointer-events:none;color:var(--marke-mess);
+  filter:drop-shadow(0 0 2px var(--weiss)) drop-shadow(0 0 2px var(--weiss))}
+#msMitte svg{width:40px;height:40px}
 .msWahl{flex-wrap:wrap}
 .msWahl button{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 4px;flex:1 1 0;min-width:6em}
 #spHier{display:flex;align-items:center;justify-content:center;gap:4px}
