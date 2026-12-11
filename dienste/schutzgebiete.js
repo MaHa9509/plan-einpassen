@@ -2,7 +2,7 @@
    gültiges JSON bleiben, scripts/pruefen.py und die Action „Kartendienste prüfen“ lesen ihn.
    gruppen: aufklappbare Abschnitte im Seitenfeld (hinweis = fester Text, auch ohne Karte).
    dienste: WMS je Anbieter; alternativen = Ausweich-Adressen, die Action nimmt die erste, die antwortet; kandidaten = weitere Dienste, deren Ebenen die Action nur im Bericht auflistet; katalog = Suchwort für weitere Dienste des Anbieters im GDI-DE-Katalog (nur Bericht); z = Lage übereinander (größer = weiter oben), test = Prüfpunkt der Action [Breite, Länge].
-   kategorien: layers = Ebene im WMS; suche = Wörter in Name oder Titel, mit denen die Action eine umbenannte Ebene wiederfindet;
+   kategorien: layers = Ebene im WMS (BÜK 200: die 55 Kartenblätter 0–54, je Blatt eine Ebene); suche = Wörter in Name oder Titel, mit denen die Action eine umbenannte Ebene wiederfindet;
    Reihenfolge = Zeichenreihenfolge innerhalb eines Dienstes (oben in der Liste = unten in der Karte); start = beim ersten Öffnen an. */
 const SCHUTZ_DIENST={
  "gruppen": [
@@ -35,6 +35,6 @@ const SCHUTZ_DIENST={
   {"id": "vsg", "gruppe": "natur", "dienst": "bfn", "name": "Vogelschutzgebiete (Natura 2000)", "layers": "Vogelschutzgebiete", "suche": ["vogelschutz"], "recht": "§§ 31–36 BNatSchG, Vogelschutz-RL 2009/147/EG", "start": true},
   {"id": "ffh", "gruppe": "natur", "dienst": "bfn", "name": "FFH-Gebiete (Natura 2000)", "layers": "Fauna_Flora_Habitat_Gebiete", "suche": ["habitat"], "recht": "§§ 31–36 BNatSchG, FFH-RL 92/43/EWG", "start": true},
   {"id": "hq", "gruppe": "wasser", "dienst": "bfg", "name": "Hochwasser-Gefahrenflächen (alle Szenarien)", "layers": "NZ.HazardArea", "suche": ["hazardarea", "gefahrenfläche", "überflutung"], "recht": "§ 74 Abs. 2 WHG (HQ häufig, HQ100, HQ extrem)"},
-  {"id": "buek200", "gruppe": "boden", "dienst": "bgr", "name": "Bodenübersichtskarte BÜK 200", "layers": "0", "suche": ["buek200", "bük200", "bodenübersicht", "boden"], "recht": "Bodenfunktionen § 2 Abs. 2 BBodSchG"}
+  {"id": "buek200", "gruppe": "boden", "dienst": "bgr", "name": "Bodenübersichtskarte BÜK 200", "layers": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54", "suche": ["buek200", "bük200", "bodenübersicht", "boden"], "recht": "Bodenfunktionen § 2 Abs. 2 BBodSchG"}
  ]
 };

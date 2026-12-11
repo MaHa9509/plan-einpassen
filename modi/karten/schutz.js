@@ -24,7 +24,7 @@ const schutzAbschnitt=document.createElement("div");
 schutzAbschnitt.id="schutzAbschnitt";
 function schutzListe(){
   const offen=new Set([...schutzAbschnitt.querySelectorAll("details[open]")].map(d=>d.dataset.g));
-  const leg=k=>`${schutzUrl(k.dienst)}?SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=1.3.0&FORMAT=image/png&SLD_VERSION=1.1.0&LAYER=${encodeURIComponent(k.layers)}`;
+  const leg=k=>`${schutzUrl(k.dienst)}?SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=1.3.0&FORMAT=image/png&SLD_VERSION=1.1.0&LAYER=${encodeURIComponent(k.layers.split(",")[0])}`;
   const zeile=k=>`<label class="chk"><input type="checkbox" data-schutz="${k.id}" ${schutzAn.includes(k.id)?"checked":""} ${k.gestoert?"disabled":""}>
     ${k.legende?`<img class="schutzLeg" alt="" src="${k.legende}" onerror="this.outerHTML='<span class=schutzLeg></span>'">`:k.dienst==="laender"?'<span class="schutzLeg"></span>'
       :`<img class="schutzLeg" alt="" src="${leg(k)}" onerror="this.style.visibility='hidden'">`}
