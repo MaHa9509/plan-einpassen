@@ -51,7 +51,7 @@ function planKarteZeigen(){
 $("planChk").addEventListener("change",e=>{ localStorage.setItem(PLAN_KARTE,e.target.checked?"1":"0"); planKarteZeigen(); });
 
 modusAnmelden({id:"karten",
-  start(){ planKarteZeigen(); sucheNach($("kaSuche")); schutzListe(); schutzZeigen(true); spEbene.addTo(map); spZeigen(); gpsModus(true); pkModus(true);
+  start(){ planKarteZeigen(); sucheNach($("kaSuche")); schutzListe(); schutzZeigen(true); spEbene.addTo(map); spZeigen(); gpsModus(true); legendeModus(true); pkModus(true);
     let auf="pruefen"; try{ auf=localStorage.getItem("ubue_ka_auf")??"pruefen"; }catch(e){} kaAuf(auf); },   // Karte zuerst: Feld „Karte“ bleibt zu
-  ende(){ closeSheet(); setLayerPanel(false); schutzZeigen(false); msStart(""); map.removeLayer(spEbene); gpsModus(false); pkModus(false); }
+  ende(){ closeSheet(); setLayerPanel(false); schutzZeigen(false); msStart(""); map.removeLayer(spEbene); gpsModus(false); legendeModus(false); pkModus(false); }
 });
