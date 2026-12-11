@@ -146,3 +146,14 @@ body:not(.modus-georef) #fuehrung{display:none!important}
 #menue.offen .liste{display:block}
 #menue .menueZeile{margin:0;padding:8px 0;min-height:44px;box-sizing:border-box;align-items:center}
 #menue button.menueZeile{all:unset;display:block;width:100%;cursor:pointer;font-size:var(--schrift);padding:12px 0;color:var(--aktion)}
+/* Startseite „Aufgabe wählen“ (kern/startseite.js) */
+#startseite{position:fixed;inset:0;z-index:5500;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#startseite.offen{display:flex}
+#startseite .box{background:var(--flaeche);border-radius:var(--ecke-gross);padding:24px;max-width:720px;width:100%;max-height:100%;overflow:auto;box-sizing:border-box;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#startseite h2{margin:0;font-size:var(--schrift-gross)}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+button.kachel{background:var(--weiss);color:var(--text);border:2px solid var(--linie);text-align:left;padding:16px;display:flex;flex-direction:column;gap:4px;font-size:var(--schrift-titel)}
+button.kachel:hover,button.kachel:focus-visible{border-color:var(--aktion)}
+button.kachel > span:first-child{color:var(--aktion);font-size:var(--schrift-gross)}
+button.kachel .hint{margin:0}
+#startWeiter{margin-top:16px}
