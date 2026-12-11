@@ -92,11 +92,13 @@ function giElek(t){
   return s+(v||f?" ("+[v,f].filter(Boolean).join(", ")+")":"");
 }
 async function giClick(ll){
-  if(map.getZoom()<13){ status("Gleis-Info: zum Abfragen weiter hineinzoomen (ab Zoomstufe 13).","info",4000); return; }
+  if(map.getZoom()<13){ if(!GI.zoomHinweis){ GI.zoomHinweis=true; status("Gleis-Info: zum Abfragen weiter hineinzoomen (ab Zoomstufe 13).","info",4000); } return; }
   status("Gleis-Info wird geladen …","info");
   let res; try{ res=await giWays(ll); }catch(e){ status("Gleis-Info: "+(e.message||e)+". Gleich noch einmal klicken.","err",8000); return; }
   const n=giNearest(res.ways,ll), maxPx=TOUCH?32:22;
-  if(!n||n.d>maxPx){ status("Kein Gleis in der Nähe. Direkt auf ein Gleis klicken oder weiter hineinzoomen.","info",4000); return; }
+  if(!n||n.d>maxPx){   // knapp daneben: Hinweis; weiter weg (Klick irgendwo in der Karte): still
+    if(n&&n.d<=3*maxPx) status("Gleis knapp verfehlt. Direkt auf das Gleis klicken oder weiter hineinzoomen.","info",4000); else status("");
+    return; }
   status("");
   const t=n.w.tags, P=n.proj, ms=await giMilestones(P).catch(()=>[]), k=giKm(ms,P,ll,t.ref);
   if(GI.sel) map.removeLayer(GI.sel);

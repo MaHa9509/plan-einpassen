@@ -80,3 +80,16 @@ test("Wasserschutzgebiet: echte Felder aus BW und NW (Prüfbericht 2026-12-09)",
   assert.strictEqual(S.schutzName(nw).zone,"Zone IIIA");
   assert.deepStrictEqual(S.schutzWsg(nw),{stand:"festgesetzt",datum:"29.7.1976",behoerde:"BR7"});
 });
+test("Lesen: ArcGIS-XML mit Feldern als Merkmalen (ein Gebiet je FIELDS)",()=>{
+  const x=`<?xml version="1.0" encoding="UTF-8"?><FeatureInfoResponse xmlns:esri_wms="http://www.esri.com/wms" xmlns="http://www.esri.com/wms">
+<FIELDS OBJECTID="12" WSG_NAME="Wasserschutzgebiet &quot;Am Brunnen&quot;" ZONE="II" BEMERKUNG=""></FIELDS>
+<FIELDS OBJECTID="13" WSG_NAME="Tal &amp; Aue" ZONE="IIIA"/></FeatureInfoResponse>`;
+  assert.deepStrictEqual(S.schutzInfoLesen(x),[{OBJECTID:"12",WSG_NAME:'Wasserschutzgebiet "Am Brunnen"',ZONE:"II"},{OBJECTID:"13",WSG_NAME:"Tal & Aue",ZONE:"IIIA"}]);
+  assert.deepStrictEqual(S.schutzInfoLesen('<FeatureInfoResponse xmlns="http://www.esri.com/wms"></FeatureInfoResponse>'),[]);
+});
+test("Lesen: ArcGIS-XML mit Paaren FieldName/FieldValue",()=>{
+  const f=(n,w)=>`<esri_wms:Field><esri_wms:FieldName>${n}</esri_wms:FieldName><esri_wms:FieldValue>${w}</esri_wms:FieldValue></esri_wms:Field>`;
+  const x=`<esri_wms:FeatureInfoResponse><esri_wms:FeatureInfoCollection layername="WSG"><esri_wms:FeatureInfo>${f("NAME","Nord")}${f("ZONE","I")}</esri_wms:FeatureInfo>
+<esri_wms:FeatureInfo>${f("NAME","Süd")}${f("ZONE","")}</esri_wms:FeatureInfo></esri_wms:FeatureInfoCollection></esri_wms:FeatureInfoResponse>`;
+  assert.deepStrictEqual(S.schutzInfoLesen(x),[{NAME:"Nord",ZONE:"I"},{NAME:"Süd"}]);
+});

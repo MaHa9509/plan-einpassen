@@ -42,7 +42,8 @@ def klick(url, layers, info, version, ll, zoom=14, werte=False, crs=None):
     except Exception as e:
         return f"Klick-Angaben im Browser: ja, Antwort nicht lesbar ({e})"
     if not gebiete:
-        return "Klick-Angaben im Browser: ja; kein Gebiet am Prüfpunkt"
+        anfang = " ".join(text.split())[:300].replace("|", "/").replace("<", "&lt;")
+        return "Klick-Angaben im Browser: ja; kein Gebiet am Prüfpunkt" + (f" (Antwort beginnt: <code>{anfang}</code>)" if werte else "")
     if werte:
         return f"Klick-Angaben im Browser: ja; {len(gebiete)} Gebiet(e), Felder: " + "; ".join(
             " · ".join(f"{n} = {str(w)[:60].replace('|', '/')}" for n, w in g) or "–" for g in gebiete[:3])
