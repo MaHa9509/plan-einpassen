@@ -5,7 +5,7 @@
 const DWD_WMS="https://maps.dwd.de/geoserver/dwd/wms";
 map.createPane("wetter").style.zIndex=445; map.getPane("wetter").style.pointerEvents="none";   // über Schutzgebieten und Straßen, unter Bahn
 const WETTER={
-  warnung:{name:"Unwetterwarnungen (DWD)",hinweis:"Gelb Wetterwarnung, orange markant, rot Unwetter, violett extremes Unwetter",layers:"dwd:Warnungen_Gemeinden_vereinigt",opacity:.6},
+  warnung:{name:"Unwetterwarnungen (DWD)",hinweis:"Gelb Wetterwarnung, orange markant, rot Unwetter, violett extremes Unwetter",layers:"dwd:Warnungen_Gemeinden",opacity:.6},
   radar:{name:"Niederschlagsradar (DWD)",hinweis:"Aktueller Niederschlag, lädt alle 5 Minuten neu",layers:"dwd:Niederschlagsradar",opacity:.7}
 };
 for(const [id,w] of Object.entries(WETTER)){
