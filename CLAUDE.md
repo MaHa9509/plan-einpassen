@@ -48,6 +48,7 @@
 
 ## Entwicklungsregeln (Details: `docs/entscheidungen/technik.md` und `gestaltung.md`)
 
+- Bei Codeänderungen nach Ponytail arbeiten, Stufe full (`.claude/skills/ponytail/SKILL.md`): kleinste vollständige Änderung, nichts auf Vorrat. Die Schlusszeile „was nicht geprüft wurde, Risiko“ steht vor dem PR-Link, der bleibt die letzte Zeile. Der Ablauf „erst Vorschlag, dann umsetzen“ gilt weiter.
 - Dateien höchstens 300 Zeilen, Startgröße höchstens 250 KB gepackt. Altlasten mit Deckel in `scripts/pruefen_deckel.json`, der nur sinken darf.
 - Neuer Code in neue Dateien (`kern/`, `modi/<name>/`, `lib/`), nicht in `index.html`. Selten Gebrauchtes erst bei Bedarf laden (`skriptLaden()`, neue Modi über `dateien` in `modusAnmelden`).
 - Fremde Bibliotheken nur lokal unter `vendor/`, neue nur nach Rückfrage. Keine Schlüssel im Repo.
