@@ -25,8 +25,8 @@ test("Karten: Schutzgebiete laden, am PC und am Handy",async()=>{
   try{
     for(const opt of [{},{viewport:{width:390,height:800},hasTouch:true,isMobile:true}]){
       const {ctx,page,fehler}=await oeffnen(browser,url+"#karten",opt);
-      await page.waitForFunction(()=>modusAktiv==="karten"&&MODI.karten.geladen&&document.querySelector("#schutzAbschnitt details"));
-      assert.ok(await page.evaluate(()=>document.querySelectorAll("#schutzAbschnitt input[data-schutz]").length>10));
+      await page.waitForFunction(()=>modusAktiv==="karten"&&MODI.karten.geladen&&document.querySelector("#schutzAbschnitt .schutzTab"));
+      assert.ok(await page.evaluate(()=>SD.gruppen.length>3&&document.querySelectorAll("#schutzAbschnitt .schutzTab").length===SD.gruppen.length&&document.querySelectorAll("#schutzAbschnitt input[data-schutz]").length>3));
       assert.deepStrictEqual(fehler,[]);
       await ctx.close();
     }
@@ -72,7 +72,7 @@ test("Steckbrief: alle Kategorien an einer Stelle, betroffen zuerst, kopierbar",
         :'<wfs:FeatureCollection></wfs:FeatureCollection>'}); });
     await page.waitForFunction(()=>MODI.karten.geladen&&typeof steckbriefErstellen==="function");
     await page.evaluate(()=>map.setView([52.3,13.25],15,{animate:false}));
-    await page.click('a.link:has-text("Steckbrief")');
+    await page.click("#pfStelle");
     const r=await page.locator("#map").boundingBox();
     await page.mouse.click(r.x+r.width/2,r.y+r.height/2);
     await page.waitForSelector("#sbFenster.open");

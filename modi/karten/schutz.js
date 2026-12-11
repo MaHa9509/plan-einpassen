@@ -22,22 +22,31 @@ const schutzAktiv=()=>SD.kategorien.map(schutzKat).filter(k=>schutzAn.includes(k
 
 const schutzAbschnitt=document.createElement("div");
 schutzAbschnitt.id="schutzAbschnitt";
+/* Legende einer Kategorie: Bild des Landes (Länder-Kategorien) oder GetLegendGraphic des Dienstes; auch für modi/karten/legende.js */
+const schutzLegUrl=k=>k.legende||(k.dienst==="laender"?"":`${schutzUrl(k.dienst)}?SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=1.3.0&FORMAT=image/png&SLD_VERSION=1.1.0&LAYER=${encodeURIComponent(k.layers.split(",")[0])}`);
+/* Gruppen als Reiter (Natur, Wasser, Boden, Denkmal) mit Zahl der eingeschalteten; je Kategorie eine kompakte Zeile,
+   Rechtsgrundlage und Abdeckung nur bei eingeschalteten */
+let schutzReiter=SD.gruppen[0].id;
 function schutzListe(){
-  const offen=new Set([...schutzAbschnitt.querySelectorAll("details[open]")].map(d=>d.dataset.g));
-  const leg=k=>`${schutzUrl(k.dienst)}?SERVICE=WMS&REQUEST=GetLegendGraphic&VERSION=1.3.0&FORMAT=image/png&SLD_VERSION=1.1.0&LAYER=${encodeURIComponent(k.layers.split(",")[0])}`;
-  const zeile=k=>`<label class="chk"><input type="checkbox" data-schutz="${k.id}" ${schutzAn.includes(k.id)?"checked":""} ${k.gestoert?"disabled":""}>
-    ${k.legende?`<img class="schutzLeg" alt="" src="${k.legende}" onerror="this.outerHTML='<span class=schutzLeg></span>'">`:k.dienst==="laender"?'<span class="schutzLeg"></span>'
-      :`<img class="schutzLeg" alt="" src="${leg(k)}" onerror="this.style.visibility='hidden'">`}
-    <span>${k.name}<br><span class="hint">${k.recht}${k.abdeckung?" · "+k.abdeckung:""}${k.gestoert&&k.dienst!=="laender"?" · Dienst gerade gestört":""}</span>
-    ${k.legende&&schutzAn.includes(k.id)?`<img class="schutzLegVoll" alt="Legende ${esc(k.legendeLand)}" src="${k.legende}" onerror="this.remove()">`:""}</span></label>`;
-  schutzAbschnitt.innerHTML=`<h2>Schutzgebiete und Restriktionen</h2>`+SD.gruppen.map(g=>{
-    const ks=SD.kategorien.filter(k=>k.gruppe===g.id).reverse().map(schutzKat), n=ks.filter(k=>schutzAn.includes(k.id)).length;
-    const quellen=[...new Set(ks.flatMap(k=>[SD.dienste[k.dienst].quelle].concat(k.dienst==="laender"&&/über/.test(k.abdeckung)?[SL.bund[k.art].quelle]:[])))];
-    return `<details data-g="${g.id}" ${offen.size?(offen.has(g.id)?"open":""):(g.offen?"open":"")}>
-      <summary>${g.name}${n?` <span class="schutzZahl">${n}</span>`:""}</summary>${ks.map(zeile).join("")}
-      ${g.hinweis?`<div class="hint">${g.hinweis}</div>`:""}${g.id==="denkmal"?schutzDenkmalliste():""}${quellen.length?`<div class="hint">Quelle: ${quellen.join("; ")}.</div>`:""}</details>`;
-  }).join("")+`<div class="hint">Klick in ein Gebiet zeigt Name und Rechtsgrundlage. Nur zur Orientierung, maßgeblich sind die Verordnungen und die Daten der Länder.</div>`;
+  const zeile=k=>{ const an=schutzAn.includes(k.id), u=schutzLegUrl(k);
+    return `<label class="chk"><input type="checkbox" data-schutz="${k.id}" ${an?"checked":""} ${k.gestoert?"disabled":""}>
+    ${u?`<img class="schutzLeg" alt="" src="${u}" onerror="this.outerHTML='<span class=schutzLeg></span>'">`:'<span class="schutzLeg"></span>'}
+    <span>${k.name}${an||k.gestoert?`<br><span class="hint">${k.recht}${k.abdeckung?" · "+k.abdeckung:""}${k.gestoert&&k.dienst!=="laender"?" · Dienst gerade gestört":k.gestoert?" · "+k.gestoert:""}</span>`:""}
+    ${k.legende&&an?`<img class="schutzLegVoll" alt="Legende ${esc(k.legendeLand)}" src="${k.legende}" onerror="this.remove()">`:""}</span></label>`; };
+  const g=SD.gruppen.find(x=>x.id===schutzReiter)||SD.gruppen[0];
+  const ks=SD.kategorien.filter(k=>k.gruppe===g.id).reverse().map(schutzKat);
+  const quellen=[...new Set(ks.flatMap(k=>[SD.dienste[k.dienst].quelle].concat(k.dienst==="laender"&&/über/.test(k.abdeckung)?[SL.bund[k.art].quelle]:[])))];
+  const reiter=SD.gruppen.map(x=>{ const n=SD.kategorien.filter(k=>k.gruppe===x.id&&schutzAn.includes(k.id)).length;
+    return `<button class="schutzTab${x.id===g.id?" sel":""}" data-reiter="${x.id}">${x.name}${n?` <span class="schutzZahl">${n}</span>`:""}</button>`; }).join("");
+  schutzAbschnitt.innerHTML=`<div class="schutzReiter" role="tablist">${reiter}</div>${ks.map(zeile).join("")}
+    ${g.hinweis?`<div class="hint">${g.hinweis}</div>`:""}${g.id==="denkmal"?schutzDenkmalliste():""}${quellen.length?`<div class="hint">Quelle: ${quellen.join("; ")}.</div>`:""}
+    <div class="row schutzFuss">${schutzAn.length?`<a href="#" class="link" data-schutz-aus>Alle ausschalten</a>`:""}</div>
+    <div class="hint">Klick in ein Gebiet zeigt Name und Rechtsgrundlage. Nur zur Orientierung, maßgeblich sind die Verordnungen und die Daten der Länder.</div>`;
 }
+schutzAbschnitt.addEventListener("click",e=>{
+  const t=e.target.closest("[data-reiter]"); if(t){ schutzReiter=t.dataset.reiter; schutzListe(); return; }
+  if(e.target.closest("[data-schutz-aus]")){ e.preventDefault(); schutzAn=[]; try{ localStorage.setItem(SCHUTZ_KEY,"[]"); }catch(x){} schutzZeigen(true); schutzListe(); }
+});
 schutzAbschnitt.addEventListener("change",e=>{
   const id=e.target.dataset.schutz; if(!id) return;
   schutzAn=schutzAn.filter(x=>x!==id); if(e.target.checked) schutzAn.push(id);

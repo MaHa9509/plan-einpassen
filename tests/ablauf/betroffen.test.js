@@ -1,5 +1,5 @@
 "use strict";
-/* Ablauftest Betroffenheit: Fläche messen, „Betroffenheit“ mit Puffer 300 m. Der BfN-Dienst ist nachgestellt:
+/* Ablauftest Betroffenheit: „Baufeld prüfen“, Puffer 300 m, Fläche zeichnen, „Fertig“. Der BfN-Dienst ist nachgestellt:
    Naturschutzgebiete mitten in der Fläche, Landschaftsschutzgebiete knapp rechts daneben, alles andere leer */
 const test=require("node:test"), assert=require("node:assert");
 const {chromium,server,oeffnen}=require("./hilfe.js");
@@ -19,12 +19,11 @@ test("Betroffenheit: im Baufeld mit Name, im Puffer mit Abstand, Rest frei oder 
       const b=q.get("LAYERS")==="Naturschutzgebiete"?png.mitte:q.get("LAYERS")==="Landschaftsschutzgebiete"?png.rechts:png.leer;
       r.fulfill({status:200,headers:cors,contentType:"image/png",body:Buffer.from(b,"base64")}); });
     await page.evaluate(()=>map.setView([52.3,13.2],17,{animate:false}));
-    await page.evaluate(()=>msStart("flaeche"));
+    await page.click("#pfBaufeld");   // „Baufeld prüfen“: Puffer beim Zeichnen wählen, „Fertig“ prüft gleich
+    await page.selectOption("#msPuffer","300");
     const box=await page.locator("#map").boundingBox(), mx=box.x+box.width/2, my=box.y+box.height/2;
     for(const [dx,dy] of [[-100,-100],[100,-100],[100,100],[-100,100]]) await page.mouse.click(mx+dx,my+dy);
     await page.click("#msFertig");
-    await page.selectOption("#msPuffer","300");
-    await page.click("#msBetroffen");
     await page.waitForSelector("#sbFenster.open",{timeout:20000});
     const t=await page.innerText("#sbInhalt");
     assert.match(t,/Baufeld [\d.]+ m² \([\d,]+ ha\), Puffer 300 m/);

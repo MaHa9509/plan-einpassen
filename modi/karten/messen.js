@@ -7,7 +7,8 @@
 const msEpsg=ll=>{ const k=landAt(L.latLng(ll)); return k&&LAENDER[k]?LAENDER[k].epsg:(ll.lng<12?25832:25833); };
 const msUtm=(ll,epsg)=>proj4("EPSG:4326","EPSG:"+epsg,[ll.lng,ll.lat]);
 
-let msWerkzeug="", msLaeuft=false, msPunkte=[], msEpsgAktiv=25832;   // msLaeuft: nimmt Klicks an; nach „Fertig“ bleibt das Ergebnis stehen
+let msWerkzeug="", msLaeuft=false, msPunkte=[], msEpsgAktiv=25832, msPruefen=false;   // msLaeuft: nimmt Klicks an; nach „Fertig“ bleibt das Ergebnis stehen
+// msPruefen: „Baufeld prüfen“ (pruefen.js), Puffer schon beim Zeichnen wählbar, „Fertig“ heißt „Prüfen“ und prüft gleich
 const msEbene=L.layerGroup();
 
 const msLeiste=document.createElement("div");
@@ -39,12 +40,13 @@ function msZeichnen(){
   $("msText").innerHTML=t;
   $("msZurueck").disabled=msWerkzeug==="punkt"?!standpunkte.length:!p.length;
   $("msZurueck").style.display=msLaeuft?"":"none";
-  const bt=!msLaeuft&&msWerkzeug==="flaeche"&&p.length>2; $("msPuffer").style.display=$("msBetroffen").style.display=bt?"":"none"; $("msFertig").textContent=msLaeuft?"Fertig":"Schließen";
+  const bt=!msLaeuft&&msWerkzeug==="flaeche"&&p.length>2; $("msBetroffen").style.display=bt?"":"none";
+  $("msPuffer").style.display=bt||(msPruefen&&msLaeuft)?"":"none"; $("msFertig").textContent=msLaeuft?(msPruefen?"Prüfen":"Fertig"):"Schließen";
 }
 /* Werkzeug ein (Name) oder aus (""); ein neues Werkzeug beginnt eine neue Messung */
 function msStart(w){
   if(msWerkzeug===w&&msLaeuft) w="";
-  msWerkzeug=w; msLaeuft=!!w; klickWerkzeug=w?"messen":""; msPunkte=[];
+  msWerkzeug=w; msLaeuft=!!w; msPruefen=false; klickWerkzeug=w?"messen":""; msPunkte=[];
   document.querySelectorAll("[data-ms]").forEach(b=>b.classList.toggle("on",b.dataset.ms===w));
   msLeiste.classList.toggle("an",!!w); map.getContainer().classList.toggle("msKreuz",!!w);
   if(w){ msEbene.addTo(map); map.closePopup(); if(isMob()) closeSheet(); msZeichnen(); }
@@ -61,6 +63,7 @@ $("msFertig").onclick=()=>{
   if(!msLaeuft||msWerkzeug==="punkt"||msPunkte.length<2) return msStart("");
   msLaeuft=false; klickWerkzeug=""; map.getContainer().classList.remove("msKreuz");   // Ergebnis bleibt stehen, bis „Schließen“
   document.querySelectorAll("[data-ms]").forEach(b=>b.classList.remove("on")); msZeichnen();
+  if(msPruefen&&msWerkzeug==="flaeche"&&msPunkte.length>2) $("msBetroffen").click();
 };
 /* Betroffenheit der Fläche: Teile erst beim ersten Klick laden (modi/karten/betroffen.js) */
 $("msBetroffen").onclick=async()=>{

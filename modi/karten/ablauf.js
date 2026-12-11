@@ -1,10 +1,13 @@
 "use strict";
-/* Karten: Seitenfeld (Ortssuche, Schutzgebiete aus modi/karten/schutz.js, Messen und Standpunkte aus messen.js und standpunkte.js, Speichern aus modi/karten/ausschnitt.js), Handy-Leiste, Anmeldung. Grundkarte und Ebenen liegen im gemeinsamen Feld „Karte“. */
+/* Karten: Seitenfeld (Ortssuche, Prüfen aus modi/karten/pruefen.js, Schutzgebiete aus modi/karten/schutz.js, Messen und Standpunkte aus messen.js
+   und standpunkte.js, Speichern aus modi/karten/ausschnitt.js), Handy-Leiste, Anmeldung. Grundkarte und Ebenen liegen im gemeinsamen Feld „Karte“.
+   Am PC sind die Abschnitte unter „Ort finden“ aufklappbar, immer nur einer offen; am Handy zeigt die untere Leiste je einen als Blatt. */
 const kaSeite=document.createElement("div");
 kaSeite.id="kaSeite";
 kaSeite.innerHTML=`<section class="lsek" data-k="ort"><h2>Ort finden</h2><div id="kaSuche"></div>
-  <div class="hint">Grundkarte und Ebenen über „${sym("layers")} Karte“. Mit Bahnstrecken zeigt ein Klick auf ein Gleis Strecke und Bahn-km. Die Suche findet auch Bahn-km, z. B. „6107 km 23,4“.</div></section>`;
-const kaGebiete=document.createElement("section"); kaGebiete.className="lsek"; kaGebiete.dataset.k="gebiete"; kaGebiete.appendChild(schutzAbschnitt);
+  <div class="hint">Auch Bahn-km, z. B. „6107 km 23,4“. Grundkarte und Ebenen über „${sym("layers")} Karte“.</div></section>`;
+const kaGebiete=document.createElement("section"); kaGebiete.className="lsek"; kaGebiete.dataset.k="gebiete";
+kaGebiete.innerHTML="<h2>Schutzgebiete und Restriktionen</h2>"; kaGebiete.appendChild(schutzAbschnitt);
 kaSeite.appendChild(kaGebiete); schutzListe();
 /* Übersicht „Was geht in welchem Bundesland“ (modi/karten/uebersicht.js), erst beim ersten Öffnen geladen */
 const kaStand=document.createElement("a"); kaStand.href="#"; kaStand.className="link"; kaStand.textContent="Was geht in welchem Bundesland";
@@ -14,19 +17,27 @@ kaStand.onclick=async e=>{ e.preventDefault();
 kaGebiete.appendChild(kaStand);
 kaSeite.appendChild(spAbschnitt);
 $("side").appendChild(kaSeite);
+/* PC: Abschnitt auf- und zuklappen (Überschrift anklicken), immer nur einer offen; „Ort finden“ bleibt offen */
+function kaAuf(k){
+  kaSeite.querySelectorAll(".lsek").forEach(s=>{ if(s.dataset.k!=="ort") s.classList.toggle("zu",s.dataset.k!==k); });
+  try{ localStorage.setItem("ubue_ka_auf",k); }catch(e){}
+}
+kaSeite.addEventListener("click",e=>{ const h=e.target.closest(".lsek > h2"); if(!h||isMob()) return;
+  const s=h.parentNode; if(s.dataset.k!=="ort") kaAuf(s.classList.contains("zu")?s.dataset.k:""); });
 
 const kaLeiste=document.createElement("nav");
 kaLeiste.id="kaLeiste"; kaLeiste.className="mobbar";
-kaLeiste.innerHTML=[["ort",sym("search"),"Ort"],["gebiete",sym("leaf"),"Gebiete"],["messen",sym("ruler"),"Messen"],["karte",sym("layers"),"Karte"],["sichern",sym("download"),"Sichern"]]
+kaLeiste.innerHTML=[["ort",sym("search"),"Ort"],["pruefen",sym("crosshair"),"Prüfen"],["gebiete",sym("leaf"),"Gebiete"],["karte",sym("layers"),"Karte"],["sichern",sym("download"),"Sichern"]]
   .map(([a,s,t])=>`<button data-a="${a}"><span>${s}</span>${t}</button>`).join("");
-const KA_SHEETS={ort:"Ort finden",gebiete:"Gebiete und Restriktionen",messen:"Messen und Standpunkte",sichern:"Ausschnitt speichern"};
+const KA_SHEETS={ort:"Ort finden",pruefen:"Prüfen und Messen",gebiete:"Gebiete und Restriktionen",sichern:"Ausschnitt speichern"};
+const KA_TEILE={pruefen:["pruefen","messen"]};   // Blatt „Prüfen“ zeigt auch Messen und Standpunkte
 document.body.appendChild(kaLeiste);
 kaLeiste.onclick=e=>{
   const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.a==="karte"){ closeSheet(); setLayerPanel(!$("layerPanel").classList.contains("open")); return; }
   const a=b.dataset.a, side=$("side"); if(side.dataset.open===a){ closeSheet(); return; }
   closeSheet(); setLayerPanel(false); $("sheetTitle").textContent=KA_SHEETS[a]; side.classList.add("open"); side.dataset.open=a;
-  kaSeite.querySelectorAll(".lsek").forEach(s=>s.classList.toggle("show",s.dataset.k===a));
+  kaSeite.querySelectorAll(".lsek").forEach(s=>s.classList.toggle("show",(KA_TEILE[a]||[a]).includes(s.dataset.k)));
   b.classList.add("sel"); if(a==="ort") setTimeout(()=>$("q").focus(),60);
 };
 
@@ -41,6 +52,6 @@ $("planChk").addEventListener("change",e=>{ localStorage.setItem(PLAN_KARTE,e.ta
 
 modusAnmelden({id:"karten",
   start(){ planKarteZeigen(); sucheNach($("kaSuche")); schutzListe(); schutzZeigen(true); spEbene.addTo(map); spZeigen(); gpsModus(true); pkModus(true);
-    if(!isMob()) setLayerPanel(true); },   // am PC ist die Kartenwahl gleich offen
+    let auf="pruefen"; try{ auf=localStorage.getItem("ubue_ka_auf")??"pruefen"; }catch(e){} kaAuf(auf); },   // Karte zuerst: Feld „Karte“ bleibt zu
   ende(){ closeSheet(); setLayerPanel(false); schutzZeigen(false); msStart(""); map.removeLayer(spEbene); gpsModus(false); pkModus(false); }
 });

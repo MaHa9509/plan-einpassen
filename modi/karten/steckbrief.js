@@ -58,6 +58,3 @@ function sbWerkzeug(an){
 }
 map.on("click",e=>{ if(klickWerkzeug!=="steckbrief") return; sbWerkzeug(false); steckbriefErstellen(e.latlng); });
 document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(klickWerkzeug==="steckbrief") sbWerkzeug(false); else if(sbFenster.classList.contains("open")) sbZu(); });
-const sbLink=document.createElement("a"); sbLink.href="#"; sbLink.className="link"; sbLink.textContent="Steckbrief für eine Stelle (für den Bericht)";
-sbLink.onclick=e=>{ e.preventDefault(); if(modusAktiv==="karten") sbWerkzeug(true); };
-kaGebiete.appendChild(document.createElement("br")); kaGebiete.appendChild(sbLink);
