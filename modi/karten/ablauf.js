@@ -3,7 +3,7 @@
 const kaSeite=document.createElement("div");
 kaSeite.id="kaSeite";
 kaSeite.innerHTML=`<section class="lsek" data-k="ort"><h2>Ort finden</h2><div id="kaSuche"></div>
-  <div class="hint">Grundkarte und Ebenen über „${sym("layers")} Karte“. Mit Bahnstrecken zeigt ein Klick auf ein Gleis Strecke und Bahn-km.</div></section>`;
+  <div class="hint">Grundkarte und Ebenen über „${sym("layers")} Karte“. Mit Bahnstrecken zeigt ein Klick auf ein Gleis Strecke und Bahn-km. Die Suche findet auch Bahn-km, z. B. „6107 km 23,4“.</div></section>`;
 const kaGebiete=document.createElement("section"); kaGebiete.className="lsek"; kaGebiete.dataset.k="gebiete"; kaGebiete.appendChild(schutzAbschnitt);
 kaSeite.appendChild(kaGebiete); schutzListe();
 /* Übersicht „Was geht in welchem Bundesland“ (modi/karten/uebersicht.js), erst beim ersten Öffnen geladen */

@@ -131,7 +131,9 @@ Luftbilder und Karten: Vermessungsverwaltungen der Länder, BKG (basemap.de, Top
 Bahnstrecken (optional): OpenRailwayMap, Daten © OpenStreetMap-Mitwirkende.
 Bahnkilometer (optional): Kilometersteine (`railway=milestone`) aus OpenStreetMap, Daten © OpenStreetMap-Mitwirkende (ODbL). Sichtbar ab Zoomstufe 13, volle Kilometer gelb, ab Zoomstufe 16 auch Hektometer. Keine amtlichen DB-Angaben.
 
-Gleis-Info (bei eingeschalteten Bahnstrecken oder Bahnkilometern): Klick auf ein Gleis öffnet ein Kästchen mit Strecke, Bahn-km (aus den nächsten Kilometersteinen interpoliert), Bahnseite in Kilometrierungsrichtung mit Abstand zur Gleisachse, Art und Nutzung, Gleisnummer, Elektrifizierung, Höchstgeschwindigkeit, Zugsicherung, Spurweite, Bauwerk, Betreiber und UTM-Koordinaten des Klickpunkts. „Angaben kopieren“ übernimmt die wichtigsten Werte in die Zwischenablage. Für die Bahnseite neben das Gleis auf die gewünschte Seite klicken. Ein Klick weit weg von jedem Gleis bleibt ohne Meldung, knapp daneben kommt der Hinweis „Gleis knapp verfehlt“. Daten aus OpenStreetMap, keine amtlichen DB-Angaben.
+Gleis-Info (bei eingeschalteten Bahnstrecken oder Bahnkilometern): Klick auf ein Gleis öffnet ein Kästchen mit Strecke, Bahn-km (aus den nächsten Kilometersteinen interpoliert), Bahnseite in Kilometrierungsrichtung mit Abstand zur Gleisachse, Art und Nutzung, Gleisnummer, Elektrifizierung, Höchstgeschwindigkeit, Zugsicherung, Spurweite, Bauwerk, Betreiber und UTM-Koordinaten des Klickpunkts. „Angaben kopieren“ übernimmt die wichtigsten Werte in die Zwischenablage. Für die Bahnseite neben das Gleis auf die gewünschte Seite klicken.
+
+Bahn-km-Suche: In der Ortssuche „6107 km 23,4“ (auch „Strecke 6107 km 23.4“ oder „6107/23,4“) eingeben, die Karte springt an die Stelle der Strecke. „km 23,4“ ohne Streckennummer sucht im aktuellen Kartenausschnitt. Die Stelle wird zwischen den beiden nächsten Kilometersteinen aus OpenStreetMap interpoliert; das Fenster nennt die Steine, die UTM-Koordinaten des Landes und hat „Angaben kopieren“ zum Übernehmen ins Protokoll. Gibt es mehrere Stellen (Kilometersprung, mehrere Strecken), sind alle markiert. Ein Klick weit weg von jedem Gleis bleibt ohne Meldung, knapp daneben kommt der Hinweis „Gleis knapp verfehlt“. Daten aus OpenStreetMap, keine amtlichen DB-Angaben.
 
 ## Kartendienste der Länder
 
@@ -158,7 +160,7 @@ Ohne diese Datei (vor dem ersten Lauf oder bei lokal geöffneter Datei) nimmt da
 
 ## Bahnkilometer aktualisieren (GitHub Action)
 
-Kilometersteine (`bahnkm/`) und Gleise mit ihren Merkmalen (`bahngleise/`) liegen als kleine Kacheldateien im Repo und werden mit der Seite ausgeliefert. Erzeugt werden sie von der GitHub Action **„Bahnkilometer aktualisieren“** (`.github/workflows/bahnkm.yml`): Sie lädt den Deutschland-Auszug von Geofabrik, filtert Kilometersteine und Gleise mit `osmium` und schreibt die Kacheln mit `scripts/bahnkm_kacheln.py` und `scripts/bahngleise_kacheln.py`.
+Kilometersteine (`bahnkm/`) und Gleise mit ihren Merkmalen (`bahngleise/`) liegen als kleine Kacheldateien im Repo und werden mit der Seite ausgeliefert. Erzeugt werden sie von der GitHub Action **„Bahnkilometer aktualisieren“** (`.github/workflows/bahnkm.yml`): Sie lädt den Deutschland-Auszug von Geofabrik, filtert Kilometersteine und Gleise mit `osmium` und schreibt die Kacheln mit `scripts/bahnkm_kacheln.py` und `scripts/bahngleise_kacheln.py`. Dazu kommt `bahngleise/strecken.json` (Streckennummer → Kacheln) für die Bahn-km-Suche.
 
 - Läuft automatisch am 3. jedes Monats.
 - Von Hand: auf GitHub **Actions** → **Bahnkilometer aktualisieren** → **Run workflow**.

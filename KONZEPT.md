@@ -14,6 +14,7 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 | Modi | Georeferenzierung (bisher „Plan einpassen“), Lärmmessung, Karten (alle Grundkarten und Ebenen, Schutzgebiete und Restriktionen) |
 | Karten je Modus | Georeferenzierung Luftbild (amtlich, Esri), basemap.de farbig/grau, Flurstücke, Bahn; Lärmmessung nur basemap.de farbig/grau; alles andere im Modus Karten |
 | Screenshots für Abgaben | kommt später als eigenes Tool |
+| Protokolle | schreibt das Team im eigenen Onsite-Tool. UBÜ Maps ergänzt es: Ort, Bahn-km, Koordinaten und Schutzgebiete finden und mit „Angaben kopieren“ übernehmen. Kein eigenes Begehungsprotokoll |
 | Alte Tools | Das Lärm-Tool wurde nie genutzt: abschalten ohne Datenübernahme (Pages aus, Repo archivieren) |
 
 ## Regeln
@@ -65,6 +66,7 @@ Beschlossen am 2026-12-11: Die App soll auch nach langer Pause ohne Einarbeitung
 14. **App-Installation und Dienst-Ampel** (erledigt mit Version 2026-12-11 d):
     - App auf dem Home-Bildschirm (PWA), startet ohne Netz. Projekte bleiben auch in Safari erhalten, nach einem Update erscheint der Hinweis „Neue Version, neu laden“.
     - Gestörte Dienste laut `dienste/status.json` meldet die App mit dem Ersatz, statt die Karte leer zu lassen.
+15. **Bahn-km-Suche** (erledigt mit Version 2026-12-11 k): „6107 km 23,4“ in der Ortssuche springt an die Stelle, „km 23,4“ sucht im Kartenausschnitt; Fenster mit Koordinaten und „Angaben kopieren“. Streckenverzeichnis `bahngleise/strecken.json` von der Action „Bahnkilometer aktualisieren“, Rechnung in `lib/kmsuche.js`.
 
 ## Schutzgebiete im Modus Karten (Planung, nur Anzeige)
 

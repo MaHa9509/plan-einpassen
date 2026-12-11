@@ -16,6 +16,7 @@ Beschlossen am 2026-12-08, nach Vorbild der Gestaltungsregeln der Kochhelfer-App
     - große Systemschrift darf nichts zerschießen (Schrift in rem, Test mit 150 %, siehe `design.md`)
     - Handy und PC bei jeder Änderung prüfen
 10. **Platz-Check in jedem Vorschlag:** Wo erscheint es? Was steht dort schon? Was weicht?
+11. **Ergänzung zum Onsite-Tool.** Protokolle entstehen im Onsite-Tool des Teams. Ergebnisse (Bahn-km, Koordinaten, Schutzgebiete) bekommen deshalb „Angaben kopieren“ mit einer Zeile, die sich ins Protokoll einfügen lässt.
 
 ## Modi
 - **Geführt oder Experte (Georeferenzierung, seit Version 2026-12-11 a):** Grund ist die seltene Nutzung: Die App soll nach langer Pause ohne Einarbeitung bedienbar sein.

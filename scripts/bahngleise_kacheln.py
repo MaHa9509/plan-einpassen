@@ -8,6 +8,7 @@ Kachel-Datei bahngleise/<zeile>_<spalte>.json, zeile=floor(lat*5), spalte=floor(
   {"t": [ {Merkmale}, ... ],                 # jede Merkmal-Kombination nur einmal
    "w": [ [osm_id, t_index, [lat0, lon0, dlat1, dlon1, ...]], ... ]}
 Koordinaten in 1e-5 Grad (ca. 1 m) als ganze Zahlen, ab dem zweiten Punkt als Differenz.
+Dazu bahngleise/strecken.json für die Bahn-km-Suche: {"stand": …, "s": {Streckennummer: [Kacheln]}}.
 Die Linien werden mit 1 m Toleranz vereinfacht.
 
 Nur Python-Standardbibliothek.
@@ -93,6 +94,7 @@ def main():
     ein, aus = sys.argv[1], sys.argv[2]
     stand = sys.argv[3] if len(sys.argv) > 3 else datetime.date.today().isoformat()
     kacheln = {}          # key -> {"t": {json_tags: idx}, "w": [...]}
+    strecken = {}         # Streckennummer -> Kacheln
     n_wege = n_punkte = 0
     with open(ein, encoding="utf-8") as f:
         for zeile in f:
@@ -117,7 +119,10 @@ def main():
             tkey = json.dumps(tags, sort_keys=True, ensure_ascii=False)
             geo = kodieren(pts)
             n_wege += 1; n_punkte += len(pts)
+            refs = [x.strip() for x in tags.get("ref", "").split(";") if x.strip()]
             for (r, c) in zellen(pts):
+                for ref in refs:
+                    strecken.setdefault(ref, set()).add(f"{r}_{c}")
                 k = kacheln.setdefault(f"{r}_{c}", {"t": {}, "w": []})
                 ti = k["t"].setdefault(tkey, len(k["t"]))
                 k["w"].append([wid, ti, geo])
@@ -140,6 +145,9 @@ def main():
         json.dump({"stand": stand, "quelle": "OpenStreetMap (ODbL), railway=rail/light_rail/narrow_gauge/subway, Auszug Geofabrik",
                    "groesse": GROESSE, "anzahl": n_wege, "kacheln": sorted(kacheln)}, f,
                   separators=(",", ":"), ensure_ascii=False)
+    with open(os.path.join(aus, "strecken.json"), "w", encoding="utf-8") as f:
+        json.dump({"stand": stand, "s": {r: sorted(z) for r, z in sorted(strecken.items())}}, f, separators=(",", ":"), ensure_ascii=False)
+    print(f"{len(strecken)} Streckennummern in strecken.json.")
     print(f"{n_wege} Gleisabschnitte ({n_punkte} Punkte nach Vereinfachung) in {len(kacheln)} Kacheln, "
           f"zusammen {groesse / 1e6:.1f} MB.")
 

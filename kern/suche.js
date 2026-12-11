@@ -16,6 +16,10 @@ async function reverseGeocode(ll){
 }
 async function search(){
   const q=$("q").value.trim(); if(!q) return;
+  if(/^(strecke\s*)?\d{4}\s*(km|\/|\s\d)|^km\s*\d/i.test(q)){   // Bahn-km („6107 km 23,4“, „km 23,4“): kern/kmsuche.js erst jetzt laden
+    try{ for(const d of ["lib/kmsuche.js","kern/kmsuche.js"]) await skriptLaden(d+"?v="+VERSION); }catch(e){ status("Bahn-km-Suche nicht verfügbar. Seite neu laden.","err",6000); return; }
+    if(await kmSuchen(q)) return;
+  }
   const nums=q.replace(/,/g," ").split(/\s+/).map(Number);
   if(nums.length===2&&nums.every(n=>!isNaN(n))){
     let lat,lng;
