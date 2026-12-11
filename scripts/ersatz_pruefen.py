@@ -1,4 +1,4 @@
-"""Gestörte Luftbild- und Flurstücksdienste der Länder (für scripts/dienste_pruefen.py): Ersatzadressen und Kandidaten.
+"""Gestörte Luftbild-, Flurstücks- und Kartendienste (DTK, historisch) der Länder (für scripts/dienste_pruefen.py): Ersatzadressen und Kandidaten.
 
 Liefert der eingetragene Dienst kein Bild, probiert die Action die Adressen unter `alternativen` in dienste/laender.js
 (Text = Adresse, die Ebene wird gesucht; oder {"url": …, "layers": …}). Die erste, die ein Bild liefert, kommt mit `url`
@@ -7,8 +7,9 @@ Ersatzadressen und passende Dienste aus dem GDI-DE-Geodatenkatalog.
 """
 from dienste_pruefen import pruefe
 
-SUCHE = {"dop": ["dop20", "dop_20", "rgb", "dop", "orthophoto", "orthofoto", "orthoimage", "luftbild"], "alkis": ["flurstueck", "flurstück", "alkis"]}
-KATALOG = {"dop": "Orthophoto", "alkis": "Flurstück"}
+SUCHE = {"dop": ["dop20", "dop_20", "rgb", "dop", "orthophoto", "orthofoto", "orthoimage", "luftbild"], "alkis": ["flurstueck", "flurstück", "alkis"],
+         "dtk": ["dtk25", "dtk", "tk25"], "hist": ["messtischblatt", "historisch", "hist"], "hist_alt": ["uraufnahme", "historisch", "hist"]}
+KATALOG = {"dop": "Orthophoto", "alkis": "Flurstück", "dtk": "Topographische Karte", "hist": "historische Karte", "hist_alt": "Uraufnahme"}
 
 
 def pruefe_land(cfg, art, land, ll):

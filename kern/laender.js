@@ -48,7 +48,7 @@ const ClipWMS=L.TileLayer.WMS.extend({
 let DIENSTSTATUS=null;
 async function ladeDienststatus(){
   try{ const r=await fetch("dienste/status.json",{cache:"no-cache"}); if(!r.ok) return; const j=await r.json(); let neu=false;
-    for(const k in j.laender||{}) for(const art of ["dop","alkis"]){ const st=j.laender[k][art], cfg=LAENDER[k]&&LAENDER[k][art]; if(!st||!cfg) continue;
+    for(const k in j.laender||{}) for(const art of ["dop","alkis","dtk","hist","hist_alt"]){ const st=j.laender[k][art], cfg=LAENDER[k]&&LAENDER[k][art]; if(!st||!cfg) continue;
       if(st.ok&&st.layers&&st.layers!==cfg.layers){ cfg.layers=st.layers; neu=true; }        // neuere Ebene automatisch verwenden
       if(st.ok&&st.format==="image/jpeg") cfg.nurJpeg=true;                                  // PNG geht bei diesem Dienst nicht
       if(st.ok) for(const f of ["url","version","styles","format"]) if(f in st&&st[f]!==cfg[f]){ cfg[f]=st[f]; neu=true; }   // funktionierende Variante oder Ersatzadresse aus der Prüfung
@@ -58,12 +58,15 @@ async function ladeDienststatus(){
   }catch(e){}
 }
 /* Alle Länder: je Dienst (URL+Ebene) eine transparente WMS-Ebene, begrenzt auf die Rahmen der Länder, die ihn nutzen */
+/* kind: dop, alkis, dtk (topografische Karte), hist und hist_alt (historische Karte, älterer Stand; ohne eigenen den von hist).
+   Lückenfüller unter den Ländern: Esri-Luftbild, TopPlus bzw. TopPlus grau */
+const LUECKE={dop:"esri",dtk:"topplus",hist:"topplusgrau",hist_alt:"topplusgrau"};
 function makeAllLaender(kind){
   const by=new Map();
-  for(const k in LAENDER){ const cfg=LAENDER[k][kind]; if(!cfg||cfg.gestoert||!LAENDER_BOX[k]) continue;
+  for(const k in LAENDER){ const cfg=LAENDER[k][kind]||(kind==="hist_alt"?LAENDER[k].hist:null); if(!cfg||cfg.gestoert||!cfg.layers||!LAENDER_BOX[k]) continue;
     const id=cfg.url+"|"+cfg.layers; if(!by.has(id)) by.set(id,{cfg,keys:[]}); by.get(id).keys.push(k); }
   const g=L.layerGroup(); g._alle=true; g._kind=kind;
-  if(kind==="dop") g.addLayer(L.tileLayer(FIXED.esri.tpl,{maxZoom:22,maxNativeZoom:FIXED.esri.nz,attribution:FIXED.esri.attribution}));   // Lückenfüller
+  const f=FIXED[LUECKE[kind]]; if(f) g.addLayer(L.tileLayer(f.tpl,{maxZoom:22,maxNativeZoom:f.nz,attribution:f.attribution}));   // Lückenfüller
   by.forEach(({cfg,keys})=>{ const bounds=keys.map(boxOf).reduce((a,b)=>a.extend(b),L.latLngBounds(boxOf(keys[0]).getSouthWest(),boxOf(keys[0]).getNorthEast()));
     const opt={layers:cfg.layers,format:cfg.format==="image/jpeg"&&cfg.nurJpeg?"image/jpeg":"image/png",transparent:true,version:cfg.version||"1.1.1",styles:cfg.styles||"",
       maxZoom:22,maxNativeZoom:20,minZoom:kind==="dop"?10:14,bounds,clipKeys:keys};
@@ -74,15 +77,19 @@ function makeAllLaender(kind){
 let amtAttr=[];
 function updateAmtAttr(){
   const ac=map.attributionControl; amtAttr.forEach(a=>ac.removeAttribution(a)); amtAttr=[];
-  const z=map.getZoom(), dop=amtlich&&map.hasLayer(amtlich)&&z>=10, alk=alkisLayer&&map.hasLayer(alkisLayer)&&z>=14;   // erst ab der Zoomstufe, ab der die Länder-Ebene sichtbar ist
-  if(!dop&&!alk) return; const v=map.getBounds();
+  const z=map.getZoom(), alk=alkisLayer&&map.hasLayer(alkisLayer)&&z>=14;   // erst ab der Zoomstufe, ab der die Länder-Ebene sichtbar ist
+  const grund=z>=10&&{amtlich:"dop",dtk:"dtk",hist:histStand()}[currentBase];   // Grundkarte aus Länderdiensten
+  if(!grund&&!alk) return; const v=map.getBounds(), da=(c,a)=>{ const d=c[a]||(a==="hist_alt"&&c.hist); return d&&d.layers&&!d.gestoert; };
   const qs=new Set(); for(const k in LAENDER_BOX){ const c=LAENDER[k]; if(!c||!v.intersects(boxOf(k))) continue;
-    if((dop&&c.dop&&!c.dop.gestoert)||(alk&&c.alkis&&!c.alkis.gestoert)) qs.add(c.q); }
+    if(grund&&da(c,grund)) qs.add((c[grund]||c.hist).q||c.q);   // eigene Quellenangabe des Dienstes, sonst die des Landes
+    if(alk&&da(c,"alkis")) qs.add(c.q); }
   qs.forEach(q=>{ ac.addAttribution(q); amtAttr.push(q); });
 }
 map.on("moveend",updateAmtAttr);
 map.on("layeradd layerremove",e=>{ if(e.layer===amtlich||e.layer===alkisLayer) updateAmtAttr(); });
-function baseEntries(){ const e=[["amtlich","Luftbild amtlich",amtlich]];
+let dtkLayer=null, histLayer={};
+const histStand=()=>($("histStand")||{}).value==="alt"?"hist_alt":"hist";   // Auswahl im Feld „Karte“ (kern/ebenen.js)
+function baseEntries(){ const e=[["amtlich","Luftbild amtlich",amtlich],["dtk","Topo\u00adgrafisch amtlich",dtkLayer],["hist","Historisch",histLayer[histStand()]]];
   for(const k in FIXED) e.push([k,FIXED[k].name,fixedLayers[k]]); return e; }
 function setBase(k,save){
   const sel=baseEntries().find(x=>x[0]===k); if(!sel||!sel[2]) return;
@@ -90,17 +97,21 @@ function setBase(k,save){
   sel[2].addTo(map); currentBase=k;
   if(sel[2].eachLayer){ const ls=[]; sel[2].eachLayer(l=>ls.push(l)); ls.reverse().forEach(l=>l.bringToBack&&l.bringToBack()); } else sel[2].bringToBack();
   if(save!==false){ basePref=k; try{ localStorage.setItem("pe_base",k); }catch(e){} }
-  fillLayerUi();
+  fillLayerUi(); updateAmtAttr();
 }
 function rebuildLayers(force){
   if(amtlich&&!force){ fillLayerUi(); return; }   // Luftbild und Flurstücke aller Länder: das Bundesland spielt keine Rolle
   const alkisWasOn=alkisLayer&&map.hasLayer(alkisLayer);
   if(amtlich&&map.hasLayer(amtlich)) map.removeLayer(amtlich);
   if(alkisLayer) map.removeLayer(alkisLayer);
+  const grund=["dtk","hist"].includes(currentBase)&&currentBase; if(grund) map.removeLayer(baseEntries().find(x=>x[0]===grund)[2]);
   amtlich=makeAllLaender("dop"); alkisLayer=makeAllLaender("alkis");
+  dtkLayer=makeAllLaender("dtk"); histLayer={hist:makeAllLaender("hist"),hist_alt:makeAllLaender("hist_alt")};
   // Amtliches Luftbild bevorzugen, außer der Nutzer hat bewusst eine andere Grundkarte gewählt
   if(!grundErlaubt("amtlich")){ fillLayerUi(); return; }   // der Modus bietet kein amtliches Luftbild an
-  if(amtlich&&(!basePref||basePref==="amtlich"||currentBase==="amtlich")) setBase("amtlich",false);
+  const wahl=grund||(["dtk","hist"].includes(basePref)&&grundErlaubt(basePref)&&basePref);   // Topografisch oder Historisch gewählt
+  if(wahl) setBase(wahl,false);
+  else if(amtlich&&(!basePref||basePref==="amtlich"||currentBase==="amtlich")) setBase("amtlich",false);
   else if(!baseEntries().some(([,,l])=>l&&map.hasLayer(l))) setBase("esri",false);
   if(alkisWasOn&&alkisLayer&&ebeneErlaubt("flurstuecke")) alkisLayer.addTo(map);
   fillLayerUi();

@@ -17,7 +17,7 @@ let alkisAn=false;   // Flurstücke eingeschaltet (Schalter), auch wenn der Modu
 function kartenWaehlen(k){
   const vorher={}; for(const e in KARTEN_EBENEN) vorher[e]=ebeneErlaubt(e);
   if(ebeneErlaubt("flurstuecke")) alkisAn=!!(alkisLayer&&map.hasLayer(alkisLayer));
-  kartenErlaubt=k?{grund:k.grund||Object.keys(FIXED).concat("amtlich"),ebenen:k.ebenen||Object.keys(KARTEN_EBENEN)}:null;
+  kartenErlaubt=k?{grund:k.grund||Object.keys(FIXED).concat("amtlich","dtk","hist"),ebenen:k.ebenen||Object.keys(KARTEN_EBENEN)}:null;
   for(const e in KARTEN_EBENEN){ const jetzt=ebeneErlaubt(e);
     document.body.classList.toggle("ohne-"+e,!jetzt);
     if(jetzt!==vorher[e]&&KARTEN_EBENEN[e].an()) KARTEN_EBENEN[e].zeigen(jetzt); }

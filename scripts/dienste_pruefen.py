@@ -230,7 +230,8 @@ def main():
     ergebnis, zeilen, probleme = {}, [], 0
     for k, c in laender.items():
         ergebnis[k] = {}
-        for art, titel in (("dop", "Luftbild"), ("alkis", "Flurstücke")):
+        for art, titel in (("dop", "Luftbild"), ("alkis", "Flurstücke"), ("dtk", "Topografische Karte"), ("hist", "Historische Karte"),
+                           ("hist_alt", "Historische Karte (vor 1850)")):
             cfg = c.get(art)
             if not cfg:
                 continue

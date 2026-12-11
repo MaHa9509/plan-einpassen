@@ -1,11 +1,20 @@
 "use strict";
-/* Ebenen-Feld „Karte“: Vorschaubilder der Grundkarten, OpenRailwayMap */
+/* Ebenen-Feld „Karte“: Vorschaubilder der Grundkarten, Stand der historischen Karte, OpenRailwayMap */
+/* Historische Karte: Stand umschalten (Länder mit nur einem Kartenwerk zeigen bei beiden dasselbe) */
+const histWahl=document.createElement("select"); histWahl.id="histStand"; histWahl.setAttribute("aria-label","Stand der historischen Karte");
+histWahl.innerHTML=`<option value="neu">Stand um 1900</option><option value="alt">Stand vor 1850 (nur NRW)</option>`;
+try{ if(localStorage.getItem("pe_hist")==="alt") histWahl.value="alt"; }catch(e){}
+$("baseGrid").after(histWahl);
+histWahl.onchange=e=>{ Object.values(histLayer).forEach(l=>l&&map.removeLayer(l)); setBase("hist");
+  try{ localStorage.setItem("pe_hist",e.target.value); }catch(x){} e.target.blur(); };
 /* Vorschaubild je Grundkarte: Kachel an der Kartenmitte */
 function thumbUrl(k){
   const z=Math.max(11,Math.min(16,Math.round(map.getZoom()))), c=map.getCenter(), n=2**z;
   const x=Math.floor((c.lng+180)/360*n), lr=c.lat*Math.PI/180, y=Math.floor((1-Math.log(Math.tan(lr)+1/Math.cos(lr))/Math.PI)/2*n);
-  if(k==="amtlich"){ const lk=landAt(c)||Object.keys(LAENDER_BOX).find(x=>boxOf(x).contains(c))||land;
-    const d=LAENDER[lk]&&LAENDER[lk].dop; if(!d) return "";
+  const art={amtlich:"dop",dtk:"dtk",hist:histStand()}[k];
+  if(art){ const lk=landAt(c)||Object.keys(LAENDER_BOX).find(x=>boxOf(x).contains(c))||land, L0=LAENDER[lk]||{};
+    const d=L0[art]||(art==="hist_alt"&&L0.hist);
+    if(!d||!d.layers||d.gestoert) return art==="dop"?"":thumbUrl(LUECKE[art]);   // Land ohne Dienst: Vorschau des Lückenfüllers
     const R=20037508.342789244, sz=2*R/n, x0=-R+x*sz, y1=R-y*sz, v=d.version||"1.1.1";
     return d.url+(d.url.includes("?")?"&":"?")+`SERVICE=WMS&REQUEST=GetMap&VERSION=${v}&LAYERS=${encodeURIComponent(d.layers)}&STYLES=${encodeURIComponent(d.styles||"")}&FORMAT=${encodeURIComponent(d.format||"image/png")}&TRANSPARENT=false&WIDTH=256&HEIGHT=256&${v==="1.3.0"?"CRS":"SRS"}=EPSG:3857&BBOX=${x0},${y1-sz},${x0+sz},${y1}`; }
   return FIXED[k].tpl.replace("{z}",z).replace("{x}",x).replace("{y}",y);
@@ -13,13 +22,14 @@ function thumbUrl(k){
 let thumbKey="";
 function fillLayerUi(){
   const open=$("layerPanel").classList.contains("open");
-  const key=open?[land,Math.round(map.getZoom()),map.getCenter().lat.toFixed(2),map.getCenter().lng.toFixed(2)].join("|"):thumbKey;
+  const key=open?[land,histStand(),Math.round(map.getZoom()),map.getCenter().lat.toFixed(2),map.getCenter().lng.toFixed(2)].join("|"):thumbKey;
   const grid=$("baseGrid");
   if(key!==thumbKey||!grid.children.length){ thumbKey=key;
     grid.innerHTML=baseEntries().filter(([k])=>grundErlaubt(k)).map(([k,n,l])=>`<button class="baseOpt" data-k="${k}" ${l?"":"disabled"} title="${n}"><img alt="" loading="lazy" src="${open&&l?thumbUrl(k):""}">${n}</button>`).join("");
     grid.querySelectorAll(".baseOpt").forEach(b=>b.onclick=()=>setBase(b.dataset.k));
   }
   grid.querySelectorAll(".baseOpt").forEach(b=>b.classList.toggle("sel",b.dataset.k===currentBase));
+  histWahl.style.display=currentBase==="hist"?"":"none";
   $("alkisChk").checked=!!(alkisLayer&&map.hasLayer(alkisLayer));
 }
 function setLayerPanel(on){ $("layerPanel").classList.toggle("open",on); $("layerBtn").classList.toggle("open",on); if(on){ if(isMob()) closeSheet(); fillLayerUi(); } }
