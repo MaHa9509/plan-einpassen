@@ -161,25 +161,45 @@ def koepfe(url, kopf):
         return f"Köpfe und Zertifikat nicht lesbar ({e})"
 
 
+DOWNLOADS = {}   # Land -> {Download-Adresse (ATOM, WFS, Datei): Titel}, nur für den Bericht
+
+
 def katalog_kandidaten(wort, land, n=5):
-    """WMS-Adressen aus dem GDI-DE-Katalog, deren Metadaten Suchwort und Land nennen."""
-    q = f"AnyText LIKE '%{wort}%' AND AnyText LIKE '%{land}%'"
+    """WMS-Adressen aus dem GDI-DE-Katalog, deren Metadaten ein Suchwort (Text oder Liste, z. B. auch „Trinkwasserschutzgebiete“)
+    und das Land nennen; zuerst nur Dienst-Einträge (Type = service), damit Datensätze ohne Adresse die Trefferliste nicht füllen."""
+    out, DOWNLOADS[land] = [], {}   # Downloads nur zu dieser Suche
+    for w in ([wort] if isinstance(wort, str) else wort):
+        for nur_dienste in (True, False):
+            q = f"AnyText LIKE '%{w}%' AND AnyText LIKE '%{land}%'" + (" AND Type = 'service'" if nur_dienste else "")
+            try:
+                _katalog_lesen(q, land, out)
+            except Exception:
+                if not nur_dienste:
+                    raise
+            if out:
+                break
+    return out[:n]
+
+
+def _katalog_lesen(q, land, out):
     p = {"service": "CSW", "version": "2.0.2", "request": "GetRecords", "typeNames": "gmd:MD_Metadata", "resultType": "results",
          "elementSetName": "full", "outputSchema": "http://www.isotc211.org/2005/gmd", "constraintLanguage": "CQL_TEXT",
-         "constraint_language_version": "1.1.0", "constraint": q, "maxRecords": 25}
+         "constraint_language_version": "1.1.0", "constraint": q, "maxRecords": 50}
     _, _, body = hole(CSW + "?" + urllib.parse.urlencode(p), versuche=2)
-    out = []
     for rec in ET.fromstring(body).iter():
         if rec.tag.split("}")[-1] != "MD_Metadata":
             continue
         titel = next((" ".join((e.text or "").split()) for e in rec.iter() if e.tag.split("}")[-1] == "CharacterString" and e.text), "")
+        if land == "Sachsen" and "Sachsen-Anhalt" in titel:   # „Sachsen“ steckt in „Sachsen-Anhalt“
+            continue
         for e in rec.iter():
             u = (e.text or "").strip()
+            if e.tag.split("}")[-1] == "URL" and re.search(r"atom|service=wfs|/wfs|\.gpkg|\.zip", u, re.I):
+                DOWNLOADS.setdefault(land, {}).setdefault(u, titel[:80])   # für die Idee „Daten als Kacheln ins Repo“
             if e.tag.split("}")[-1] == "URL" and re.search(r"service=wms|wmsserver|/wms", u, re.I):
                 basis = re.sub(r"[?&](request|service|version)=[^&]*", "", u, flags=re.I).rstrip("?&")
                 if basis not in [b for b, _ in out]:
                     out.append((basis, titel[:80]))
-    return out[:n]
 
 
 def zonen_ebenen(vorhanden):
@@ -223,6 +243,7 @@ def pruefe_schutz_laender(sl, laender):
                     kand = katalog_kandidaten(a["katalog"], land.get("name", k))
                     offen.append(f"- **{land.get('name', k)}**, {a['name']}: " +
                                  ("; ".join(f"`{u}` ({t})" for u, t in kand) if kand else "kein Treffer"))
+                    offen += [f"  - Download: `{u}` ({t})" for u, t in list(DOWNLOADS.get(land.get("name", k), {}).items())[:3]]
                     for u, _ in kand[:3]:   # die ersten Kandidaten wie einen eingetragenen Dienst prüfen, damit das Eintragen ohne Raten geht
                         r = pruefe(dict(url=u, layers="", version="1.3.0", suche=a["suche"], waehle=zonen_ebenen if a.get("zonen") else None,
                                         mit_info=True, fremde=[v.get("name", kk) for kk, v in laender.items() if kk != k]), land.get("test") or [51.16, 10.45])

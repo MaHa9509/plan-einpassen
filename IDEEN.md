@@ -117,3 +117,13 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 - Modus: alle
 - Deutlicher Hinweis, wenn ein Projekt älter als einige Tage und nie als Datei gesichert ist.
 - Stand: offen
+
+### GeoPDF-Export für Onsite
+- Modus: Georeferenzierung
+- Das Karten-Menü von Onsite nimmt neben GeoTIFF auch GeoPDF. Ein GeoPDF-Export wäre handlicher (kleiner, druckbar) als das GeoTIFF.
+- Stand: offen
+
+### Schutzgebiete als Kacheln aus Download-Diensten
+- Modus: Karten
+- Wo ein Land keinen nutzbaren WMS hat oder den Browser sperrt, die Flächen aus dem INSPIRE-Download (ATOM/WFS) monatlich per Action holen und als Kacheln ins Repo legen (wie Bahn-km). Karte, Klick und Steckbrief gehen dann ohne fremden Dienst. Lizenz je Land prüfen (meist dl-de/by-2-0). Die Action „Kartendienste prüfen“ listet die Download-Adressen je Lücke.
+- Stand: beschlossen, Umsetzung nach Auswertung der Download-Adressen

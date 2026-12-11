@@ -1,7 +1,7 @@
 /* Schutzgebiete der Länder (Modus Karten): Wasserschutz-, Überschwemmungsgebiete, gesetzlich geschützte Biotope, Bau- und Bodendenkmale.
    Der Inhalt zwischen den äußeren Klammern muss gültiges JSON bleiben, scripts/pruefen.py und die Action „Kartendienste prüfen“ lesen ihn.
    arten: Kategorie im Seitenfeld; suche = Wörter in Name oder Titel, mit denen die Action die Ebene im Dienst findet;
-          katalog = Suchbegriff für den GDI-DE-Geodatenkatalog, wenn ein Land noch keinen Dienst hat;
+          katalog = Suchbegriff (oder Liste) für den GDI-DE-Geodatenkatalog, wenn ein Land noch keinen Dienst hat;
           zonen = die Action wählt die Ebenen der Schutzzonen (Sammelebene oder alle Zonen-Ebenen).
    bund: bundesweiter Ersatz der BfG für Länder ohne eigenen oder mit gestörtem Dienst (an der Landesgrenze zugeschnitten).
    laender: je Land und Art ein WMS (layers leer = die Action sucht die Ebene), null = noch kein Dienst bekannt;
@@ -14,7 +14,7 @@
                   das Tool verlinkt sie in der Gruppe Denkmal für das Land in der Kartenmitte. */
 const SCHUTZ_LAENDER={
  "arten": {
-  "wsg": {"name": "Wasserschutzgebiete (Länder)", "gruppe": "wasser", "recht": "§§ 51–53 WHG, Verordnungen der Länder", "suche": ["wasserschutzgebiet", "trinkwasserschutz", "wasserschutz", "wsg"], "katalog": "Wasserschutzgebiete", "zonen": true, "kurz": "WSG"},
+  "wsg": {"name": "Wasserschutzgebiete (Länder)", "gruppe": "wasser", "recht": "§§ 51–53 WHG, Verordnungen der Länder", "suche": ["wasserschutzgebiet", "trinkwasserschutz", "wasserschutz", "wsg"], "katalog": ["Wasserschutzgebiete", "Trinkwasserschutzgebiete", "Trinkwasser- und Heilquellenschutzgebiete"], "zonen": true, "kurz": "WSG"},
   "uesg": {"name": "Überschwemmungsgebiete festgesetzt und vorläufig gesichert (Länder)", "gruppe": "wasser", "recht": "§ 76 Abs. 2 und 3, § 78 WHG", "suche": ["überschwemmungsgebiet", "ueberschwemmungsgebiet", "uesg", "üsg"], "katalog": "Überschwemmungsgebiete", "kurz": "ÜSG"},
   "biotope": {"name": "Geschützte Biotope (Länder)", "gruppe": "natur", "recht": "§ 30 BNatSchG i. V. m. Landesrecht", "suche": ["gesetzlich geschützte biotope", "geschützte biotope", "geschuetzte biotope", "biotop"], "katalog": "gesetzlich geschützte Biotope", "kurz": "Biotope"},
   "baudenkmal": {"name": "Baudenkmale (Länder)", "gruppe": "denkmal", "recht": "Denkmalschutzgesetze der Länder (z. B. Art. 1 Abs. 2 BayDSchG, § 2 DSchG BW)", "suche": ["baudenkmal", "einzeldenkmal", "denkmalensemble", "baudenkmäler"], "katalog": "Baudenkmale", "kurz": "Baudenkm."},

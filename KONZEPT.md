@@ -14,7 +14,8 @@ Einfach und intuitiv, ausdrücklich **kein QGIS-Ersatz**.
 | Modi | Georeferenzierung (bisher „Plan einpassen“), Lärmmessung, Karten (alle Grundkarten und Ebenen, Schutzgebiete und Restriktionen) |
 | Karten je Modus | Georeferenzierung Luftbild (amtlich, Esri), basemap.de farbig/grau, Flurstücke, Bahn; Lärmmessung nur basemap.de farbig/grau; alles andere im Modus Karten |
 | Screenshots für Abgaben | kommt später als eigenes Tool |
-| Protokolle | schreibt das Team im eigenen Onsite-Tool. UBÜ Maps ergänzt es: Ort, Bahn-km, Koordinaten und Schutzgebiete finden und mit „Angaben kopieren“ übernehmen. Kein eigenes Begehungsprotokoll |
+| Protokolle | schreibt das Team im eigenen Onsite-Tool (mit KI in eine Vorlage). UBÜ Maps ergänzt es: Ort, Bahn-km, Koordinaten und Schutzgebiete finden und mit „Angaben kopieren“ übernehmen. Kein eigenes Begehungsprotokoll |
+| Onsite-Karte | Das Karten-Menü von Onsite zeigt georeferenzierte Pläne auf der Baustelle; es nimmt GeoTIFF und GeoPDF. Die Georeferenzierung liefert dafür das GeoTIFF |
 | Alte Tools | Das Lärm-Tool wurde nie genutzt: abschalten ohne Datenübernahme (Pages aus, Repo archivieren) |
 
 ## Regeln
