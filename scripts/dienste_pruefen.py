@@ -250,6 +250,10 @@ def main():
         if len(sys.argv) > 5:
             schutz["laender"], z, p, offen = pruefe_schutz_laender(lade_konfig(sys.argv[5], "SCHUTZ_LAENDER"), laender)
             zeilen += z; probleme += p
+    neue = []
+    if len(sys.argv) > 6:   # neue Daten in Prüfung: scripts/neu_pruefen.py, nur Bericht
+        from neu_pruefen import pruefe_neu
+        neue = pruefe_neu(lade_konfig(sys.argv[6], "NEUE_DATEN"), laender)
 
     jetzt = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     alt = None
@@ -275,7 +279,9 @@ def main():
                 "Gestörte Schutzgebiets-Kategorien lassen sich im Modus Karten nicht einschalten. Dauerhafte Änderungen bitte in "
                 "`dienste/laender.js`, `dienste/schutzgebiete.js` bzw. `dienste/schutz_laender.js` eintragen.\n" +
                 ("\n### Schutzgebiete der Länder ohne Dienst\n\nKandidaten aus dem GDI-DE-Geodatenkatalog (ungeprüft, zum Eintragen in "
-                 "`dienste/schutz_laender.js`):\n\n" + "\n".join(offen) + "\n" if offen else ""))
+                 "`dienste/schutz_laender.js`):\n\n" + "\n".join(offen) + "\n" if offen else "") +
+                ("\n### Neue Daten (dienste/neu.js)\n\nEbenen der Dienste und Kandidaten aus dem GDI-DE-Geodatenkatalog, nur zum Eintragen:\n\n"
+                 + "\n".join(neue) + "\n" if neue else ""))
     print(f"PROBLEME={probleme}")
 
 

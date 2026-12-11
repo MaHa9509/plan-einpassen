@@ -166,11 +166,11 @@ DOWNLOADS = {}   # Land -> {Download-Adresse (ATOM, WFS, Datei): Titel}, nur fü
 
 def katalog_kandidaten(wort, land, n=5):
     """WMS-Adressen aus dem GDI-DE-Katalog, deren Metadaten ein Suchwort (Text oder Liste, z. B. auch „Trinkwasserschutzgebiete“)
-    und das Land nennen; zuerst nur Dienst-Einträge (Type = service), damit Datensätze ohne Adresse die Trefferliste nicht füllen."""
+    und das Land nennen (land leer: bundesweit); zuerst nur Dienst-Einträge (Type = service), damit Datensätze ohne Adresse die Trefferliste nicht füllen."""
     out, DOWNLOADS[land] = [], {}   # Downloads nur zu dieser Suche
     for w in ([wort] if isinstance(wort, str) else wort):
         for nur_dienste in (True, False):
-            q = f"AnyText LIKE '%{w}%' AND AnyText LIKE '%{land}%'" + (" AND Type = 'service'" if nur_dienste else "")
+            q = f"AnyText LIKE '%{w}%'" + (f" AND AnyText LIKE '%{land}%'" if land else "") + (" AND Type = 'service'" if nur_dienste else "")
             try:
                 _katalog_lesen(q, land, out)
             except Exception:
