@@ -70,7 +70,7 @@ Beschlossen am 2026-12-11: Die App soll auch nach langer Pause ohne Einarbeitung
 15. **Bahn-km-Suche** (erledigt mit Version 2026-12-11 k): „6107 km 23,4“ in der Ortssuche springt an die Stelle, „km 23,4“ sucht im Kartenausschnitt; Fenster mit Koordinaten und „Angaben kopieren“. Streckenverzeichnis `bahngleise/strecken.json` von der Action „Bahnkilometer aktualisieren“, Rechnung in `lib/kmsuche.js`.
 16. **GeoPDF-Export für Onsite** (geplant): Das Karten-Menü von Onsite nimmt GeoTIFF und GeoPDF; GeoPDF ist kleiner und druckbar.
 17. **Bauzeiten-Check** (geplant): Datum und Maßnahme (Gehölzrodung, Baufeldfreimachung, Abriss, Gewässerarbeiten) → zulässig oder nicht, mit Paragraf (§ 39 Abs. 5, § 44 BNatSchG) und Abweichungen der Länder. Ohne externe Dienste, Fristen als Tabelle in `lib/` mit Tests.
-18. **Eingriffs-Bilanz nach BKompV** (geplant): Flächen je Biotoptyp, Wertpunkte und Kompensationsbedarf; die Flächen kommen aus dem eingepassten Plan (nachzeichnen, wo möglich Vektordaten des Plans übernehmen) oder werden in der Karte gezeichnet. Landesverfahren optional.
+18. **Eingriffs-Bilanz nach BKompV** (geplant): Flächen je Biotoptyp, Wertpunkte und Kompensationsbedarf; die Flächen kommen aus dem eingepassten Plan: Pläne kommen meist als Scan oder Bild, deshalb über dem Plan nachzeichnen (Flächenwerkzeug aus „Messen“), später optional „Farbe anklicken“ (gleichfarbige Fläche im Plan suchen). Landesverfahren optional.
 
 ## Schutzgebiete im Modus Karten (Planung, nur Anzeige)
 
