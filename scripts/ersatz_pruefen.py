@@ -4,6 +4,7 @@ Liefert der eingetragene Dienst kein Bild, probiert die Action die Adressen unte
 (Text = Adresse, die Ebene wird gesucht; oder {"url": …, "layers": …}). Die erste, die ein Bild liefert, kommt mit `url`
 in dienste/status.json, und die App nimmt sie. Sonst nennt der Bericht die angebotenen Ebenen, die Antworten der
 Ersatzadressen und passende Dienste aus dem GDI-DE-Geodatenkatalog.
+Sucht die Action die Ebene selbst (layers leer), nennt der Bericht auch bei Erfolg die Wahl und alle angebotenen Ebenen.
 """
 from dienste_pruefen import pruefe
 
@@ -16,8 +17,8 @@ def pruefe_land(cfg, art, land, ll):
     """Gibt das Prüfergebnis (für status.json) und den Zusatz für die Berichtszeile zurück."""
     r = pruefe(cfg, ll)
     angeboten = r.pop("angeboten", [])
-    if r["ok"]:
-        return r, ""
+    if r["ok"]:   # Ebene selbst gesucht: Auswahl und Angebot zum Nachprüfen in den Bericht
+        return r, (f"Gewählt `{r['layers']}`, angeboten: " + ", ".join(angeboten)) if not cfg["layers"] and angeboten else ""
     zusatz = ["Angeboten: " + (", ".join(angeboten) or "–")]
     for a in cfg.get("alternativen", []):
         alt = {"url": a, "layers": ""} if isinstance(a, str) else a
