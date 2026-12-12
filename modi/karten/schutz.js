@@ -38,18 +38,22 @@ function schutzListe(){
   const quellen=[...new Set(ks.flatMap(k=>[SD.dienste[k.dienst].quelle].concat(k.dienst==="laender"&&/über/.test(k.abdeckung)?[SL.bund[k.art].quelle]:[])))];
   const reiter=SD.gruppen.map(x=>{ const n=SD.kategorien.filter(k=>k.gruppe===x.id&&schutzAn.includes(k.id)).length;
     return `<button class="schutzTab${x.id===g.id?" sel":""}" data-reiter="${x.id}">${x.name}${n?` <span class="schutzZahl">${n}</span>`:""}</button>`; }).join("");
-  schutzAbschnitt.innerHTML=`<div class="schutzReiter" role="tablist">${reiter}</div>${ks.map(zeile).join("")}
+  const frei=ks.filter(k=>!k.gestoert), nAn=frei.filter(k=>schutzAn.includes(k.id)).length;   // Kästchen „Alle“: an, aus oder teils
+  schutzAbschnitt.innerHTML=`<div class="schutzReiter" role="tablist">${reiter}</div>
+    ${frei.length>1?`<label class="chk schutzAlle"><input type="checkbox" data-schutz-gruppe="${g.id}" ${nAn===frei.length?"checked":""}><span class="schutzLeg"></span><span>Alle in ${g.name}</span></label>`:""}${ks.map(zeile).join("")}
     ${g.hinweis?`<div class="hint">${g.hinweis}</div>`:""}${g.id==="denkmal"?schutzDenkmalliste():""}${quellen.length?`<div class="hint">Quelle: ${quellen.join("; ")}.</div>`:""}
     <div class="row schutzFuss">${schutzAn.length?`<a href="#" class="link" data-schutz-aus>Alle ausschalten</a>`:""}</div>
     <div class="hint">Klick in ein Gebiet zeigt Name und Rechtsgrundlage. Nur zur Orientierung, maßgeblich sind die Verordnungen und die Daten der Länder.</div>`;
+  const alle=schutzAbschnitt.querySelector("[data-schutz-gruppe]"); if(alle) alle.indeterminate=nAn>0&&nAn<frei.length;
 }
 schutzAbschnitt.addEventListener("click",e=>{
   const t=e.target.closest("[data-reiter]"); if(t){ schutzReiter=t.dataset.reiter; schutzListe(); return; }
   if(e.target.closest("[data-schutz-aus]")){ e.preventDefault(); schutzAn=[]; try{ localStorage.setItem(SCHUTZ_KEY,"[]"); }catch(x){} schutzZeigen(true); schutzListe(); }
 });
 schutzAbschnitt.addEventListener("change",e=>{
-  const id=e.target.dataset.schutz; if(!id) return;
-  schutzAn=schutzAn.filter(x=>x!==id); if(e.target.checked) schutzAn.push(id);
+  const id=e.target.dataset.schutz, gr=e.target.dataset.schutzGruppe; if(!id&&!gr) return;
+  const ids=gr?SD.kategorien.filter(k=>k.gruppe===gr).map(schutzKat).filter(k=>!k.gestoert).map(k=>k.id):[id];   // ganzes Schutzgut oder eine Kategorie
+  schutzAn=schutzAn.filter(x=>!ids.includes(x)); if(e.target.checked) schutzAn.push(...ids);
   try{ localStorage.setItem(SCHUTZ_KEY,JSON.stringify(schutzAn)); }catch(x){}
   schutzZeigen(true); schutzListe();
 });

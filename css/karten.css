@@ -16,6 +16,8 @@ body.modus-karten #kaSeite{display:block}
 /* Schutzgebiete */
 #schutzAbschnitt{margin-top:12px}
 #schutzAbschnitt .chk{display:flex;align-items:flex-start;gap:8px;margin:4px 0}
+#schutzAbschnitt .schutzAlle{font-weight:600;padding-bottom:4px;border-bottom:1px solid var(--linie)}
+#schutzAbschnitt .schutzAlle .schutzLeg{visibility:hidden}
 #schutzAbschnitt .chk > span:last-child{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .schutzLeg{width:24px;height:16px;object-fit:cover;object-position:left top;flex:none;margin-top:1px;border:1px solid var(--linie)}
 .schutzTreffer{margin:4px 0 8px;line-height:1.35}

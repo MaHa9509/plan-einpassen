@@ -27,6 +27,10 @@ test("Karten: Schutzgebiete laden, am PC und am Handy",async()=>{
       const {ctx,page,fehler}=await oeffnen(browser,url+"#karten",opt);
       await page.waitForFunction(()=>modusAktiv==="karten"&&MODI.karten.geladen&&document.querySelector("#schutzAbschnitt .schutzTab"));
       assert.ok(await page.evaluate(()=>SD.gruppen.length>3&&document.querySelectorAll("#schutzAbschnitt .schutzTab").length===SD.gruppen.length&&document.querySelectorAll("#schutzAbschnitt input[data-schutz]").length>3));
+      /* Kästchen „Alle“ schaltet das ganze Schutzgut ein und wieder aus */
+      assert.ok(await page.evaluate(()=>{ const a=document.querySelector("[data-schutz-gruppe]"); a.click();
+        const an=document.querySelectorAll("#schutzAbschnitt input[data-schutz]:checked").length===document.querySelectorAll("#schutzAbschnitt input[data-schutz]:not(:disabled)").length;
+        document.querySelector("[data-schutz-gruppe]").click(); return an&&schutzAn.length===0; }));
       assert.deepStrictEqual(fehler,[]);
       await ctx.close();
     }
