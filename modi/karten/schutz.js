@@ -34,7 +34,7 @@ function schutzListe(){
     <span>${k.name}${an||k.gestoert?`<br><span class="hint">${k.recht}${k.abdeckung?" · "+k.abdeckung:""}${k.gestoert&&k.dienst!=="laender"?" · Dienst gerade gestört":k.gestoert?" · "+k.gestoert:""}</span>`:""}
     ${k.legende&&an?`<img class="schutzLegVoll" alt="Legende ${esc(k.legendeLand)}" src="${k.legende}" onerror="this.remove()">`:""}</span></label>`; };
   const g=SD.gruppen.find(x=>x.id===schutzReiter)||SD.gruppen[0];
-  const ks=SD.kategorien.filter(k=>k.gruppe===g.id).reverse().map(schutzKat);
+  const ks=SD.kategorien.filter(k=>k.gruppe===g.id).reverse().map(schutzKat).filter(k=>!(k.dienst==="laender"&&k.gestoert));   // Länder-Kategorie erst zeigen, wenn ein Land sie hat
   const quellen=[...new Set(ks.flatMap(k=>[SD.dienste[k.dienst].quelle].concat(k.dienst==="laender"&&/über/.test(k.abdeckung)?[SL.bund[k.art].quelle]:[])))];
   const reiter=SD.gruppen.map(x=>{ const n=SD.kategorien.filter(k=>k.gruppe===x.id&&schutzAn.includes(k.id)).length;
     return `<button class="schutzTab${x.id===g.id?" sel":""}" data-reiter="${x.id}">${x.name}${n?` <span class="schutzZahl">${n}</span>`:""}</button>`; }).join("");

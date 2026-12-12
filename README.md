@@ -97,6 +97,11 @@ Bei den Länderkategorien zeigt die Zeile die Legende des Landes in der Kartenmi
 | Geschützte Biotope (Länder) | § 30 BNatSchG i. V. m. Landesrecht |
 | Baudenkmale (Länder) | Denkmalschutzgesetze der Länder (z. B. Art. 1 Abs. 2 BayDSchG, § 2 DSchG BW) |
 | Bodendenkmale (Länder) | Denkmalschutzgesetze der Länder (z. B. Art. 1 Abs. 4 BayDSchG, § 2 DSchG BW) |
+| Naturdenkmale (Länder) | § 28 BNatSchG i. V. m. Landesrecht |
+| Geschützte Landschaftsbestandteile (Länder) | § 29 BNatSchG i. V. m. Landesrecht |
+| Kompensationsflächen (Länder) | § 17 Abs. 6 BNatSchG (Kompensationsverzeichnis), z. B. Art. 9 BayNatSchG Ökoflächenkataster |
+
+Naturdenkmale, geschützte Landschaftsbestandteile und Kompensationsflächen erscheinen im Reiter „Natur“, sobald für ein Land ein Dienst gefunden ist (Suche über die Action „Kartendienste prüfen“).
 
 Die Länder-Kategorien zeigen die Dienste der Länder im Kartenausschnitt ab Zoomstufe 8, an der Landesgrenze abgeschnitten. Unter dem Schalter steht, für wie viele Länder ein Dienst da ist. Klickt man in einem Land ohne Dienst, sagt das Tool das.
 
