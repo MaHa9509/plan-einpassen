@@ -1,5 +1,5 @@
 {
- "geprueft": "2026-12-12T06:58Z",
+ "geprueft": "2026-12-12T07:33Z",
  "laender": {
   "BW": {
    "dop": {
@@ -319,6 +319,11 @@
      "layers": "bio_abk",
      "meldung": "",
      "info": "application/geo+json"
+    },
+    "kompensation": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „kompensationsfläche“, „kompensationsflaeche“, „kompensation“, „ausgleichsfläche“, „ökoflächenkataster“, „oekoflaechenkataster“, „ökokonto“, Dienst nennt keine Ebenen"
     }
    },
    "BE": {
@@ -460,7 +465,7 @@
     "uesg": {
      "ok": false,
      "layers": "uesg",
-     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <urlopen error timed out> || 1.1.1/image/png/Stil „“: <urlopen error timed out> || 1.1.1/image/jpeg/Stil „“: <urlopen error timed out>",
+     "meldung": "GetMap liefert kein Bild – 1.3.0/image/png/Stil „“: <urlopen error [Errno 111] Connection refused> || 1.1.1/image/png/Stil „“: <urlopen error [Errno 111] Connection refused> || 1.1.1/image/jpeg/Stil „“: <urlopen error [Errno 111] Connection refused>",
      "info": "application/json"
     }
    },
@@ -494,6 +499,18 @@
      "layers": "arch",
      "meldung": "",
      "info": null
+    },
+    "naturdenkmal": {
+     "ok": true,
+     "layers": "Naturdenkmal",
+     "meldung": "",
+     "info": "application/geo+json"
+    },
+    "glb": {
+     "ok": true,
+     "layers": "geschützte_Landschaftsbestandteile_(GLB)53177",
+     "meldung": "",
+     "info": "application/geo+json"
     }
    },
    "NW": {
@@ -513,6 +530,18 @@
      "ok": true,
      "layers": "11",
      "meldung": "",
+     "info": "application/geo+json"
+    },
+    "naturdenkmal": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „naturdenkmal“, „naturdenkmale“, „naturdenkmäler“, „flächennaturdenkmal“",
+     "info": "application/geo+json"
+    },
+    "glb": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „geschützte landschaftsbestandteile“, „geschützter landschaftsbestandteil“, „geschuetzte landschaftsbestandteile“, „landschaftsbestandteil“",
      "info": "application/geo+json"
     }
    },
@@ -567,6 +596,20 @@
      "ok": true,
      "layers": "PS.ProtectedSitesAKD",
      "meldung": "",
+     "info": "application/vnd.ogc.gml"
+    }
+   },
+   "TH": {
+    "naturdenkmal": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „naturdenkmal“, „naturdenkmale“, „naturdenkmäler“, „flächennaturdenkmal“",
+     "info": "application/vnd.ogc.gml"
+    },
+    "glb": {
+     "ok": false,
+     "layers": "",
+     "meldung": "Keine Ebene zu „geschützte landschaftsbestandteile“, „geschützter landschaftsbestandteil“, „geschuetzte landschaftsbestandteile“, „landschaftsbestandteil“",
      "info": "application/vnd.ogc.gml"
     }
    }
