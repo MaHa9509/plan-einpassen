@@ -5,13 +5,13 @@ const histWahl=document.createElement("select"); histWahl.id="histStand"; histWa
 histWahl.innerHTML=`<option value="neu">Stand um 1900</option><option value="alt">Stand vor 1850 (nur NRW)</option>`;
 try{ if(localStorage.getItem("pe_hist")==="alt") histWahl.value="alt"; }catch(e){}
 $("baseGrid").after(histWahl);
-/* Was die historische Karte in der Kartenmitte zeigt (Titel aus dienste/laender.js), sonst Hinweis auf den grauen Lückenfüller */
+/* Was die historische Karte in der Kartenmitte zeigt (werk in dienste/laender.js), sonst Hinweis auf den grauen Lückenfüller */
 const histHinweis=document.createElement("div"); histHinweis.id="histHinweis"; histHinweis.className="hint"; histWahl.after(histHinweis);
 function histHinweisZeigen(){
   const an=currentBase==="hist"; histWahl.style.display=histHinweis.style.display=an?"":"none"; if(!an) return;
   const k=landAt(map.getCenter()), l=k&&LAENDER[k], cfg=l&&(l[histStand()]||(histStand()==="hist_alt"?l.hist:null));
   histHinweis.textContent=!k?"Außerhalb Deutschlands: heutige Karte grau (TopPlus).":cfg&&cfg.layers&&!cfg.gestoert
-    ?`${l.name}: ${cfg.titel||"historische Karte des Landes"}, ab Zoomstufe 14. Darunter grau die heutige Karte.`
+    ?`${l.name}: ${cfg.werk||"historische Karte des Landes"}, ab Zoomstufe 14. Darunter grau die heutige Karte.`
     :`Keine historische Karte für ${l.name}. Grau = heutige Karte (TopPlus).`;
 }
 histWahl.onchange=e=>{ Object.values(histLayer).forEach(l=>l&&map.removeLayer(l)); setBase("hist");
