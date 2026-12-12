@@ -69,7 +69,7 @@ function makeAllLaender(kind){
   const f=FIXED[LUECKE[kind]]; if(f) g.addLayer(L.tileLayer(f.tpl,{maxZoom:22,maxNativeZoom:f.nz,attribution:f.attribution}));   // Lückenfüller
   by.forEach(({cfg,keys})=>{ const bounds=keys.map(boxOf).reduce((a,b)=>a.extend(b),L.latLngBounds(boxOf(keys[0]).getSouthWest(),boxOf(keys[0]).getNorthEast()));
     const opt={layers:cfg.layers,format:cfg.format==="image/jpeg"&&cfg.nurJpeg?"image/jpeg":"image/png",transparent:true,version:cfg.version||"1.1.1",styles:cfg.styles||"",
-      maxZoom:22,maxNativeZoom:20,minZoom:kind==="dop"?10:14,bounds,clipKeys:keys};
+      maxZoom:22,maxNativeZoom:20,minZoom:{dop:10,alkis:14}[kind]||12,bounds,clipKeys:keys};
     const l=GRENZEN&&keys.every(k=>GRENZEN[k])?new ClipWMS(cfg.url,opt):L.tileLayer.wms(cfg.url,opt); l._keys=keys; g.addLayer(l); });
   return g;
 }
@@ -89,8 +89,11 @@ map.on("moveend",updateAmtAttr);
 map.on("layeradd layerremove",e=>{ if(e.layer===amtlich||e.layer===alkisLayer) updateAmtAttr(); });
 let dtkLayer=null, histLayer={};
 const histStand=()=>($("histStand")||{}).value==="alt"?"hist_alt":"hist";   // Auswahl im Feld „Karte“ (kern/ebenen.js)
+/* Grundkarten im Feld „Karte“, oft genutzte zuerst (am Handy sind ohne Wischen etwa vier zu sehen) */
+const GRUND_REIHE=["amtlich","basemap","dtk","osm","esri","hist","basemapgrau","topplus","topplusgrau"];
 function baseEntries(){ const e=[["amtlich","Luftbild amtlich",amtlich],["dtk","Topo\u00adgrafisch amtlich",dtkLayer],["hist","Historisch",histLayer[histStand()]]];
-  for(const k in FIXED) e.push([k,FIXED[k].name,fixedLayers[k]]); return e; }
+  for(const k in FIXED) e.push([k,FIXED[k].name,fixedLayers[k]]);
+  const r=k=>{ const i=GRUND_REIHE.indexOf(k); return i<0?99:i; }; return e.sort((a,b)=>r(a[0])-r(b[0])); }
 function setBase(k,save){
   const sel=baseEntries().find(x=>x[0]===k); if(!sel||!sel[2]) return;
   baseEntries().forEach(([,,l])=>{ if(l&&map.hasLayer(l)) map.removeLayer(l); });

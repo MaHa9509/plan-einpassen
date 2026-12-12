@@ -11,7 +11,7 @@ function histHinweisZeigen(){
   const an=currentBase==="hist"; histWahl.style.display=histHinweis.style.display=an?"":"none"; if(!an) return;
   const k=landAt(map.getCenter()), l=k&&LAENDER[k], cfg=l&&(l[histStand()]||(histStand()==="hist_alt"?l.hist:null));
   histHinweis.textContent=!k?"Außerhalb Deutschlands: heutige Karte grau (TopPlus).":cfg&&cfg.layers&&!cfg.gestoert
-    ?`${l.name}: ${cfg.werk||"historische Karte des Landes"}, ab Zoomstufe 14. Darunter grau die heutige Karte.`
+    ?`${l.name}: ${cfg.werk||"historische Karte des Landes"}, ab Zoomstufe 12. Darunter grau die heutige Karte.`
     :`Keine historische Karte für ${l.name}. Grau = heutige Karte (TopPlus).`;
 }
 histWahl.onchange=e=>{ Object.values(histLayer).forEach(l=>l&&map.removeLayer(l)); setBase("hist");
@@ -41,7 +41,8 @@ function fillLayerUi(){
   histHinweisZeigen();
   $("alkisChk").checked=!!(alkisLayer&&map.hasLayer(alkisLayer));
 }
-function setLayerPanel(on){ $("layerPanel").classList.toggle("open",on); $("layerBtn").classList.toggle("open",on); if(on){ if(isMob()) closeSheet(); fillLayerUi(); } }
+function setLayerPanel(on){ $("layerPanel").classList.toggle("open",on); $("layerBtn").classList.toggle("open",on); if(on){ if(isMob()) closeSheet(); fillLayerUi();
+  const g=$("baseGrid"), sel=g.querySelector(".sel"); if(sel) g.scrollLeft=sel.offsetLeft-g.offsetLeft-16; } }   // Handy: gewählte Grundkarte in der Reihe sichtbar
 $("layerBtn").onclick=e=>{ e.stopPropagation(); setLayerPanel(!$("layerPanel").classList.contains("open")); e.currentTarget.blur(); };
 $("layerClose").onclick=()=>setLayerPanel(false);
 L.DomEvent.disableClickPropagation($("layerPanel")); L.DomEvent.disableScrollPropagation($("layerPanel"));
