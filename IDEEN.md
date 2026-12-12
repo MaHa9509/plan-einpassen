@@ -141,4 +141,4 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 ### Gewässer und Gewässerkilometer als Ebene
 - Modus: alle (Feld „Karte“, wie Straßen und Bahn)
 - Bundesweites Gewässernetz der BfG über jeder Grundkarte, Klick mit Gewässername; dazu die Gewässerstationierung der Länder (Gewässer-km) als eigener Haken wie die Bahnkilometer, für Ortsangaben im UBB-Bericht.
-- Stand: beschlossen am 2026-12-12, Dienste sucht die Action (`dienste/neu.js`)
+- Stand: umgesetzt mit Version 2026-12-12 j (BfG-Gewässernetz, WSV-Kilometer und -Namen, Hamburg-Stationierung); Gewässer-km weiterer Länder offen, Kandidaten im Bericht der Action (z. B. Brandenburg `gewnet`)
