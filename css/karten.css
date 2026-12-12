@@ -78,9 +78,11 @@ span.schutzLeg{display:inline-block;box-sizing:border-box;background:repeating-l
 #spHier{display:flex;align-items:center;justify-content:center;gap:4px}
 /* Standpunkte (modi/karten/standpunkte.js) */
 .spZeile{border-top:1px solid var(--linie);padding:8px 0 4px;margin-top:8px}
-.spZeile .row{margin-top:0}
 .spZeile input{width:100%;box-sizing:border-box;margin-top:4px}
 .spZeile .row input{margin-top:0}
+.spZeile .row{margin-top:4px}
+.spZeile .row:first-child{margin-top:0}
+.spZeile .spBlick{flex:none;width:88px}
 .spNrL{flex:none;min-width:24px;color:var(--marke-mess)}
 .spHin{display:inline-block;color:var(--text-hinweis)}
 .spNr{background:var(--weiss);border:1px solid var(--marke-mess);color:var(--text);font-weight:600;padding:0 4px;box-shadow:none}

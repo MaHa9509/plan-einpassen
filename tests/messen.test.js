@@ -28,6 +28,15 @@ test("GPX und KML: Wegpunkte, Sonderzeichen maskiert, KML in Länge,Breite",()=>
 });
 test("CSV: Semikolon, Dezimalkomma, Feld mit Semikolon in Anführungszeichen",()=>{
   const z=M.standpunkteCsv(S).split("\n");
-  assert.strictEqual(z[0],"Nr;Name;Notiz;Breite;Länge;EPSG;Ost;Nord;Zeit");
-  assert.strictEqual(z[1],'1;Fund <A>;"Zauneidechse; adult";48,1372000;11,5756000;25832;691607,12;5334759,46;2026-12-09T10:00:00Z');
+  assert.strictEqual(z[0],"Nr;Name;Notiz;Blick (Grad);Breite;Länge;EPSG;Ost;Nord;Zeit");
+  assert.strictEqual(z[1],'1;Fund <A>;"Zauneidechse; adult";;48,1372000;11,5756000;25832;691607,12;5334759,46;2026-12-09T10:00:00Z');
+});
+test("Blickrichtung: Grad mit Himmelsrichtung, in GPX-Beschreibung und CSV",()=>{
+  assert.strictEqual(M.blickText(0),"Blick 0° N");
+  assert.strictEqual(M.blickText(44),"Blick 44° NO");
+  assert.strictEqual(M.blickText(359.6),"Blick 0° N");
+  assert.strictEqual(M.blickText(""),"");
+  const s=[{...S[0],blick:225}];
+  assert.match(M.standpunkteGpx(s),/<desc>Zauneidechse; adult · Blick 225° SW<\/desc>/);
+  assert.match(M.standpunkteCsv(s).split("\n")[1],/adult";225;48,1372000/);
 });
