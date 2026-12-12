@@ -14,6 +14,7 @@ Ergebnis: dienste/status.json (vom Tool gelesen) und ein Bericht in Markdown (f�
 status.json wird nur neu geschrieben, wenn sich am Ergebnis etwas geändert hat.
 
 Nur Python-Standardbibliothek.
+Die Capabilities aller Dienste werden vorab gleichzeitig gelesen (scripts/vorab_lesen.py), die Prüfung danach läuft der Reihe nach.
 Aufruf: python3 dienste_pruefen.py dienste/laender.js dienste/status.json bericht.md [dienste/schutzgebiete.js [dienste/schutz_laender.js]]
 Ausgabe auf stdout am Ende: PROBLEME=<Anzahl>
 """
@@ -52,21 +53,21 @@ def mit_parametern(url, params):
     return url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
 
 
-BAUM = {}   # zuletzt gelesene Capabilities: Ebene → (benannte Elternebene, Titel aller Elternebenen); für schutz_pruefen.zonen_ebenen
+BAUM = {}   # zuletzt über capabilities() abgefragter Dienst: Ebene → (benannte Elternebene, Titel aller Elternebenen); für schutz_pruefen.zonen_ebenen
 
 
-def ebenen_namen(xml_bytes):
-    """Ebenen als {Name: Titel} und die Formate der Klick-Abfrage (GetFeatureInfo); füllt BAUM."""
+def ebenen_namen(xml_bytes, baum=None):
+    """Ebenen als {Name: Titel} und die Formate der Klick-Abfrage (GetFeatureInfo); füllt baum (Ebene → Eltern)."""
     root = ET.fromstring(xml_bytes)
     namen, info = {}, []
-    BAUM.clear()
+    BAUM_ = baum if baum is not None else {}
 
     def gehe(el, eltern, pfad):
         kinder = {k.tag.split("}")[-1]: (k.text or "").strip() for k in el}
         name, titel = kinder.get("Name"), kinder.get("Title", "")
         if name:
             namen[name] = titel
-            BAUM[name] = (eltern, pfad)
+            BAUM_[name] = (eltern, pfad)
         for k in el:
             if k.tag.split("}")[-1] == "Layer":
                 gehe(k, name or eltern, pfad + " / " + titel)
@@ -107,12 +108,15 @@ def getmap_url(cfg, layers, ll):
 
 
 GETMAP = {}   # GetMap-Adresse laut Capabilities, wenn sie von der eingetragenen abweicht (z. B. Mapbender), nur für den Bericht
-CAPS = {}   # je Adresse nur einmal lesen (mehrere Kategorien teilen sich einen Dienst)
+CAPS = {}   # je Adresse nur einmal lesen (mehrere Kategorien teilen sich einen Dienst): (url, version) → (namen, systeme, info, baum)
 def capabilities(cfg):
-    """Ebenen und Koordinatensysteme; bei kaputtem, abgeschnittenem oder leerem XML erneut bzw. die andere WMS-Version versuchen."""
+    """Ebenen und Koordinatensysteme; bei kaputtem, abgeschnittenem oder leerem XML erneut bzw. die andere WMS-Version versuchen.
+    Setzt BAUM auf den Ebenenbaum dieses Dienstes (auch aus dem Zwischenspeicher)."""
     k = (cfg["url"], cfg.get("version", "1.1.1"))
     CAPS[k] = CAPS.get(k) or _capabilities(cfg, k[1])
-    return CAPS[k]
+    BAUM.clear(); BAUM.update(CAPS[k][3])
+    return CAPS[k][:3]
+
 
 
 def _capabilities(cfg, v):
@@ -121,14 +125,15 @@ def _capabilities(cfg, v):
         for _ in range(2):
             try:
                 st, ct, body = hole(mit_parametern(cfg["url"], {"SERVICE": "WMS", "REQUEST": "GetCapabilities", "VERSION": version}))
-                namen, info = ebenen_namen(body)
+                baum = {}
+                namen, info = ebenen_namen(body, baum)
                 if not namen:   # leere Ebenenliste ist ein Lesefehler, kein Wegfall aller Ebenen
                     raise ValueError("keine Ebenen in den Capabilities")
                 txt = body.decode("utf-8", "replace")
                 m = re.search(r"<(?:\w+:)?GetMap>.*?OnlineResource[^>]*href=\"([^\"]+)\"", txt, re.S)
                 if m and m.group(1).replace("&amp;", "&").rstrip("?&") != cfg["url"].rstrip("?&"):
                     GETMAP[cfg["url"]] = m.group(1).replace("&amp;", "&")
-                return namen, set(re.findall(r"EPSG:\d+", txt)), info
+                return namen, set(re.findall(r"EPSG:\d+", txt)), info, baum
             except Exception as e:
                 letzter = e
                 time.sleep(5)
@@ -227,6 +232,11 @@ def main():
     konf, statuspfad, berichtpfad = sys.argv[1:4]
     laender = lade_konfig(konf)
     from ersatz_pruefen import pruefe_land
+    sd = lade_konfig(sys.argv[4], "SCHUTZ_DIENST") if len(sys.argv) > 4 else {}
+    sl = lade_konfig(sys.argv[5], "SCHUTZ_LAENDER") if len(sys.argv) > 5 else {}
+    nd = lade_konfig(sys.argv[6], "NEUE_DATEN") if len(sys.argv) > 6 else {}
+    from vorab_lesen import vorab_alle
+    vorab_alle(laender, sd, sl, nd)   # Capabilities gleichzeitig, danach der Reihe nach prüfen
     ergebnis, zeilen, probleme = {}, [], 0
     for k, c in laender.items():
         ergebnis[k] = {}
@@ -246,15 +256,15 @@ def main():
     schutz, offen = None, []
     if len(sys.argv) > 4:   # Schutzgebiete: scripts/schutz_pruefen.py
         from schutz_pruefen import pruefe_schutz, pruefe_schutz_laender
-        schutz, z, p = pruefe_schutz(lade_konfig(sys.argv[4], "SCHUTZ_DIENST"))
+        schutz, z, p = pruefe_schutz(sd)
         zeilen += z; probleme += p
         if len(sys.argv) > 5:
-            schutz["laender"], z, p, offen = pruefe_schutz_laender(lade_konfig(sys.argv[5], "SCHUTZ_LAENDER"), laender)
+            schutz["laender"], z, p, offen = pruefe_schutz_laender(sl, laender)
             zeilen += z; probleme += p
     neue = []
     if len(sys.argv) > 6:   # neue Daten in Prüfung: scripts/neu_pruefen.py, nur Bericht
         from neu_pruefen import pruefe_neu
-        neue = pruefe_neu(lade_konfig(sys.argv[6], "NEUE_DATEN"), laender)
+        neue = pruefe_neu(nd, laender)
 
     jetzt = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     alt = None

@@ -3,6 +3,7 @@
 Listet je Dienst die angebotenen Ebenen und sucht im GDI-DE-Geodatenkatalog weitere Dienste und Downloads zu den Themen,
 bei laender = true je Bundesland. Nur Bericht: eingetragen wird von Hand.
 """
+from concurrent.futures import ThreadPoolExecutor
 from dienste_pruefen import capabilities
 from schutz_pruefen import katalog_kandidaten, DOWNLOADS
 
@@ -22,14 +23,16 @@ def pruefe_neu(cfg, laender):
     for t in cfg.get("katalog", []):
         orte = [v.get("name", k) for k, v in laender.items()] if t.get("laender") else [""]
         z.append(f"- **{t['thema']}**:")
-        for ort in orte:
+
+        def zeile(ort):   # je Land eigene Katalogsuche; DOWNLOADS ist je Land getrennt, darum gleichzeitig möglich
             try:
                 kand = katalog_kandidaten(t["worte"], ort, n=3)
                 dl = list(DOWNLOADS.get(ort, {}).items())[:2]
             except Exception as e:
-                z.append(f"  - {ort or 'bundesweit'}: Katalog nicht erreichbar ({e})")
-                continue
-            z.append(f"  - {ort or 'bundesweit'}: " + ("; ".join(f"`{u}` ({ti})" for u, ti in kand) if kand else "kein Treffer")
-                     + "".join(f"; Download `{u}` ({ti})" for u, ti in dl))
+                return f"  - {ort or 'bundesweit'}: Katalog nicht erreichbar ({e})"
+            return (f"  - {ort or 'bundesweit'}: " + ("; ".join(f"`{u}` ({ti})" for u, ti in kand) if kand else "kein Treffer")
+                    + "".join(f"; Download `{u}` ({ti})" for u, ti in dl))
+        with ThreadPoolExecutor(8) as ex:
+            z += list(ex.map(zeile, orte))
         print("neu", t["thema"], flush=True)
     return z

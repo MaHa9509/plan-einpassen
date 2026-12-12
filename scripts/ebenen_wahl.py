@@ -7,13 +7,18 @@ def fremd(text, laender):
     return any(re.search(r"(?<![a-zäöüß])" + re.escape(l.lower()) + r"(?![a-zäöüß-])", text.lower()) for l in laender or [])
 
 
+# Neben-Ebenen (Metadaten, Aktualitätsübersicht, Blattschnitt, Schwarz-Weiß, Grau, Gitter): nur, wenn es keine andere gibt
+NEBEN = re.compile(r"info|metadat|übersicht|uebersicht|aktualit|blattschnitt|schwarz|grau|gitter|nodata|(^|[_ ])(sw|ndat|utmg)($|[_ ])", re.I)
+
+
 def per_suchwort(woerter, vorhanden, fremde=None):
     """Ebene, deren Name oder Titel ein Suchwort enthält; das erste Wort mit Treffer zählt, bei mehreren der kürzeste Name.
-    Ebenen, die ein anderes Land nennen (fremde), zählen nicht."""
+    Ebenen, die ein anderes Land nennen (fremde), zählen nicht; Neben-Ebenen (NEBEN) nur, wenn keine andere passt."""
     for w in [x.lower() for x in (woerter or []) if x]:
         kand = [n for n, t in vorhanden.items() if (w in n.lower() or w in t.lower()) and not fremd(n + " " + t, fremde)]
+        haupt = [n for n in kand if not NEBEN.search(n + " " + vorhanden[n])]
         if kand:
-            return min(kand, key=lambda n: (len(n), n))
+            return min(haupt or kand, key=lambda n: (len(n), n))
     return None
 
 

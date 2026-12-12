@@ -16,6 +16,11 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 
 ## Ideen
 
+### Begehungsnotiz mit Foto
+- Modus: Karten
+- Standpunkt mit Foto, Kategorie (Mangel, Maßnahme, Fund) und Frist für die UBB-Dokumentation.
+- Stand: verworfen am 2026-12-12, in Onsite gelöst
+
 ### Denkmale der Länder
 - Modus: Karten (Gruppe Denkmal)
 - Bau- und Bodendenkmale als Kartenebene, wo die Länder sie öffentlich anbieten. Die amtlichen Denkmallisten (meist PDF, ohne Flächen) als Link je Land.
