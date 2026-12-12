@@ -34,7 +34,7 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 ### Luftbilder Baden-Württemberg und Sachsen reparieren
 - Modus: Georeferenzierung, Karten
 - Die amtlichen Luftbilder (DOP) von BW und SN sind laut „Kartendienste prüfen“ gestört; dort erscheint das Esri-Luftbild. Seit Version 2026-12-11 d meldet die App das (Dienst-Ampel).
-- Stand: offen
+- Stand: erledigt, beide laufen laut Prüfung vom 2026-12-12
 
 ### Umbenennung in `ubue-maps`
 - Modus: alle
@@ -44,12 +44,12 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 ### Naturdenkmale und geschützte Landschaftsbestandteile
 - Modus: Karten (Gruppe Natur)
 - Einzelbäume, Alleen, Hecken am Baufeld (§§ 28, 29 BNatSchG), aus den Diensten der Länder.
-- Stand: offen
+- Stand: umgesetzt mit Version 2026-12-12 h (Naturdenkmale BY, BE, HH, NI, SH; Landschaftsbestandteile BY, BE, NI, SH)
 
 ### Kompensationsflächen und Ökokonten
 - Modus: Karten (Gruppe Natur)
 - Bestehende Ausgleichsflächen erkennen und Eingriffe vermeiden, Bezug zum LBP (Kompensationsverzeichnis, § 17 Abs. 6 BNatSchG), wo die Länder sie veröffentlichen (z. B. BB, NW, SH).
-- Stand: offen
+- Stand: umgesetzt mit Version 2026-12-12 h (BE, BB, HB, HH)
 
 ### Risikogebiete und Hochwasserentstehungsgebiete
 - Modus: Karten (Gruppe Wasser)
@@ -132,3 +132,8 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 - Modus: Karten
 - Wo ein Land keinen nutzbaren WMS hat oder den Browser sperrt, die Flächen aus dem INSPIRE-Download (ATOM/WFS) monatlich per Action holen und als Kacheln ins Repo legen (wie Bahn-km). Karte, Klick und Steckbrief gehen dann ohne fremden Dienst. Lizenz je Land prüfen (meist dl-de/by-2-0). Die Action „Kartendienste prüfen“ listet die Download-Adressen je Lücke.
 - Stand: beschlossen, Umsetzung nach Auswertung der Download-Adressen
+
+### Onsite ansehen und UBÜ Maps darauf abstimmen
+- Modus: alle
+- Claude sieht sich Onsite im Browser an (Desktop-App am PC oder per Remote Control verbunden), nur lesend, am besten in einem Test- oder Beispielprojekt. Ergebnis: Vergleich „Onsite kann – UBÜ Maps kann – Lücken und Überschneidungen“ und Vorschläge, was UBÜ Maps nicht doppelt bauen muss und wo Übergaben fehlen (z. B. GeoTIFF/GeoPDF, Standpunkte, Steckbrief). Vorher klären: Nutzungsbedingungen von Onsite, welche Projektdaten sichtbar werden. Ersatz ohne Verbindung: Bildschirmfotos der wichtigsten Ansichten oder ein Export.
+- Stand: offen, Idee vom 2026-12-12
