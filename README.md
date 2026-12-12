@@ -103,7 +103,7 @@ Bei den Länderkategorien zeigt die Zeile die Legende des Landes in der Kartenmi
 
 Das Kästchen **Alle in …** oben im Reiter schaltet ein ganzes Schutzgut (Natur, Wasser, Boden, Denkmal) ein oder aus; halb gefüllt heißt: einige an.
 
-Naturdenkmale, geschützte Landschaftsbestandteile und Kompensationsflächen erscheinen im Reiter „Natur“, sobald für ein Land ein Dienst gefunden ist (Suche über die Action „Kartendienste prüfen“).
+Naturdenkmale, geschützte Landschaftsbestandteile und Kompensationsflächen erscheinen im Reiter „Natur“, sobald für ein Land ein Dienst gefunden ist (Suche über die Action „Kartendienste prüfen“). Stand: Naturdenkmale in Bayern, Berlin, Hamburg, Niedersachsen und Schleswig-Holstein, geschützte Landschaftsbestandteile in Bayern, Berlin, Niedersachsen und Schleswig-Holstein, Kompensationsflächen in Berlin, Brandenburg, Bremen und Hamburg.
 
 Die Länder-Kategorien zeigen die Dienste der Länder im Kartenausschnitt ab Zoomstufe 8, an der Landesgrenze abgeschnitten. Unter dem Schalter steht, für wie viele Länder ein Dienst da ist. Klickt man in einem Land ohne Dienst, sagt das Tool das.
 

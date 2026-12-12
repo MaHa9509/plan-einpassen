@@ -6,20 +6,7 @@
 const NEUE_DATEN={
  "dienste": [
   {"name": "Wetter DWD (Warnungen, Radar; in kern/wetter.js eingebaut)", "url": "https://maps.dwd.de/geoserver/dwd/wms", "version": "1.3.0", "suche": ["warnung", "radar", "niederschlag"]},
-  {"name": "Artverbreitung BfN, Fledermäuse (10-km-Raster)", "url": "https://geodienste.bfn.de/ogc/wms/INSPIRE_SD_DE_Fledermaeuse_range", "version": "1.3.0"},
-  {"name": "DTK Hessen", "url": "https://www.gds-srv.hessen.de/cgi-bin/lika-services/ogc-free-maps.ows", "version": "1.3.0", "suche": ["dtk25", "dtk", "topographische karte", "topografische karte", "tk25"]},
-  {"name": "DTK Hessen (Geoportal)", "url": "https://www.geoportal.hessen.de/mapbender/php/wms.php?inspire=1&layer_id=52113&withChilds=1", "version": "1.3.0", "suche": ["dtk25", "dtk", "topographische karte", "topografische karte", "tk25"]},
-  {"name": "DTK Rheinland-Pfalz", "url": "https://geo4.service24.rlp.de/wms/rp_dtk25.fcgi", "version": "1.3.0", "suche": ["dtk25", "dtk", "topographische karte", "topografische karte", "tk25"]},
-  {"name": "DTK Saarland", "url": "https://geoportal.saarland.de/freewms/dtk25", "version": "1.3.0", "suche": ["dtk25", "dtk", "topographische karte", "topografische karte", "tk25"]},
-  {"name": "DTK Saarland (Geoportal)", "url": "https://geoportal.saarland.de/mapbender/php/wms.php?inspire=1&layer_id=42004&withChilds=1", "version": "1.3.0", "suche": ["dtk25", "dtk", "topographische karte", "topografische karte", "tk25"]},
-  {"name": "DTK Sachsen", "url": "https://geodienste.sachsen.de/wms_geosn_dtk-pg-color/guest", "version": "1.3.0", "suche": ["dtk25", "dtk", "topographische karte", "topografische karte", "tk25"]},
-  {"name": "DTK Sachsen-Anhalt", "url": "https://www.geodatenportal.sachsen-anhalt.de/wss/service/ST_LVermGeo_GDI_DTK25/guest", "version": "1.3.0", "suche": ["dtk25", "dtk", "topographische karte", "topografische karte", "tk25"]},
-  {"name": "DTK Niedersachsen", "url": "https://opendata.lgln.niedersachsen.de/doorman/noauth/dtk_wms", "version": "1.3.0", "suche": ["dtk25", "dtk", "topographische karte", "topografische karte", "tk25"]},
-  {"name": "DTK Hamburg (DK5)", "url": "https://geodienste.hamburg.de/HH_WMS_DK5", "version": "1.3.0", "suche": ["dtk25", "dtk", "topographische karte", "topografische karte", "tk25", "dk5", "stadtkarte"]},
-  {"name": "DTK Baden-Württemberg", "url": "https://owsproxy.lgl-bw.de/owsproxy/ows/WMS_LGL-BW_ATKIS_DTK_25_C", "version": "1.3.0", "suche": ["dtk25", "dtk", "topographische karte", "topografische karte", "tk25"]},
-  {"name": "Historische Karte Hamburg (Staats- und Universitätsbibliothek)", "url": "https://geodienste.hamburg.de/HH_WMS_SUB_histKarten", "version": "1.3.0", "suche": ["historisch", "hist", "messtischblatt", "uraufnahme", "neuaufnahme", "preußisch"]},
-  {"name": "Historische Karte Brandenburg (Forst)", "url": "https://www.brandenburg-forst.de/ogc/history", "version": "1.3.0", "suche": ["historisch", "hist", "messtischblatt", "uraufnahme", "neuaufnahme", "preußisch"]},
-  {"name": "Historische Karte Saarland (Geoportal)", "url": "https://geoportal.saarland.de/mapbender/php/wms.php?inspire=1&layer_id=41888&withChilds=1", "version": "1.3.0", "suche": ["historisch", "hist", "messtischblatt", "uraufnahme", "neuaufnahme", "preußisch"]}
+  {"name": "Artverbreitung BfN, Fledermäuse (10-km-Raster)", "url": "https://geodienste.bfn.de/ogc/wms/INSPIRE_SD_DE_Fledermaeuse_range", "version": "1.3.0"}
  ],
  "katalog": [
   {"thema": "Historische Karten", "worte": ["Uraufnahme", "Messtischblatt", "historische Karte"], "laender": true},
