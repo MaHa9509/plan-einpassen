@@ -137,3 +137,8 @@ Stand: **offen** (nur notiert) · **besprochen** (Vorschlag liegt vor) · **besc
 - Modus: alle
 - Claude sieht sich Onsite im Browser an (Desktop-App am PC oder per Remote Control verbunden), nur lesend, am besten in einem Test- oder Beispielprojekt. Ergebnis: Vergleich „Onsite kann – UBÜ Maps kann – Lücken und Überschneidungen“ und Vorschläge, was UBÜ Maps nicht doppelt bauen muss und wo Übergaben fehlen (z. B. GeoTIFF/GeoPDF, Standpunkte, Steckbrief). Vorher klären: Nutzungsbedingungen von Onsite, welche Projektdaten sichtbar werden. Ersatz ohne Verbindung: Bildschirmfotos der wichtigsten Ansichten oder ein Export.
 - Stand: offen, Idee vom 2026-12-12
+
+### Gewässer und Gewässerkilometer als Ebene
+- Modus: alle (Feld „Karte“, wie Straßen und Bahn)
+- Bundesweites Gewässernetz der BfG über jeder Grundkarte, Klick mit Gewässername; dazu die Gewässerstationierung der Länder (Gewässer-km) als eigener Haken wie die Bahnkilometer, für Ortsangaben im UBB-Bericht.
+- Stand: beschlossen am 2026-12-12, Dienste sucht die Action (`dienste/neu.js`)
