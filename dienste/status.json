@@ -1,5 +1,5 @@
 {
- "geprueft": "2026-12-12T08:06Z",
+ "geprueft": "2026-12-12T08:34Z",
  "laender": {
   "BW": {
    "dop": {
@@ -347,13 +347,13 @@
     },
     "naturdenkmal": {
      "ok": true,
-     "layers": "naturdenkmal_flaechig",
+     "layers": "naturdenkmal_flaechig,naturdenkmal_punktfoermig",
      "meldung": "",
      "info": "application/geo+json"
     },
     "glb": {
      "ok": true,
-     "layers": "landschaftsbestandteil_flaechig",
+     "layers": "landschaftsbestandteil_flaechig,landschaftsbestandteil_punktfoermig",
      "meldung": "",
      "info": "application/geo+json"
     }
@@ -391,7 +391,7 @@
     },
     "naturdenkmal": {
      "ok": true,
-     "layers": "a_nd",
+     "layers": "e_fnd,a_nd",
      "meldung": "",
      "info": "application/json"
     },
@@ -510,7 +510,7 @@
     },
     "kompensation": {
      "ok": true,
-     "layers": "ausgleichsflaechen",
+     "layers": "ausgleichsflaechen,ausgleichspunkte",
      "meldung": "",
      "info": "application/vnd.ogc.gml"
     }
