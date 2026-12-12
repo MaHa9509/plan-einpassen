@@ -18,7 +18,8 @@ sbFenster.addEventListener("click",e=>{ if(e.target===sbFenster) sbZu(); });
 function sbStelle(ll){
   const k=landAt(ll), ep=k&&LAENDER[k]?LAENDER[k].epsg:(ll.lng<12?25832:25833), u=proj4("EPSG:4326","EPSG:"+ep,[ll.lng,ll.lat]);
   const g=(v,n)=>v.toLocaleString("de-DE",{minimumFractionDigits:n,maximumFractionDigits:n}), m=v=>Math.round(v).toLocaleString("de-DE");
-  return {stelle:`${g(ll.lat,5)}° N, ${g(ll.lng,5)}° O; UTM ${ep===25832?"32":"33"}N E ${m(u[0])}, N ${m(u[1])}`,land:k&&LAENDER[k]?LAENDER[k].name:""};
+  return {stelle:`${g(ll.lat,5)}° N, ${g(ll.lng,5)}° O; UTM ${ep===25832?"32":"33"}N E ${m(u[0])}, N ${m(u[1])}`,land:k&&LAENDER[k]?LAENDER[k].name:"",
+    bauzeiten:bauzeitSperrfristen(k)};   // Sperrfristen des Landes (lib/bauzeiten.js)
 }
 
 async function steckbriefErstellen(ll){

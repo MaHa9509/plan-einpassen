@@ -81,6 +81,7 @@ test("Steckbrief: alle Kategorien an einer Stelle, betroffen zuerst, kopierbar",
     assert.ok(zeilen.some(z=>z[0]==="sb-frei"&&z[1]==="FFH-Gebiete"||z[0]==="sb-frei"),"freie Kategorien");
     assert.ok(zeilen.some(z=>z[0]==="sb-offen"),"nicht erreichbare Dienste als nicht geprüft");
     assert.match(await page.textContent("#sbInhalt"),/Brandenburg/);
+    assert.match(await page.textContent("#sbInhalt"),/Bauzeiten \(Sperrfristen\):.*§ 17 BbgNatSchAG/s);   // Sperrfristen des Landes
     await page.click("#sbKopie");
     await page.waitForFunction(()=>/kopiert|nicht möglich/.test($("status").textContent));
     assert.match(await page.textContent("#status"),/kopiert/);

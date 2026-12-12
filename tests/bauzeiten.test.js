@@ -25,3 +25,10 @@ test("Zeile fürs Protokoll",()=>{
   assert.strictEqual(B.bauzeitText("Gehölze fällen","2027-02-15","2027-03-15",t),"Gehölze fällen, 15.02.2027–15.03.2027: Verbot 01.03.2027–15.03.2027 (§ 39 Abs. 5 S. 1 Nr. 2 BNatSchG).");
   assert.strictEqual(B.bauzeitText("Gehölze fällen","2027-10-01","2027-10-02",[]),"Gehölze fällen, 01.10.2027–02.10.2027: keine Sperrfrist.");
 });
+test("Sperrfristen für den Steckbrief: Bund und nur das eigene Land, Verbote zuerst",()=>{
+  const z=B.bauzeitSperrfristen("BB");
+  assert.strictEqual(z[0],"Gehölze fällen, roden, auf den Stock setzen: 01.03.–30.09., Verbot (§ 39 Abs. 5 S. 1 Nr. 2 BNatSchG)");
+  assert.ok(z.some(t=>t.includes("§ 17 BbgNatSchAG")&&t.includes("ganzjährig, falls zutreffend")));
+  assert.ok(!z.some(t=>t.includes("BayNatSchG")));
+  assert.ok(B.bauzeitSperrfristen("").length<z.length);
+});

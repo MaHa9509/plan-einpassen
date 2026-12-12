@@ -42,6 +42,6 @@ async function betroffenheitPruefen(punkte,puffer,flaecheText){
   const erg=await Promise.all(SD.kategorien.map(schutzKat).map(k=>k.gestoert?{k,gestoert:true,gebiete:[]}:btKategorie(k,punkte,puffer,mitte)));
   const raster=Math.max(1,Math.round(Math.max(0,...erg.map(r=>r.mPx||0))));
   const s=sbStelle(mitte);
-  sbAnzeigen({stelle:`Baufeld ${flaecheText}, Puffer ${puffer} m; Mitte ${s.stelle}`,land:s.land,
+  sbAnzeigen({stelle:`Baufeld ${flaecheText}, Puffer ${puffer} m; Mitte ${s.stelle}`,land:s.land,bauzeiten:s.bauzeiten,
     hinweis:`Geprüft im Kartenbild, Raster ca. ${raster} m: Kleinere Flächen und Abstände können fehlen. Länder-Kategorien: Dienst des Landes in der Flächenmitte.`},erg);
 }

@@ -40,3 +40,8 @@ test("Fläche: im Baufeld, im Puffer mit Abstand, frei; Puffer nach Baufeld geor
   assert.deepStrictEqual(S.steckbriefOrdnen([{kategorie:"o",stufe:"offen"},p,b]).map(z=>z.stufe),["betroffen","puffer","offen"]);
   assert.match(S.steckbriefText({stelle:"s",datum:"d",hinweis:"Prüfraster ca. 4 m"},[b],[]),/Abfrage: d\nPrüfraster ca\. 4 m\n/);
 });
+test("Bauzeiten im Kopf: eigener Abschnitt in Text und HTML",()=>{
+  const kopf={stelle:"S",land:"Brandenburg",datum:"D",bauzeiten:["Gehölze: 01.03.–30.09., Verbot (§ 39 BNatSchG)"]};
+  assert.match(S.steckbriefText(kopf,[],[]),/\nBauzeiten \(Sperrfristen\):\n- Gehölze: 01\.03\.–30\.09\., Verbot/);
+  assert.match(S.steckbriefHtml(kopf,[],[]),/<b>Bauzeiten \(Sperrfristen\):<\/b><\/p><ul><li>Gehölze/);
+});
